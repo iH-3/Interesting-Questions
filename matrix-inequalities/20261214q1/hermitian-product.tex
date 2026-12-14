@@ -1,0 +1,308 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. No external figures or data are required.
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=25mm,top=28mm,bottom=24mm,headheight=26pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,fontspec}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={复半正定矩阵的元素乘积不等式},pdfsubject={矩阵不等式 20261214q1 · 复数推广}}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setsansfont{Noto Sans CJK SC}
+}{
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.08em
+\definecolor{ink}{HTML}{182D41}
+\definecolor{accent}{HTML}{096962}
+\definecolor{muted}{HTML}{536576}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.23}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}一些有趣的问题\quad / \quad 矩阵不等式}
+\fancyhead[R]{\small\sffamily\color{muted}20261214q1 · 复数推广}
+\fancyfoot[L]{\small\sffamily\color{muted}复半正定矩阵的元素乘积不等式}
+\fancyfoot[R]{\small\sffamily\color{accent}\thepage\enspace /\enspace \pageref*{lastpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height 0.55pt\hfill}}
+\newcommand{\topic}[1]{\par\addvspace{10pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\leqsl}{\leqslant}
+\newcommand{\geqsl}{\geqslant}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ee}{\mathrm{e}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Rpart}{\operatorname{Re}}
+\newcommand{\sh}{\sinh}
+\newcommand{\ch}{\cosh}
+\newcommand{\cothh}{\operatorname{coth}}
+\newcommand{\pagehead}[1]{{\sffamily\bfseries\fontsize{17}{24}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\sumk}{\sum_{k=1}^{n-2}}
+\pagehead{复半正定矩阵的元素乘积不等式}
+
+\labeltext{定理}设 $A=(a_{ij})$ 为 $n$ 阶复 Hermite 半正定矩阵，$d_i=a_{ii}$。则
+\begin{equation}\label{main}
+  \prod_{i,j=1}^n|1-a_{ij}|\ \leqsl\ \prod_{i=1}^n|1-d_i^n|.
+\end{equation}
+左端遍历有序对。$n=1$ 时恒取等号。$n\geqsl 2$ 时，全部等号情形如下。
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item 至少一个 $d_i=1$，此时两端同为零。
+  \item $A=0$。
+  \item 存在 $s>0$，$s\ne 1$，使得同时重排行列后
+  \[
+      a_{ij}=s\,\omega^{i-j},\qquad \omega=\ee^{2\pi\ii/n}.
+  \]
+\end{itemize}
+最后一族矩阵可写为 $s\xi\xi^*$，其中 $\xi_i=\omega^i$。每行相位遍历全部 $n$ 次单位根，故
+$\prod_j(1-a_{ij})=1-s^n$。当 $n\geqsl 3$ 时，这一族没有实矩阵。
+
+\topic{一\quad 分离对角因子并缩放}
+下设 $n\geqsl 2$。记 $S_n(t)=\sum_{k=0}^{n-1}t^k$。由 $|1-d_i^n|=|1-d_i|S_n(d_i)$，只需证明
+\begin{equation}\label{off}
+  \prod_{i\ne j}|1-a_{ij}|\ \leqsl\ \prod_i S_n(d_i).
+\end{equation}
+令 $m_i=\max\{1,d_i\}$，$D=\operatorname{diag}(m_i)$，$B=D^{-1}AD^{-1}=(b_{ij})\succeq0$。
+固定 $i,j$，写 $M=m_i m_j$，$a=a_{ij}$。由 $|a|^2\leqsl d_i d_j\leqsl M$，
+\[
+  \left|1-\frac{a}{M}\right|^2-\frac{|1-a|^2}{M}
+  =\frac{(M-1)(M-|a|^2)}{M^2}\geqsl0 .
+\]
+令 $t_i=b_{ii}=d_i/m_i^2\in[0,1]$。对非对角因子相乘，并利用几何级数的倒序对称性，得到
+\begin{equation}\label{scaling}
+  \prod_{i\ne j}|1-a_{ij}|\leqsl
+  \left(\prod_i m_i^{n-1}\right)\prod_{i\ne j}|1-b_{ij}|,
+  \qquad S_n(d_i)=m_i^{n-1} S_n(t_i).
+\end{equation}
+若有 $d_i=1$，式 \eqref{main} 已成立。以下设所有 $d_i\ne1$，故 $t_i<1$。
+实数短证中的指数估计不能直接沿用。例如 $0<y<1$ 时，
+$|1-\ii y|=\sqrt{1+y^2}>\exp(-\Rpart(\ii y))$。
+
+\topic{证明思路}
+先在单位圆上用三角多项式控制每个因子的对数，并使估计在非平凡的 $n$ 次单位根处精确。对于两个不同的对角元，需要让这些多项式的系数也随之变化。把系数构造成半正定核，就能在对所有有序对求和时使用矩阵的半正定性。
+
+\newpage
+\pagehead{二\quad 将矩阵问题化为一个标量估计}
+令 $u_i=-\log t_i$，约定 $-\log 0=+\infty$。在 $t_i t_j>0$ 时置 $z_{ij}=b_{ij}/\sqrt{t_i t_j}$。若 $t_i=0$，则 $B$ 的第 $i$ 行和列均为零，置 $z_{ii}=1$，$z_{ij}=z_{ji}=0$（$j\ne i$）。如此得到的 $Z=(z_{ij})$ 是半正定矩阵，且 $z_{ii}=1$，$|z_{ij}|\leqsl1$。
+
+\topic{标量引理}
+存在实函数 $c$ 及实对称核 $K_1,\ldots,K_{n-2}$，使每个矩阵
+$[K_k(u_i,u_j)]_{i,j=1}^n$ 均半正定。对 $u,v\in(0,+\infty]$、$|z|\leqsl1$，有
+\begin{align}
+ \log|1-\ee^{-(u+v)/2}z|
+ &\leqsl\frac{c(u)+c(v)}{2}-\sumk K_k(u,v)\Rpart(z^k),\label{pair}\\
+ \log S_n(\ee^{-u})
+ &=(n-1)c(u)+\sumk K_k(u,u).\label{diag}
+\end{align}
+当 $u,v$ 均有限时，式 \eqref{pair} 取等号当且仅当 $u=v$ 且 $z$ 是非平凡的 $n$ 次单位根。若恰有一个参数无穷大，则为严格不等式。$n=2$ 时上面的求和为空。
+
+\topic{由引理推出定理}
+逐项乘积保持半正定性，因为两个 Gram 矩阵的逐项乘积是相应向量张量积的 Gram 矩阵。故对每个 $1\leqsl k\leqsl n-2$，有
+\[
+  \bigl[K_k(u_i,u_j) z_{ij}^k\bigr]_{i,j}\succeq0,
+  \qquad
+  \sum_{i\ne j} K_k(u_i,u_j)\Rpart(z_{ij}^k)\geqsl-\sum_i K_k(u_i,u_i).
+\]
+后一式由全 $1$ 向量的二次型非负得到。现在将式 \eqref{pair} 对 $i\ne j$ 求和，得到
+\[
+ \sum_{i\ne j}\log|1-b_{ij}|
+ \leqsl\sum_i\left((n-1)c(u_i)+\sumk K_k(u_i,u_i)\right)
+ =\sum_i\log S_n(t_i).
+\]
+取指数，再用式 \eqref{scaling} 即得式 \eqref{off}。
+
+\topic{等号的必要性}
+若 $A\ne0$ 且式 \eqref{main} 取等号，则每对指标在式 \eqref{pair} 中都取等号。因此所有 $t_i$ 等于同一正数 $t<1$，而 $i\ne j$ 时的 $z_{ij}$ 均为非平凡的 $n$ 次单位根。由 $|z_{ij}|=1$，$Z$ 的 Gram 向量共线，故 $z_{ij}=\xi_i\overline{\xi_j}$，其中 $\xi_i=z_{i1}$。各 $\xi_i$ 互异，恰好遍历全部 $n$ 次单位根。
+
+各 $d_i$ 只能取 $t$ 或 $1/t$。若 $d_i=1/t$，$d_j=t$，则 $M>1$ 而 $|a_{ij}|^2\leqsl d_i d_j=1<M$，缩放步骤严格。故所有 $d_i$ 相同，得到定理中的第三种情形。
+
+\newpage
+\pagehead{三\quad 在单位根处精确的三角多项式}
+先证明标量引理中 $u=v$ 的情形。对 $x>0$ 记 $r=\ee^{-x}$，引入
+\[
+ P_x(\theta)=\frac{1-r^2}{|1-r\ee^{\ii\theta}|^2}
+   =\sum_{j\in\mathbb Z}r^{|j|}\ee^{\ii j\theta},
+ \qquad
+ F(\theta)=\left|\sum_{j=0}^{n-1}\ee^{\ii j\theta}\right|^2
+   =\sum_{|j|<n}(n-|j|)\ee^{\ii j\theta}.
+\]
+$F$ 的零点恰好对应非平凡的 $n$ 次单位根。令
+\[
+ U(x)=\sum_{|j|<n}(n-|j|)r^j
+ =\frac{\ch(nx)-1}{\ch x-1}.
+\]
+从 $P_x$ 中减去非负项 $P_x F/U$，既保留上述零点处的值，又能消去高频项。具体地，
+\begin{equation}\label{poly}
+ P_x(\theta)\left(1-\frac{F(\theta)}{U(x)}\right)
+   = f_0(x)+2\sumk f_k(x)\cos(k\theta),
+\end{equation}
+其中对 $0\leqsl k\leqsl n$，记 $m=n-k$，则
+\begin{equation}\label{f}
+ f_k(x)=\frac{\sh(mx)-m\sh x}{\ch(nx)-1}.
+\end{equation}
+事实上，左端第 $k$ 个 Fourier 系数乘以 $U$ 后为
+\[
+ \sum_{|j|<n}(n-|j|)\bigl(r^{k-j}-r^{|k-j|}\bigr)
+ =2\sum_{l=1}^{m-1}(m-l)\sh(lx).
+\]
+用 $2(\ch x-1)\sh(lx)=\sh((l+1)x)-2\sh(lx)+\sh((l-1)x)$
+求和便得式 \eqref{f}。$k\geqsl n-1$ 时系数为零，负频率由对称性确定。
+
+\topic{积分得到对数估计}
+对 $u>0$ 定义
+\[
+ c(u)=\frac12\int_u^\infty(1-f_0(x))\,\mathrm dx,
+ \qquad g_k(u)=\int_u^\infty f_k(x)\,\mathrm dx\quad(1\leqsl k\leqsl n-2).
+\]
+当 $x\to\infty$ 时，$1-f_0(x)=O(\ee^{-x})$，$f_k(x)=O(\ee^{-kx})$，故积分收敛。由式 \eqref{poly}，
+\begin{equation}\label{same}
+ \log|1-\ee^{-u}\ee^{\ii\theta}|=\frac12\int_u^\infty(1-P_x(\theta))\,\mathrm dx
+ \leqsl c(u)-\sumk g_k(u)\cos(k\theta).
+\end{equation}
+积分恒等式可由求导并比较无穷远处的极限得到。取等号当且仅当 $F(\theta)=0$。将这 $n-1$ 个等式相加，利用 $\sum_{j=1}^{n-1}\omega^{jk}=-1$（$1\leqsl k<n$），得到
+\[
+ \log S_n(\ee^{-u})=(n-1)c(u)+\sumk g_k(u).
+\]
+
+\newpage
+\pagehead{四\quad 构造非负的积分权重}
+为把 $g_k(u)$ 推广成二元核，定义
+\[
+ h_k(x)=f_k'(x)+k f_k(x)\quad(0\leqsl k\leqsl n),
+ \qquad
+ H_x(\theta)=h_0(x)+2\sumk h_k(x)\cos(k\theta).
+\]
+下文分别证明系数 $h_k$ 非负和三角多项式 $H_x$ 严格为正。前者保证核的半正定性，后者用于比较不同的 $u,v$。
+
+\topic{系数的符号}
+对 $m=n-k\geqsl2$，由式 \eqref{f} 可得
+\[
+ \ee^{kx} f_k(x)=
+ \frac{\sh(mx)-m\sh x}{\ch(mx)-1}
+ \left(\frac{1-\ee^{-mx}}{1-\ee^{-nx}}\right)^2.
+\]
+两个因子都为正。第一个因子的导数是
+\[
+ \frac{m(1+\ch x)}{\ch(mx)-1}
+ \left(\frac{m\tanh(x/2)}{\tanh(mx/2)}-1\right)>0,
+\]
+因为 $\tanh$ 在正半轴严格凹且 $\tanh 0=0$。第二个因子中，分式
+$(1-\ee^{-mx})/(1-\ee^{-nx})$ 的对数导数为
+\[
+ \frac{m}{\ee^{mx}-1}-\frac{n}{\ee^{nx}-1}\geqsl0,
+\]
+其中用到了 $y/(\ee^y-1)$ 在 $y>0$ 时递减。故 $h_k=\ee^{-kx}(\ee^{kx}f_k)'>0$。
+另有 $h_{n-1}=h_n=0$。特别地，$f_0$ 从 $0$ 严格递增到 $1$，所以 $c(u)>0$。
+
+\topic{一个加权平方差不等式}
+设 $w_0,\ldots,w_{n-1}\geqsl0$，$\sum_i w_i=1$。对任意复数 $v_0,\ldots,v_{n-1}$，有
+\begin{equation}\label{weights}
+ \sum_{i<j}\max(w_i,w_j)|v_i-v_j|^2
+ \ \geqsl\ n\sum_{i<j} w_iw_j|v_i-v_j|^2.
+\end{equation}
+令 $y_i=v_i-\sum_j w_jv_j$，则 $\sum_i w_i y_i=0$。记 $M_{ij}=\max(w_i,w_j)$。
+矩阵 $[\min(w_i,w_j)]$ 是区间 $[0,w_i]$ 的示性函数在 $L^2$ 中的 Gram 矩阵。由
+$M_{ij}=w_i+w_j-\min(w_i,w_j)$，得到 $\sum_{i,j} M_{ij}y_i\overline{y_j}\leqsl0$。于是
+\[
+ \sum_{i<j}M_{ij}|y_i-y_j|^2
+ \geqsl\sum_i |y_i|^2\sum_j M_{ij}
+ \geqsl n\sum_i w_i |y_i|^2
+ = n\sum_{i<j}w_i w_j |v_i-v_j|^2 .
+\]
+最后一步是展开平方所得的加权方差恒等式。这就证明了式 \eqref{weights}。
+
+\newpage
+\pagehead{五\quad 三角多项式的正性}
+固定 $x>0$，仍记 $r=\ee^{-x}$，并写 $b=(1+r)/(1-r)=\cothh(x/2)$。对 $1\leqsl k\leqsl n-1$，用
+$\Delta^2 h_k=h_{k-1}-2h_k+h_{k+1}$ 表示二阶差分。由 $h_{n-1}=h_n=0$，逐项整理有
+\begin{equation}\label{second}
+ (1-\cos\theta)H_x(\theta)=
+ \sum_{k=1}^{n-1}\Delta^2 h_k(x)\,(1-\cos(k\theta)).
+\end{equation}
+单个差分可以为负。下面把右端化为加权平方差的比较。
+
+\topic{计算二阶差分}
+记 $m=n-k$。由式 \eqref{f} 和双曲函数加法公式，
+\[
+ \Delta^2 f_k=\frac{2\sh(mx)}{U(x)},\qquad
+ f_{k+1}-f_{k-1}=\frac{-2\sh x\,(\ch(mx)-1)}{\ch(nx)-1}.
+\]
+由 $h_k=f'_k+k f_k$ 可知
+\[
+ \Delta^2 h_k=(\Delta^2 f_k)' + k\Delta^2 f_k+f_{k+1}-f_{k-1}.
+\]
+代入 $U'/U=n\cothh(nx/2)-b$，并利用 $\ch(mx)-\sh(mx)=r^m$，得到
+\begin{align}
+ \frac{U}{2}\Delta^2 h_k
+ &=m\ch(mx)+(k-n\cothh(nx/2)+b)\sh(mx)-b(\ch(mx)-1)\notag\\
+ &=m r^m+b(1-r^m)-n\frac{r^k-r^{2n-k}}{1-r^n}.\label{weights-diff}
+\end{align}
+
+\topic{以几何级数为权重}
+取 $w_i=(1-r)r^i/(1-r^n)$，其中 $0\leqsl i<n$。则 $\sum_i w_i=1$ 且 $w_i$ 递减。由于
+\[
+ \sum_{i=0}^{m-1}w_i=\frac{1-r^m}{1-r^n},
+ \qquad
+ \sum_{i=0}^{m-1}w_iw_{i+k}=\frac{r^k-r^{2n-k}}{b(1-r^n)^2},
+\]
+式 \eqref{weights-diff} 右端恰好等于
+\[
+ m r^m+b(1-r^n)\sum_{i=0}^{m-1}\bigl(\max(w_i,w_{i+k})-n w_iw_{i+k}\bigr).
+\]
+取 $v_j=(\ee^{\ii\theta})^j$，则 $1-\cos(k\theta)=|v_i-v_{i+k}|^2/2$。将上式代入式 \eqref{second}，对求和部分应用式 \eqref{weights}，可得
+\[
+ \frac{U}{2}(1-\cos\theta)H_x(\theta)
+ \ \geqsl\ \sum_{k=1}^{n-1}(n-k)r^{n-k}(1-\cos(k\theta)).
+\]
+当 $\cos\theta\ne1$ 时，右端各项非负且 $k=1$ 项严格为正。当 $\cos\theta=1$ 时，由 $h_0>0$ 和各 $h_k\geqsl0$ 同样可知 $H_x(\theta)>0$。
+
+\newpage
+\pagehead{六\quad 从相同参数推广到任意参数}\label{lastpage}
+先设 $0<u\leqsl v<\infty$。记 $a_+=\max(a,0)$。由 $f_k(0+)=0$ 及 $h_k=f_k'+k f_k$，
+\[
+ f_k(y)=\int_0^y h_k(x)\ee^{-k(y-x)}\,\mathrm dx .
+\]
+对 $1\leqsl k\leqsl n-2$，在 $y\in[u,\infty)$ 上积分并交换非负积分的次序，可得
+\[
+ g_k(u)=\frac1k\int_0^\infty h_k(x)\ee^{-k(u-x)_+}\,\mathrm dx .
+\]
+由此定义
+\begin{equation}\label{kernel}
+ K_k(u,v)=\frac1k\int_0^\infty h_k(x)
+ \ee^{-k(u-x)_+/2}\ee^{-k(v-x)_+/2}\,\mathrm dx .
+\end{equation}
+这是关于正测度 $h_k(x)\,\mathrm dx/k$ 的内积，故为半正定核，且 $K_k(u,u)=g_k(u)$。第三节末尾的等式正是式 \eqref{diag}。
+
+\topic{比较中点与两个端点}
+记 $p=(u+v)/2$。当 $u\leqsl x\leqsl v$ 时，令 $L(x)=(p-x)_+$，$R(x)=(v-x)/2$。则
+$R-L=\min(x-u,v-x)/2\geqsl0$。式 \eqref{kernel} 在 $x\notin[u,v]$ 时与 $g_k(p)$ 的被积函数相同，故
+\[
+ g_k(p)-K_k(u,v)
+ =\int_u^v h_k(x)\int_{L(x)}^{R(x)}\ee^{-kt}\,\mathrm dt\,\mathrm dx.
+\]
+另一方面，$c''=h_0/2$。在 $[u,p]$ 和 $[p,v]$ 上分别分部积分，有
+\[
+ \frac{c(u)+c(v)}2-c(p)
+ =\frac14\int_u^v h_0(x)\min(x-u,v-x)\,\mathrm dx .
+\]
+因此，式 \eqref{pair} 右端在 $z=\ee^{\ii\theta}$ 时，减去式 \eqref{same} 右端在参数 $p$ 处的值，差为
+\[
+ \frac12\int_u^v\!\int_{L(x)}^{R(x)}
+ \left[h_0(x)+2\sumk h_k(x)\ee^{-kt}\cos(k\theta)\right]\mathrm dt\,\mathrm dx .
+\]
+方括号是 $H_x$ 在单位圆盘内的调和延拓在 $\ee^{-t}\ee^{\ii\theta}$ 处的值。由第五节及最小值原理，此值严格为正。故差非负，且 $u<v$ 时严格为正。
+
+\topic{圆盘内部及零对角元}
+式 \eqref{pair} 两端在 $|z|\leqsl1$ 上连续，内部调和。由式 \eqref{same} 和上面的比较，边界上不等式成立且在 $z=1$ 处严格。故内部必严格。取 $c(+\infty)=0$，若某个参数无穷大则置 $K_k(u,v)=0$。这相当于加入零向量。此时式 \eqref{pair} 左端为零，而有限参数的 $c$ 值为正。标量引理及定理得证。\hfill$\square$
+\end{document}

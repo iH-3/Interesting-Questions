@@ -6,16 +6,27 @@
 
 ### [20261214q1　半正定矩阵的元素乘积不等式](matrix-inequalities/20261214q1/)
 
-对任意 $n$ 阶实对称半正定矩阵 $A=(a_{ij})$，下式成立。
+对任意 $n$ 阶复 Hermite 半正定矩阵 $A=(a_{ij})$，下式成立。
 
 $$
 \prod_{i,j=1}^{n}|1-a_{ij}|\leq \prod_{i=1}^{n}|1-a_{ii}^{n}|.
 $$
 
-证明先分离对角因子，再用对角缩放和半正定性估计非对角乘积。若有对角元为 $1$，两端同为零。若所有对角元均不为 $1$，则一阶恒取等号，二阶当且仅当 $a_{11}=a_{22}=-a_{12}$ 时取等号，三阶及以上仅零矩阵取等号。
+若有对角元为 $1$，两端同为零。一阶恒取等号。对于 $n\ge 2$ 且所有对角元都不为 $1$ 的情形，等号成立当且仅当 $A=0$，或同时重排行列后
 
-[完整证明（PDF）](matrix-inequalities/20261214q1/psd-product.pdf) · [XeLaTeX 源文件](matrix-inequalities/20261214q1/psd-product.tex) · [样本核验程序](matrix-inequalities/20261214q1/verify.py)
+$$
+a_{ij}=s\omega^{i-j},\qquad \omega=e^{2\pi\mathrm{i}/n},\quad s>0,\quad s\ne1.
+$$
 
-在题目目录内用 XeLaTeX 编译两次即可生成 PDF。源文件优先使用 Noto CJK 简体中文字体，也支持 TeX Live 的 Fandol 字体。
+后一族矩阵的每行相位遍历所有 $n$ 次单位根。它在二阶给出 $a_{11}=a_{22}=-a_{12}$，在三阶及以上没有实矩阵。
 
-可选的 `python verify.py` 仅使用 Python 3.8 及以上版本的标准库，以整数运算核对 11,604 组有理 Gram 矩阵样本。证明不依赖样本核验。
+| 范围 | 证明 | 源文件 | 样本核验 |
+| --- | --- | --- | --- |
+| 实对称半正定矩阵 | [两页短证](matrix-inequalities/20261214q1/psd-product.pdf) | [psd-product.tex](matrix-inequalities/20261214q1/psd-product.tex) | [verify.py](matrix-inequalities/20261214q1/verify.py) |
+| 复 Hermite 半正定矩阵 | [一般证明及等号分类](matrix-inequalities/20261214q1/hermitian-product.pdf) | [hermitian-product.tex](matrix-inequalities/20261214q1/hermitian-product.tex) | [verify_hermitian.py](matrix-inequalities/20261214q1/verify_hermitian.py) |
+
+两份证明均可独立阅读。实数短证使用指数估计。复数版利用在单位根处精确的三角多项式处理相位，再用半正定核处理不相等的对角元。
+
+在题目目录内用 XeLaTeX 编译相应源文件两次即可生成 PDF。源文件优先使用 Noto CJK 简体中文字体，也支持 TeX Live 的 Fandol 字体。
+
+可选的核验程序仅使用 Python 3.8 及以上版本的标准库。运行 `python verify.py` 或 `python verify_hermitian.py` 可分别用整数运算核验 11,604 组实数样本或 11,616 组复数样本。两份证明均不依赖计算。
