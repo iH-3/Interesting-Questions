@@ -1,0 +1,2182 @@
+% !TeX root = entire-defect.tex
+% 20261007q1  整函数乘法缺陷零集的相等性与代数超曲面的实现
+% 独立编译使用 entire-defect.tex。合编时插入这个完整的 problemnote 环境。
+\begin{problemnote}{20261007q1}{2026-10-07}{整函数乘法缺陷零集的相等性与代数超曲面的实现}
+\def\OO{\mathcal O}
+\def\ord{\operatorname{ord}}
+\def\excle{\mathrel{\le_{\mathrm{exc}}}}
+\def\exceq{\mathrel{=_{\mathrm{exc}}}}
+\def\bN{\overline N}
+\def\TT{\mathcal T}
+\def\En{\mathcal E_n}
+\def\dd{\mathrm d}
+\def\e{e}
+\def\theHsection{q4.\arabic{section}}
+\def\theHsubsection{\theHsection.\arabic{subsection}}
+\def\theHstatement{\theHsection.\arabic{statement}}
+\def\theHequation{\theHsection.\arabic{equation}}
+\section{问题、定义与结论概览}\label{q4:sec:classification}
+设 $n\ge1$，$f:\C^n\to\C$ 为整函数，记
+\[
+ P_f(x,y)=f(x+y)-f(x)f(y),\qquad X(f)=Z(P_f)\subseteq\C^{2n}.
+\]
+若只知道乘法关系在哪些点成立，能把函数确定到什么程度？
+求满足 $X(g)=X(f)$ 的全部整函数 $g$，并考察共同零集不可约时的唯一性。
+进一步，若给定一个代数超曲面 $Y$，如何判定它能否写成 $X(f)$ 并恢复全部代表？
+
+例如，$1+z$ 和 $1+2z$ 的缺陷分别为 $-xy$ 和 $-4xy$，有相同的零集。
+而 $1+z^2$ 的缺陷为 $2xy-x^2y^2$，由这个零集可以唯一恢复它的多项式代表。
+两例的差异将在定理~\ref{q4:thm:reconstruct} 中由同一个系数判据解释。
+
+这里 $Z(f)$ 指函数本身的零集，$X(f)$ 指缺陷零集。相等均只指集合相等，
+不预设重数或增长阶。不可约性按闭复解析集理解。记
+\[
+ \En=\{ce^L:c\in\C,\ L\in(\C^n)^*\}.
+\]
+$c=0$ 时包括恒零函数。线性泛函均为复线性，仿射函数指常数加线性泛函。
+第\ref{q4:sec:onevar-local}至第\ref{q4:sec:finish}节专门讨论 $n=1$，其余各节适用于任意维数。
+
+\begin{statement}[零集等价分类]\label{q4:thm:main}
+设 $f,g\in\OO(\C^n)$。所有满足 $X(f)=X(g)$ 的情形如下。
+
+\textbf{(A) 共同零集为空。} 充要条件是
+\begin{equation}\label{q4:eq:emptyclass}
+ f=ce^L,\qquad g=de^M,\qquad c,d\notin\{0,1\},
+ \quad L,M\in(\C^n)^*.
+\end{equation}
+
+\textbf{(B) 共同零集为全空间。} 充要条件是
+\begin{equation}\label{q4:eq:fullclass}
+ f,g\in\{0\}\cup\{e^L:L\in(\C^n)^*\},
+\end{equation}
+两个函数在此集合中独立选取。
+
+\textbf{(C) 共同零集非空且为真子集。} 此时 $f,g\notin\En$，且恰有下列四种关系之一。
+所有出现的 $L,M,B,\ell$ 均为复线性泛函。
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=2.2em]
+\item \textbf{线性指数倍}
+\begin{equation}\label{q4:eq:typeI}
+ g=e^L f,\qquad f\notin\En.
+\end{equation}
+\item \textbf{无零点倒数对偶}
+\begin{equation}\label{q4:eq:typeII}
+ f=e^H,\qquad g=e^{L-H},
+\end{equation}
+其中 $H\in\OO(\C^n)$ 非仿射。等价地，$fg=e^L$，两函数无零点且不属于 $\En$。
+\item \textbf{二指数族}
+\begin{equation}\label{q4:eq:typeIII}
+ \begin{aligned}
+ f(z)&=e^{L(z)}\bigl(\cosh B(z)+c\sinh B(z)\bigr),\\
+ g(z)&=e^{M(z)}\bigl(\cosh B(z)+d\sinh B(z)\bigr),
+ \end{aligned}
+\end{equation}
+其中 $B\ne0$，$c,d\notin\{1,-1\}$，$c\ne d$。共同零集为
+\begin{equation}\label{q4:eq:gridclass}
+ X(f)=X(g)=Z\bigl(\sinh B(x)\sinh B(y)\bigr).
+\end{equation}
+\item \textbf{一次退化族}
+\begin{equation}\label{q4:eq:typeIV}
+ f(z)=e^{L(z)}(1+c\ell(z)),\qquad
+ g(z)=e^{M(z)}(1+d\ell(z)),
+\end{equation}
+其中 $\ell\ne0$，$cd(c-d)\ne0$。共同零集为
+\begin{equation}\label{q4:eq:axesclass}
+ X(f)=X(g)=Z\bigl(\ell(x)\ell(y)\bigr).
+\end{equation}
+\end{enumerate}
+所有上述形式都确实满足相应的零集条件。
+当 $n=1$ 时，取 $B(z)=\beta z$、$\ell(z)=z$，III、IV 的零集分别成为
+$(\frac{\pi i}{\beta}\Z\times\C)\cup(\C\times\frac{\pi i}{\beta}\Z)$ 和 $Z(xy)$。
+\end{statement}
+
+\begin{statement}[不可约零集的刚性]\label{q4:thm:irr-main}
+设 $f\in\OO(\C^n)$，$\varnothing\ne X(f)\ne\C^{2n}$，且 $X(f)$ 不可约。
+则 $f$ 必有零点，$P_f$ 的零除子约化，并且对任意 $g\in\OO(\C^n)$，
+\begin{equation}\label{q4:eq:irrequiv}
+ X(g)=X(f)\quad\Longleftrightarrow\quad
+ g=e^L f\quad\text{对某个 }L\in(\C^n)^*.
+\end{equation}
+$L$ 唯一。此时 $g$ 也有零点，$P_g$ 也约化，且
+\begin{equation}\label{q4:eq:irredunit}
+ \frac{P_g(x,y)}{P_f(x,y)}=e^{L(x)+L(y)}.
+\end{equation}
+当 $n=1$ 时必有 $f(0)\ne1$。当 $n\ge2$ 时，$f(0)=1$ 也可能成立。
+\end{statement}
+
+常函数包含在(A)(B)中。若要求两函数非常数，则(A)中需 $L,M\ne0$，
+(B)中需排除恒零与恒一函数。
+
+\paragraph{重数与实现。}
+非平凡情形下 $X(f)=X(g)$ 还能推出 $P_f,P_g$ 的零除子相同。
+每个分支的重数至多为 $2$，$e^{z^7}$ 达到此界。
+有重分支的函数去掉线性指数因子后只依赖一个线性方向。
+
+若 $X(f)$ 是非空真代数超曲面，则可写成 $f=e^Lp$，其中 $p$ 为非常数多项式。
+此时 $P_p$ 无平方因子，已知超曲面的约化方程便确定了 $P_p$ 的非零常数倍。
+第~\ref{q4:sec:algebraic}~节用最高次系数恢复 $p$，并给出检验是否可实现的充要条件。
+
+\paragraph{证明结构。}
+第\ref{q4:sec:basic}、\ref{q4:sec:empty-full}节建立基本恒等式、局部约化性与极端零集分类。
+第\ref{q4:sec:onevar-local}至第\ref{q4:sec:finish}节证明一元分类，
+第\ref{q4:sec:highdim}节将其推广到任意维数。
+第\ref{q4:sec:irreducible}节证明不可约情形，
+第\ref{q4:sec:consequences}节给出等价类、刚性推论与例子。
+最后两节分别讨论重分支及代数超曲面的实现，可独立阅读。
+
+\ifdefined\NoteIndex\NoteIndex\fi
+
+\section{任意维数的基本恒等式与解析引理}\label{q4:sec:basic}
+\subsection{轴、指数倍与反射恒等式}
+\begin{lemma}[基本恒等式]\label{q4:lem:identities}
+对任意 $f\in\OO(\C^n)$ 和 $L\in(\C^n)^*$，有
+\begin{align}
+ P_f(x,0)&=(1-f(0))f(x),\label{q4:eq:axis}\\
+ P_{e^Lf}(x,y)&=e^{L(x)+L(y)}P_f(x,y),\label{q4:eq:gauge}\\
+ P_f(x+y,-y)+f(-y)P_f(x,y)
+ &=f(x)\bigl(1-f(y)f(-y)\bigr).\label{q4:eq:reflection}
+\end{align}
+如果 $f$ 无零点，则
+\begin{equation}\label{q4:eq:reciprocal}
+ P_{e^L/f}(x,y)
+ =-\frac{e^{L(x)+L(y)}}{f(x+y)f(x)f(y)}P_f(x,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+逐项展开即可。式\eqref{q4:eq:gauge}表明分别乘以线性指数不改变零集。
+式\eqref{q4:eq:reciprocal}给出无零点倒数对偶的充分性。
+\end{proof}
+
+\subsection{Picard 推论、乘法方程与倍增方程}
+\begin{lemma}[沿复直线的 Picard 推论]\label{q4:lem:picard}
+若 $H\in\OO(\C^m)$ 的值域遗漏两个不同复数，则 $H$ 为常数。
+\end{lemma}
+\begin{proof}
+对任意 $w\in\C^m$，函数 $t\mapsto H(tw)$ 是一元整函数，
+并遗漏同样的两个值。由小 Picard 定理
+[\ref{q4:bib:vojta}]，它为常数。
+代入 $t=0,1$ 得 $H(w)=H(0)$。$w$ 任意，故结论成立。
+\end{proof}
+
+\begin{lemma}[全纯乘法方程]\label{q4:lem:character}
+整函数 $F:\C^n\to\C$ 满足
+\begin{equation}\label{q4:eq:character}
+ F(x+y)=F(x)F(y)\qquad(x,y\in\C^n)
+\end{equation}
+当且仅当 $F\equiv0$，或 $F=\e^L$ 且 $L\in(\C^n)^*$。
+\end{lemma}
+\begin{proof}
+若 $F\not\equiv0$，代入 $y=0$ 得 $F(0)=1$。
+代入 $y=-x$ 还得 $F(x)F(-x)=1$，故 $F$ 无零点。
+对\eqref{q4:eq:character}的 $y_j$ 求导，再令 $y=0$，得到
+\[
+ \partial_jF(x)=a_jF(x),\qquad a_j=\partial_jF(0),
+ \qquad 1\leq j\leq n.
+\]
+令 $L(z)=\sum_j a_jz_j$，$G(z)=\e^{-L(z)}F(z)$。
+则 $\partial_jG=0$ 对所有 $j$ 成立，所以 $G$ 为常数。
+由 $G(0)=1$ 得 $F=\e^L$。
+反向直接使用 $L(x+y)=L(x)+L(y)$。恒零函数也满足方程。
+\end{proof}
+
+\begin{lemma}[倍增方程的多变量形式]\label{q4:lem:dilation}
+若 $U\in\OO(\C^n)$ 满足
+\[
+ U(2z)=U(z)^2\qquad(z\in\C^n),
+\]
+则 $U\equiv0$ 或 $U=\e^L$，其中 $L\in(\C^n)^*$。
+\end{lemma}
+\begin{proof}
+在原点有 $U(0)=U(0)^2$，故 $U(0)=0$ 或 $1$。
+若 $U(0)=0$，固定 $z$，反复使用方程得到
+\[
+ U(z)=U(z/2^k)^{2^k}.
+\]
+当 $k$ 充分大时，由连续性有 $|U(z/2^k)|\leq1/2$。
+于是 $|U(z)|\leq2^{-2^k}$，令 $k\to\infty$ 得 $U(z)=0$。
+
+当 $U(0)=1$ 时，若 $U(b)=0$，则
+$U(b/2^k)=0$，与连续性矛盾。因此 $U$ 无零点。
+对倍增方程求偏导并消去因子 $2$，得
+\[
+ \partial_jU(2z)=U(z)\partial_jU(z).
+\]
+因此整函数 $q_j=(\partial_jU)/U$ 满足 $q_j(2z)=q_j(z)$。
+反复缩小变量得 $q_j(z)=q_j(z/2^k)\to q_j(0)$，故
+$\partial_jU=a_jU$，其中 $a_j=q_j(0)=\partial_jU(0)$。
+如引理\ref{q4:lem:character}末段，$U=\e^{\sum_j a_jz_j}$。
+\end{proof}
+
+\subsection{函数零点处的缺陷局部约化}
+非零全纯函数芽的零除子记录各不可约因子出现的指数。
+每个不可约因子均只出现一次时，称该芽约化。
+局部单位指在所在点取值非零的全纯函数芽。
+解析集芽的局部不可约分支指其有限不可约分解中的成员。
+全局不可约性不要求每一点的解析集芽不可约。
+Weierstrass 准备定理与收敛幂级数环的唯一分解给出下列局部整除性质。
+若函数芽 $P$ 约化，且 $Q$ 在 $Z(P)$ 上为零，则 $P\mid Q$。
+若 $P,Q$ 都约化且零集芽相同，则 $Q/P$ 是局部单位。
+这些局部事实见[\ref{q4:bib:glutsyuk}，\S\,5.5--5.8]、[\ref{q4:bib:lebl}，\S\S6.2,6.4,6.6]。
+
+\begin{lemma}[任意维数零点处的局部约化]\label{q4:lem:local-reduced}
+若 $f\in\OO(\C^n)$ 不恒为零且 $f(a)=0$，则 $P_f$ 在 $(a,0)$ 处的芽约化。
+特别地，在一元情形，若 $m=\ord_a f$、$c=f(0)\ne0$，
+其最低次齐次项为
+\begin{equation}\label{q4:eq:tangent}
+ \alpha\bigl((s+t)^m-cs^m\bigr),\qquad \alpha\ne0,
+ \quad x=a+s,\ y=t,
+\end{equation}
+并有 $m$ 条不同的切线。
+\end{lemma}
+\begin{proof}
+选 $w\ne0$，使
+$\varphi(s)=f(a+sw)$ 与 $\psi(t)=f(tw)$ 均不恒为零。
+可通过避开 $f$ 在 $a$ 和 $0$ 处首个非零齐次项的零集做到。
+在二维切片 $(x,y)=(a+sw,tw)$ 上，缺陷变为
+\[
+ Q(s,t)=\varphi(s+t)-\varphi(s)\psi(t),\qquad\varphi(0)=0.
+\]
+先证明切片芽 $Q$ 约化。
+
+写 $\varphi(s)=\alpha s^m A_0(s)$，
+$A_0(0)=1$、$\alpha\ne0$、$m\geq1$。
+若 $c=\psi(0)\ne0$，最低次齐次项为
+$\alpha((s+t)^m-cs^m)$，具有 $m$ 个互异的一次因子。
+重复芽因子会使最低次齐次项也具有重复因子，故不可能。
+
+若 $\psi(0)=0$，写
+$\psi(t)=\gamma t^r B_0(t)$，$\gamma\ne0$、$r\geq1$、$B_0(0)=1$。
+令 $u=s+t$。$Q(s,u-s)$ 的 Weierstrass 多项式关于 $u$
+次数为 $m$。代入 $s=\zeta^m$、$u=\zeta^{m+r}v$，并除以
+$\alpha\zeta^{m(m+r)}$，所得全纯式在 $\zeta=0$ 时为
+\[
+ v^m-\gamma(-1)^r.
+\]
+它有 $m$ 个互异非零根。隐函数定理在充分小的 $\zeta\ne0$
+时给出 $m$ 个互异的 $u$ 根，故 Weierstrass 多项式的判别式
+不恒为零，不含重复因子。
+
+因此切片芽 $Q$ 非恒零且约化。如果 $P_f$ 的原芽含重复因子，
+该因子限制到切片后仍是非零非单位芽，其平方仍整除 $Q$，
+矛盾。
+\end{proof}
+
+\subsection{两种例外族的显式缺陷}
+对 $f=e^L(\cosh B+c\sinh B)$，双曲函数加法公式给出
+\begin{equation}\label{q4:eq:twoexpdefect}
+ P_f(x,y)=(1-c^2)e^{L(x)+L(y)}\sinh B(x)\sinh B(y).
+\end{equation}
+对 $f=e^L(1+c\ell)$，直接展开给出
+\begin{equation}\label{q4:eq:lineardefect}
+ P_f(x,y)=-c^2e^{L(x)+L(y)}\ell(x)\ell(y).
+\end{equation}
+因此定理\ref{q4:thm:main}中III、IV的零集公式在任意维数均成立。
+
+\section{极端零集分类与限制判据}\label{q4:sec:empty-full}
+\begin{proposition}[单函数的两种极端零集]\label{q4:prop:empty-full}
+对任意 $f\in\OO(\C^n)$，有
+\begin{align}
+ X(f)=\varnothing
+ &\Longleftrightarrow f=ce^L,\quad c\notin\{0,1\},\quad L\in(\C^n)^*;\label{q4:eq:emptysingle}\\
+ X(f)=\C^{2n}
+ &\Longleftrightarrow f\equiv0\ \text{或}\ f=e^L,\quad L\in(\C^n)^*.\label{q4:eq:fullsingle}
+\end{align}
+非恒零代表的参数唯一，且
+\begin{equation}\label{q4:eq:parameters}
+ c=f(0),\qquad L(z)=\frac{\dd f_0(z)}{f(0)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+若 $X(f)=\varnothing$，由\eqref{q4:eq:axis}及 $P_f(0,0)\ne0$，
+得 $c=f(0)\notin\{0,1\}$，且 $f$ 无零点。
+对固定 $y$，整函数
+\[
+ R_y(x)=\frac{f(x+y)}{f(x)f(y)}
+\]
+既不取 $0$，也不取 $1$。引理\ref{q4:lem:picard}使其为常数，
+代入 $x=0$ 得 $R_y=1/c$。所以 $f/c$ 满足乘法方程，
+由引理\ref{q4:lem:character}得 $f=ce^L$。
+反之，此时
+\begin{equation}\label{q4:eq:defectexp}
+ P_f(x,y)=c(1-c)e^{L(x)+L(y)}
+\end{equation}
+处处非零。
+
+$X(f)=\C^{2n}$ 等价于 $P_f\equiv0$，引理\ref{q4:lem:character}给出恒零或 $e^L$，
+反向显然。对非恒零代表在原点取值、求微分得到\eqref{q4:eq:parameters}及唯一性。
+\end{proof}
+分别应用于 $f,g$ 即证明定理\ref{q4:thm:main}的(A)(B)。同时得到
+\begin{equation}\label{q4:eq:complement}
+ \varnothing\ne X(f)\ne\C^{2n}\quad\Longleftrightarrow\quad f\notin\En.
+\end{equation}
+
+\subsection{只检验轴与对角线的两个判据}
+令 $S=\C^n\times\{0\}$、$\Delta=\{(z,z):z\in\C^n\}$。
+\begin{proposition}[两个极端零集的限制检验]\label{q4:prop:tests}
+对任意 $f\in\OO(\C^n)$，有
+\begin{align}
+ X(f)=\varnothing
+ &\Longleftrightarrow
+ X(f)\cap S=\varnothing\ \text{且}\ X(f)\cap\Delta=\varnothing;
+ \label{q4:eq:testempty}\\
+ X(f)=\C^{2n}
+ &\Longleftrightarrow \Delta\subseteq X(f).
+ \label{q4:eq:testfull}
+\end{align}
+\end{proposition}
+\begin{proof}
+式\eqref{q4:eq:testempty}的正向显然。
+反向中，轴切片条件与\eqref{q4:eq:axis}给出
+$c=f(0)\notin\{0,1\}$ 及 $f$ 无零点。
+故
+\[
+ R(z)=\frac{f(2z)}{f(z)^2}
+\]
+是整函数且不取 $0$。对角线条件使它也不取 $1$。
+引理\ref{q4:lem:picard}给出 $R\equiv R(0)=1/c$。
+于是 $U=f/c$ 满足 $U(2z)=U(z)^2$ 且 $U(0)=1$。
+由引理\ref{q4:lem:dilation}，$f=c\e^L$。再由
+\eqref{q4:eq:defectexp}，$X(f)=\varnothing$。
+
+式\eqref{q4:eq:testfull}的正向同样显然。
+反向中，$\Delta\subseteq X(f)$ 就是 $f(2z)=f(z)^2$。
+引理\ref{q4:lem:dilation}给出 $f\equiv0$ 或 $f=\e^L$，
+所以 $X(f)=\C^{2n}$。
+\end{proof}
+
+\section{一元分类的局部工具}\label{q4:sec:onevar-local}
+本节至第\ref{q4:sec:finish}节均令 $n=1$。以下命题是高维分类的基础。
+\begin{proposition}[一元非平凡零集分类]\label{q4:thm:onevar}
+设 $f,g\in\OO(\C)$，且 $\varnothing\ne X(f)=X(g)\ne\C^2$。
+则 $f,g$ 满足形式I--IV中的恰一类，其中
+$L(z)=az$、$M(z)=bz$、$B(z)=\beta z$。IV中可吸收系数使 $\ell(z)=z$。
+反之，这四类都满足上述非平凡共同零集条件。
+\end{proposition}
+命题\ref{q4:thm:onevar}的证明见第\ref{q4:sec:finish}节。
+
+\subsection{亚纯倍增方程与零点切片}
+\begin{lemma}[倍增方程]\label{q4:lem:doubling}
+若非恒零亚纯函数 $R$ 满足
+\[
+ R(2z)=R(z)^2,
+\]
+则 $R=e^{az}$，其中 $a\in\C$。
+\end{lemma}
+\begin{proof}
+在原点写 Laurent 首项 $R(z)=cz^m+\cdots$，其中 $m\in\Z$、$c\ne0$。
+比较两边的阶数和系数，得到 $m=0$、$c=1$。
+若 $R$ 在某个 $b\ne0$ 处有零点或极点，方程将依次在 $b/2,b/4,\ldots$ 处产生同类点，
+与原点附近 $R$ 全纯且不为零矛盾。
+故 $R=e^h$，可取 $h(0)=0$。于是
+$h(2z)-2h(z)\in2\pi i\Z$，并由原点值知其恒为零。
+比较幂级数只留下 $h(z)=az$。
+\end{proof}
+
+\begin{lemma}[零点切片与稠密性]\label{q4:lem:slices}
+设 $f\not\equiv0$ 且 $P_f\not\equiv0$。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $f(a)=0$，则 $P_f(a,y)=f(a+y)$。
+因此，若 $f,g$ 有共同零点且 $X(f)=X(g)$，则 $Z(f)=Z(g)$。
+\item 在 $X(f)$ 中满足 $f(x)f(y)\ne0$ 的点稠密。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+第一点直接代入。
+对第二点，例外点必须满足
+\[
+ f(x)f(y)=0,\qquad f(x+y)=0.
+\]
+由于一元整函数的零点集离散，该集合在 $\C^2$ 中局部有限。
+而非恒零二元全纯函数的非空零集为纯一维解析集，没有孤立分支，故结论成立。
+\end{proof}
+
+平面不可约曲线芽可取局部全纯参数，见[\ref{q4:bib:glutsyuk}，\S\,5.8]。
+
+\subsection{零点重数、原点值与共同临界点}
+\begin{lemma}[相同零点重数与原点归一化]\label{q4:lem:quotient}
+设 $\varnothing\ne X(f)=X(g)\ne\C^2$，两者均有零点。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $f(0)\ne1$，则 $g(0)\ne1$，$Z(f)=Z(g)$，$f(0)=g(0)$，并且
+\[
+ g=e^hf,\qquad h\in\OO(\C),\quad h(0)=0.
+\]
+\item 若 $f(0)=g(0)=1$ 且两者有共同零点，则仍可写成上述形式。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+若 $f(0)\ne1$，由 \eqref{q4:eq:axis}，整条 $y=0$ 不包含于 $X(f)$，故 $g(0)\ne1$。
+比较该轴上的零集得 $Z(f)=Z(g)$。
+第二种情形的零点集相同则由引理\ref{q4:lem:slices}得到。
+在任一共同零点 $(a,0)$ 处，两个缺陷均由引理\ref{q4:lem:local-reduced}约化，故其商为局部单位。
+限制到 $x=a$，得 $f(a+y)$ 与 $g(a+y)$ 的零点重数相同。
+因此 $g/f$ 延拓成无零点整函数。
+
+由 $Z(f)=Z(g)$，两者原点值同时非零或同时为零。
+若同时非零，在共同零点处两缺陷的初始齐次式成比例。
+比较\eqref{q4:eq:tangent}中的 $t^m$ 系数与 $s^m$ 系数，得 $f(0)=g(0)$。
+于是 $(g/f)(0)=1$。原点值同为 $1$ 时这也是直接的。
+
+剩下 $f(0)=g(0)=0$。记原点附近的单位为 $u=g/f$、$V=P_g/P_f$。
+沿两条直线限制，在穿孔邻域上有
+\[
+ V(x,0)=u(x),\qquad V(x,-x)=u(x)u(-x).
+\]
+延拓至原点，$u(0)=u(0)^2$。由于 $u(0)\ne0$，必有 $u(0)=1$。
+取整函数对数并调整 $2\pi i\Z$ 中的常数，便可令 $h(0)=0$。
+\end{proof}
+
+\begin{lemma}[导数零点与周期群]\label{q4:lem:critical-period}
+设 $f(0)=g(0)=1$，$f'(0)=g'(0)=0$，$f,g$ 非常数，且 $X(f)=X(g)$。
+则
+\begin{equation}\label{q4:eq:critical}
+ Z(f')=Z(g').
+\end{equation}
+此外，任意非常数整函数的通常周期群为 $\{0\}$ 或 $\tau\Z$，其中 $\tau\ne0$。
+\end{lemma}
+\begin{proof}
+函数 $P_f/y$ 整，且在 $y=0$ 上等于 $f'(x)$。
+若 $f'(a)=0$，其在 $(a,0)$ 处的零集必有一条不等于 $y=0$ 的分支，否则所有分支都是该轴，从而 $P_f/y$ 在一段轴上恒为零，迫使 $f'\equiv0$。
+这个非轴分支也属于 $X(g)$，沿其趋近 $(a,0)$ 可得 $(P_g/y)(a,0)=0$，即 $g'(a)=0$。
+交换两者得 \eqref{q4:eq:critical}。
+
+通常周期群是闭加法子群。若有趋于零的非零周期，差商给出函数导数恒为零。故它离散。
+复平面中的离散加法子群秩至多为 $2$，而秩为 $2$ 的周期使整函数在基本平行四边形上有界，
+再由 Liouville 定理使其常值。所以只可能为上述两类。
+\end{proof}
+
+\section{稀疏共享值与同半径增长估计}\label{q4:sec:tools}
+\subsection{记号与所用标准定理}
+对亚纯函数 $F$，以 $N(r,a;F)$ 表示按重数计的 $a$ 点积分计数，
+以 $\bN(r,a;F)$ 表示不计重数的计数，并记
+\[
+ T(r,F)=m(r,F)+N(r,\infty;F).
+\]
+这里 $m(r,F)$ 为 $\log^+|F(re^{i\theta})|$ 的圆周平均，$\log^+t=\max(0,\log t)$，
+约定 $\log^+0=0$。下文的离散集均在有限平面内无聚点。
+对离散集 $D\subseteq\C$，定义
+\begin{equation}\label{q4:eq:setcount}
+ N_D(r)=\mathbf1_{\{0\in D\}}\log r+
+ \sum_{\substack{z\in D\\0<|z|\le r}}\log\frac r{|z|},\qquad r\ge1.
+\end{equation}
+因此 $N_{Z(F)}(r)=\bN(r,0;F)$。
+符号 $\le_{\rm exc}$、$=_{\rm exc}$ 表示可删去一个有限线性测度的半径集合。
+固定倍数的半径变换仍只产生有限线性测度例外集。有限次使用时取并集即可。
+
+特征函数满足乘积、商和和式的通常估计，例如
+\[
+ T(r,FG),\ T(r,F+G)\le T(r,F)+T(r,G)+O(1).
+\]
+对固定 Möbius 变换 $M$，有 $T(r,M(F))=T(r,F)+O(1)$。
+对非常数亚纯函数 $F$，由文献 [\ref{q4:bib:halburd}、\ref{q4:bib:vojta}] 得
+\begin{align}
+ T(r,1/F)&=T(r,F)+O(1),\qquad N(r,a;F)\le T(r,F)+O(1),\label{q4:eq:FMT}\\
+ m\left(r,\frac{F'}F\right)&\excle
+ O\bigl(\log^+T(r,F)+\log r\bigr),\label{q4:eq:LLD}\\
+ T(r,F)&\excle \bN(r,0;F)+\bN(r,1;F)+\bN(r,\infty;F)
+ +O\bigl(\log^+T(r,F)+\log r\bigr).\label{q4:eq:SMT}
+\end{align}
+若 $F$ 有限阶，则 \eqref{q4:eq:LLD} 的右端为 $O(\log r)$，且无需例外集（[\ref{q4:bib:halburd}，定理7]）。
+若 $F$ 为超越亚纯函数，则 $\log r=o(T(r,F))$。
+小 Picard 定理还保证非常数整函数至多遗漏一个复数值。
+
+\subsection{稀疏三值共享引理}
+\begin{lemma}[不计重数的稀疏共享]\label{q4:lem:sharing}
+设 $U,V$ 为非常数亚纯函数，$\TT(r)=T(r,U)+T(r,V)$。
+假设在离散集 $D$ 之外有
+\[
+ U(z)=1\quad\Longleftrightarrow\quad V(z)=1,
+\]
+并且 $\log r=o(\TT(r))$，另有
+\begin{equation}\label{q4:eq:sharing-small}
+ \bN(r,0;U)+\bN(r,\infty;U)+\bN(r,0;V)+\bN(r,\infty;V)+N_D(r)
+ \exceq o(\TT(r)).
+\end{equation}
+则 $U=V$ 或 $UV=1$。
+\end{lemma}
+\begin{proof}
+下文所有 $o(\TT)$ 都按上述例外集约定理解。
+记 $L_U=U'/U$、$L_V=V'/V$。
+若 $F=U$ 或 $V$ 在 $z_0$ 有阶数为 $k$ 的零点或极点，
+则 $F'/F$ 在该点的主部为 $k/(z-z_0)$ 或 $-k/(z-z_0)$。
+因此 $L_U,L_V$ 的极点都是简单极点，其计数恰是原函数零点与极点的约化计数之和。
+由 \eqref{q4:eq:LLD} 和 \eqref{q4:eq:sharing-small}，
+\begin{equation}\label{q4:eq:logder-small}
+ T(r,L_U)+T(r,L_V)=o(\TT(r)).
+\end{equation}
+对 $F=U,V$，记
+\[
+ \mathcal C_F=\{z:F\text{ 在 }z\text{ 全纯},\ F(z)\ne0,\ F'(z)=0\}.
+\]
+这些临界点是 $L_F$ 的零点，故
+\begin{equation}\label{q4:eq:sharing-critical}
+ \begin{aligned}
+ N_{\mathcal C_U}(r)+N_{\mathcal C_V}(r)
+ &\le N(r,0;L_U)+N(r,0;L_V)\\
+ &\le T(r,L_U)+T(r,L_V)+O(1)=o(\TT).
+ \end{aligned}
+\end{equation}
+特别地，重 $1$ 点属于相应的 $\mathcal C_F$，其约化计数也满足同一估计。
+
+考虑
+\begin{equation}\label{q4:eq:Psi}
+ \Psi=\frac{U''}{U'}-\frac{2U'}{U-1}
+       -\frac{V''}{V'}+\frac{2V'}{V-1}.
+\end{equation}
+对 $U-1,V-1$ 使用对数导数引理，并利用
+\[
+ \frac{U''}{U'}=\frac{U'}U+\frac{L_U'}{L_U}
+\]
+及对应的 $V$ 式，可得 $m(r,\Psi)=o(\TT)$。
+若 $L_U$ 或 $L_V$ 为非零常数，相应的最后一项为零。
+
+式 \eqref{q4:eq:Psi} 的各项都是亚纯函数的对数导数，故其极点至多为简单极点。
+逐项检查可能的来源如下。
+\begin{enumerate}[label=(\roman*)]
+\item $U,V$ 的零点与极点的约化计数之和由
+\eqref{q4:eq:sharing-small}控制，为 $o(\TT)$。
+\item 在函数值有限且不为 $0,1$ 的临界点，只有 $F''/F'$ 可能出现极点，
+这些点属于 $\mathcal C_U\cup\mathcal C_V$，由\eqref{q4:eq:sharing-critical}控制。
+\item 在重 $1$ 点，$F''/F'$ 与 $F'/(F-1)$ 都可能出现极点，
+但这些点仍属于 $\mathcal C_U\cup\mathcal C_V$，不需要另加计数项。
+\item 对 $D$ 中的 $1$ 点没有共享要求，但每点至多给 $\Psi$
+贡献一个简单极点，故总贡献不超过 $N_D(r)=o(\TT)$。
+\item 在 $D$ 外双方同为单 $1$ 点的位置，下面将证明该点可去，且 $\Psi$ 在该点为零。
+\end{enumerate}
+对最后一种情况，在 $z_0$ 处令 $t=z-z_0$，写成
+\[
+ U=1+at+bt^2+\cdots,\qquad a\ne0,
+\]
+则
+\[
+ \frac{U''}{U'}=\frac{2b}{a}+O(t),\qquad
+ \frac{2U'}{U-1}=\frac2t+\frac{2b}{a}+O(t).
+\]
+因此两项之差为 $-2/t+O(t)$。$V$ 有同样的主部和零常数项。
+相减后 $\Psi$ 在 $z_0$ 解析且 $\Psi(z_0)=0$。
+若一方为单 $1$ 点而另一方为重 $1$ 点，则已由第(iii)项计入。
+上述清单给出完整的极点计数上界
+\begin{align}\label{q4:eq:sharing-polecount}
+ N(r,\infty;\Psi)\le{}&
+ \sum_{F\in\{U,V\}}\bigl(\bN(r,0;F)+\bN(r,\infty;F)\bigr)\notag\\
+ &+N_{\mathcal C_U}(r)+N_{\mathcal C_V}(r)+N_D(r)=o(\TT).
+\end{align}
+结合已得的 $m(r,\Psi)=o(\TT)$，有 $T(r,\Psi)=o(\TT)$。
+
+假定 $\Psi\not\equiv0$。记 $J$ 为 $D$ 之外双方都是单 $1$ 点的集合。
+由 $J\subseteq Z(\Psi)$ 和第一主定理，
+\[
+ N_J(r)\le N(r,0;\Psi)\le T(r,\Psi)+O(1)=o(\TT).
+\]
+在 $D$ 之外，一个 $U$ 或 $V$ 的 $1$ 点要么属于 $J$，
+要么至少一方为重 $1$ 点。因此对 $F=U,V$ 均有
+\[
+ \bN(r,1;F)\le N_J(r)+N_{\mathcal C_U}(r)+N_{\mathcal C_V}(r)+N_D(r)
+ =o(\TT).
+\]
+把\eqref{q4:eq:SMT}分别用于 $U,V$ 后相加，结合\eqref{q4:eq:sharing-small}，
+得到 $\TT(r)\le o(\TT(r))$，矛盾。
+所以 $\Psi\equiv0$。
+
+由于
+\[
+ \Psi=\frac{\bigl(U'/(U-1)^2\bigr)'}{U'/(U-1)^2}
+       -\frac{\bigl(V'/(V-1)^2\bigr)'}{V'/(V-1)^2},
+\]
+两个非零亚纯函数的比值为常数 $c\ne0$，即
+\[
+ \frac{U'}{(U-1)^2}=c\frac{V'}{(V-1)^2}.
+\]
+于是 $\bigl(1/(U-1)-c/(V-1)\bigr)'=0$，存在常数 $d$ 使
+\[
+ \frac1{U-1}=\frac c{V-1}+d.
+\]
+故 $U=M(V)$，其中 $M$ 是满足 $M(1)=1$ 的 Möbius 变换。
+固定 Möbius 变换满足 $T(r,U)=T(r,V)+O(1)$。
+若 $M^{-1}(0)$ 或 $M^{-1}(\infty)$ 不是 $0,\infty$，
+则 $V$ 对三个不同值的约化计数都为 $o(T(r,V))$，再次与第二主定理矛盾。
+故 $M$ 置换 $\{0,\infty\}$。结合 $M(1)=1$，只能有 $M(w)=w$ 或 $M(w)=1/w$。
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}\label{q4:cor:zero-free-share}
+若无零点的非常数整函数 $U,V$ 满足 $Z(U-1)=Z(V-1)$，则 $U=V$ 或 $UV=1$。
+\end{corollary}
+\begin{proof}
+无零点的非常数整函数不可能是多项式，故两者都是超越整函数。
+引理\ref{q4:lem:sharing}中取 $D=\varnothing$ 即可。
+\end{proof}
+\end{samepage}
+
+\begin{corollary}[对角线判据]\label{q4:cor:diagonal}
+设 $f,g$ 为非恒零整函数，其中至少一者有零点。
+令
+\[
+ U(z)=\frac{f(2z)}{f(z)^2},\qquad V(z)=\frac{g(2z)}{g(z)^2},
+ \qquad \TT(r)=T(r,U)+T(r,V).
+\]
+若 $X(f)=X(g)$，$U,V$ 非常数，且
+\begin{equation}\label{q4:eq:diagcriterion}
+ N_{Z(f)}(r)+N_{Z(f)}(2r)+N_{Z(g)}(r)+N_{Z(g)}(2r)
+ \exceq o(\TT(r)),\qquad \log r=o(\TT(r)),
+\end{equation}
+则 $g/f=e^{az}$ 或 $fg=e^{az}$。
+在至少一者有零点时，后一种关系不可能。
+\end{corollary}
+\begin{proof}
+在 $f(z)f(2z)g(z)g(2z)=0$ 之外，$U,V$ 共享 $1$。
+它们的零极点与这个例外集的计数都由 \eqref{q4:eq:diagcriterion} 控制。
+引理\ref{q4:lem:sharing}给出 $U=V$ 或 $UV=1$，分别对 $g/f$ 或 $fg$ 使用引理\ref{q4:lem:doubling}。
+若整函数 $f$ 有零点，则 $f(2z)/f(z)^2$ 必非常数，因为若其等于常数 $c$，必有 $c\ne0$，而 $cf$ 满足倍增方程，矛盾。
+\end{proof}
+
+\subsection{指数函数的 Fourier 与尺度估计}
+\begin{lemma}[同半径增长控制]\label{q4:lem:scale}
+设 $h(0)=h'(0)=0$，$h\not\equiv0$，并令
+\[
+ Q(z)=h(2z)-2h(z),\qquad W(r)=T(r,e^Q).
+\]
+则 $Q\not\equiv0$。存在 $\nu\ge2$、$c>0$ 使 $W(r)\ge cr^\nu$，并且
+\begin{align}
+ T(r,e^{h(2z)})&\le5W(r),\label{q4:eq:scaleT}\\
+ T(r,h')+T(2r,h')&\exceq o(W(r)).\label{q4:eq:scaledderivative}
+\end{align}
+\end{lemma}
+\begin{proof}
+若整函数 $v(0)=0$，则 $\operatorname{Re}v$ 的圆周均值为零，故
+\[
+ T(r,e^v)=\frac1{4\pi}\int_0^{2\pi}|\operatorname{Re}v(re^{i\theta})|\,d\theta.
+\]
+若 $v(z)=\sum_{k\ge1}v_kz^k$，比较第 $k$ 个 Fourier 系数得
+\begin{equation}\label{q4:eq:fourierlower}
+ T(r,e^v)\ge\frac{|v_k|r^k}{4}.
+\end{equation}
+$Q$ 的首个非零系数等于 $h$ 的对应系数乘以 $2^\nu-2$，其中 $\nu\ge2$，因而得到所需下界。
+
+由于 $Q(0)=Q'(0)=0$，Poisson 核减去零阶、一阶项后满足
+\[
+ \left|P_\rho(t)-1-2\rho\cos t\right|
+ \le2\sum_{k\ge2}\rho^k=\frac{2\rho^2}{1-\rho}.
+\]
+卷积并取 $L^1$ 均值，得当 $0<\rho\le1/2$ 时
+\begin{equation}\label{q4:eq:contraction}
+ T(\rho r,e^Q)\le4\rho^2W(r).
+\end{equation}
+迭代 $h(2z)=Q(z)+2h(z)$，并使用 $h(z)=O(z^2)$，有局部一致收敛恒等式
+\[
+ h(2z)=\sum_{j=0}^{\infty}2^jQ(z/2^j).
+\]
+结合 \eqref{q4:eq:contraction} 和整函数指数特征函数的次可加性，
+\[
+ T(r,e^{h(2z)})
+ \le W(r)+4\sum_{j\ge1}2^{-j}W(r)=5W(r).
+\]
+最后，在半径 $2r$ 对 $e^h$ 应用 \eqref{q4:eq:LLD} 得
+\[
+ T(2r,h')=m(2r,h')\excle O(\log^+W(r)+\log r)=o(W(r)).
+\]
+$T(r,h')\le T(2r,h')$ 给出另一项。
+\end{proof}
+
+\begin{remark}[零点计数的排除判据]\label{q4:rem:sparse-use}
+设 $f,g$ 为非恒零整函数，$X(f)=X(g)$、$Z(f)\ne\varnothing$，且 $g=e^hf$，
+其中 $h(0)=h'(0)=0$、$h\not\equiv0$。
+令 $U=f(2z)/f(z)^2$、$V=g(2z)/g(z)^2$、$Q=h(2z)-2h(z)$，则
+\[
+ W(r)=T(r,e^Q)\le T(r,U)+T(r,V)+O(1).
+\]
+由引理\ref{q4:lem:scale}，$W(r)\ge cr^2$ 对充分大的 $r$ 成立。
+又 $Z(g)=Z(f)$，$U,V$ 均非常数。因此，若
+\[
+ N_{Z(f)}(r)+N_{Z(f)}(2r)\exceq o(W(r)),
+\]
+推论\ref{q4:cor:diagonal}的全部条件便成立，推出 $g/f=e^{az}$，
+与归一化后的非零 $h$ 矛盾。
+\end{remark}
+
+\section{一元无零点与原点值不为一的情形}\label{q4:sec:zerofree}
+\subsection{双方无零点及混合情形的排除}
+\begin{proposition}[双方均无零点]\label{q4:prop:zero-free}
+设 $\varnothing\ne X(f)=X(g)\ne\C^2$，且 $f,g$ 都无零点。
+则 $g=e^{az}f$ 或 $fg=e^{az}$。
+\end{proposition}
+\begin{proof}
+写 $f=e^F,g=e^G$。由命题\ref{q4:prop:empty-full}，$F,G$ 都非仿射。
+设
+\[
+ R_f(x,y)=\frac{f(x+y)}{f(x)f(y)},\qquad
+ R_g(x,y)=\frac{g(x+y)}{g(x)g(y)}.
+\]
+$R_f(\cdot,y)$ 为常数，当且仅当 $F'(x+y)=F'(x)$，即 $y$ 是非常数整函数 $F'$ 的周期。
+由引理\ref{q4:lem:critical-period}的周期结论，这样的 $y$ 构成离散集。$g$ 同理。
+故对离散集之外的每个 $y$，两个无零点整函数 $R_f(\cdot,y),R_g(\cdot,y)$ 都非常数，并共享 $1$。
+推论\ref{q4:cor:zero-free-share}给出
+\[
+ (R_g-R_f)(R_gR_f-1)=0.
+\]
+此恒等式对所有 $(x,y)$ 延拓成立。
+二元整函数环无零因子，因此必有 $R_g=R_f$ 或 $R_gR_f=1$ 恒成立。
+前者使 $g/f$，后者使 $fg$ 满足整函数乘法 Cauchy 方程，均得到相应的归一化指数函数。
+\end{proof}
+
+\begin{proposition}[一方无零点、另一方有零点不可能]\label{q4:prop:mixed}
+在 $\varnothing\ne X(f)=X(g)\ne\C^2$ 下，
+\[
+ Z(f)=\varnothing\quad\Longleftrightarrow\quad Z(g)=\varnothing.
+\]
+\end{proposition}
+\begin{proof}
+反设 $f=e^H$ 无零点，而 $Z(g)\ne\varnothing$。
+由 \eqref{q4:eq:axis} 比较轴上零集，必有 $f(0)=g(0)=1$。可取 $H(0)=0$，且 $H$ 非仿射。
+对每个 $a\in Z(g)$，定义
+\[
+ A_a(z)=\frac{f(z)}{f(a)f(z-a)}.
+\]
+由于 $P_g(a,z-a)=g(z)$，共同零集给出
+\begin{equation}\label{q4:eq:mixedone}
+ Z(A_a-1)=Z(g).
+\end{equation}
+每个 $A_a$ 都无零点。若它为常数，则右端只能是全平面或空集，均矛盾。
+固定 $a_0\in Z(g)$，推论\ref{q4:cor:zero-free-share}给出 $A_a=A_{a_0}$ 或 $A_a=A_{a_0}^{-1}$。
+取对数导数，分别得到
+\[
+ H'(z-a)=H'(z-a_0),\qquad
+ H'(z-a)=2H'(z)-H'(z-a_0).
+\]
+设 $\Lambda$ 为 $H'$ 的周期群。第一式的解集是 $a_0+\Lambda$。
+第二式若有解 $a_1$，其全部解构成 $a_1+\Lambda$。
+由于 $H'$ 非常数，$\Lambda$ 为 $\{0\}$ 或循环离散群，故
+\[
+ N_{Z(g)}(r)=O(r).
+\]
+
+对角线上的 $U=f(2z)/f(z)^2=e^{H(2z)-2H(z)}$ 非常数。
+其指数的首个非零项次数至少为 $2$，由 \eqref{q4:eq:fourierlower}，$T(r,U)\ge cr^2$。
+$V=g(2z)/g(z)^2$ 也非常数。其零极点和共享 $1$ 的例外集仅有 $O(r)$ 的约化计数。
+推论\ref{q4:cor:diagonal}得到 $g/f=e^{az}$ 或 $fg=e^{az}$，两者都与 $g$ 有零点矛盾。
+\end{proof}
+
+\subsection{有零点且原点值不为一的刚性}\label{q4:sec:nonnormal}
+\begin{statement}[非归一化原点值的刚性]\label{q4:thm:nonnormal}
+设非恒零整函数 $f$ 有零点，$f(0)\ne1$，且 $X(f)=X(g)$。
+则 $g=e^{az}f$。
+\end{statement}
+\begin{proof}
+此时 $X(f)$ 非空且不为全空间。
+由命题~\ref{q4:prop:mixed}，$g$ 也有零点。再由引理~\ref{q4:lem:quotient}，可写成 $g=e^hf$，$h(0)=0$，并有 $f(0)=g(0)=c\ne1$。
+再将 $g$ 乘以 $e^{-h'(0)z}$，可假设 $h'(0)=0$。
+
+取任意 $a\in Z(f)$。在 $X(f)$ 的一般点上，
+\[
+ e^{h(x+y)-h(x)-h(y)}=1.
+\]
+由引理\ref{q4:lem:slices}的稠密性，此式在整个 $X(f)$ 上成立。
+在 $(a,0)$ 处，指数中的函数值为零，故在它的充分小邻域内，
+$\Delta h=h(x+y)-h(x)-h(y)$ 在 $X(f)$ 上恒为零。
+由局部约化性，存在局部全纯函数 $B$，使
+\[
+ \Delta h=B P_f.
+\]
+限制到 $y=0$，左边恒为零，而 $P_f(x,0)=(1-c)f(x)$ 不恒为零，故 $B(x,0)=0$。
+写 $B=yC$，再对 $y$ 求导并令 $y=0$，得到
+\[
+ h'(x)=(1-c)C(x,0)f(x).
+\]
+对每个零点均成立，因此在一元整函数环中
+\begin{equation}\label{q4:eq:fdivh}
+ f\mid h'.
+\end{equation}
+
+若 $h\not\equiv0$，令 $W=T(r,e^{h(2z)-2h(z)})$。
+由 \eqref{q4:eq:fdivh}、第一主定理及引理\ref{q4:lem:scale}，
+\[
+ N_{Z(f)}(r)+N_{Z(f)}(2r)
+ \le T(r,h')+T(2r,h')+O(1)=_{\rm exc}o(W(r)).
+\]
+说明\ref{q4:rem:sparse-use}和对角线判据给出矛盾。
+故归一化后的 $h=0$。恢复去掉的一次项便得结论。
+\end{proof}
+
+\section{归一化且有共同零点时的刚性}\label{q4:sec:common-zero}
+\begin{statement}[共同零点刚性]\label{q4:thm:common-zero}
+设 $f(0)=g(0)=1$，$X(f)=X(g)$，且 $Z(f)\cap Z(g)\ne\varnothing$。
+则 $g=e^{az}f$。
+\end{statement}
+\begin{proof}
+由引理\ref{q4:lem:quotient}，$Z(f)=Z(g)$，零点重数也相同，且 $g=e^hf$、$h(0)=0$。
+分别去掉 $f,g$ 的线性指数因子，可进一步假设
+\begin{equation}\label{q4:eq:common-norm}
+ f'(0)=g'(0)=0,\qquad h'(0)=0.
+\end{equation}
+记 $\Delta h(x,y)=h(x+y)-h(x)-h(y)$。反设 $h\not\equiv0$，记 $\mu=\ord_0h\ge2$。
+与上一节相同，在每个 $(a,0)$、$a\in Z(f)$ 的邻域内有
+\begin{equation}\label{q4:eq:common-div}
+ P_f\mid\Delta h.
+\end{equation}
+
+\paragraph{第一步\quad 零点阶数至多为 $\mu-1$。}
+设 $m=\ord_a f$。若 $m\ge \mu$，则由 \eqref{q4:eq:common-div}，
+$\Delta h(a+s,t)$ 的 $\mu$ 次齐次部分在 $m>\mu$ 时必须为零，在 $m=\mu$ 时必须是
+$((s+t)^\mu-s^\mu)$ 的常数倍。
+该齐次部分为
+\[
+ \frac{h^{(\mu)}(a)}{\mu!}\bigl((s+t)^\mu-s^\mu\bigr)
+ -\frac{h^{(\mu)}(0)}{\mu!}t^\mu.
+\]
+由于 $\mu\ge2$，两个显示的齐次多项式线性无关，故将迫使 $h^{(\mu)}(0)=0$，矛盾。
+所以
+\begin{equation}\label{q4:eq:common-multbound}
+ \ord_a f\le M:=\mu-1\qquad(a\in Z(f)).
+\end{equation}
+
+\paragraph{第二步\quad 引入辅助亚纯函数。}
+由引理\ref{q4:lem:critical-period}，$Z(f')=Z(g')$。定义
+\begin{equation}\label{q4:eq:Vcommon}
+ V=\frac{g'}{e^hf'}=1+h'\frac f{f'}.
+\end{equation}
+若 $V\equiv1$，则 $h'=0$，与假设矛盾。若 $V\equiv c\ne1$，则
+$f'/f=h'/(c-1)$ 是整函数，与 $f$ 有零点矛盾。故 $V$ 非常数。
+
+$V$ 的零点和极点都包含于 $Z(h')$。
+事实上，在 $f$ 的零点处，$f/f'$ 为零，故 $V$ 可去且等于 $1$。
+在其他位置，$V$ 的零极点只可能来自 $f',g'$ 的共同零点，
+而 $g'=e^h(f'+h'f)$ 迫使那里 $h'=0$。
+另外
+\begin{equation}\label{q4:eq:Vfacts}
+ Z(V-1)\subseteq Z(f)\cup Z(h').
+\end{equation}
+若 $a$ 为 $f$ 的 $m$ 重零点，则
+\begin{equation}\label{q4:eq:Vatroot}
+ V(a)=1,\qquad V'(a)=\frac{h'(a)}m.
+\end{equation}
+
+\paragraph{第三步\quad 排除所有辅助函数均非恒零的情形。}
+考虑
+\[
+ H_j=h'-j\frac{V'}V,\qquad 1\le j\le M.
+\]
+先假设所有 $H_j$ 都不恒为零。
+由 \eqref{q4:eq:Vatroot}，每个 $m$ 重零点 $a$ 都是 $H_m$ 的零点。
+记 $N_f(r)=N_{Z(f)}(r)$，则
+\begin{equation}\label{q4:eq:Hjcount}
+ N_f(r)\le\sum_{j=1}^M T(r,H_j)+O(1).
+\end{equation}
+由于 $V'/V$ 的极点都是简单极点，且其位置包含于 $Z(h')$，对数导数引理给出
+\[
+ T\left(r,\frac{V'}V\right)\excle
+ T(r,h')+O\bigl(\log^+T(r,V)+\log r\bigr).
+\]
+故
+\begin{equation}\label{q4:eq:Nhcontrol1}
+ N_f(r)\excle 2M T(r,h')+
+ O_M\bigl(\log^+T(r,V)+\log r\bigr).
+\end{equation}
+对 $V$ 应用第二主定理，结合其零极点位置及 \eqref{q4:eq:Vfacts}，得到
+\[
+ T(r,V)\excle N_f(r)+2T(r,h')+
+ O\bigl(\log^+T(r,V)+\log r\bigr).
+\]
+将 \eqref{q4:eq:Nhcontrol1} 代入，并吸收 $\log^+T(r,V)$ 项，便有
+\begin{equation}\label{q4:eq:common-count}
+ N_f(r)\excle O_M\bigl(T(r,h')+\log r\bigr).
+\end{equation}
+
+令 $W(r)=T(r,e^{h(2z)-2h(z)})$。
+在 $r$ 和 $2r$ 处使用 \eqref{q4:eq:common-count}，再由引理\ref{q4:lem:scale}，得到
+\[
+ N_f(r)+N_f(2r)=_{\rm exc}o(W(r)).
+\]
+说明\ref{q4:rem:sparse-use}与对角线判据产生矛盾，排除了这一分支。
+
+\paragraph{第四步\quad 排除某个辅助函数恒零的情形。}
+剩下某个 $H_j\equiv0$，即
+\begin{equation}\label{q4:eq:exceptionODE}
+ h'=j\frac{V'}V.
+\end{equation}
+因左边整，$V$ 不可能有零点或极点，故 $V$ 是无零点整函数。
+结合 \eqref{q4:eq:Vcommon} 并积分，得到非零常数 $C,D$，使
+\begin{equation}\label{q4:eq:exceptionform}
+ f=C(1-V^{-1})^j,\qquad g=D(V-1)^j.
+\end{equation}
+这些恒等式先在去掉零点的开集上由对数导数得到，再全纯延拓到全平面。
+
+若 $a$ 是 $V-1$ 的 $\ell$ 重零点，则 $f$ 在 $a$ 处阶数为 $j\ell$。
+由 \eqref{q4:eq:exceptionODE}，$h(z)-h(a)$ 在 $a$ 处首项次数为 $\ell$。
+于是 $\Delta h(a+s,t)$ 的消失阶数至多为 $\ell$，因为
+$\ell=1$ 时看一次项（使用 $h'(0)=0$），$\ell\ge2$ 时看 $s^{\ell-1}t$ 项。
+而 \eqref{q4:eq:common-div} 要求消失阶数至少 $j\ell$。
+故 $j\ge2$ 不可能，只能 $j=1$。
+
+记 $t_0=V(0)$。由 $f(0)=g(0)=1$，$t_0\ne0,1$，且
+\begin{equation}\label{q4:eq:exceptionaffine}
+ f=\frac{t_0(V-1)}{(t_0-1)V},\qquad
+ g=\frac{V-1}{t_0-1},\qquad
+ \frac1f=\frac1{t_0g}+1-\frac1{t_0}.
+\end{equation}
+记 $X=X(f)=X(g)$。在 $X$ 上 $g(x)g(y)\ne0$ 处，将最后一个关系代入两条乘法等式，
+约去非零因子 $(t_0-1)/(t_0^2 g(x)g(y))$ 后得到
+\[
+ (g(x)-1)(g(y)-1)=0.
+\]
+由引理\ref{q4:lem:slices}及连续性，此式在整个 $X$ 上成立。
+集合 $Z(g-1)$ 离散，且 $X$ 为纯一维解析集。因而每个局部分支必须包含在其中一条直线上，
+再由一元恒等定理，这条直线全部属于 $X$。因此 $X$ 完全由水平、竖直直线组成。
+若 $\Lambda$ 为这些直线的参数集，则
+\[
+ X=(\Lambda\times\C)\cup(\C\times\Lambda),
+\]
+且每个 $\lambda\in\Lambda$ 都满足 $g(\lambda)=1$ 和 $g(z+\lambda)=g(z)$。
+反过来，$g$ 的每个通常周期都给出这样的直线，故 $\Lambda$ 正是 $g$ 的周期群。
+它为 $\{0\}$ 或循环离散群。
+取 $a\in Z(g)$，则 $a\notin\Lambda$。用竖直切片
+$P_g(a,y)=g(a+y)$，得到
+\[
+ Z(g)=a+\Lambda.
+\]
+所以 $N_f(r)=N_{Z(g)}(r)=O(r)$。
+由 $W(r)\ge cr^2$，再次适用对角线判据并得到矛盾。
+
+所有非零 $h$ 的可能性均被排除。因此归一化后 $h=0$，恢复线性指数因子即得结论。
+\end{proof}
+
+\section{零点集不交时的局部重数与计数}\label{q4:sec:disjoint}
+本节用同一个局部重数与零点差计数论证处理有限和无限零点集。
+
+\begin{statement}[不交零点集的完整分类]\label{q4:thm:disjoint}
+设 $f(0)=g(0)=1$，$X(f)=X(g)$，且
+\[
+ A=Z(f)\ne\varnothing,\qquad B=Z(g)\ne\varnothing,\qquad A\cap B=\varnothing.
+\]
+则恰有以下两种可能。
+\begin{enumerate}[label=(\roman*)]
+\item $A,B$ 各为单点，函数属于一次退化族 \eqref{q4:eq:typeIV}。
+\item $A,B$ 都无限，函数属于二指数族 \eqref{q4:eq:typeIII}。
+\end{enumerate}
+特别地，不会出现一方有限而另一方无限的情形。
+\end{statement}
+
+\subsection{归一化、零点阶数与零点差}
+分别去掉线性指数因子，先令
+\begin{equation}\label{q4:eq:disjointnorm}
+ f'(0)=g'(0)=0,
+\end{equation}
+并记
+\[
+ \nu_f=\ord_0(f-1),\qquad \nu_g=\ord_0(g-1),\qquad \nu_f,\nu_g\ge2.
+\]
+
+\begin{lemma}[不交零点的阶数上界]\label{q4:lem:disjoint-mult}
+有
+\begin{equation}\label{q4:eq:disjointmult}
+ \ord_a f\le\nu_g-1\quad(a\in A),\qquad
+ \ord_b g\le\nu_f-1\quad(b\in B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+设 $m=\ord_a f$，$\eta=\nu_g$。
+由引理\ref{q4:lem:local-reduced}与共同零集，$P_f\mid P_g$ 在 $(a,0)$ 处局部成立。
+若 $m\ge \eta$，比较 $P_g(a+s,t)$ 的 $\eta$ 次齐次部分
+\[
+ \frac{g^{(\eta)}(a)}{\eta!}\bigl((s+t)^\eta-s^\eta\bigr)
+ -\frac{g(a)g^{(\eta)}(0)}{\eta!}t^\eta.
+\]
+局部整除迫使它为零或为 $((s+t)^\eta-s^\eta)$ 的常数倍，
+但 $\eta\ge2$ 且 $g(a)g^{(\eta)}(0)\ne0$，矛盾。
+故 $m<\eta$。另一式交换两者。
+\end{proof}
+
+令
+\begin{equation}\label{q4:eq:R-J}
+ R_f(z)=f(z)f(-z)-1,\qquad R_g(z)=g(z)g(-z)-1,
+ \qquad J=Z(R_f)=Z(R_g).
+\end{equation}
+最后一个等号来自将 $X(f)=X(g)$ 限制到反对角线。
+
+\begin{lemma}[一致分离]\label{q4:lem:separation}
+有 $A-A\subseteq J$、$B-B\subseteq J$。
+因此 $A,B$ 各自一致分离。按重数计的零点个数均为 $O(r^2)$。
+\end{lemma}
+\begin{proof}
+取 $a,a'\in A$，$d=a'-a$。
+共同零集在 $(a,d)$、$(a',-d)$ 处给出
+\[
+ g(a')=g(a)g(d),\qquad g(a)=g(a')g(-d).
+\]
+由于 $A\cap B=\varnothing$，相消得 $g(d)g(-d)=1$，即 $d\in J$。
+$B$ 的证明相同。
+
+$R_f$ 不恒为零，因为 $f$ 有零点。因此 $J$ 离散，$0\in J$ 是孤立点。
+存在 $\delta>0$，使 $J$ 中的非零元素模长均至少 $\delta$。
+于是 $A$ 内部和 $B$ 内部的不同点分别相距至少 $\delta$，圆盘面积比较给出不计重数的 $O(r^2)$ 上界。
+再用 \eqref{q4:eq:disjointmult} 即得按重数的同样上界。
+\end{proof}
+
+\subsection{从共同零集推出有限阶}
+\begin{lemma}[增长阶的上界]\label{q4:lem:finiteorder}
+在本节的假设下，
+\begin{equation}\label{q4:eq:finiteorderbound}
+ T(r,f)+T(r,g)=O(r^2\log r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+以 $m_a=\ord_af$，构造规范乘积
+\[
+ p(z)=\prod_{a\in A}\left[\left(1-\frac za\right)
+ \exp\left(\frac za+\frac{z^2}{2a^2}\right)\right]^{m_a},
+\]
+并对 $g$ 类似构造 $q$。
+由于按重数的零点个数为 $O(r^2)$，$\sum_a m_a|a|^{-3}<\infty$，故乘积局部一致收敛。
+将 $|a|\le2r$ 与 $|a|>2r$ 分开估计，前一部分由
+\[
+ \sum_{|a|\le2r}m_a\log(1+r/|a|)
+ +r\sum_{|a|\le2r}\frac{m_a}{|a|}
+ +\frac{r^2}2\sum_{|a|\le2r}\frac{m_a}{|a|^2}
+ =O(r^2\log r)
+\]
+控制。后一部分由
+$r^3\sum_{|a|>2r}m_a|a|^{-3}=O(r^2)$ 控制。
+所以
+\begin{equation}\label{q4:eq:canonbound}
+ T(r,p)+T(r,q)=O(r^2\log r).
+\end{equation}
+写
+\[
+ f=e^Hp,\qquad g=e^Kq,\qquad H(0)=K(0)=0.
+\]
+若 $H$ 存在某个次数 $j\ge3$ 的非零系数，则 $H(2z)-2H(z)$ 的对应系数非零，
+由 \eqref{q4:eq:fourierlower} 和 \eqref{q4:eq:canonbound}，
+\[
+ T\left(r,\frac{f(2z)}{f(z)^2}\right)
+ \ge cr^j-O(r^2\log r).
+\]
+这里用到 $T(r,p(2z))=T(2r,p)$。而对角线比值的全部零极点和共享值例外集的约化计数为 $O(r^2)$。
+推论\ref{q4:cor:diagonal}遂给出 $g/f=e^{az}$ 或 $fg=e^{az}$，
+分别与零点集不交和零点集非空矛盾。
+因此 $H$ 为次数至多 $2$ 的多项式。$K$ 同理。
+结合 \eqref{q4:eq:canonbound} 即得 \eqref{q4:eq:finiteorderbound}。
+\end{proof}
+
+\subsection{乘法周期群及局部重数严格不等式}
+定义共同的乘法周期群
+\begin{equation}\label{q4:eq:Lambda}
+ \Lambda=\{t:f(z+t)=f(z)f(t)\text{ 对所有 }z\}.
+\end{equation}
+它也等于 $\{t:\{t\}\times\C\subseteq X(f)\}$，因此 $f,g$ 的这个群相同。
+由定义可验证
+\begin{equation}\label{q4:eq:Lambdafacts}
+ \Lambda\subseteq J,\qquad A+\Lambda=A,\qquad B+\Lambda=B.
+\end{equation}
+令 $z=-t$ 得 $f(t)f(-t)=1$。结合平移公式可知 $\Lambda$ 对加法和取负封闭。
+由于 $J$ 离散，$\Lambda$ 离散。
+若它含有两个实线性无关的元素 $\tau_1,\tau_2$，则可
+选择 $c\in\C$ 使 $\operatorname{Re}(c\tau_j)=\log|f(\tau_j)|$，
+则 $|e^{-cz}f(z)|$ 对两周期都不变，从而有界。
+Liouville 定理会使 $e^{-cz}f$ 为常数，与零点存在矛盾。
+所以
+\begin{equation}\label{q4:eq:Lambdatypes}
+ \Lambda=\{0\}\quad\text{或}\quad\Lambda=\tau\Z\ (\tau\ne0).
+\end{equation}
+
+对 $d\in J$，记 $k_f(d)=\ord_dR_f$、$k_g(d)=\ord_dR_g$。
+\begin{lemma}[局部重数比较]\label{q4:lem:local-compare}
+有
+\begin{align}
+ d\in(A-A)\setminus\Lambda&\Longrightarrow k_g(d)>k_f(d),\label{q4:eq:strictA}\\
+ d\in(B-B)\setminus\Lambda&\Longrightarrow k_f(d)>k_g(d).\label{q4:eq:strictB}
+\end{align}
+\end{lemma}
+\begin{proof}
+证明第一式。固定 $d\in(A-A)\setminus\Lambda$，取 $a,a+d\in A$，在 $(a,d)$ 附近记
+\[
+ \mathcal P(x,y)=P_f(x,y),\qquad
+ \mathcal Q(x,y)=P_f(x+y,-y).
+\]
+由 \eqref{q4:eq:reflection}，
+\begin{equation}\label{q4:eq:localreflection}
+ \mathcal Q+f(-y)\mathcal P=-f(x)R_f(y).
+\end{equation}
+$\mathcal Q$ 在这里约化。事实上，若 $a,a+d$ 的零点阶数分别为 $m,\rho$，
+用局部坐标 $s=x-a$、$w=x+y-a-d$，它形如
+\[
+ s^mU(s)-w^{\rho}V(s,w),\qquad U(0)V(0,0)\ne0,
+\]
+这里利用了 $d\in J$ 从而 $f(-d)\ne0$。
+除以 $U$ 并作可逆解析坐标变换
+$w'=w(V/U)^{1/\rho}$，即化成 $s^m-(w')^\rho$，它没有重复不可约因子。
+
+变换 $(x,y)\mapsto(x+y,-y)$ 可逆，故 $\mathcal Q$ 与 $P_g(x+y,-y)$ 有相同零集芽。
+由约化性，
+\begin{equation}\label{q4:eq:Qdivide}
+ \mathcal Q\mid P_g(x+y,-y)
+\end{equation}
+局部成立。
+
+取 $\mathcal P=0$ 在 $(a,d)$ 处的一条不可约分支，并用参数 $t$ 表示。
+$x$ 不可能恒为 $a$，否则 $f(a+y)=0$ 会迫使分支退化为点。
+$y$ 也不可能恒为 $d$，否则 $P_f(x,d)\equiv0$，即 $d\in\Lambda$。
+因此
+\[
+ \ell=\ord_t(y-d)>0,\qquad s_0=\ord_tf(x)>0
+\]
+均有限。
+在该分支上，\eqref{q4:eq:localreflection} 给出
+\[
+ \ord_t\mathcal Q=s_0+k_f(d)\ell.
+\]
+对 $g$ 使用同一恒等式，并注意 $g(x)$ 在起点为单位，得到
+\[
+ \ord_tP_g(x+y,-y)=k_g(d)\ell.
+\]
+由 \eqref{q4:eq:Qdivide}，$k_g(d)\ell\ge s_0+k_f(d)\ell$，故 $k_g(d)>k_f(d)$。
+交换 $f,g$ 即得第二式。
+\end{proof}
+
+\begin{corollary}[差集交与额外临界点]\label{q4:cor:diffcritical}
+有
+\begin{align}
+ (A-A)\cap(B-B)&=\Lambda,\label{q4:eq:diffintersect}\\
+ d\in\bigl((A-A)\cup(B-B)\bigr)\setminus\Lambda
+ &\Longrightarrow f'(d)=g'(d)=0.\label{q4:eq:diffcritical}
+\end{align}
+这些 $d$ 处的 $f(d),g(d)$ 均不为零。
+\end{corollary}
+\begin{proof}
+\eqref{q4:eq:diffintersect} 的一边由两种严格不等式不能同时成立得到，另一边由 \eqref{q4:eq:Lambdafacts}。
+若 $k_f(d)\ne k_g(d)$，在 $(d,-d)$ 处有
+\[
+ \nabla P_f=\bigl(-f'(d)f(-d),-f(d)f'(-d)\bigr),
+\]
+这里使用 \eqref{q4:eq:disjointnorm}。
+若此梯度非零，由 $Z(f')=Z(g')$ 及 $d\in J$，$\nabla P_g$ 也非零。
+两者便定义同一个光滑曲线芽，商为单位。限制到反对角线将给出 $k_f(d)=k_g(d)$，矛盾。
+故两梯度皆为零，特别有 \eqref{q4:eq:diffcritical}。
+$d\in J$ 同时保证 $f(d)f(-d)=g(d)g(-d)=1$。
+\end{proof}
+
+\subsection{一个控制全部不交情形的计数不等式}
+令
+\[
+ L_f=f'/f,\qquad L_g=g'/g,\qquad S(r)=N_A(r)+N_B(r).
+\]
+若 $a\in A$ 的零点重数为 $k\ge1$，局部写成
+$f(z)=(z-a)^k u(z)$、$u(a)\ne0$，则
+\[
+ L_f(z)=\frac{k}{z-a}+\frac{u'(z)}{u(z)}.
+\]
+所以任意有限重零点都只给 $L_f$ 产生一阶极点。$L_g$ 同理。
+因而
+\[
+ N(r,\infty;L_f)=N_A(r),\qquad N(r,\infty;L_g)=N_B(r).
+\]
+这里右端为零点集合的约化计数，与 $f,g$ 的零点重数无关。
+由有限阶结论、对数导数引理和第一主定理，对所有充分大的 $r$，
+\begin{equation}\label{q4:eq:uppercrit}
+ N(r,0;L_f)+N(r,0;L_g)\le S(r)+O(\log r).
+\end{equation}
+
+固定 $a\in A,b\in B$，记 $A_0=A-a$、$B_0=B-b$。
+由 \eqref{q4:eq:diffintersect} 和周期不变性，
+\begin{equation}\label{q4:eq:cosetintersect}
+ A_0\cap B_0=\Lambda,\qquad \Lambda\subseteq A_0,B_0.
+\end{equation}
+每个 $(A_0\cup B_0)\setminus\Lambda$ 中的点，至少给 $L_f,L_g$ 各贡献一个零点。
+对任意 $\lambda\in\Lambda$，乘法周期关系及其导数给出亚纯函数恒等式
+\[
+ L_f(\lambda+z)=L_f(z),\qquad L_g(\lambda+z)=L_g(z).
+\]
+由 $\nu_f,\nu_g$ 的定义，在原点有
+\[
+ f(z)=1+c_f z^{\nu_f}+O(z^{\nu_f+1}),\qquad c_f\ne0,
+ \quad L_f(z)=\nu_f c_f z^{\nu_f-1}+O(z^{\nu_f}).
+\]
+故 $L_f$ 在 $0$ 的零点阶数恰为 $\nu_f-1$。$L_g$ 同理。
+周期恒等式遂说明它们在每个 $\lambda\in\Lambda$ 的零点阶数
+分别恰为 $\nu_f-1,\nu_g-1$。
+因此
+\begin{align*}
+ N(r,0;L_f)+N(r,0;L_g)
+ \ge{}&2N_{A_0}(r)+2N_{B_0}(r)\\
+ &+(\nu_f+\nu_g-6)N_\Lambda(r).
+\end{align*}
+结合 \eqref{q4:eq:uppercrit} 得
+\begin{equation}\label{q4:eq:mastercount}
+ \boxed{\;
+ 2N_{A_0}(r)+2N_{B_0}(r)
+ +(\nu_f+\nu_g-6)N_\Lambda(r)
+ \le S(r)+O(\log r).\;}
+\end{equation}
+其中系数 $6$ 来自在 $\Lambda$ 上前两项已计入 $4$，实际应计入 $\nu_f+\nu_g-2$。
+
+\subsection{增长降阶与周期群的两种结局}
+由一致分离，$S(r)=O(r^2)$。
+固定 $1<\sigma<\sqrt2$。对于固定平移，除去有限多个点后，$|z-a|\le\sigma|z|$，所以
+\[
+ N_{A_0}(r)\ge N_A(r/\sigma)-O(\log r),
+\]
+对 $B_0$ 亦同。
+利用 $\nu_f+\nu_g\ge4$，\eqref{q4:eq:mastercount} 推出
+\begin{equation}\label{q4:eq:recurrence}
+ 2S(r/\sigma)\le S(r)+2N_\Lambda(r)+O(\log r).
+\end{equation}
+
+\paragraph{若 $\Lambda=\{0\}$。}
+此时 $N_\Lambda(r)=\log r$。
+将 \eqref{q4:eq:recurrence} 改写并迭代，得到
+\[
+ S(r)\le2^{-k}S(\sigma^{k}r)
+ +C\sum_{j=1}^{k}2^{-j}\log(\sigma^jr).
+\]
+因为 $\sigma^2<2$ 且 $S(r)=O(r^2)$，令 $k\to\infty$ 得
+\begin{equation}\label{q4:eq:finiteS}
+ S(r)=O(\log r).
+\end{equation}
+对无限离散集 $D$，只计其中任意 $M$ 个点，让 $r\to\infty$，
+便得到 $N_D(r)/\log r$ 的下极限至少为 $M$，故此比值趋于无穷。
+所以 \eqref{q4:eq:finiteS} 表明 $A,B$ 都有限。
+
+\paragraph{若 $\Lambda=\tau\Z$、$\tau\ne0$。}
+此时 $N_\Lambda(r)=O(r)$。同样迭代 \eqref{q4:eq:recurrence}，得到
+\begin{equation}\label{q4:eq:linearS}
+ S(r)=O(r).
+\end{equation}
+由于 $A,B$ 都对 $\Lambda$ 不变，它们各是若干陪集之并。
+每个固定陪集满足
+\begin{equation}\label{q4:eq:cosetcount}
+ N_{a+\Lambda}(r)=\kappa r+O(\log r),\qquad \kappa=\frac2{|\tau|}.
+\end{equation}
+例如其圆盘计数为 $2r/|\tau|+O(1)$，积分即得该式。
+\eqref{q4:eq:linearS} 因而迫使陪集个数有限。分别记为 $p_A,p_B\ge1$。
+将 \eqref{q4:eq:cosetcount} 代入 \eqref{q4:eq:mastercount}，比较一次项系数得
+\begin{equation}\label{q4:eq:integer}
+ p_A+p_B+\nu_f+\nu_g\le6.
+\end{equation}
+另一方面，$p_A,p_B\ge1$、$\nu_f,\nu_g\ge2$，故只能
+\begin{equation}\label{q4:eq:integer-equality}
+ p_A=p_B=1,\qquad \nu_f=\nu_g=2.
+\end{equation}
+由 \eqref{q4:eq:disjointmult}，全部零点都是单零点。
+因此
+\begin{equation}\label{q4:eq:singlecosets}
+ A=a+\tau\Z,\qquad B=b+\tau\Z.
+\end{equation}
+
+\subsection{由循环周期群恢复二指数函数}
+在 \eqref{q4:eq:singlecosets} 下，定义
+\[
+ F_a(z)=\frac{e^{2\pi iz/\tau}-e^{2\pi ia/\tau}}
+ {1-e^{2\pi ia/\tau}}.
+\]
+因为 $0\notin A$，分母非零。它在原点取 $1$，零点恰为 $A$，且都为单零点。
+故 $f=e^QF_a$，可取 $Q(0)=0$。
+由 \eqref{q4:eq:finiteorderbound} 与 $T(r,1/F_a)=O(r)$，有
+$T(r,e^Q)=O(r^2\log r)$。\eqref{q4:eq:fourierlower} 遂表明 $Q$ 为次数至多 $2$ 的多项式。
+
+$F_a$ 是 $\tau$ 周期的，且 $\tau\in\Lambda$，所以
+\[
+ e^{Q(z+\tau)-Q(z)}=f(\tau)
+\]
+与 $z$ 无关。因此 $Q$ 的二次项为零，$f=e^{\alpha z}F_a$。
+同理 $g=e^{\gamma z}F_b$。
+令 $\beta=\pi i/\tau$，便化为
+\[
+ f=e^{uz}(\cosh\beta z+c\sinh\beta z),\qquad
+ g=e^{vz}(\cosh\beta z+d\sinh\beta z).
+\]
+有零点意味着 $c,d\ne\pm1$。两个陪集不交意味着 $c\ne d$。
+这就是二指数族。
+
+\subsection{由平凡周期群恢复一次退化函数}
+现在 $\Lambda=\{0\}$ 且 $A,B$ 有限。
+由 \eqref{q4:eq:finiteorderbound}，取相同零点重数的多项式 $p,q$，并归一化为 $p(0)=q(0)=1$，
+可以写成
+\[
+ f=e^Hp,\qquad g=e^Kq,
+\]
+其中 $H,K$ 是次数至多 $2$ 的多项式，且 $H(0)=K(0)=0$。
+这里可先取整函数对数，再由 \eqref{q4:eq:fourierlower} 确定次数上界。
+
+若 $H$ 的二次项非零，则对角线上的 $f(2z)/f(z)^2$ 具有至少 $cr^2-O(\log r)$ 的特征函数，
+而全部零极点和共享值例外集都只有 $O(\log r)$ 计数。
+对角线判据给出矛盾。$K$ 同理，故 $H,K$ 都线性。
+于是 $L_f,L_g$ 是在无穷远处有有限极限的有理函数，因而
+\[
+ m(r,L_f)+m(r,L_g)=O(1).
+\]
+这将 \eqref{q4:eq:uppercrit} 与 \eqref{q4:eq:mastercount} 中的误差加强成 $O(1)$。
+
+令 $p_A=|A|$、$p_B=|B|$。
+有限集合的积分计数为其元素个数乘以 $\log r$ 再加 $O(1)$，而 $N_\Lambda(r)=\log r$。
+在加强后的 \eqref{q4:eq:mastercount} 中比较 $\log r$ 系数，再次得到
+\[
+ p_A+p_B+\nu_f+\nu_g\le6.
+\]
+所以仍有 \eqref{q4:eq:integer-equality}，并且所有零点都为单零点。
+因此 $p,q$ 都是原点取 $1$ 的一次多项式，得到
+\[
+ f=e^{uz}(1+cz),\qquad g=e^{vz}(1+dz),\qquad cd\ne0.
+\]
+零点集不交恰意味着 $c\ne d$。
+恢复最初去掉的指数因子仅改变 $u,v$。定理\ref{q4:thm:disjoint}得证。
+\hfill$\square$
+
+\section{一元分类的拼合}\label{q4:sec:finish}
+\begin{proof}[命题\ref{q4:thm:onevar}的证明]
+空零集与全空间已由命题\ref{q4:prop:empty-full}处理。
+现设 $\varnothing\ne X(f)=X(g)\ne\C^2$。
+
+若一方无零点，命题\ref{q4:prop:mixed}保证另一方也无零点。
+命题\ref{q4:prop:zero-free}给出I或II。II中写 $f=e^H$，
+非平凡性保证 $H$ 非仿射。
+若双方都有零点且 $f(0)\ne1$，定理\ref{q4:thm:nonnormal}给出I。
+若 $f(0)=1$，整条轴属于共同零集，由\eqref{q4:eq:axis}必有 $g(0)=1$。
+此时有共同零点则定理\ref{q4:thm:common-zero}给出I。
+没有共同零点则定理\ref{q4:thm:disjoint}给出III或IV。
+
+反向，I、II分别由\eqref{q4:eq:gauge}、\eqref{q4:eq:reciprocal}验证。
+III、IV由\eqref{q4:eq:twoexpdefect}、\eqref{q4:eq:lineardefect}验证。
+参数条件与命题\ref{q4:prop:empty-full}保证非平凡性。
+四类的互斥性由第\ref{q4:sec:parameters}节中显式函数零集的比较可得。
+\end{proof}
+
+\section{从一元分类到任意维数}\label{q4:sec:highdim}
+本节令 $n\ge1$，由命题\ref{q4:thm:onevar}证明定理\ref{q4:thm:main}的(C)。
+直线限制给出候选形式。指数倍拼合与二、三阶齐次项的微分关系给出全局结论。
+
+\subsection{直线限制与归一化表示}
+对 $v\in\C^n$，记 $f_v(t)=f(tv)$。将两个变量同时限制在
+直线 $\C v$ 上，立即得到
+\[
+ X(f)=X(g)\quad\Longrightarrow\quad X(f_v)=X(g_v).
+\]
+这里结论针对每个方向成立。若 $f_v$ 不恒为零且有零点，
+其缺陷零集非空且非全空间。由一元分类，$g_v$ 也有零点，
+并且只能是线性指数倍、二指数族或一次退化族。
+若两个限制都无零点，非平凡情形则只能是线性指数倍
+或无零点倒数对偶。这些断言均直接来自命题\ref{q4:thm:onevar}。
+
+\begin{lemma}[含零点的直线方向形成非空开集]\label{q4:lem:directions}
+若 $f\not\equiv0$ 有零点，则存在非空开集 $V\subseteq\C^n$，
+使每个 $v\in V$ 对应的 $f_v$ 都不恒为零且有零点。
+\end{lemma}
+\begin{proof}
+若 $f(0)=0$，选 $v_0$ 使 $f(v_0)\ne0$。其充分小邻域内
+所有 $f_v$ 都不恒为零，且在 $t=0$ 为零。
+若 $f(0)\ne0$，选零点 $a\ne0$，则 $f_a(1)=0$ 而
+$f_a(0)\ne0$。取围住 $t=1$ 的小圆，使 $f_a$ 在圆周上无零点。
+当 $v$ 足够接近 $a$ 时，$f_v$ 在圆周上一致接近 $f_a$。
+Rouch\'e 定理保证圆内仍有零点。
+\end{proof}
+
+设 $\varphi,\psi\in\OO(\C)$ 满足
+\[
+ X(\varphi)=X(\psi),\quad
+ \varphi(0)=\psi(0)=1,\quad \varphi'(0)=\psi'(0)=0,
+\]
+且 $\varphi$ 有零点、$\varphi\ne\psi$。
+命题\ref{q4:thm:onevar}排除II。I在此归一化下迫使 $\varphi=\psi$，故亦被排除。
+III、IV可统一表示为
+\begin{equation}\label{q4:eq:Fbeta}
+ \varphi=F_{\beta,p},\quad \psi=F_{\beta,q},\qquad
+ F_{\beta,p}(t)=
+ \begin{cases}
+ e^{-pt}\bigl(\cosh\beta t+\frac p\beta\sinh\beta t\bigr),&\beta\ne0,\\
+ e^{-pt}(1+pt),&\beta=0,
+ \end{cases}
+\end{equation}
+其中 $p\ne q$、$\beta^2-p^2\ne0$、$\beta^2-q^2\ne0$。
+直接展开可得
+\begin{equation}\label{q4:eq:Fjets}
+ F_{\beta,p}''(0)=\beta^2-p^2,\qquad
+ F_{\beta,p}'''(0)=-2p(\beta^2-p^2).
+\end{equation}
+
+\subsection{指数倍拼合与归一化微分关系}
+
+\begin{lemma}[共同缺陷零集下的指数倍拼合]\label{q4:lem:gaugegluing}
+设 $f,g\not\equiv0$，$X(f)=X(g)$。若存在非空方向开集 $V$，
+使每个 $v\in V$ 上 $f_v$ 不恒为零，且对某个 $a_v\in\C$ 有
+$g(tv)=e^{a_v t}f(tv)$，则存在 $L\in(\C^n)^*$ 使 $g=e^Lf$。
+\end{lemma}
+\begin{proof}
+有 $g(0)=f(0)$。若原点值非零，$g/f$ 在原点附近为单位。
+若原点值为零，则引理~\ref{q4:lem:local-reduced} 保证 $P_f,P_g$ 在 $(0,0)$ 都约化。
+零集芽相同给出局部单位 $U$ 使 $P_g=UP_f$。令 $y=0$，得到
+$g(x)=U(x,0)f(x)$。故两种情形下在原点附近均有 $g=uf$，其中 $u$ 为全纯单位。
+对 $v\in V$，在直线上消去不恒为零的 $f_v$ 得 $u(tv)=e^{a_vt}$。
+在 $0$ 处求导即得 $a_v=\dd u(0)[v]$。
+令 $L=\dd u(0)$，原假设取 $t=1$ 给出 $g=e^Lf$ 在 $V$ 上成立，故全局成立。
+\end{proof}
+
+\begin{lemma}[归一化后的微分关系]\label{q4:lem:wedge}
+设 $f,g$ 非常数，$f(0)=g(0)=1$、$\dd f(0)=\dd g(0)=0$，
+并且 $X(f)=X(g)$。则
+\begin{equation}\label{q4:eq:wedge}
+ \dd f\wedge\dd g=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+在 $(z,0)$ 处，两个缺陷的全微分分别是
+\[
+ \dd P_f|_{(z,0)}=(0,\dd f(z)),\qquad
+ \dd P_g|_{(z,0)}=(0,\dd g(z)).
+\]
+在 $\dd f(z)$、$\dd g(z)$ 均非零的稠密开集上，两缺陷
+各自定义光滑超曲面。零集相同使它们的切空间相同，故
+$\dd f(z)$ 与 $\dd g(z)$ 成比例。式\eqref{q4:eq:wedge}
+的每个系数都是整函数，恒等定理遂给出全局结论。
+\end{proof}
+
+\noindent\textbf{定理~\ref{q4:thm:main} 中 (C) 的证明。}
+\subsection{充分性}
+I、II由\eqref{q4:eq:gauge}、\eqref{q4:eq:reciprocal}成立，
+III、IV由\eqref{q4:eq:twoexpdefect}、\eqref{q4:eq:lineardefect}成立。
+I要求 $f\notin\En$。II的非仿射条件及III、IV的非退化参数使函数不属于 $\En$。
+故\eqref{q4:eq:complement}保证共同零集非空且不为全空间。
+四类互不重叠的详细说明见第\ref{q4:sec:parameters}节。
+
+\subsection{双方无零点与排除混合情形}
+以下假定共同零集非空且为真子集，故 $f,g\notin\En$。
+若一个函数有零点而另一个无零点，用引理\ref{q4:lem:directions}
+选取前者有零点的一元限制。限制的缺陷零集非平凡，
+一元分类排除这种混合情形。因此 $f,g$ 或者都无零点，
+或者都有零点。
+
+先设二者无零点。因 $\C^n$ 单连通，可写 $f=\e^F$、$g=\e^G$。
+去掉对数的仿射部分，令
+\[
+ A(z)=F(z)-F(0)-\dd F(0)[z],\qquad
+ C(z)=G(z)-G(0)-\dd G(0)[z].
+\]
+由于 $f\notin\En$，$A\not\equiv0$。选 $A$ 的一个非零齐次项，
+在其非零的方向开集 $V$ 上，$F(tv)$ 非仿射。
+一元无零点分类说明，对每个 $v\in V$，恒有
+$C(tv)=A(tv)$ 或 $C(tv)=-A(tv)$。
+取 $t=1$ 得
+\[
+ (C-A)(C+A)=0\quad\text{在 }V\text{ 上}.
+\]
+恒等定理及整函数环无零因子给出全局的 $C=A$ 或 $C=-A$。
+在前一种情形，非仿射方向只能属于一元第一类，故
+$g(0)=f(0)$，进而 $g=\e^L f$。
+在后一种情形，同样只能属于一元第二类，故
+$f(0)g(0)=1$，进而 $fg=\e^L$。分别得到I、II。
+
+\subsection{有零点且原点值不为一}
+现设 $f$ 有零点且 $f(0)\ne1$。
+取引理\ref{q4:lem:directions}给出的非空方向开集 $V$。
+对每个 $v\in V$，$f_v$ 有零点且不恒为零，故一元分类适用。
+无零点倒数对偶因 $f_v$ 有零点被排除。二指数族与一次退化族
+均要求 $f_v(0)=1$，也被排除。于是
+\[
+ g(tv)=\e^{a_vt}f(tv)\quad(t\in\C,\ v\in V).
+\]
+引理\ref{q4:lem:gaugegluing}直接给出 $g=\e^L f$，得到I。
+
+\subsection{有零点且原点值为一}
+设 $f(0)=1$。由轴切片相等也有 $g(0)=1$。
+乘以各自的线性指数因子后，可假定
+\begin{equation}\label{q4:eq:normalized}
+ f(0)=g(0)=1,\qquad\dd f(0)=\dd g(0)=0.
+\end{equation}
+若归一化的两函数相等，恢复因子即得I。
+以下假定 $f\ne g$。将引理\ref{q4:lem:directions}给出的开集，
+再去掉 $f-g$ 某个非零齐次项的零集，得到非空开集 $V$，
+使 $f_v$ 有零点且 $f_v\ne g_v$。
+在每个 $v\in V$ 上，一元分类因而给出
+\[
+ f_v=F_{\beta_v,p_v},\qquad
+ g_v=F_{\beta_v,q_v},\qquad p_v\ne q_v.
+\]
+定义齐次多项式
+\[
+ A(v)=f_v''(0),\quad B(v)=f_v'''(0),\quad
+ C(v)=g_v''(0),\quad D(v)=g_v'''(0).
+\]
+$A,C$ 为二次齐次多项式，$B,D$ 为三次齐次多项式（允许恒零），
+且 $A,C$ 在 $V$ 上均非零。
+由式\eqref{q4:eq:Fjets}，在 $V$ 上
+\begin{equation}\label{q4:eq:pqjets}
+ p_v=-\frac{B(v)}{2A(v)},\qquad
+ q_v=-\frac{D(v)}{2C(v)},\qquad
+ p_v^2+A(v)=q_v^2+C(v)=\beta_v^2.
+\end{equation}
+
+\paragraph{微分关系使二阶项与三阶差只依赖一个线性方向。}
+引理\ref{q4:lem:wedge}给出 $\dd f\wedge\dd g=0$。
+因为
+\[
+ f=1+\frac12 A+\frac16 B+\cdots,\qquad
+ g=1+\frac12 C+\frac16 D+\cdots,
+\]
+比较微分形式系数的次数2和3，分别得到
+\begin{equation}\label{q4:eq:homogeneouswedge}
+ \dd A\wedge\dd C=0,\qquad
+ \dd A\wedge\dd D+\dd B\wedge\dd C=0.
+\end{equation}
+令 Euler 向量场 $\mathcal R=\sum_j z_j\partial/\partial z_j$。
+对第一式作内乘，并用 $\mathcal R A=2A$、$\mathcal R C=2C$，得
+\[
+ 2A\dd C-2C\dd A=0.
+\]
+所以有理函数 $C/A$ 为常数，记作 $\lambda\ne0$，即 $C=\lambda A$。
+将 $C=\lambda A$ 代入式\eqref{q4:eq:homogeneouswedge}的第二式，得到
+\[
+ \dd A\wedge\dd T=0,\qquad T=D-\lambda B.
+\]
+因为 $T/(2\lambda A)=p_v-q_v\ne0$ 在 $V$ 上，$T\not\equiv0$。
+再次用 Euler 向量场收缩，得到
+\[
+ 2A\dd T-3T\dd A=0,
+ \qquad \dd\!\left(\frac{T^2}{A^3}\right)=0.
+\]
+于是存在 $k\ne0$，使 $T^2=kA^3$。
+在唯一分解环 $\C[z_1,\ldots,z_n]$ 中，对每个不可约因子，
+$A$ 的重数必须为偶数。因 $\deg A=2$、$\deg T=3$，故
+\[
+ A=\alpha_0\ell^2,\qquad T=\delta_0\ell^3
+\]
+其中 $\ell\ne0$ 为线性泛函，$\alpha_0\delta_0\ne0$。
+多项式环的唯一分解可参见[\ref{q4:bib:lebl}，附录D，定理D.6]。
+因而
+\begin{equation}\label{q4:eq:rlinear}
+ r=\frac{T}{2\lambda A}
+\end{equation}
+是非零线性泛函，并可记 $A=\alpha r^2$，
+$\alpha\ne0$。在 $V$ 上有 $p_v-q_v=r(v)$。
+
+\paragraph{恢复两个例外族。}
+代入式\eqref{q4:eq:pqjets}得到
+\[
+ 2p_vr(v)-r(v)^2=(\lambda-1)A(v).
+\]
+因此
+\begin{equation}\label{q4:eq:pqlinear}
+ p_v=\kappa r(v),\qquad q_v=(\kappa-1)r(v),\qquad
+ \kappa=\frac{1+(\lambda-1)\alpha}{2}.
+\end{equation}
+令 $\gamma=\kappa^2+\alpha$。则 $\beta_v^2=\gamma r(v)^2$。
+若 $\gamma\ne0$，取 $\beta^2=\gamma$，得到在 $V$ 上
+\[
+ \begin{aligned}
+ f(z)&=\e^{-\kappa r(z)}
+   \left(\cosh(\beta r(z))+\frac{\kappa}{\beta}\sinh(\beta r(z))\right),\\
+ g(z)&=\e^{-(\kappa-1)r(z)}
+   \left(\cosh(\beta r(z))+\frac{\kappa-1}{\beta}\sinh(\beta r(z))\right).
+ \end{aligned}
+\]
+这里 $F_{\beta,p}$ 只依赖 $\beta^2$，所以不需要在方向空间上
+选择一致的平方根。两边均为整函数，恒等定理给出全局等式。
+由于 $A,C\ne0$，$\kappa/\beta$、$(\kappa-1)/\beta$ 都不为
+$\pm1$，且二者不同。恢复先前去掉的线性指数因子即得III。
+
+若 $\gamma=0$，同理全局有
+\[
+ f(z)=\e^{-\kappa r(z)}(1+\kappa r(z)),\qquad
+ g(z)=\e^{-(\kappa-1)r(z)}(1+(\kappa-1)r(z)).
+\]
+$A,C\ne0$ 使 $\kappa(\kappa-1)\ne0$。恢复指数因子即得IV。
+以上穷尽了(C)的全部情形。结合第\ref{q4:sec:empty-full}节的(A)(B)，
+定理\ref{q4:thm:main}成立。\hfill$\square$
+
+\section{不可约零集与缺陷零除子}\label{q4:sec:irreducible}
+\subsection{层集分解、除子重数与不可约定理}
+\begin{lemma}[无零点函数的非平凡零集可约]\label{q4:lem:zerofree}
+若 $f\in\OO(\C^n)$ 无零点且
+$\varnothing\ne X(f)\ne\C^{2n}$，则 $X(f)$ 可约。
+\end{lemma}
+\begin{proof}
+写成 $f=\e^H$，令
+$D(x,y)=H(x+y)-H(x)-H(y)$。则
+\[
+ P_f=\e^{H(x)+H(y)}(\e^D-1),\qquad
+ X(f)=\bigcup_{k\in\mathbb Z}Z(D-2\pi i k).
+\]
+若 $D$ 为常数，零集只能为空或为全空间，故 $D$ 非常数。
+它在某条复直线上的限制非常数。由小 Picard 定理，至少两个
+不同的 $2\pi i k$ 层集非空。选一个这样的值 $b=2\pi i k_0$，
+并令 $E_b(t)=(\e^t-1)/(t-b)$。在 $t=b$ 的奇点可去且
+$E_b(b)=1$。于是
+\[
+ X(f)=Z(D-b)\cup Z(E_b(D)),
+\]
+右边是两个非空且互不相交的真闭解析子集，证明可约性。
+\end{proof}
+
+\begin{lemma}[不可约超曲面上零除子的重数]\label{q4:lem:divisor-multiplicity}
+设 $W\subseteq\C^d$ 为域，$F\in\OO(W)$ 不恒为零，
+且 $X=Z(F)$ 非空并不可约。
+则存在同一个整数 $m\ge1$，使在每个 $p\in X$ 处，若
+\[
+ X_p=X_{p,1}\cup\cdots\cup X_{p,r}
+\]
+是局部不可约分解，$h_j$ 是定义 $X_{p,j}$ 的不可约函数芽，便有
+\begin{equation}\label{q4:eq:branch-multiplicity}
+ F=u\prod_{j=1}^{r}h_j^{m},\qquad u\text{ 为局部单位}.
+\end{equation}
+特别地，若 $F$ 在 $X$ 的某一点约化，则 $m=1$，$F$ 在整个 $W$ 上的零除子约化。
+\end{lemma}
+\begin{proof}
+非恒零全纯函数的非空零集为纯余维一解析集。
+由不可约性，$X_{\mathrm{reg}}$ 连通[\ref{q4:bib:lebl}，习题6.7.3]。
+在正则点附近，$X$ 可由局部坐标 $w_1=0$ 定义，
+唯一分解给出 $F=w_1^m v$，其中 $v$ 为单位。
+因而法向零点阶数在 $X_{\mathrm{reg}}$ 上局部恒定，
+由连通性取同一个值 $m$。
+
+固定任意 $p\in X$，局部唯一分解[\ref{q4:bib:lebl}，定理6.4.2]给出
+\[
+ F=u\prod_{j=1}^{r}h_j^{m_j},\qquad m_j\ge1.
+\]
+缩小代表邻域后，对每个 $j$，分支 $Z(h_j)$ 的正则点稠密，
+而其奇异点集及与其他 $Z(h_i)$ 的交集都是该分支的真解析子集。
+因此可在任意靠近 $p$ 的位置选取点 $q_j$，使
+\[
+ h_j(q_j)=0,\qquad \dd h_j(q_j)\ne0,\qquad
+ h_i(q_j)\ne0\quad(i\ne j).
+\]
+在 $q_j$ 的邻域，$X$ 只有这一条光滑局部分支，故 $q_j\in X_{\mathrm{reg}}$。
+其他因子都是单位，$F$ 沿该分支的法向零点阶数恰为 $m_j$。
+正则部分上的恒定重数给出 $m_j=m$，对每个 $j$ 均成立，证明\eqref{q4:eq:branch-multiplicity}。
+若某一点的芽约化，则该点的所有指数为 $1$，从而 $m=1$。
+\end{proof}
+
+\begin{proof}[定理\ref{q4:thm:irr-main}的证明]
+由引理\ref{q4:lem:zerofree}，$f$ 必有零点。
+引理\ref{q4:lem:divisor-multiplicity}应用于 $F=P_f$，说明
+其零除子为 $m[X(f)]$，且奇点处每一局部分支的指数同样等于 $m$。
+取 $f$ 的任一零点 $a$。引理\ref{q4:lem:local-reduced}说明
+$P_f$ 在 $(a,0)$ 处约化，故 $m=1$，整个零除子约化。
+
+若 $X(g)=X(f)$，定理\ref{q4:thm:main}的第二类因
+$f$ 有零点被排除。第三、四类的共同零集，分别由
+式\eqref{q4:eq:gridclass}、\eqref{q4:eq:axesclass}分成两个非空真闭解析子集，
+与不可约性矛盾。所以只能是 $g=\e^L f$。
+反向由式\eqref{q4:eq:gauge}成立，同时给出式\eqref{q4:eq:irredunit}，
+以及 $g$ 有零点、$P_g$ 约化。
+若 $L_1,L_2$ 给出同一 $g$，在 $f\ne0$ 的开集上有
+$\e^{L_1-L_2}=1$。延拓后在原点求导得 $L_1=L_2$。
+
+当 $n=1$ 时，若 $f(0)=1$，则 $X(f)$ 包含两条不同的一维坐标轴。
+非平凡零集本身为纯一维。不可约一维解析集不能包含两个不同的一维闭解析子集。
+因此 $f(0)\ne1$。
+\end{proof}
+
+\subsection{高维中原点值为一的不可约例子}
+当 $n\geq2$ 时，取
+\begin{equation}\label{q4:eq:originoneexample}
+ f(z)=1+z_1z_2.
+\end{equation}
+有 $f(0)=1$，并且
+\[
+ P_f(x,y)=x_1y_2+x_2y_1-x_1x_2y_1y_2
+         =y_1(1-x_1y_2)x_2+x_1y_2.
+\]
+先考虑 $n=2$，记 $X_2=Z(P_f)\subseteq\C^4$。
+因为 $P_f$ 非恒零，$X_2$ 为纯 $3$ 维解析集。
+在 $y_1(1-x_1y_2)\ne0$ 的开集上，$X_2$ 的部分记为 $G$，它是图像
+\[
+ x_2=-\frac{x_1y_2}{y_1(1-x_1y_2)}.
+\]
+其底空间为 $\C^*\times\bigl(\C^2\setminus\{x_1y_2=1\}\bigr)$，
+它是连通的，因为在第二因子中可先沿避开禁点的路径令 $x_1$ 变为
+$0$，再令 $y_2$ 变为 $0$。
+在 $G$ 上，$\partial P_f/\partial x_2=y_1(1-x_1y_2)\ne0$，
+所以 $G\subseteq(X_2)_{\mathrm{reg}}$ 是连通复流形。
+在图像以外，$y_1(1-x_1y_2)=0$，零集方程迫使 $x_1y_2=0$，继而 $y_1=0$。
+因此未被该图像覆盖的部分恰为
+\[
+ \{y_1=0,\ x_1y_2=0\},
+\]
+它是两个 $2$ 维线性子空间之并，故 $\dim(X_2\setminus G)=2$。
+
+正则点仅属于一个全局不可约分量，而且这个分量在正则部分上局部不变。
+由于 $G$ 连通，存在单一不可约分量 $Y_0$ 包含 $G$。
+若有另一个不可约分量 $Y_1$，纯维性给出 $\dim Y_1=3$，
+因而 $Y_1$ 不可能包含在 $2$ 维的 $X_2\setminus G$ 中，必须与 $G$ 相交。
+交点于是同时属于 $Y_0,Y_1$，与其为正则点矛盾。
+故 $X_2$ 只有一个不可约分量，复解析不可约。
+
+对于 $n>2$，有 $X(f)=X_2\times\C^{2n-4}$。
+其图像部分 $G\times\C^{2n-4}$ 仍为连通正则开集，
+零集为纯 $2n-1$ 维，而补集维数为 $2n-2$。
+同一分量论证证明 $X(f)$ 不可约。
+因此\eqref{q4:eq:originoneexample}在每个 $n\ge2$ 时均满足 $f(0)=1$ 且 $X(f)$ 不可约。
+
+多变量时轴切片维数为 $n$，小于缺陷超曲面的维数 $2n-1$（$n>1$），
+轴切片的存在与不可约性相容。
+
+\section{等价类、刚性推论与例子}\label{q4:sec:consequences}
+\subsection{类型的互斥性与参数}\label{q4:sec:parameters}
+II中双方无零点，III、IV中双方有零点，因此II与III、IV不同。
+若II同时属于I，则 $e^{2H}$ 是线性指数，取对数微分迫使 $H$ 仿射，矛盾。
+III中函数零集分别为
+\[
+ \left\{e^{2B(z)}=\frac{c-1}{c+1}\right\},\qquad
+ \left\{e^{2B(z)}=\frac{d-1}{d+1}\right\}.
+\]
+参数映射 $c\mapsto(c-1)/(c+1)$ 单射，所以 $c\ne d$ 使两零集不交。
+IV的两个零集为不同的仿射超平面 $\{\ell=-1/c\}$、$\{\ell=-1/d\}$，同样不交。
+它们均不能属于I。III的零集为无穷个平行超平面，IV仅有一个，二者亦不重叠。
+
+在第三类中，同时作 $B\mapsto-B$ 和 $(c,d)\mapsto(-c,-d)$ 不改变函数。
+若非零线性泛函 $B,B'$ 给出相同网格，
+取使 $\sinh B(y)\sinh B'(y)\ne0$ 的 $y$，可得 $Z(\sinh B)=Z(\sinh B')$。
+该集合中过原点的唯一超平面确定 $\ker B$，
+所以另一表示 $B'$ 必为 $aB$。纤维层集相等又要求 $a\pi i\Z=\pi i\Z$，故 $a=\pm1$。
+IV中 $\ell$ 可乘任意非零常数并将其吸收入 $c,d$。
+
+\subsection{固定零集的全部代表}
+记 $[f]_X=\{g:X(g)=X(f)\}$。定理\ref{q4:thm:main}等价于以下六种等价类。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $X(f)=\varnothing$，则 $[f]_X=\{ce^L:c\notin\{0,1\},\ L\in(\C^n)^*\}$。
+\item 若 $X(f)=\C^{2n}$，则 $[f]_X=\{0\}\cup\{e^L:L\in(\C^n)^*\}$。
+\item 若 $f$ 无零点且 $X(f)$ 非平凡，则
+\[
+ [f]_X=\{e^L f:L\in(\C^n)^*\}\cup\{e^L/f:L\in(\C^n)^*\}.
+\]
+\item 对固定非零线性泛函 $\ell$，若 $X(f)=Z(\ell(x)\ell(y))$，则
+\[
+ [f]_X=\{e^L(1+c\ell):L\in(\C^n)^*,\ c\ne0\}.
+\]
+\item 对固定非零线性泛函 $B$，若 $X(f)=Z(\sinh B(x)\sinh B(y))$，则
+\[
+ [f]_X=\{e^L(\cosh B+c\sinh B):L\in(\C^n)^*,\ c\ne\pm1\}.
+\]
+\item 对于其余有零点且 $X(f)$ 非平凡的函数，有 $[f]_X=\{e^L f:L\in(\C^n)^*\}$。
+\end{enumerate}
+为核验(iv)、(v)，分别选取一个已知的该族代表，并对任意同零集函数应用主定理。
+若落入I，仍是同族。其余允许类型及显式零集公式也只能给出所列族。
+上面的参数唯一性排除了额外线性方向。
+
+\subsection{零除子与刚性判据}
+\begin{corollary}[缺陷零除子相同]\label{q4:cor:unitquotient}
+若 $\varnothing\ne X(f)=X(g)\ne\C^{2n}$，则
+$P_g/P_f$ 延拓为 $\C^{2n}$ 上处处不为零的整函数。
+特别地，两个缺陷具有相同的零除子。
+\end{corollary}
+\begin{proof}
+四类分别由式\eqref{q4:eq:gauge}、\eqref{q4:eq:reciprocal}、
+\eqref{q4:eq:twoexpdefect}、\eqref{q4:eq:lineardefect}给出单位商。
+\end{proof}
+
+\begin{corollary}[归一化 Hessian 的刚性判据]\label{q4:cor:hessian}
+设 $f$ 有零点且 $f(0)=1$。令 $\widetilde f(z)=\e^{-\dd f(0)[z]}f(z)$。
+若 $\widetilde f$ 在原点的复 Hessian 的秩不等于1，则
+$X(g)=X(f)$ 当且仅当 $g=\e^L f$ 对某个 $L\in(\C^n)^*$ 成立。
+\end{corollary}
+\begin{proof}
+第二类因 $f$ 有零点被排除。第三、四类归一化后均有非零
+秩一二阶项，所以亦被排除。只剩第一类。
+\end{proof}
+
+\begin{corollary}[共同函数零点的刚性]\label{q4:cor:common-high}
+若 $\varnothing\ne X(f)=X(g)\ne\C^{2n}$ 且 $Z(f)\cap Z(g)\ne\varnothing$，
+则 $g=e^L f$，其中 $L\in(\C^n)^*$。
+\end{corollary}
+\begin{proof}
+II没有函数零点，III、IV中函数零点集完全不交，故只能属于I。
+\end{proof}
+
+\begin{corollary}[非横竖超平面分量的刚性]\label{q4:cor:nonaxis}
+设 $f$ 有零点且 $\varnothing\ne X(f)\ne\C^{2n}$。
+若 $X(f)$ 有一个不可约分量不属于
+$H\times\C^n$ 或 $\C^n\times H$ 的形式，其中 $H$ 为仿射超平面，
+则 $X(g)=X(f)$ 当且仅当 $g=e^L f$ 对某个 $L\in(\C^n)^*$ 成立。
+\end{corollary}
+\begin{proof}
+II因 $f$ 有零点被排除。III、IV的全部不可约分量均为所述横竖超平面。
+所以只剩I，反向由\eqref{q4:eq:gauge}。
+\end{proof}
+
+\begin{corollary}[任意维数的多项式情形]\label{q4:cor:polynomial}
+对非常数多项式 $p,q\in\C[z_1,\ldots,z_n]$，
+\[
+ X(p)=X(q)\quad\Longleftrightarrow\quad
+ \left[p=q\right]\ \text{或}\
+ \left[p=1+c\ell,\ q=1+d\ell,\ cd\ne0\right].
+\]
+第二种情形中 $\ell\in(\C^n)^*$ 为非零线性泛函，$c,d\in\C$。
+\end{corollary}
+\begin{proof}
+非常数多项式在某条一般复直线上为非常数，故有零点。
+II因无零点被排除。III在一般直线上有无限零点，也不可能是多项式。
+I中，若 $L\ne0$，选取 $p_v,q_v$ 均不恒零且 $L(v)\ne0$ 的方向，
+则 $q_v/p_v=e^{tL(v)}$ 同时为有理函数和非平凡指数，矛盾。故 $p=q$。
+IV中同样在一般直线上排除非零外部线性指数，得到所述形式。
+反向由\eqref{q4:eq:lineardefect}。
+\end{proof}
+
+\subsection{各类型与不可约情形的例子}
+对任意 $n\ge1$，下表的函数只依赖 $z_1$，缺陷相应只依赖 $x_1,y_1$。
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}p{0.16\textwidth}p{0.31\textwidth}p{0.43\textwidth}@{}}
+\hline
+类型 & 函数对 & 共同零集 \\
+\hline
+空零集 & $2e^{z_1},\ 3e^{2z_1}$ & $\varnothing$ \\
+全空间 & $0,\ e^{z_1}$ & $\C^{2n}$ \\
+倒数对偶 & $e^{z_1^2},\ e^{-z_1^2}$ & $\bigcup_{k\in\Z}\{x_1y_1=\pi i k\}$ \\
+二指数族 & $\cos z_1,\ \cos z_1+\sin z_1$ & $Z(\sin x_1\sin y_1)$ \\
+一次退化族 & $1+z_1,\ 1+2z_1$ & $Z(x_1y_1)$ \\
+\hline
+\end{tabular}
+\end{center}
+此外，$f(z)=z_1$ 的缺陷为 $x_1+y_1-x_1y_1$，
+其零集是不可约曲线 $\{(x_1-1)(y_1-1)=1\}$ 与 $\C^{2n-2}$ 的乘积。
+其全部代表恰为 $e^Lz_1$。
+当 $n\ge2$ 时，第\ref{q4:sec:irreducible}节的 $f=1+z_1z_2$
+给出 $f(0)=1$ 且零集不可约的例子。其全部代表恰为 $e^L(1+z_1z_2)$。
+
+\subsection{直线限制的两个反例}
+\paragraph{有限条坐标直线不足以判定空零集。}
+当 $n\geq2$ 时，取 $f(z)=2\e^{z_1z_2}$。
+它在每条坐标直线 $\C e_j$ 上都恒等于 $2$，故这些一元限制
+各自的缺陷零集都为空。然而
+\[
+ P_f(x,y)=2\e^{x_1x_2+y_1y_2}
+ \bigl(\e^{x_1y_2+x_2y_1}-2\bigr),
+\]
+在 $x=(\log2,0,\ldots,0)$、$y=(0,1,0,\ldots,0)$ 处为零。
+所以沿直线的论证必须涵盖所有所需方向，不能只检查
+$n$ 条坐标直线。命题\ref{q4:prop:tests}中的 $S,\Delta$
+均为完整的 $n$ 维集合。
+
+\paragraph{稠密方向上的一元零集相等不能代替全空间条件。}
+取 $n=2$，令
+\[
+ Q(z)=z_1^2+z_2^2,\qquad
+ C(q)=\sum_{k\geq0}\frac{q^k}{(2k)!},\qquad
+ S(q)=\sum_{k\geq0}\frac{q^k}{(2k+1)!},
+\]
+并定义两个整函数
+\[
+ f(z)=C(Q(z)),\qquad g(z)=C(Q(z))+z_1S(Q(z)).
+\]
+当 $v_1v_2Q(v)\ne0$ 时，取 $\beta^2=Q(v)$，有
+\[
+ f_v(t)=\cosh\beta t,\qquad
+ g_v(t)=\cosh\beta t+\frac{v_1}{\beta}\sinh\beta t.
+\]
+这些限制全部满足一元第三类，故在一个稠密方向开集上
+$X(f_v)=X(g_v)$。然而取
+$x=(1/2,i/2)$、$y=-x$，则 $Q(x)=Q(y)=0$，而
+\[
+ P_f(x,y)=0,\qquad
+ P_g(x,y)=1-\frac32\cdot\frac12=\frac14.
+\]
+所以 $X(f)\ne X(g)$。稠密方向上的一元零集相等，仍不足以推出全空间零集相等。
+定理\ref{q4:thm:main}的高维证明还使用了归一化后的全局微分关系
+$\dd f\wedge\dd g=0$。
+
+\section{缺陷的重分支}\label{q4:sec:multiple}
+
+推论~\ref{q4:cor:unitquotient} 说明同一非平凡零集的全部代表给出相同的零除子。
+这个除子上的系数可以大于 $1$。本节直接从 $P_f$ 求出最优上界。
+分支重数是局部不可约因子在分解中的指数。
+例如 $xy$ 在原点的消失阶数是 $2$，两个分支的重数却都为 $1$。
+
+\begin{statement}[重数上界与降维]\label{q4:thm:double}
+设 $f\in\OO(\C^n)$，$P_f\not\equiv0$。则 $P_f$ 的每个不可约分支的重数至多为 $2$。
+若有重分支，则存在非零线性泛函 $\ell$、线性泛函 $L$ 和一元整函数 $\varphi$，使
+\begin{equation}\label{q4:eq:one-direction}
+ f(z)=e^{L(z)}\varphi(\ell(z)).
+\end{equation}
+此时重分支由一元缺陷沿 $(x,y)\mapsto(\ell(x),\ell(y))$ 拉回得到。
+\end{statement}
+\begin{proof}
+在重分支上取一小块连通的光滑部分 $W$，避开其他分支。
+可同时要求 $f(x)f(y)f(x+y)\ne0$。事实上，在 $X(f)$ 上若 $f(x)=0$，
+则 $f(x+y)=0$。在坐标 $(x,x+y)$ 中这两个条件的公共零集余维为 $2$，
+不能覆盖超曲面的一块。$f(y)=0$ 同理。
+
+在 $U=\{f\ne0\}$ 上记
+\[
+ h=\frac{\dd f}{f},\qquad A(z)=\left(\partial_j h_i(z)\right)_{i,j=1}^n,
+\]
+这里 $h$ 取值于对偶空间，$A$ 表示这个映射的导数矩阵，即局部 $\log f$ 的 Hessian，
+并非外微分。若 $h$ 在非空开集上为常值，恒等定理给出 $f=ce^L$，
+这与存在缺陷分支且 $P_f\not\equiv0$ 矛盾。
+在 $W$ 的一点附近选择对数分支，使
+\[
+ F(x,y)=\log f(x+y)-\log f(x)-\log f(y)
+\]
+在该点为零。由于 $P_f=f(x)f(y)(e^F-1)$，$F$ 与 $P_f$ 相差局部单位。
+重分支上 $F$ 的一阶导数全为零，故
+\begin{equation}\label{q4:eq:gradtriple}
+ h(x)=h(y)=h(x+y).
+\end{equation}
+
+先说明 $W$ 向 $x$ 空间的投影在一般点为满秩。若最大秩小于 $n$，
+在取到最大秩的邻域用常秩定理，纤维维数至少为 $(2n-1)-(n-1)=n$。
+于是固定一个 $x$ 后，$y$ 可以在开集中任取，和~\eqref{q4:eq:gradtriple} 矛盾。
+交换变量亦然。故可再缩小 $W$，使两投影都满秩，且 $A(x),A(y)$ 都非零。
+若重数至少为 $3$，则 $F$ 的全部二阶导数在 $W$ 上为零，而
+\[
+ F_{xx}-F_{xy}=-A(x).
+\]
+这立刻排除了三重及更高重数。
+
+再设 $n\ge2$。对 $W$ 上的等式 $h(x)-h(y)=0$ 求导，
+线性映射 $[A(x),-A(y)]$ 的核包含 $T_{(x,y)}W$，故秩至多为 $1$。
+于是两矩阵的像是同一条直线，记作 $\C\lambda_x$。由对称性，
+$\ker A(y)=\ker\lambda_x$。固定 $x$，局部纤维有维数 $n-1$，
+其切空间恒为 $\ker\lambda_x$。因此经过 $y$ 的一小块纤维是仿射超平面
+$H_x=y+\ker\lambda_x$ 的相对开集。
+
+对这块纤维，置 $a=h(x)$。由 $h(y')=a$，积分并用恒等定理可得
+\[
+ f(y')=f(y)e^{a(y'-y)},\qquad
+ \dd f(y')=a f(y')\qquad (y'\in H_x).
+\]
+特别地，整个 $H_x$ 上均无零点，且 $h$ 恒等于 $a$。
+属于不同 $a$ 值的两个超平面不能相交，因而必平行。
+若两个值相同，则取另一个不同的值作比较，这样的值存在，因为 $A(x)\ne0$ 且投影开。
+故所有 $\C\lambda_x$ 均为固定直线 $\C\ell$。
+
+在 $x$ 投影中的一个连通开集上，$h$ 模 $\C\ell$ 的导数为零。
+取其常值的一个代表 $L$，则对每个 $v\in\ker\ell$，
+$\partial_v f=L(v)f$ 在开集上成立，从而在全空间成立。
+因此 $e^{-L}f$ 在 $\ell$ 的各纤维上恒定。取 $\ell(u)=1$，
+令 $\varphi(t)=e^{-tL(u)}f(tu)$，即得~\eqref{q4:eq:one-direction}。
+当 $n=1$ 时可直接取 $\ell(z)=z$、$L=0$。最后，
+\[
+ P_f(x,y)=e^{L(x)+L(y)}P_\varphi(\ell(x),\ell(y)).
+\]
+选取以 $\ell$ 为第一坐标的线性坐标系，右边仅多出自由变量和单位因子，
+分支沿一般光滑点的法向阶数不变。
+\end{proof}
+
+\begin{corollary}\label{q4:cor:logrank}
+若在某个 $f(z)\ne0$ 处 $\operatorname{rank}\operatorname{Hess}_z(\log f)\ge2$，
+则 $P_f$ 的零除子约化。
+\end{corollary}
+\begin{proof}
+式~\eqref{q4:eq:one-direction} 的对数 Hessian 是 $\ell\otimes\ell$ 的标量倍数。
+\end{proof}
+
+\subsection{达到上界的例子与次数判据}
+\begin{proposition}\label{q4:prop:powers}
+设 $m\ge2$ 为整数，$\ell\ne0$，$f(z)=\exp(\ell(z)^m)$。
+则 $P_f$ 有重分支当且仅当 $m\equiv1\pmod 6$。
+此时恰有两个二重分支，由
+$\ell(y)=\omega\ell(x)$ 与 $\ell(y)=\omega^2\ell(x)$ 给出，
+其中 $\omega=e^{2\pi i/3}$。
+\end{proposition}
+\begin{proof}
+置 $u=\ell(x),v=\ell(y)$，$D_m=(u+v)^m-u^m-v^m$。
+去掉单位后，缺陷为 $e^{D_m}-1$。第 $k$ 层 $D_m=2\pi ik$ 上，
+局部定义函数是 $D_m-2\pi ik$ 乘以一个单位。
+由 Euler 恒等式 $u\partial_uD_m+v\partial_vD_m=mD_m$，
+所有非零层均光滑。零层中 $u=0$ 和 $v=0$ 均为单因子。
+其余因子可在 $u=1$ 中考察。令 $d(t)=(1+t)^m-1-t^m$。
+由 $d(t)=d'(t)=0$ 得
+\[
+ (1+t)^{m-1}=t^{m-1}=1.
+\]
+反向也成立。于是 $|1+t|=|t|=1$，只能有 $t=\omega,\omega^2$。
+此时 $t$ 的阶为 $3$，$1+t$ 的阶为 $6$，故条件正是 $6\mid(m-1)$。
+又 $d''(t)=m(m-1)((1+t)^{-1}-t^{-1})\ne0$，两根均恰为二重。
+\end{proof}
+
+最小的例子取 $m=7$。此时
+\[
+ D_7=7uv(u+v)(u^2+uv+v^2)^2.
+\]
+所以 $e^{z^7}$ 和 $e^{-z^7}$ 给出同一个非约化的缺陷零除子。
+这个例子也说明，零除子相等与零除子约化是两个不同的结论。
+
+\section{代数超曲面的实现与全部代表}\label{q4:sec:algebraic}
+给定非空真代数超曲面 $Y=Z(R)\subset\C^{2n}$，
+先将定义多项式的每个不可约因子只保留一次。以下均设 $R$ 无平方因子。
+本节判断是否存在整函数 $f$ 使 $X(f)=Y$，并在存在时从 $R$ 恢复全部代表。
+
+\subsection{从代数零集到多项式}
+\begin{lemma}\label{q4:lem:algebraic-support}
+设 $f\not\equiv0$ 为 $\C^n$ 上的整函数。若 $Z(f)$ 包含于某个非零多项式的零集，
+则 $f=e^H p$，其中 $H$ 整，$p$ 为非零多项式。
+\end{lemma}
+\begin{proof}
+若 $f$ 无零点，取 $p=1$ 即可。否则线性换元，记 $z=(u,t)$，
+使所给多项式经常数缩放后关于末变量 $t$ 首一。这可由选取最高齐次项非零的方向做到。
+对每个 $u$，$f(u,\cdot)$ 的零点都在这个首一多项式的根中，故只有有限多个，
+且 $f(u,\cdot)$ 不恒为零。根界给出统一估计 $|t|\le C(1+\|u\|)^M$。
+
+在任意 $u_0$ 附近，取一个圆 $|t|=\rho$ 严格包围这些根。
+按重数计的零点幂和
+\[
+ s_j(u)=\frac{1}{2\pi i}\int_{|t|=\rho}
+       t^j\frac{\partial_t f(u,t)}{f(u,t)}\,\dd t,\qquad j\ge0,
+\]
+在该邻域全纯，且在重叠处一致。因此 $s_0$ 是常整数 $m$，
+而 $|s_j(u)|\le mC^j(1+\|u\|)^{Mj}$。由 Cauchy 估计，各 $s_j$ 均为多项式。
+由 Newton 恒等式，逐纤维以这些零点及其重数为根的首一多项式 $p(u,t)$
+的所有系数也都是多项式。
+
+每条纤维上的商 $f/p$ 可去且无零点。
+在上述圆内部，由 Cauchy 积分
+\[
+ \frac{1}{2\pi i}\int_{|\zeta|=\rho}
+ \frac{f(u,\zeta)}{p(u,\zeta)(\zeta-t)}\,\dd\zeta
+\]
+得到的延拓对 $(u,t)$ 联合全纯。圆可任意放大，所以商为全空间上的单位。
+由单连通性取整函数对数即得结论。$n=1$ 时没有参数 $u$，论证相同。
+\end{proof}
+
+\begin{statement}[代数性判据]\label{q4:thm:algebraic}
+当 $X(f)$ 非空且为真子集时，$X(f)$ 是代数超曲面，当且仅当
+\[
+                   f=e^L p,\qquad p\in\C[z_1,\ldots,z_n]\text{ 非常数}.
+\]
+\end{statement}
+\begin{proof}
+充分性由~\eqref{q4:eq:gauge} 成立。反之，设 $X(f)=Z(R)$。
+若 $f$ 无零点，写 $f=e^H$。因零集非平凡，$D(x,y)=H(x+y)-H(x)-H(y)$ 非常数。
+在一条使 $D$ 非常数的复直线上，由小 Picard 定理，它取到无穷多个 $2\pi ik$，
+也取到格点以外的值。这与 $R$ 在该直线上既不恒零又有无穷多根矛盾。
+
+取 $a\in Z(f)$，有
+\[
+ Z(f)=\{z:R(a,z-a)=0\}.
+\]
+右边定义多项式不恒零，因为 $P_f(a,z-a)=f(z)$。
+由引理~\ref{q4:lem:algebraic-support} 写成 $f=e^Hp$，其中 $p$ 非常数。
+此时重新记 $D(x,y)=H(x+y)-H(x)-H(y)$，考虑亚纯函数
+\[
+ U(x,y)=\frac{f(x+y)}{f(x)f(y)}
+       =e^{D(x,y)}\frac{p(x+y)}{p(x)p(y)}.
+\]
+若 $D$ 非常数，取一点使 $R(x,y)p(x+y)p(x)p(y)\ne0$，过该点取一条
+使 $D$ 非常数的复直线。此直线上 $U$ 的零点、极点都只有有限个。
+除上述多项式的有限个零点外，$U$ 也不取 $1$。
+然而 $U$ 在这条直线上是超越亚纯函数，因为非常数整函数的指数不可能是有理函数。
+这与三值第二主定理~\eqref{q4:eq:SMT} 矛盾，三个约化计数合计仅为 $O(\log r)$。
+故 $D$ 为常数。对 $y$ 在 $0$ 处求导得 $\dd H(x)=\dd H(0)$，
+于是 $H$ 仿射。将常数因子并入 $p$ 即可。
+\end{proof}
+
+\subsection{多项式缺陷总无平方因子}
+\begin{statement}\label{q4:thm:squarefree}
+对任意非常数复多项式 $p$，$P_p$ 无平方因子，且
+$\deg P_p=2\deg p$。因而非平凡代数缺陷超曲面的次数必为偶数。
+\end{statement}
+\begin{proof}
+先设 $p$ 为一元多项式，次数为 $d\ge1$，首项系数为 $c$。
+假设不可约多项式 $B(x,y)$ 的平方整除 $P_p$。
+若 $B$ 只依赖 $x$，则可取 $B=x-a$，从 $P_p(a,y)\equiv0$ 得
+$p(a)=1$，从 $\partial_x P_p(a,y)\equiv0$ 得
+$p'(a+y)=p'(a)p(y)$。比较次数可知不可能。对 $y$ 同理。
+
+于是 $B$ 对两个变量均非常数。在 $B=0$ 上去掉 $p(x)p(y)=0$ 的点。
+这只去掉有限个点，因为 $B$ 没有横、竖直线分量。
+在余下各点上 $P_p$ 和它的一阶导数均为零。记 $h=p'/p$，则
+\begin{equation}\label{q4:eq:polylog}
+                 h(x)=h(y)=h(x+y).
+\end{equation}
+选取 $p$ 的一个重数最大的零点 $a$，重数为 $m_a$。
+把 $P_p$ 看作 $y$ 的多项式，其首项系数为 $c(1-p(x))$，在 $a$ 处不为零。
+故 $B$ 关于 $y$ 的首项系数在 $a$ 处也不为零。
+取 $x_j\to a$，避开被去掉点的横坐标以及 $p$ 的零点，
+并选 $B(x_j,y_j)=0$。由根界，$y_j$ 有界。取子列使 $y_j\to b$。
+
+令 $w_j=h(x_j)$。则 $|w_j|\to\infty$，由~\eqref{q4:eq:polylog}，
+$b$ 与 $a+b$ 都是 $p$ 的零点。若 $\xi$ 是重数为 $m_\xi$ 的零点，
+则 $(z-\xi)h(z)\to m_\xi$。从
+\[
+ w_j(x_j+y_j-a-b)=w_j(x_j-a)+w_j(y_j-b)
+\]
+推出 $m_{a+b}=m_a+m_b>m_a$，矛盾。这也包括 $a,b,a+b$ 有重合的情形。
+
+再设 $p$ 有 $n$ 个变量，最高齐次部分为 $p_d$。
+$P_p$ 的最高齐次部分恰为 $-p_d(x)p_d(y)$，故总次数为 $2d$。
+若 $P_p=B^2C$ 且 $\deg B>0$，取 $p_d(v)\ne0$，令 $x=sv,y=tv$。
+最高齐次部分限制后为 $-s^dt^d p_d(v)^2\ne0$，
+因此各因子的最高齐次部分都不会消失，特别地 $B(sv,tv)$ 仍非常数。
+这与一元多项式 $p(tv)$ 的缺陷无平方因子矛盾。
+最后，由定理~\ref{q4:thm:algebraic} 和 Hilbert 零点定理~[\ref{q4:bib:stacks}]，
+所给无平方因子方程 $R$ 与 $P_p$ 仅差非零常数，故次数为偶数。
+\end{proof}
+
+\subsection{从定义方程恢复函数}
+记 $d=\deg_x R$ 为仅对 $x$ 变量组计的总次数。
+若 $d=0$，则 $Y$ 不可实现。若 $d\ge1$，写
+\[
+ R(x,y)=\sum_{|\alpha|\le d} x^\alpha r_\alpha(y).
+\]
+任选一个 $|\alpha|=d$ 且 $r_\alpha\ne0$ 的指标，定义
+\[
+ q(z)=r_\alpha(z),\qquad
+ D_q(x,y)=q(x+y)-q(x)-q(y),\qquad B_q(x,y)=q(x)q(y).
+\]
+
+\begin{statement}[有限系数判据]\label{q4:thm:reconstruct}
+设 $d\ge1$。存在整函数 $f$ 使 $X(f)=Z(R)$ 的充要条件为
+\begin{equation}\label{q4:eq:membership}
+ \deg q=d,\qquad R=aD_q+bB_q\quad\text{对某些 }a,b\in\C^*.
+\end{equation}
+若条件成立，全部代表可写为
+\[
+ \begin{cases}
+ e^L(1-\dfrac ba q), & D_q\ne0,\\[3pt]
+ e^L(1+tq),\quad t\in\C^*, & D_q=0.
+ \end{cases}
+\]
+第一行中固定 $R,q$ 后 $a,b$ 唯一。第二行的 $q$ 是非零线性泛函。
+两行中 $L$ 遍历全部复线性泛函。
+\end{statement}
+\begin{proof}
+若可实现，由前两定理 $R=\lambda P_p$，$\lambda\ne0$。令 $k=\deg p\ge1$，只对 $x$ 取最高次部分得
+\[
+                     [R]_{x,k}=\lambda p_k(x)(1-p(y)).
+\]
+故 $d=k\ge1$，$q$ 是 $1-p$ 的非零倍数。写 $p=1+tq$，$t\ne0$，则
+\begin{equation}\label{q4:eq:recoveridentity}
+                 P_{1+tq}=tD_q-t^2B_q.
+\end{equation}
+故可取 $a=\lambda t,b=-\lambda t^2$。
+
+反向，若~\eqref{q4:eq:membership} 成立，取 $t=-b/a$，
+则 $R=(a/t)P_{1+tq}$。若 $D_q\ne0$，由
+$\deg D_q\le d<2d=\deg B_q$，二者线性无关，系数唯一。
+若 $D_q=0$，对 $y$ 在原点求导得 $q$ 线性，且~\eqref{q4:eq:recoveridentity}
+对任意非零 $t$ 给出同一零集。再由定理~\ref{q4:thm:algebraic} 得到全部代表。
+\end{proof}
+
+\paragraph{实际计算。}
+当 $\deg q=d$ 时，用 $B_q$ 的一个 $2d$ 次项读出 $b\ne0$，再验 $R-bB_q=aD_q$ 是否有非零解 $a$。更换最高次指标或缩放方程均不影响结论。
+这也给出推论~\ref{q4:cor:polynomial} 的独立证明。
+
+\begin{example}[同次数方程的判定]\label{q4:ex:inverse}
+取 $n=1$。对 $R_1=2xy-x^2y^2$，选出 $q=-z^2$，有
+$D_q=-2xy$，$B_q=x^2y^2$，故 $a=b=-1$，唯一多项式代表为 $1+z^2$。
+若改为 $R_2=1+2xy-x^2y^2$，它是关于 $xy$ 的二次式，
+有两个不同的非零根，故无平方因子。候选 $q$ 不变，
+但 $R_2$ 的常数项不在 $D_q,B_q$ 的线性组合中，因此没有整函数代表。
+又如 $R_3=(xy)^3$，先取无平方因子方程 $xy$，得到所有 $e^{az}(1+tz)$，
+其中 $a\in\C$、$t\ne0$。直接对未约化的方程提取系数会给出错误的次数。
+\end{example}
+
+\paragraph{结论的范围。}
+定理~\ref{q4:thm:reconstruct} 处理代数超曲面。一般闭复解析超曲面的实现判据，以及产生重分支的一元整函数的完整刻画，仍留待研究。
+
+\section*{参考文献}
+\phantomsection\addcontentsline{toc}{section}{参考文献}
+\begingroup\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=.08em,parsep=0pt]
+\item\label{q4:bib:halburd} Rod Halburd.
+\href{https://www.homepages.ucl.ac.uk/~ucahrha/LTCC/CA-LTCC-2012-2.pdf}
+{Complex Analysis, Chapter 2. Logarithmic Derivatives and the Second Main Theorem}.
+LTCC 讲义，定理 7 及第二主定理。
+\item\label{q4:bib:vojta} Paul Vojta.
+\href{https://math.berkeley.edu/~vojta/cime/cimebeamer.pdf}{CIME Lecture Notes}.
+第 1、4 讲，Nevanlinna 理论。
+\item\label{q4:bib:glutsyuk} A. A. Glutsyuk.
+\href{https://math.hse.ru/data/2024/05/15/2124198402/lektsii-24.pdf}
+{Several Complex Variables}. HSE, 2024, \S\S\,5.5--5.8.
+\item\label{q4:bib:lebl} J. Lebl.
+\href{https://www.jirka.org/scv/scv.pdf}{Tasty Bits of Several Complex Variables}.
+第 4.5 版，\S\S\,6.2, 6.4--6.7 及附录 D。
+\item\label{q4:bib:stacks} The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/00FV}{Hilbert Nullstellensatz}.
+Tag 00FV.
+\end{enumerate}
+\endgroup
+\end{problemnote}

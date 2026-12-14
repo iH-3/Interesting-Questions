@@ -30,3 +30,17 @@ $$
 在题目目录内用 XeLaTeX 编译相应源文件两次即可生成 PDF。源文件优先使用 Noto CJK 简体中文字体，也支持 TeX Live 的 Fandol 字体。
 
 可选的核验程序仅使用 Python 3.8 及以上版本的标准库。运行 `python verify.py` 或 `python verify_hermitian.py` 可分别用整数运算核验 11,604 组实数样本或 11,616 组复数样本。两份证明均不依赖计算。
+
+## 整函数
+
+### [20261007q1　整函数乘法缺陷零集的相等性与代数超曲面的实现](entire-functions/20261007q1/)
+
+给定整函数 $f\colon\mathbb C^n\to\mathbb C$，记
+
+$$
+P_f(x,y)=f(x+y)-f(x)f(y),\qquad X(f)=Z(P_f).
+$$
+
+对任意 $n\ge 1$，报告分类满足 $X(g)=X(f)$ 的全部整函数。若共同零集非空、真且不可约，则 $g=e^Lf$，其中 $L$ 为唯一的复线性泛函。第 13 节证明缺陷的分支重数至多为二并给出达到上界的例子。第 14 节给出从代数超曲面方程判定可实现性并恢复全部代表的方法。
+
+[研究报告](entire-functions/20261007q1/entire-defect.pdf) · [正文](entire-functions/20261007q1/20261007q1.tex) · [XeLaTeX 编译入口](entire-functions/20261007q1/entire-defect.tex) · [恢复程序](entire-functions/20261007q1/recover.py) · [精确核验](entire-functions/20261007q1/verify.py)
