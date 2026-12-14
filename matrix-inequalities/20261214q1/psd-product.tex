@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. No external figures or data are required.
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=25mm,top=28mm,bottom=24mm,headheight=26pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,fontspec}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={半正定矩阵的元素乘积不等式},pdfsubject={矩阵不等式 20261214q1}}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setsansfont{Noto Sans CJK SC}
+}{
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.08em
+\definecolor{ink}{HTML}{182D41}
+\definecolor{accent}{HTML}{096962}
+\definecolor{muted}{HTML}{536576}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.26}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}一些有趣的问题\quad / \quad 矩阵不等式}
+\fancyhead[R]{\small\sffamily\color{muted}20261214q1}
+\fancyfoot[L]{\small\sffamily\color{muted}半正定矩阵的元素乘积不等式}
+\fancyfoot[R]{\small\sffamily\color{accent}\thepage\enspace /\enspace \pageref*{lastpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height 0.55pt\hfill}}
+\newcommand{\topic}[1]{\par\addvspace{10pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\leqsl}{\leqslant}
+\newcommand{\geqsl}{\geqslant}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ee}{\mathrm{e}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+{\sffamily\bfseries\fontsize{21}{28}\selectfont 半正定矩阵的元素乘积不等式\par}
+\vspace{5pt}
+\labeltext{定理}设 $n\geqsl 1$，$A=(a_{ij})$ 是 $n$ 阶实对称半正定矩阵。则
+\begin{equation}\label{eq:main}
+  \prod_{i,j=1}^{n}|1-a_{ij}|\ \leqsl\ \prod_{i=1}^{n}|1-a_{ii}^{\,n}|.
+\end{equation}
+左端遍历全部有序对 $(i,j)$。特别地，$i\ne j$ 时，$a_{ij}$ 和 $a_{ji}$ 各贡献一个因子。
+
+\topic{分离对角因子}
+记 $d_i=a_{ii}\geqsl 0$，$S_n(t)=\sum_{k=0}^{n-1} t^k$。由
+$|1-d_i^n|=|1-d_i|S_n(d_i)$，只需证明
+\begin{equation}\label{eq:off}
+  \prod_{i\ne j}|1-a_{ij}|\ \leqsl\ \prod_{i=1}^n S_n(d_i).
+\end{equation}
+将式 \eqref{eq:off} 两边同乘 $\prod_i|1-d_i|$ 就得到式 \eqref{eq:main}。若某个 $d_i=1$，原式两边都为零。
+
+\topic{用对角缩放处理绝对值}
+若 $|a_{ij}|\leqsl 1$，便可直接使用 $|1-a_{ij}|=1-a_{ij}\leqsl\ee^{-a_{ij}}$。为处理一般情形，令
+\[
+  m_i=\max\{1,d_i\},\qquad D=\operatorname{diag}(m_1,\ldots,m_n),\qquad
+  B=D^{-1}AD^{-1}=(b_{ij}).
+\]
+由半正定性，$a_{ij}^2\leqsl d_i d_j\leqsl m_i m_j$。固定 $i,j$，简记 $a=a_{ij}$，$M=m_i m_j$。此时 $M\geqsl 1$ 且 $|a|\leqsl\sqrt M\leqsl M$。关键在于
+\[
+  \left(1-\frac{a}{M}\right)^2-\frac{(1-a)^2}{M}
+   =\frac{(M-1)(M-a^2)}{M^2}\geqsl 0 .
+\]
+由 $1-a/M\geqsl 0$，可对两边开平方。再用 $1+x\leqsl\ee^x$，得到
+\begin{equation}\label{eq:pair}
+  |1-a_{ij}|\ \leqsl\ \sqrt{m_i m_j}\,(1-b_{ij})
+  \ \leqsl\ \sqrt{m_i m_j}\,\ee^{-b_{ij}} .
+\end{equation}
+
+\topic{估计非对角元素之和}
+令 $t_i=b_{ii}=d_i/m_i^2\in[0,1]$，$\one$ 为全 $1$ 列向量。由合同变换保持半正定性，$B\succeq 0$，故
+\[
+  -\sum_{i\ne j}b_{ij}=\sum_i t_i-\one^{\mathsf T}B\one\leqsl\sum_i t_i .
+\]
+将式 \eqref{eq:pair} 对所有 $i\ne j$ 相乘。每个 $m_i$ 在根号下出现 $2(n-1)$ 次，故
+\begin{equation}\label{eq:bound}
+  \prod_{i\ne j}|1-a_{ij}|
+  \ \leqsl\ \left(\prod_i m_i^{n-1}\right)\exp\!\left(-\sum_{i\ne j}b_{ij}\right)
+  \ \leqsl\ \prod_i \bigl(m_i^{n-1}\ee^{t_i}\bigr).
+\end{equation}
+
+\newpage
+\topic{三阶及以上的情形}
+设 $n\geqsl 3$。式 \eqref{eq:bound} 把问题化为对每个 $i$ 比较 $m_i^{n-1}\ee^{t_i}$ 和 $S_n(d_i)$。
+注意到
+\begin{equation}\label{eq:reverse}
+  S_n(d_i)=m_i^{n-1}S_n(t_i).
+\end{equation}
+当 $0\leqsl d_i\leqsl 1$ 时，$m_i=1$ 且 $t_i=d_i$。当 $d_i>1$ 时，$m_i=d_i$ 且 $t_i=1/d_i$，于是
+\[
+  m_i^{n-1}S_n(t_i)=d_i^{n-1}+d_i^{n-2}+\cdots+d_i+1=S_n(d_i).
+\]
+
+对 $0\leqsl t\leqsl 1$，令 $h(t)=\log(1+t+t^2)-t$。直接求导得
+\[
+  h(0)=0,\qquad h'(t)=\frac{t(1-t)}{1+t+t^2}\geqsl 0 .
+\]
+由于 $h'$ 在 $(0,1)$ 内严格为正，
+\begin{equation}\label{eq:scalar}
+  \ee^t\leqsl 1+t+t^2\leqsl S_n(t)\qquad(0\leqsl t\leqsl 1),
+\end{equation}
+其中第一个不等式在 $t>0$ 时严格成立。结合式 \eqref{eq:bound}、\eqref{eq:reverse} 和 \eqref{eq:scalar}，得到
+\[
+  \prod_{i\ne j}|1-a_{ij}|\ \leqsl\ \prod_i \bigl(m_i^{n-1}\ee^{t_i}\bigr)
+  \ \leqsl\ \prod_i \bigl(m_i^{n-1}S_n(t_i)\bigr)=\prod_i S_n(d_i).
+\]
+这就证明了式 \eqref{eq:off}。只要某个 $d_i>0$，就有 $t_i>0$，故第二个不等式严格成立。若所有 $d_i=0$，由 $a_{ij}^2\leqsl d_i d_j$ 可知 $A=0$。
+
+\topic{一阶与二阶的情形}
+$n=1$ 时原式恒取等号。$n=2$ 时，记 $a=a_{12}=a_{21}$。式 \eqref{eq:off} 的右端减去左端得到
+\[
+  (1+d_1)(1+d_2)-(1-a)^2
+  =\underbrace{(d_1+d_2+2a)}_{\one^{\mathsf T} A\one}
+    +\underbrace{(d_1d_2-a^2)}_{\det A}\geqsl 0 .
+\]
+由半正定性，两项均非负。若等号成立，则 $d_1+d_2=-2a$ 且 $d_1d_2=a^2$，故
+\[
+  (d_1-d_2)^2=(d_1+d_2)^2-4d_1d_2=0 .
+\]
+于是 $d_1=d_2=-a$。反过来，此条件也使两项同时为零。
+
+\topic{原不等式的全部等号情形}\label{lastpage}
+若有 $a_{ii}=1$，则式 \eqref{eq:main} 必取等号。若所有 $a_{ii}\ne 1$，则对角因子的乘积严格为正，式 \eqref{eq:main} 与式 \eqref{eq:off} 的等号条件相同。此时取等号的充要条件如下。
+\[
+  \begin{array}{c@{\qquad}l}
+    n=1 & \text{任意一阶半正定矩阵},\\[4pt]
+    n=2 & A=s\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\quad s\geqsl 0,\quad s\ne 1,\\[7pt]
+    n\geqsl 3 & A=0 .
+  \end{array}
+\]
+\end{document}
