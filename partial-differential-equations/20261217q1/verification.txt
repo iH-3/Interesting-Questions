@@ -46,3 +46,9 @@ Section 8. Both translated characteristic equations verified.
 Section 18. Fourier transfer including the imaginary signs verified.
 Sections 28 and 35. Two-value basis and limiting potential verified.
 Sections 43-46 and 48. Flux, signed rescaling and common time verified.
+=== verify_wave_1d_cascade.py.out ===
+Sections 4, 19, 20. Transfer, energy mean and highest harmonics verified.
+Section 20. N=3, 13 x 17 grid, prime 12377, ranks [3, 2, 3].
+Section 23. Three diagonal moment blocks and the vanishing blocks verified.
+Sections 25-26. Response determinants (initial, later, leading minor):  (-12 + pi**2)/32  2*pi/27  -pi/2
+Sections 2, 10, 34. Pulse shape, time, speed and action verified.
