@@ -1,0 +1,700 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=18pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz,type1cm}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1　速度振荡与一维光滑延拓}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\linespread{1.32}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cmark}{\hfill\(\square\)}
+\newcommand{\tm}{T_{\max}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ts}{t_*}
+\newcommand{\xs}{x_*}
+\newcommand{\vs}{v_*}
+\newcommand{\sg}{\sigma}
+\allowdisplaybreaks[1]
+\begin{document}
+\newcommand{\semin}[2]{[#1]_{1/2;\,#2}}
+\head{01\quad 20261217q1\quad 研究稿 22}{一维退化波方程的速度振荡与光滑延拓}
+设 $f\in C_c^\infty(\R)$ 为实值，考虑原初值问题
+\begin{equation}
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .\tag{P}
+\end{equation}
+要判定每个这样的初值是否都产生整体光滑解。记 $p=U_t$。本文给出有限时间失去光滑性的新必要条件，仍未判定任意初值的整体存在性。
+
+\subh{定理 A\quad 平方对数延拓判据}
+设 $0<T<\infty$，解在 $[0,T)$ 上光滑。写 $L(r)=\log(\ee/r)$。若在充分晚的时刻，对充分近的任意两点一致有
+\begin{equation}
+ \boxed{\quad |p(x,t)-p(x',t)|\le C r\{L(r)\log(\ee L(r))\}^{2},
+                     \qquad r=|x-x'|>0,\quad}
+ \label{squarelog}
+\end{equation}
+则解可光滑延拓到 $T$ 以后。不要求对 $\|U_x\|_\infty$ 的增长率作先验估计。
+
+\subh{一般的积分条件}
+设 $\omega$ 在 $[0,r_0]$ 上连续，$\omega(0)=0$，正半轴上 $\omega(r)>0$，$\omega(r)/\sqrt r$ 非降。若
+\begin{equation}
+  |p(x,t)-p(x',t)|\le C\omega(r),\qquad
+             \int_{0+}\frac{\dd r}{\sqrt{r\,\omega(r)}}=+\infty ,
+ \label{integral}
+\end{equation}
+也可延拓。对 \eqref{squarelog} 只需把 $r_0$ 取得足够小。局部版本允许在可能的奇点周围取任意小的双侧邻域。
+
+第 21 稿定理 F 中相应的指数为 $3/2$。本稿把它提高到 $2$。特别地，$Cr\log^2(\ee/r)$ 的空间模本身已足以延拓。本文没有证明指数 $2$ 最优。
+\newpage
+\head{02\quad 定量的局部结论}{剩余振幅和速度决定应当观察多远}
+设某个 $\xs$ 满足 $f(\xs)\ne0$，且 $U(\xs,t)$ 在 $T$ 以前无限次穿零。先假设 $p(\xs,\cdot)$ 有界，记
+\[
+ A(t)=\sup_{t\le s<T}|U(\xs,s)|,\qquad V(t)=\sup_{t\le s<T}|p(\xs,s)|.
+\]
+由竖线上零点的横截性，$A,V$ 在 $T$ 前为正。位移在 $T$ 处的极限为零，故
+\begin{equation}
+      0<A(t)\le(T-t)V(t),\qquad \ell(t)=A(t)^2/V(t)\longrightarrow0.
+ \label{AV}
+\end{equation}
+对区间 $J$ 记 $\semin{h}{J}=\sup_{x\ne x'\in J}|h(x)-h(x')|/|x-x'|^{1/2}$，上确界取 $J$ 内的点对。
+
+\subh{定理 B\quad 必须出现的速度振荡}
+存在绝对常数 $M,c>0$。令 $J_t=[\xs-M\ell(t),\xs+M\ell(t)]$。则
+\begin{equation}
+  \boxed{\qquad
+    \sup_{t\le s<T}\semin{p(\cdot,s)}{J_t}
+                  \ge c\,\frac{V(t)^{3/2}}{A(t)} .
+  \qquad}\label{necessary}
+\end{equation}
+可以取 $M=512$。右端不要求趋于无穷。重要的是它和空间半径使用同一对 $A(t),V(t)$。
+
+等价地，在这个时空范围内存在 $s,x,x'$，$d=|x-x'|>0$，使
+\[
+       |p(x,s)-p(x',s)|\ge \tfrac c2\,V(t)\sqrt{d/\ell(t)} .
+\]
+允许 $d$ 比 $\ell(t)$ 小得多。由 Cauchy 不等式还得到
+\[
+    \sup_{t\le s<T}\int_{J_t}|U_{xt}(x,s)|^2\,\dd x
+                               \ge c^2 V(t)^3/A(t)^2 .
+\]
+\newpage
+\head{03\quad 证明的起点}{把问题缩放到固定的空间区间}
+沿用第 16 稿定理 A 和第 24 节。若 $T=\tm(f)<\infty$，则不可局部光滑延拓点组成非空紧集 $S_T$，恰由第 2 节所述的无限次穿零点组成。只须在 $\xs=\min S_T$ 附近检验定理 A 的两点条件。该点左边有正则点，把它与 $\xs$ 比较即得 $p(\xs,\cdot)$ 有界。零初值直接给出零解。
+
+固定第 2 节的 $t$，暂略 $A,V,\ell$ 的自变量。令
+\begin{equation}
+ W(z,s)=\frac{U(\xs+\ell z,t+(A/V)s)}{A},\qquad
+             S=(T-t)V/A .
+ \label{scale}
+\end{equation}
+则 $W_{ss}=W^2W_{zz}$，$W_s=p/V$。在 $0\le s<S$ 有
+\begin{equation}
+ \begin{gathered}
+ |W(0,s)|\le1,\qquad \lim_{s\uparrow S}W(0,s)=0,\qquad
+              \sup_{0\le s<S}|W_s(0,s)|=1,\\
+ |W(0,s)|\le S-s,\qquad
+ \semin{W_s(\cdot,s)}{[-M,M]}=\frac{A}{V^{3/2}}\semin{p(\cdot,t+(A/V)s)}{J_t}.
+ \end{gathered}\label{norm}
+\end{equation}
+
+\subh{只考察一次速度下降}
+反设 $\semin{W_s(\cdot,s)}{[-M,M]}<\eps$ 在整个时段成立，$\eps$ 充分小。由无限次穿零和 Rolle 定理，适当改变 $W$ 的整体符号后，存在闭时段 $I=[s_1,s_2]\subset[0,S)$，使
+\begin{equation}
+ W_s(0,s_1)\ge3/4,\quad W_s(0,s_2)=1/2,\quad
+             1/2\le W_s(0,s)\le1\quad(s\in I).
+ \label{drop}
+\end{equation}
+取速度第一次降到 $1/2$ 的时刻为右端即可。$|I|\le4$。在 $[-M,M]$ 上，$|W_s|\le2$ 对整个剩余时间成立，而 $1/4\le W_s\le2$ 对 $I$ 成立。第 4 至 16 节将证明 $\osc_I W_s(0,\cdot)\le C\eps^{1/4}$，与 \eqref{drop} 矛盾。
+\newpage
+\head{04\quad 在不含零点的小区域内}{时间平均给出空间曲率的上界}
+以下局部引理均研究光滑解 $W_{ss}=W^2W_{zz}$。常数 $C$ 可随固定的区间和正下界改变，不依赖解的高阶导数。对某时段上的空间点对，若
+\[
+          |W_s(z,s)-W_s(z',s)|\le e|z-z'|^{1/2},
+\]
+则 $W$ 在两个时刻的空间增量之差不超过 $e|z-z'|^{1/2}$ 乘以这段时间的长度。
+
+\subh{一个时间平均}
+在 $[a,b]$ 上若 $|W|\ge c_0>0$ 且 $|W_s|\le C_0$，记
+$F(z)=(b-a)^{-1}\int_a^b W(z,s)\,\dd s$。由方程，
+\begin{equation}
+ (b-a)F''(z)
+   =\left[\frac{W_s}{W^2}\right]_{a}^{b}
+                           +2\int_a^b\frac{W_s^2}{W^3}\,\dd s .
+ \label{average}
+\end{equation}
+因此 $|F''|\le C$，常数只依赖 $c_0,C_0,b-a$。在 $W$ 为正的区域，若另有 $W(0,s)\le C_0$，则 $F\ge0$，$F(0)\le C_0$。若空间区间为 $[-1,1]$，将 Taylor 公式用于 $\pm1/2$，即得 $|F'(0)|\le C$。从而 $F$ 在 $[-1,1]$ 上有界并有共同的 Lipschitz 常数。
+
+\subh{两种用途}
+当有一整段空间区间保持严格正值时，上述计算给出 $W$ 对空间的控制，只留下一个大小为 $O(e)$ 的误差。当只能从一个零点出发时，先在较晚的同号时段使用 \eqref{average}。此时没有共同的 $F'(0)$ 上界，要单独处理斜率很大的情况。
+
+下面还要用到另一个平均。它对空间积分，目的是比较两个位置的时间导数。两处都只在远离零值时除以 $W^2$。
+\newpage
+\head{05\quad 同号区域的局部引理}{无需预先控制空间斜率}
+\subh{引理一}
+设在 $[-1,1]\times I_0$ 上 $W\ge c_0>0$，$|W_s|\le C_0$，$W(0,s)\le C_0$，且 $\semin{W_s(\cdot,s)}{[-1,1]}\le e$，其中 $0<e\le1$。设 $c_0\le |I_0|\le C_0$。对任意闭子段 $I_1\subset I_0$，若在其上 $|W_s(0,s)|\ge c_0$，则
+\begin{equation}
+              \osc_{I_1} W_s(0,\cdot)\le C e^{1/4},
+ \label{positive}
+\end{equation}
+常数只依赖 $c_0,C_0$。允许 $I_1$ 非常短。这里与下文的 $e$ 是误差参数，自然对数的底另写作 $\ee$。
+
+记 $Y(s)=W(0,s)$。由第 4 节的平均 $F$，
+\begin{equation}
+ |W(z,s)|\le C,\qquad
+ |W(z,s)-W(z',s)|\le C\big(|z-z'|+e|z-z'|^{1/2}\big).
+ \label{regular}
+\end{equation}
+确实，空间增量与 $F(z)-F(z')$ 的差由第 4 节第一段控制。
+
+\subh{一个空间平均}
+选择非负光滑密度 $\psi$，支于 $(-1,1)$，积分为一。置
+\[
+        A_\psi(s)=\left(\int\psi W^{-2}\,\dd z\right)^{-1},
+        \qquad G_\psi(s)=\int\psi'' W\,\dd z .
+\]
+$A_\psi$ 有统一正下界和上界，$|A_\psi'|\le C$。对任一子段 $J\subset I_1$，
+\begin{equation}
+      \left|\int_J(Y''-A_\psi G_\psi)\,\dd s\right|\le C e .
+ \label{invert22}
+\end{equation}
+因为 $G_\psi=\int\psi W^{-2}W_{ss}\,\dd z$，可把 $W_{ss}-Y''$ 写成 $\partial_s(W_s-Y')$。对时间分部积分，端点及含 $\partial_s(A_\psi W^{-2})$ 的项都由速度的空间变化控制。
+\newpage
+\head{06\quad 两个短区间的比较}{完成引理一}
+写 $b=|I_1|$、$d=e^{1/4}$。只须考虑充分小的 $e$。固定一个宽度不变的 $\psi$，由 \eqref{invert22}、$|G_\psi|\le C$，当 $b\le d$ 时即得 \eqref{positive}。若在 $I_1$ 左端 $\osc_z W\le d$，则整个 $I_1$ 上 $\osc_z W\le d+Ce$。因 $\int\psi''=0$，有 $|G_\psi|\le Cd$，结论也成立。
+
+其余情形取左端值相差至少 $d$ 的两点。由 \eqref{regular}，可在它们附近各取一个长度 $c d$ 的小区间，使两段上的值在整个 $I_1$ 内始终至少相差 $d/2$，这里 $c>0$ 是充分小的固定数。用同一光滑密度缩放到两个小区间，记所对应的量为 $A_i,G_i$，$i=0,1$。有
+\[
+ |G_i'|\le C e/d^2,\qquad
+ \frac{A_i'}{A_i}
+  =2Y'\frac{\int\psi_i W^{-3}\,\dd z}{\int\psi_i W^{-2}\,\dd z}
+            +O(e).
+\]
+分式是 $1/W$ 的加权平均。由两段分离以及 $Y'$ 有固定符号、绝对值有正下界，$Q=A_1/A_0$ 的导数符号固定，$|Q'|\ge c' d$。
+
+令 $g_i$ 为 $G_i$ 的左端值。由 \eqref{invert22}，将 $G_i$ 换成 $g_i$ 后误差至多为 $C D$，$D=e+b^2 e/d^2$。把 $I_1$ 平分为 $I_-,I_+$。在每一半上相减，得
+\[
+     \left|g_0\int_{I_\pm}A_0-g_1\int_{I_\pm}A_1\right|\le C D.
+\]
+把行列式写成 $A_0(s)A_0(t)(Q(t)-Q(s))$ 在 $I_-\times I_+$ 上的积分，绝对值至少为
+\[
+             c d\int_{I_-}\int_{I_+}(t-s)\,\dd t\,\dd s=c d b^3/8 .
+\]
+故 $|g_i|\le C D/(d b^2)$。再用 \eqref{invert22}，
+\[
+         \osc_{I_1}Y'\le C D/(d b)
+             \le C(e/d^2+e/d^3)\le C'e^{1/4}.
+\]
+其中用到了 $d<b\le C_0$。引理一得证。\cmark
+\newpage
+\head{07\quad 从一个零点出发}{只用零点以后一侧的时间}
+\subh{引理二}
+设 $W$ 在 $[-1,1]\times[0,2]$ 上光滑，满足
+\[
+         W(0,0)=0,\qquad 1/4\le W_s\le2,\qquad
+                    \semin{W_s(\cdot,s)}{[-1,1]}\le e .
+\]
+存在绝对常数 $s_*>0$、$C>0$，对所有充分小的 $e>0$ 有
+\begin{equation}
+       \osc_{0\le s\le s_*} W_s(0,s)\le C e^{1/4}.
+ \label{zero}
+\end{equation}
+反向时间版本由 $-W(z,-s)$ 得到。这里不要求 $W_z(0,0)$ 有界于某个预先选定的常数。
+
+\subh{使用较晚时段的平均}
+取 $F(z)=\int_1^2 W(z,s)\,\dd s$，记 $B=F'(0)$，$H=|B|$。在 $|W(z,0)|<1/8$ 的含零分支上，$1\le s\le2$ 时 $W\ge1/8$。由 \eqref{average}，$|F''|\le C$。又对所有 $s\in[0,2]$，
+\begin{equation}
+ |W(z,s)-W(z',s)-F(z)+F(z')|\le 2 e\sqrt{|z-z'|}.
+ \label{compare22}
+\end{equation}
+从零出发直到首次达到 $|W(z,0)|=1/8$ 以前，有
+\[
+ |W(z,0)-Bz|\le C z^2+2e\sqrt{|z|}.
+\]
+取充分小的绝对常数 $\rho>0$，右边加 $H|z|$ 后在 $|z|\le 2\rho/(1+H)$ 上仍小于 $1/8$。故整个区间都在该分支内，且对其内任意两点，
+\begin{equation}
+ |W(z,s)-W(z',s)|\le C(1+H)|z-z'|+2e\sqrt{|z-z'|}.
+ \label{slope}
+\end{equation}
+这一步控制的是空间增量。$B$ 可以很大，真实解在更小尺度上的空间导数也无需接近 $B$。
+\newpage
+\head{08\quad 两种斜率情形}{先处理有界斜率，再选取一列零点}
+取充分大的固定常数 $H_0$，其选择顺序在第 12 节说明。
+
+\subh{当 $H\le H_0$}
+在任一 $[a,2a]$ 上，$a$ 充分小且 $|z|\le a^2$ 时，\eqref{slope} 给出
+\[
+ |W(z,s)-W(0,s)|\le C(1+H_0)a^2+2ea\le a/8 .
+\]
+因此 $a/8\le W\le 5a$。对 $\widetilde W(\xi,\theta)=a^{-1}W(a^2\xi,a\theta)$ 在 $[-1,1]\times[1,2]$ 上用引理一。方程不变，时间导数的空间半范数至多为 $ea$。故
+\[
+            \osc_{[a,2a]} W_s(0,\cdot)\le C(ea)^{1/4}.
+\]
+对 $a=s_*/2,s_*/4,\ldots$ 求和，用零时刻的连续性即得结论。这里 $s_*$ 可依赖最终固定的 $H_0$。
+
+\subh{当 $H>H_0$}
+在 $|z|\le\rho/H$ 内有 $|F'|\ge H/2$，且 $F'$ 符号固定。$z=\pm\rho/(2H)$ 处的 $W(z,0)$ 符号相反，绝对值至少为 $\rho/4$，由第 7 节的 Taylor 估计即得。令 $s_0=\rho/32$。于是对每个 $s\in[0,s_0]$，在这两个空间端点间至少有一个零点。
+
+取 $N=\lceil s_0 H\rceil$、$h=s_0/N$，使 $1/(2H)\le h\le1/H$。令 $s_i=ih$，$0\le i\le N$，取
+\[
+      W(z_i,s_i)=0,\qquad |z_i|\le \rho/(2H),\qquad z_0=0 .
+\]
+不需要这些空间零点唯一或构成可微的轨迹。精细估计先在 $[0,s_0]$ 上完成，最后可限制到任意较小的 $[0,s_*]$。
+\newpage
+\head{09\quad 大斜率下的空间位移}{相邻选点相距至多为时间步长的平方量级}
+记 $d_i=|z_{i+1}-z_i|$。由 \eqref{compare22}，在时刻 $s_i$ 比较两个空间点，有
+\[
+      Hd_i/2\le |F(z_{i+1})-F(z_i)|
+                      \le 2h+2e\sqrt{d_i}.
+\]
+故 $d_i\le C(h/H+e^2/H^2)\le C h^2$。记 $p_i(s)=W_s(z_i,s)$，得到
+\begin{equation}
+              |p_{i+1}(s)-p_i(s)|\le C e h,\qquad 0\le s\le2 .
+ \label{track}
+\end{equation}
+这种空间误差经过 $N$ 步仍为 $O(e)$。
+
+\subh{需要控制的时间误差}
+固定一个待选的大常数 $R\ge4$，要求 $2Rh\le s_0/2$。记
+\[
+ \begin{aligned}
+ D_i&=\osc_{[0,s_0]\cap[s_i-h,s_i+h]}p_i,\\
+ E_i&=\osc_{[0,s_0]\cap[s_i-2Rh,s_i+2Rh]}p_i .
+ \end{aligned}
+\]
+下两节证明存在与 $R,H,e$ 无关的 $C$，使
+\begin{equation}
+                      D_i\le C R^{-3}E_i+C R e h .
+ \label{absorb}
+\end{equation}
+证明允许 $s_i$ 恰好是时段端点。即使要估计零点之前的速度变化，也可以使用零点之后的曲率平均。
+
+\subh{靠近零点的空间宽度}
+对 $a=h/2,h/4,\ldots$，取半径 $\zeta a^2$，$\zeta>0$ 是充分小的固定常数。由于 $Ha\le1$，由 \eqref{slope}，
+\[
+ |W(z,s)-W(z_i,s)|\le a/8\qquad (|z-z_i|\le\zeta a^2).
+\]
+取 $H_0$ 充分大，所用空间区间均包含在 $[-\rho/H,\rho/H]$ 内。故一旦 $|s-s_i|\ge a$，在所取小区间中 $|W|$ 就与 $|s-s_i|$ 可比。
+\newpage
+\head{10\quad 远时段的曲率平均}{只在同号的两个时段分别除以解值}
+取上一节小区间中的缩放密度 $\psi$，$\int\psi=1$、$\|\psi''\|_1\le C a^{-4}$。置
+\[
+ G(s)=\int\psi''W\,\dd z,\qquad
+                       b=R\sqrt{ah}.
+\]
+$G$ 在整个时段都光滑。因 $\int\psi''=0$，减去 $p_i(s)$ 后有
+\begin{equation}
+               |G'(s)|\le C a^{-4} e a=C e/a^3 .
+ \label{timeG}
+\end{equation}
+
+从 $s_i$ 选取在 $[0,s_0]$ 内余量较大的一侧，在这一侧取 $b\le|s-s_i|\le2b$ 的时段 $J$。由于 $b\le Rh$，$J$ 存在且在定义 $E_i$ 的时段内。此时 $|W|\asymp b$，故
+\begin{align*}
+ \int_J G(s)\,\dd s
+     &=\int\psi(z)\int_J\frac{W_{ss}(z,s)}{W(z,s)^2}\,\dd s\,\dd z,\\
+ \left|\int_J G(s)\,\dd s\right|&\le C(E_i+e a)/b^2 .
+\end{align*}
+第二行的证明是从 $W_s$ 减去常数 $p_i(s_i)$ 后再分部积分。余下的函数在 $J$ 上的绝对值不超过 $E_i+C e a$，而 $W^{-2}$ 的上界及时间全变差均不超过 $C/b^2$。
+
+\subh{传回近时段}
+将 $G$ 在 $J$ 上的平均与 $a\le|s-s_i|\le2a$ 中任一点的值比较。两处时间距离至多 $4b$，故由 \eqref{timeG}，
+\begin{equation}
+        |G(s)|\le C\left((E_i+ea)/b^3+ e b/a^3\right).
+ \label{far}
+\end{equation}
+穿过 $s_i$ 使用的只有 \eqref{timeG}，其中没有含 $W$ 的分母。
+\newpage
+\head{11\quad 近时段的速度误差}{为什么比较距离取几何平均}
+令 $J'$ 为 $a\le|s-s_i|\le 2a$ 的某一个单侧区间与 $[0,s_0]$ 的交。此处 $|W|\asymp a$。用第 5 节的空间平均 $A_\psi$，有
+\[
+  |A_\psi|\le C a^2,\quad |A_\psi'|\le C a,\quad
+  |A_\psi W^{-2}|\le C,\quad
+                |\partial_s(A_\psi W^{-2})|\le C/a .
+\]
+对任意子段 $J''\subset J'$，由 \eqref{invert22} 同一分部积分，
+\[
+ \left|\int_{J''}(p_i'-A_\psi G)\,\dd s\right|\le C e a .
+\]
+结合 \eqref{far}，得到
+\begin{align}
+        \osc_{J'} p_i
+       &\le C(ea+a^3\sup_{J'} |G|)\nonumber\\
+       &\le C\left\{ R^{-3}(a/h)^{3/2}E_i
+                                  +e R\sqrt{ah}\right\}.
+ \label{smalltime}
+\end{align}
+取 $a=h2^{-k}$，$k\ge1$。第一项和第二项分别按 $2^{-3k/2}$ 和 $2^{-k/2}$ 衰减。对两侧求和，利用 $p_i$ 在 $s_i$ 的连续性，得到 \eqref{absorb}。空交集直接略去。
+
+\subh{两个误差必须同时可求和}
+若一直用固定距离 $Rh$ 处的时段，\eqref{timeG} 造成的速度误差估计会是 $O(e R h)$，每层都一样。若每次只走 $Ra$，则第一项会是 $O(R^{-3}E_i)$，同样无法逐层求和。取 $b=R\sqrt{ah}$ 能同时保留两项的衰减。
+
+到此为止，每个 $E_i$ 仍可很大。下一节只在有限个所选空间点之间比较，对所有时段一起使用 \eqref{absorb}。
+\newpage
+\head{12\quad 相邻小段同时比较}{完成引理二}
+记 $D_*=\max_{0\le i\le N} D_i$。由 \eqref{track} 和时间段的重叠，
+\begin{equation}
+                   E_i\le C R (D_*+e h).
+ \label{enlarge}
+\end{equation}
+具体地，若 $s$ 属于 $E_i$ 的定义区间，取网格点 $s_j$ 使 $|s-s_j|\le h$，$|i-j|\le2R+1$。先在时刻 $s$ 将 $p_i$ 换成 $p_j$，代价至多 $C|i-j|e h$。由 $D_j$ 可回到 $s_j$。每沿网格走一步，先在同一时刻换空间点，再走一个时间步，代价至多 $C e h+D_*$。最后到达 $p_i(s_i)$。对两个任意时刻各作一次，即得 \eqref{enlarge}。
+
+于是由 \eqref{absorb}，
+\[
+           D_*\le C R^{-2} D_*+C'R e h .
+\]
+先固定 $R$ 使 $C R^{-2}<1/2$。再取 $H_0$ 足够大，保证第 8 至 10 节关于大斜率的所有区间条件。此时 $D_*\le C_R e h$。这些常数的选取不依赖于解或 $e$，第 8 节的小斜率情形最后再选定 $s_*\le s_0$ 即可。
+
+\subh{回到固定竖线}
+把 \eqref{enlarge} 证明中的沿网格比较用到全部 $N$ 个小段。由 $Nh=s_0$，所有 $p_i(s_i)$ 与 $p_0(0)$ 相差至多 $C_R e$。对任意 $s\in[0,s_0]$，取邻近的 $s_i$。由 $D_i$ 和 $|W_s(0,s)-p_i(s)|\le e\sqrt{|z_i|}$，
+\[
+                 |W_s(0,s)-W_s(0,0)|\le C_R e .
+\]
+大斜率情形得到的误差甚至是线性的。和第 8 节的有界斜率情形合并即得引理二。\cmark
+\newpage
+\head{13\quad 对速度下降时段分类}{含有空间零点的部分}
+回到第 3 节的缩放解和时段 $I$。取 $B=[-256,256]$，有 $B\subset[-M,M]$。令
+\[
+           m_-(s)=\min_{z\in B} W(z,s),\qquad
+           m_+(s)=\max_{z\in B} W(z,s).
+\]
+因 $1/4\le W_s\le2$，两者在 $I$ 上都连续严格递增。$I$ 至多依次分为以下三段。
+\begin{enumerate}
+ \item 在 $B$ 上全负，$m_+<0$；
+ \item 在 $B$ 内有零点，$m_-\le0\le m_+$；
+ \item 在 $B$ 上全正，$m_->0$。
+\end{enumerate}
+在两段的公共端点用连续性拼接。长度为零的段无需估计。
+
+\subh{中间一段}
+设其为 $[a,b]$，取 $d=(b-a)/4\le1$。对前一半中任意时刻 $\theta$，取 $z_\theta\in B$ 使 $W(z_\theta,\theta)=0$。令
+\[
+        \widetilde W(\xi,\tau)=d^{-1}W(z_\theta+d^2\xi,\theta+d\tau).
+\]
+在 $[-1,1]\times[0,2]$ 中满足引理二的条件，半范数至多为 $d\eps$。故在 $[\theta,\theta+s_* d]$ 上，$W_s(z_\theta,\cdot)$ 的振荡至多为 $C(d\eps)^{1/4}$。换回 $z=0$，再加 $2\eps\sqrt{256}$ 即可。后一半用反向时间版本。
+
+在前半段从 $a$ 向右、后半段从 $b$ 向左各取至多 $\lceil2/s_*\rceil+1$ 个这样的小段就能覆盖，故
+\[
+                  \osc_{[a,b]} W_s(0,\cdot)\le C\eps^{1/4}.
+\]
+这个数目与中间段实际长度无关。即使零点在不同时刻落在很远的空间位置，也只做有界次的空间比较。
+\newpage
+\head{14\quad 全正和全负的部分}{选择一个有足够空间余量的竖线}
+在全正段或全负段内任取非空闭子段。全正时以左端为 $s_c$ 并取 $\sigma=1$，全负时以右端为 $s_c$ 并取 $\sigma=-1$。置
+\[
+         u(z,\theta)=\sigma W(z,s_c+\sigma\theta),\quad
+                     0\le\theta\le b .
+\]
+这里 $b\le4$ 为闭子段的长度。于是 $u>0$ 于 $B$，$u_\theta=W_s\in[1/4,2]$，且 $u(0,0)\le1$。
+
+\subh{在起点选空间位置}
+存在 $|z_0|\le2$ 和 $a_0=u(z_0,0)\le u(0,0)$，使
+\begin{equation}
+            u(z,0)\ge a_0/2\qquad (|z-z_0|\le a_0^2).
+ \label{select}
+\end{equation}
+确实，从零开始，若当前值为 $a$ 而结论失败，就在半径 $a^2$ 内选值小于 $a/2$ 的新点。总位移至多为 $1+1/4+1/16+\cdots=4/3$。若永不停下，紧区间上将出现初始截面的零点，与严格正性矛盾。这里的初始截面指本子段的 $\theta=0$。
+
+\subh{跟随该点逐层上升}
+记 $Y(\theta)=u(z_0,\theta)$。有 $a_0+\theta/4\le Y(\theta)\le a_0+2\theta\le9$。对 $a=2^j a_0$，$j\ge0$，取 $a\le Y\le2a$ 的非空子段。其上
+\begin{equation}
+       u(z,\theta)\ge a/16\qquad(|z-z_0|\le a^2).
+ \label{clear}
+\end{equation}
+当 $a=a_0$ 时用 \eqref{select}。其余情形 $\theta\ge(a-a_0)/2\ge a/4$，直接从 $u_\theta\ge1/4$ 得到。由于 $a\le9$，整个空间区间仍包含在 $B$ 内。
+\newpage
+\head{15\quad 给短时段留出时间余量}{利用已知的未来速度上界}
+一层可能只经过极短的时段。为使用引理一，在缩放前须找到一个至少有固定倍数 $a$ 那么长的正值时段。对第 14 节的这一层，在相应的 $s=s_c+\sigma\theta$ 有
+\[
+ |W(0,s)|=u(0,\theta)\ge a_0+\theta/4
+            \ge Y(\theta)/8\ge a/8.
+\]
+由 \eqref{norm}，$S-s\ge a/8$。在原来 $s$ 方向上，将这一层所占时段的较晚端点向未来延长 $a/256$。由 $|W_s|\le2$ 在整个 $[0,S)$ 上成立，\eqref{clear} 的下界在扩大的时段上仍至少为 $a/32$，且 $u(z_0,\theta)\le3a$。这里 $\sigma=-1$ 时相当于向较小的 $\theta$ 延长，仍按同一公式定义 $u$。
+
+\subh{在每一层应用引理一}
+将空间平移到 $z_0$，按 $z-z_0=a^2\xi$、$\theta-\theta_0=a\tau$、$\widetilde W=u/a$ 缩放。原来的层时长不超过 $4a$，故扩大后的时段长度在新坐标中介于 $1/256$ 与 $5$ 之间。在 $[-1,1]$ 上，
+\[
+  \widetilde W\ge1/32,\qquad
+  \widetilde W(0,\tau)\le3,\qquad
+               \semin{\widetilde W_\tau(\cdot,\tau)}{[-1,1]}\le a\eps .
+\]
+时间导数绝对值至多为二，且在原层至少为 $1/4$。由引理一，这一层上 $u_\theta(z_0,\cdot)$ 的振荡不超过 $C(a\eps)^{1/4}$。
+
+所有非空层按二倍递增至多到九。因此 $\sum a^{1/4}\le9^{1/4}/(1-2^{-1/4})$。先对同一空间点 $z_0$ 求和，再换回中心，整个闭子段上有
+\[
+                    \osc W_s(0,\cdot)\le C\eps^{1/4}.
+\]
+常数与所取闭子段无关。由连续性推广到全正段、全负段及各自端点。
+\newpage
+\head{16\quad 合并三段}{定理 B 的证明及其局部性}
+由第 13 至 15 节，对满足 \eqref{drop} 的时段 $I$ 有
+\[
+             \tfrac14\le \osc_I W_s(0,\cdot)\le C\eps^{1/4}.
+\]
+取固定的 $\eps_0>0$，使 $C\eps_0^{1/4}<1/4$，且前面所有小量条件成立。若第 3 节的空间半范数在所有时刻都小于 $\eps_0$，上式矛盾。因此其上确界至少为 $\eps_0$。按 \eqref{norm} 缩放回去即得 \eqref{necessary}，取 $c=\eps_0$。\cmark
+
+\subh{使用了哪些假设}
+以上论证对缩放解仅用到以下四点。
+\begin{itemize}
+ \item $W$ 在所用的空间区间和剩余时段上光滑并满足相同方程。
+ \item 在中心有 $|W|\le1$、$|W_s|\le1$，且 $W$ 在终端趋于零。
+ \item 中心速度绝对值的上确界为一，并在达到 $3/4$ 或更大值后有机会降至 $1/2$。
+ \item 所检验的是剩余时段内的两点速度差，只需在 $[-512,512]$ 内取点。
+\end{itemize}
+不需要把每一次穿零图的斜率控制在一个共同范围内，也没有对 $W_{zz}$ 作逐点估计。第 7 至 12 节同时处理了空间零点附近许多短时段的误差。
+
+\subh{有限闭时段的版本}
+若右端 $T$ 处 $U(\xs,T)=p(\xs,T)=0$，而在较早处中心位移不恒为零，形式上也满足上述条件。但对光滑延至 $T$ 的原方程，这种终端数据由竖线常微分方程的唯一性排除。更有用的是，只要中心在 $T$ 处位移为零且速度绝对值低于剩余上确界的一半，证明就照样成立。此时可以在只含有限次穿零的光滑截段上检验 \eqref{necessary}。
+\newpage
+\head{17\quad 从速度振荡到积分判据}{用剩余振幅控制剩余速度}
+假设定理 B 的点 $\xs$ 附近有固定双侧区间，式 \eqref{integral} 的速度估计在那里成立。由 \eqref{AV}，充分晚时 $J_t$ 包含在该区间内。令
+\[
+                r=2M A(t)^2/V(t),\qquad F(r)=\sqrt{r\omega(r)} .
+\]
+由 $\omega(d)/\sqrt d$ 非降，$J_t$ 上的半范数至多为 $C\omega(r)/\sqrt r$。定理 B 给出常数 $K>0$，使得
+\begin{equation}
+       V(t)\le K\omega(r),\qquad F(r)\ge c_1 A(t),\qquad
+                              c_1=\sqrt{2M/K}.
+ \label{natural}
+\end{equation}
+$F$ 严格递增。由 $V=2M A^2/r$，有
+\begin{equation}
+                V(t)\le K\omega(F^{-1}(c_1 A(t))).
+ \label{speed22}
+\end{equation}
+这里用的是 $r$ 的下界和 $V=2M A^2/r$，不能在 \eqref{natural} 第一式右端直接将 $r$ 换小。
+
+\subh{剩余时间的下界}
+对 $t<t'<T$，
+\[
+       0\le A(t)-A(t')\le\int_t^{t'}|p(\xs,s)|\,\dd s .
+\]
+因此 $A$ 绝对连续，几乎处处 $-A'\le V$。将 \eqref{speed22} 代入，从 $t$ 积到 $t'$ 再令 $t'\uparrow T$，得到
+\begin{equation}
+   T-t\ \ge\ \frac1{Kc_1}\int_0^{c_1 A(t)}
+                    \frac{\dd a}{\omega(F^{-1}(a))}.
+ \label{time22}
+\end{equation}
+$A$ 可以有平台。上述链式法则先在严格正的振幅上使用，不需要假设各次振荡的峰值依次下降。
+\newpage
+\head{18\quad 一般连续模的积分}{完成定理 A}
+在任一远离零的闭区间 $[u,v]$ 上，$F,\omega$ 都连续且非降。因而有
+\begin{align*}
+ \int_{F(u)}^{F(v)}\frac{\dd a}{\omega(F^{-1}(a))}
+    &=\int_u^v\frac{\dd F(r)}{\omega(r)}\\
+    &\ge\frac12\int_u^v\frac{\dd r}{\sqrt{r\omega(r)}} .
+\end{align*}
+第一行是 Riemann--Stieltjes 换元。第二行由
+$\dd F=\sqrt\omega\,\dd\sqrt r+\sqrt r\,\dd\sqrt\omega$，略去非负的第二项得到。也可在每个小区间先固定左端的 $\omega$ 取下界，再令分割的网格趋零。因此 \eqref{time22} 给出
+\begin{equation}
+ \boxed{\quad
+ T-t\ge\frac1{2Kc_1}\int_0^{F^{-1}(c_1 A(t))}
+                    \frac{\dd r}{\sqrt{r\omega(r)}} .
+ \quad}\label{tail22}
+\end{equation}
+
+若 $T=\tm(f)<\infty$，在最左侧奇点用第 3 节和上式，便与 \eqref{integral} 矛盾。实际上，在任何有双侧空间模的累积点，若该邻域内有一个正则点，或中心速度已知有界，结论都成立。
+
+\subh{平方对数}
+对 $\omega(r)=r\{L(r)\log(\ee L(r))\}^2$，充分小的 $r$ 上 $\omega(r)/\sqrt r$ 递增，因为它的对数对 $\log r$ 的导数为
+\[
+              \frac12-\frac{2}{L(r)}-\frac{2}{L(r)\log(\ee L(r))}.
+\]
+令 $z=L(r)$，检验的积分变为
+$\int^\infty\dd z/(z\log(\ee z))=+\infty$，故定理 A 成立。\cmark
+
+对每个有限时限，估计的常数可依赖初值和时限。若这些界对任意有限时限成立，则该初值产生整体光滑解。
+\newpage
+\head{19\quad 更一般的对数幂}{越过积分发散范围后的定量结论}
+若 $\omega(r)=r L(r)^\beta\{\log(\ee L(r))\}^\gamma$，$\beta,\gamma\ge0$，则
+\[
+ \int_{0+}\frac{\dd r}{\sqrt{r\omega(r)}}
+     =\int^\infty\frac{\dd z}{z^{\beta/2}\{\log(\ee z)\}^{\gamma/2}} .
+\]
+因此 $\beta<2$，或 $\beta=2,\ \gamma\le2$ 时可以延拓。还可再加迭代对数因子，逐次换元即可检验。积分收敛时，\eqref{tail22} 仍然有用。
+
+\subh{定理 C\quad 对数幂大于二}
+设 $\beta>2$、$\gamma=0$。在第 17 节的局部条件下，若仍有有限时间累积，记
+\[
+         \delta=T-t,\qquad d=\frac2{\beta-2}.
+\]
+则对充分晚的时刻有
+\begin{equation}
+                A(t)+V(t)\le C\exp(-c\delta^{-d}).
+ \label{fast22}
+\end{equation}
+确实，令 $r_*=F^{-1}(c_1 A(t))$。由 \eqref{tail22}，
+\[
+     \delta\ge c\int_{L(r_*)}^{\infty} z^{-\beta/2}\,\dd z
+                =\frac{2c}{\beta-2}L(r_*)^{1-\beta/2}.
+\]
+于是 $L(r_*)\ge c'\delta^{-d}$。把它代入 $c_1 A=r_* L(r_*)^{\beta/2}$ 和 $V\le K r_*L(r_*)^\beta$，用指数衰减吸收固定次幂，得到 \eqref{fast22}。\cmark
+
+若 $\beta=2,\gamma>2$，同样计算得 $\log(\ee L(r_*))\ge c\delta^{-2/(\gamma-2)}$。因而
+\[
+ A(t)+V(t)\le C\exp\left\{-\exp\left(c'\delta^{-2/(\gamma-2)}\right)\right\}.
+\]
+两式均控制从当前时刻到终点的全部后续峰值和速度。
+\newpage
+\head{20\quad 空间 Hölder 连续时}{振幅的幂次与梯度的代价}
+若 $\omega(r)=r^\alpha$，$1/2\le\alpha<1$，则由 \eqref{speed22}、
+\eqref{tail22}，
+\[
+      V(t)\le C A(t)^{2\alpha/(1+\alpha)},\qquad
+      \delta\ge c A(t)^{(1-\alpha)/(1+\alpha)} .
+\]
+记 $\Gamma=(1+\alpha)/(1-\alpha)$。在相同的局部累积假设下，
+\begin{equation}
+           A(t)\le C\delta^\Gamma,\qquad V(t)\le C\delta^{\Gamma-1}.
+ \label{holder22}
+\end{equation}
+特别地，$\alpha=1/2$ 时已有 $A=O(\delta^3)$、$V=O(\delta^2)$。若有一致的 $o(r^\alpha)$ 空间模，则两处 $O$ 都可改成小 $o$。事实上用任意小常数 $\lambda$ 代替 Hölder 界的常数，\eqref{necessary} 给出 $V^{1+\alpha}\le C\lambda A^{2\alpha}$，积分得 $A\le C\lambda^{1/(1-\alpha)}\delta^\Gamma$，$V$ 有同样的小因子。
+
+\subh{定理 D\quad 两种梯度下界}
+写 $m(t)=\|U_x(\cdot,t)\|_\infty$。在 \eqref{holder22} 下，
+\begin{equation}
+ \liminf_{t\uparrow T}
+ \frac{\int_0^t(T-s)m(s)^2\,\dd s}{\log(T/\delta)}
+   \ge
+ \begin{cases}
+      2(\Gamma-2),&3\le\Gamma\le4,\\
+      \Gamma^2/4,&\Gamma\ge4 .
+ \end{cases}
+ \label{gradient22}
+\end{equation}
+在 \eqref{fast22} 下，对充分晚的时刻，
+\begin{equation}
+ \boxed{\quad
+    \int_0^t(T-s)^{1+d}m(s)^2\,\dd s\ge c\delta^{-d},
+       \qquad \limsup_{t\uparrow T}\delta^{1+d}m(t)>0 .
+ \quad}\label{power22}
+\end{equation}
+第 21 稿的特征配方法可以直接用于这两个不同的终点估计。下面写出所需的比较，以说明时间积分对哪些时刻成立。
+\newpage
+\head{21\quad 沿带符号的特征向过去}{比较终点的上界和起点的正下界}
+置 $\tau=\log(T/\delta)$、$M_1(\tau)=\delta m(t)$。以 $(\xs,t)$ 为终点，沿 $X'=-U(X,t)$ 反推到初始时刻。取正权重 $b(\tau)$，在线上写
+\[
+   w=\delta U_x,\qquad Z=\delta(U_t+UU_x)/(\sqrt2 b),\qquad
+   N=(U^2+Z^2)^{1/2}.
+\]
+点号表示沿该线对 $\tau$ 求导。原方程及配方给出
+\begin{align*}
+ \dot U&=-2wU+\sqrt2 bZ,\quad
+ \dot Z=-\sqrt2 w^2 U/b+(w-1-\dot b/b)Z,\\
+ \tfrac12 (N^2)^{\displaystyle\cdot}
+   &=-\left(b+w^2/b\right)U^2-
+       \left(1+b/2+w^2/(2b)+\dot b/b\right)Z^2\\
+   &\hspace{12mm}+b^{-1}\left((w-b)U-(w+b)Z/\sqrt2\right)^2 .
+\end{align*}
+沿线 $N(0)\ge c>0$ 与终点时刻、权重无关。由第 6 稿初始零集邻域估计，在含 $\xs$ 的非零分支的任一端点 $z$ 附近，$|U(x,s)|\le C|x-z|$ 对 $s<T$ 一致成立。故从端点充分近处出发的特征在时间 $T$ 以内不能到达 $\xs$。初始标签都留在分支的同一紧子集上。
+
+\subh{常数权重与 Hölder 条件}
+取常数 $b\ge2$，令 $I(\tau)=\int_0^\tau M_1(s)^2\dd s$。由配方及 \eqref{holder22}，
+\[
+ c\ee^{-b\tau-I(\tau)/b}\le N(\tau)
+                         \le C\ee^{-\Gamma\tau}(1+M_1(\tau)).
+\]
+若 $\liminf I(\tau)/\tau$ 有限，取实现下极限的 $\tau_n\to\infty$。在 $[\tau_n-1,\tau_n]$ 选 $s_n$ 使 $M_1(s_n)^2\le I(\tau_n)=O(\tau_n)$。以 $s_n$ 为终点比较，得 $\liminf I(\tau)/\tau\ge b(\Gamma-b)$。对 $b\ge2$ 取最大值，注意 $I(\tau)=\int_0^t(T-s)m(s)^2\dd s$，即得 \eqref{gradient22}。
+\newpage
+\head{22\quad 随时间变化的权重}{对数幂大于二时的梯度增长}
+取 $b(s)=\epsilon\ee^{ds}$，记 $J(\tau)=\int_0^\tau \ee^{-ds} M_1(s)^2\,\dd s$。由第 21 节配方和 \eqref{fast22}，充分晚时有
+\begin{align*}
+ N(\tau)&\ge c\exp\left\{-(1+d)\tau-
+             \epsilon(\ee^{d\tau}-1)/d-J(\tau)/\epsilon\right\},\\
+ N(\tau)&\le C\exp\{-c_2\ee^{d\tau}\}(1+M_1(\tau)).
+\end{align*}
+第二行只需 $b(\tau)\ge1$，故 $c_2$ 与 $\epsilon$ 无关。选取 $\epsilon/d<c_2/2$。
+
+反设有 $\tau_n\to\infty$ 使 $J(\tau_n)=o(\ee^{d\tau_n})$。在最后一个单位区间取 $s_n$ 使 $M_1(s_n)^2\le \ee^{d\tau_n}J(\tau_n)$。于是 $\log(1+M_1(s_n))=O(1+\tau_n)$，且 $J(s_n)=o(\ee^{ds_n})$。以 $s_n$ 为终点在两式中比较，矛盾。故 $\liminf_{\tau\to\infty}\ee^{-d\tau}J(\tau)>0$。用
+\[
+       J(\tau)=T^{-d}\int_0^t(T-s)^{1+d}m(s)^2\,\dd s
+\]
+得 \eqref{power22} 的积分下界。若 $\delta^{1+d}m(t)\to0$，则对任意小的 $\lambda>0$，在充分晚时有 $m(t)\le\lambda\delta^{-1-d}$，积分至多为固定常数加 $\lambda^2\delta^{-d}/d$，矛盾。定理 D 得证。\cmark
+
+\subh{一个数值例子}
+若给定两点间的 $CrL(r)^3$ 速度模，则 $d=2$。有限时间累积需要
+\[
+   \limsup_{t\uparrow T}(T-t)^3 m(t)>0,\qquad
+          \int_0^t(T-s)^3 m(s)^2\,\dd s\ge c(T-t)^{-2}.
+\]
+此处幂次三只是必要下界。对一般 $\beta>2$，必要幂次是 $\beta/(\beta-2)$，严格大于第 21 稿定理 G 的 $(2\beta+1)/(2\beta-3)$。
+\newpage
+\head{23\quad 直接检验混合偏导数}{空间积分形式的推论}
+对有限最大时间的候选点，可以在一段固定空间邻域 $J$ 上计算
+\[
+             K_q(J)=\sup_{t_0<s<T}\|U_{xt}(\cdot,s)\|_{L^q(J)}
+                      \qquad(q\ge2).
+\]
+以下把 $J$ 取在一个正则点及奇点 $\xs$ 的共同邻域内，并使 $\xs$ 位于内部。也可以直接取 $J=\R$。
+
+\subh{固定的 $q$}
+若 $K_q(J)<\infty$，则由 Hölder 不等式，$|p(x,t)-p(x',t)|\le K_q(J)r^{1-1/q}$。在有限时间累积点，第 20 节的 $\Gamma=2q-1$，故
+\[
+        A(t)\le C\delta^{2q-1},\qquad V(t)\le C\delta^{2q-2}.
+\]
+特别地，若每个有限 $q\ge2$ 的上界均有限，则这两个量比 $\delta$ 的每个固定正幂衰减得都快。且由 \eqref{gradient22}，
+\[
+       \lim_{t\uparrow T}\frac{\int_0^t(T-s)m(s)^2\,\dd s}
+                               {\log(T/(T-t))}=+\infty .
+\]
+因此若该商有有限的下极限，只需在某个足够大的有限 $q$ 上控制 $K_q(J)$，就可排除该点的累积。
+
+\subh{随 $q$ 增长的上界}
+若对一切充分大的整数 $q$，有
+\begin{equation}
+             K_q(J)\le C q^2\log^2(\ee q),
+ \label{moment}
+\end{equation}
+则在 $\xs$ 不能有限时间累积。事实上，取 $q=\lceil L(r)\rceil$，则 $r^{-1/q}\le\ee$，且 $q\le2L(r)$。代入 Hölder 不等式就得到 \eqref{squarelog}。若 \eqref{moment} 在整条实线上成立，则解可通过 $T$。该推论允许 $U_{xt}$ 没有统一的点态上界。
+\newpage
+\head{24\quad 和原问题的关系}{现在可排除哪些反例}
+\subh{用一个量检查所有更小的空间尺度}
+设 $J$ 是 $\xs$ 的固定邻域。记
+\[
+ D_J(r)=\sup_{\substack{t_0<s<T,\ x,x'\in J\\0<|x-x'|\le r}}
+      |p(x,s)-p(x',s)|\sqrt{\frac r{|x-x'|}} .
+\]
+若 $\xs$ 出现有限时间累积且其速度有界，定理 B 要求，所有充分晚时刻均有
+\[
+          D_J\!\left(2M A(t)^2/V(t)\right)\ge c\sqrt{2M}\,V(t).
+\]
+这里用到了同一个初值和同一条竖线。在一列随穿零次数改变的初值中，不能把各自的常数和尺度直接用于一份固定初值。
+
+\subh{判据范围}
+第 21 稿只和中心点比较的单侧判据仍然有效。本稿允许更弱的连续模，但要求双侧邻域内的任意两点都满足同一估计。取 $CrL(r)^\beta$ 作比较，当前结论为
+\begin{itemize}
+ \item $0\le\beta\le2$ 时可以延拓，$\beta=2$ 时还可加上第 1 节的迭代对数因子。
+ \item $\beta>2$ 时，若仍有有限最大时间，则剩余振幅和速度满足 \eqref{fast22}，梯度满足 \eqref{power22}。这些条件没有给出反例。
+\end{itemize}
+要由定理 A 解决一维原题，还需从任意 $f\in C_c^\infty$ 和零初速度推出相应的空间控制，或找到不依赖该控制的排除方法。本文也未构造一份在有限时间无限次穿零的光滑紧支初值。
+
+\subh{核验范围}
+同题引用为第 6 稿第 2 节、第 16 稿定理 A 及第 24 节、第 21 稿的局部平均与特征配方。随附的 \texttt{verify\_wave\_1d\_intrinsic.py} 核对缩放、分部积分、两尺度求和与幂指数。零点的选取、局部估计和延拓的逻辑见正文。
+\end{document}

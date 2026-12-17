@@ -75,3 +75,10 @@ Sections 14-16. Weighted integral and supercritical exponent verified.
 Sections 17-19. Moving initial time, shell block and improved power verified.
 Sections 21-24. Scaling, determinant and both spatial tests verified.
 Sections 25-28. Two-point threshold, moving-time powers and beta=2 verified.
+=== verify_wave_1d_intrinsic.py.out ===
+Sections 2-4. Intrinsic rescaling, seminorm and reciprocal identity verified.
+Sections 5-6. Average ratios, determinant integral and fourth-root bound verified.
+Sections 7-12. Grid, far-time averaging, both dyadic sums and absorption verified.
+Sections 13-16. Spatial margins, positive layers and time extension verified.
+Sections 17-20. Square-log primitive, logarithmic tail and Hölder exponents verified.
+Sections 21-24. Characteristic square, gradient growth and moment conversion verified.
