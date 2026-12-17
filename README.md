@@ -49,6 +49,6 @@ $$
 
 ### [20261217q1　零初速度退化波方程的整体光滑解](partial-differential-equations/20261217q1/)
 
-对 $U_{tt}=U^2\Delta U$，初始位移光滑紧支、初速度恒为零。每个 $n\ge 2$ 都有不能整体保持 $C^2$ 的非负初值。一维研究将问题归结为有限时间内的无限次穿零，已构造任意有限次等比加速穿零，一般情形仍未判定。
+对 $U_{tt}=U^2\Delta U$，初始位移光滑紧支、初速度恒为零。每个 $n\ge 2$ 都有不能整体保持 $C^2$ 的非负初值。一维已构造逐次穿零序列并给出最大光滑时间公式。若有整体解，每个 $f(x)\ne0$ 的点都将无限次穿零。若有反例，可取支集为单个闭区间、内部严格为正的非负初值。能否在有限时间内累积仍未判定。
 
-[两页总览](partial-differential-equations/20261217q1/wave.pdf) · [合编篇稿](partial-differential-equations/20261217q1/20261217q1.tex) · [高维反例](partial-differential-equations/20261217q1/wave_counterexample.pdf) · [一维延拓](partial-differential-equations/20261217q1/wave_1d_finite_crossings.pdf) · [反例搜索](partial-differential-equations/20261217q1/wave_1d_geometric.pdf)
+[三页总览](partial-differential-equations/20261217q1/wave.pdf) · [合编篇稿](partial-differential-equations/20261217q1/20261217q1.tex) · [高维反例](partial-differential-equations/20261217q1/wave_counterexample.pdf) · [一维延拓](partial-differential-equations/20261217q1/wave_1d_finite_crossings.pdf) · [反例搜索](partial-differential-equations/20261217q1/wave_1d_geometric.pdf) · [逐次穿零与最大存在时间](partial-differential-equations/20261217q1/wave_1d_return.pdf)
