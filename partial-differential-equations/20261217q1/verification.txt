@@ -82,3 +82,11 @@ Sections 7-12. Grid, far-time averaging, both dyadic sums and absorption verifie
 Sections 13-16. Spatial margins, positive layers and time extension verified.
 Sections 17-20. Square-log primitive, logarithmic tail and Hölder exponents verified.
 Sections 21-24. Characteristic square, gradient growth and moment conversion verified.
+=== verify_wave_1d_displacement.py.out ===
+Sec. 5, 20: PDE scaling and both physical seminorm factors OK
+Sec. 5, 12: signed characteristics, comparison and P transport OK
+Sec. 11-12: phase, amplitude residual and label derivative OK
+Sec. 15, 17: smoothed velocity system and affine subtraction OK
+Sec. 13-17: dyadic cutoffs and outgoing error powers OK
+Sec. 21-25: Stieltjes integrand, iterated log and rate exponent OK
+Sec. 26-29: weighted slope and first hitting time rescaling OK

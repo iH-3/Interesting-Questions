@@ -260,4 +260,41 @@ $3^{j-1}T_j$ 和 $d_j$ 各有正极限。对每个 $N$，可取 $f_N(0)=1$、$\|
                         \|U_x(\cdot,t)\|_\infty>0.
 \]
 尚未从任意光滑紧支初值推出上述延拓条件，也未构造出一份有限时间无限次穿零的一维初值。
+\newpage
+\paragraph{只用位移检验光滑延拓}
+第 23 稿证明，设 $0<T<\infty$，解在 $[0,T)$ 上光滑。若在充分晚时刻，充分近的任意两点一致满足
+\[
+  |U(x,t)-U(y,t)|\le C\omega(|x-y|),\qquad
+                 \int_{0+}\frac{\mathrm dr}{\omega(r)}=\infty ,
+\]
+其中 $\omega$ 连续非降，$\omega(0)=0$ 且正尺度上为正，则解能延拓至 $T$ 以后。每点可在自己的邻域内使用不同的模。例如可取
+$\omega(r)=rL(r)\log(\mathrm e L(r))$，其中 $L(r)=\log(\mathrm e/r)$。
+
+\paragraph{从穿零估计到积分判据}
+若 $T$ 为有限最大时间，取奇点集的一个边界点 $x_*$。由邻近正则点和上述连续模，位移在该点附近有界。取以它为中心、向未来线性收缩且终端仍有正长度的区间 $I_s$，侧边速度大于局部波速的固定倍数。记
+\[
+ M(t)=\max\{1,\max_{b\le s\le t}\|U_x(\cdot,s)\|_{L^\infty(I_s)}\},
+ \qquad Z(t)=C_1\left(1+\log M(t)+\int_b^t M(s)\,\mathrm ds\right).
+\]
+其中 $b<T$ 充分晚。第 23 稿第 4 至 20 节证明，$C_1$ 足够大时，
+\[
+     \sup_{b\le s\le t}[U_x(\cdot,s)]_{C^{0,1/4}(I_s)}
+                     \le \tfrac12\exp(Z(t)/4).
+\]
+关键是在每次穿零后恢复远离零点处的二分之一阶半范数，并使估计对底面范数只有一次依赖。由于 $x_*$ 无限次穿零，$M(t)\to\infty$。在达到最大斜率的点向一侧走 $r(t)=\exp(-Z(t))$，位移增量至少为 $M(t)r(t)/2$。于是充分晚时
+\[
+ \int_{r(t)}^{r(t_0)}\frac{\mathrm dr}{\omega(r)}
+      \le 2C\int_{t_0}^t\frac{\mathrm dZ(s)}{M(s)}
+      =2CC_1\left(t-t_0+\frac1{M(t_0)}-\frac1{M(t)}\right),
+\]
+与假设矛盾。
+
+\paragraph{反向锥内的必要条件}
+若奇点集边界点 $x_*$ 附近的位移族在空间上等度连续，第 23 稿第 26 至 29 节证明，对任意 $V>0$，只在 $|x-x_*|\le V(T-s)$ 内取同一时刻、横距至多 $r$ 的位移差绝对值，再对充分晚的 $s<T$ 取上确界 $\Omega_V(r)$，仍有
+$\int_{0+}\mathrm dr/\Omega_V(r)<\infty$。
+
+\paragraph{另一个充分条件}
+在每点的有界邻域 $J$ 内，若对 $q=2^j$、$j$ 充分大有
+$\int_b^T\|U_{xt}(\cdot,s)\|_{L^q(J)}\,\mathrm ds\le Cq\log(\mathrm e q)$，
+则也可延拓。尚未证明每份初值都保持所需的位移模，一维整体存在性仍未判定。
 \end{problemnote}
