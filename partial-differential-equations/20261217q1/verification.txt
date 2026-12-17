@@ -35,3 +35,14 @@ All rational checks passed.
 Sections 4, 5, 20 and 26. Both characteristic directions verified.
 Sections 27 and 28. Fluxes and boundary signs verified for k = 1, 2, 3.
 Sections 30 and 31. Logarithmic change of variables and factor system verified.
+=== verify_wave_1d_averaging.py.out ===
+First positive root [2.59633000, 2.59634000]
+D [0.72536780, 0.72536781]
+b [1.30830220, 1.30830221]
+All earlier steps are positive after departure.
+=== verify_wave_1d_profiles.py.out ===
+Section 7. Mean and oscillatory wave equations verified.
+Section 8. Both translated characteristic equations verified.
+Section 18. Fourier transfer including the imaginary signs verified.
+Sections 28 and 35. Two-value basis and limiting potential verified.
+Sections 43-46 and 48. Flux, signed rescaling and common time verified.
