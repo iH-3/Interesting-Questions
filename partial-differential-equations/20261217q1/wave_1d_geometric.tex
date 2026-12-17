@@ -1,0 +1,1086 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz,type1cm}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}反例搜索与有限次等比穿零}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.23}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cmark}{\hfill\(\square\)}
+\newcommand{\Var}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\ds}{\partial_s}
+\newcommand{\dx}{\partial_x}
+\allowdisplaybreaks[1]
+\begin{document}
+\head{01\quad 反例搜索}{一维退化波方程的有限次等比穿零}
+研究实值方程
+\begin{equation}
+ U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x)\in C_c^\infty(\R),\qquad U_t(x,0)=0.
+ \tag{P}
+\end{equation}
+目标是寻找不能整体光滑延拓的初值。前稿《一维退化波方程的有限次穿零与光滑延拓》给出的必要条件是存在固定的 $x_*$ 满足 $f(x_*)\ne0$，且 $U(x_*,\cdot)$ 在有限时间内无限次穿零。本文在同一空间点构造任意有限次加速穿零。第 22 至 28 节还证明，即使中心附近的整段历史完全相同，下一间隔仍能分别缩短或变长。
+
+\subh{定理 A\quad 有限次精确缩放}
+任取整数 $N\ge2$、$m\ge1$ 和实数 $D>0$。存在 $q_0=q_0(N,m,D)<1$，使每个 $q\in(q_0,1)$ 都有非负初值 $f\in C_c^\infty(\R)$，其支集为一个闭区间，在内部严格为正。相应的真解在整条实线上光滑存在到第 $N$ 次穿零之后。记 $0<t_1<\dots<t_N$ 为 $U(0,t)$ 最早的 $N$ 个零点，有
+\begin{equation}
+ t_{j+1}-t_j=Pq^{j-1},\qquad
+ |U_t(0,t_j)|=\frac{q^{1-j}}{\sqrt2},\qquad
+ (T_*-t_j)|U_x(0,t_j)|=D .
+ \label{main}
+\end{equation}
+其中 $P>0$ 为固定常数，$t_1=P/2$，$T_*=P/2+P/(1-q)$ 是等比数列外推的极限。第一个等式取 $1\le j<N$，其余取 $1\le j\le N$。更强地，对 $a,b\ge0$、$a+b\le m$，
+\begin{equation}
+ \boxed{\quad
+ \partial_x^a\partial_t^b U(0,t_j)=
+ (-1)^{j-1}q^{-(j-1)(a+b)}
+ \partial_x^a\partial_t^b U(0,t_1).
+ \quad}\label{jets}
+\end{equation}
+可再作时空同步缩放，使 $T_*=1$。式 \eqref{jets} 和式 \eqref{main} 的最后一项在此缩放下不变，速度、间隔按相应比例改变。
+
+\subh{结论的边界}
+这里的 $N$ 和 $m$ 可以事先任意指定。初值随它们变化，且没有得到与 $N$ 无关的可选公比范围。$T_*$ 只由前 $N$ 次穿零定义，不是已经证明的爆破时刻。
+\newpage
+\head{02\quad 可控量}{同时指定穿零图和穿零速度的有限阶导数}
+令 $Y$ 是常微分方程
+\[
+ Y''=-Y^3,\qquad Y(0)=1,\quad Y'(0)=0
+\]
+的解。由 $(Y')^2=(1-Y^4)/2$ 和时间反射，$Y$ 为周期函数，最早的正时间零点依次为
+\[
+ \tau_j=(j-\tfrac12)P,\qquad
+ P=2\sqrt2\int_0^1\frac{\dd s}{\sqrt{1-s^4}},\qquad
+ Y'(\tau_j)=(-1)^j/\sqrt2.
+\]
+固定 $H=NP$。令 $Q$ 为 $QQ''=-1$、$Q(0)=1$、$Q'(0)=0$ 的局部正解。模型 $U^0(x,t)=Q(x)Y(t)$ 在中心附近具有水平零点图。
+
+在中心附近记前 $N$ 个零点图和速度为
+\[
+ U(x,\gamma_j(x))=0,\qquad v_j(x)=(-1)^jU_t(x,\gamma_j(x))>0 .
+\]
+对单变量光滑函数 $g$，用 $J^m g=(g^{(i)}(0))_{0\le i\le m}$ 表示在原点的各阶导数。
+
+\subh{定理 B\quad 局部满射}
+存在一个 $2N(m+1)$ 维的非负光滑紧支初值族，初速度恒为零。在参数原点附近，每个解都在 $\R\times[0,H]$ 上光滑，且
+\[
+ \text{参数}\ \longmapsto\ \big(J^m\gamma_j,J^m v_j\big)_{1\le j\le N}
+\]
+在参数原点处是局部微分同胚。参数原点的值为
+\[
+ \big(J^m(\tau_j),J^m(Q/\sqrt2)\big)_{1\le j\le N} .
+\]
+这里 $\tau_j$ 在空间上视为常函数。定理中空间导数指物理坐标 $x$ 下的导数。
+
+\subh{证明安排}
+第 3 至 7 节证明中心解具有所需的自由度，第 8 至 15 节保证这些解确实来自整条实线上的光滑紧支初值。第 16、17 节完成定理 A 并分析极限问题。单纯在 $Q$ 接近零时把它截断，不能直接保证过渡区有足够长的光滑存在时间。
+\newpage
+\head{03\quad 光学距离}{把分离变量剖面的有限端点移到无穷远}
+在中心附近引入新坐标
+\begin{equation}
+ x(z)=\int_0^z e^{-\xi^2/2}\,\dd\xi,\qquad
+ Q(x(z))=e^{-z^2/2} .
+ \label{opt}
+\end{equation}
+于是 $x_z=Q$，$Q_x=-z$，$QQ_{xx}=-1$。当 $z\to+\infty$ 时，$x$ 趋于 $\sqrt{\pi/2}$，但 $Q_x$ 无界。这个分离变量剖面本身不能作为原问题的光滑紧支初值。
+
+\subh{一般的变换公式}
+取任意正函数 $a(z)$，置
+\[
+ x_z=a(z),\quad b(z)=a'(z)/a(z),\quad U(x(z),t)=a(z)V(z,t).
+\]
+则 $U_x=bV+V_z$，$a U_{xx}=V_{zz}+bV_z+b'V$。原方程等价于
+\begin{equation}
+ V_{tt}=V^2(V_{zz}+bV_z+b'V).
+ \label{optP}
+\end{equation}
+在 $a=e^{-z^2/2}$ 的区域中，$b=-z$，待解方程就是
+\begin{equation}
+ V_{tt}=V^2(V_{zz}-z V_z-V),\qquad
+ V(z,0)=1+G(z),\quad V_t(z,0)=0 .
+ \label{core}
+\end{equation}
+取 $G$ 为有限个整函数的实线性组合，系数充分小。第 4 节在任意事先固定的有限 $z$ 区间和 $[0,H]$ 上构造这个解。
+
+\subh{两个不同的尺度}
+在 $z$ 坐标中，主部的波速是 $|V|$。因此中心构造可以使用任意长的有限 $z$ 区间，同时物理空间的长度不超过 $\sqrt{2\pi}$。为处理外侧，稍后将在很大的 $|z|$ 上逐渐改变 $b$，最终使 $b=0$。这既保留中心方程，又使空间剖面可以平滑接到一个小正常数。
+\newpage
+\head{04\quad 中心解}{用整函数初值直接跨越所有退化时刻}
+给定 $R_*>1$，取 $R(t)=R_*+12(H-t)$。记
+\[
+ |F|_R=\sum_{k\ge0}|F_k|R^k,\qquad F(z)=\sum F_k z^k .
+\]
+这是一种乘积范数，且 $\partial_R|F|_R=|F_z|_R$。写 $V=Y+W$，$P_1=W_t$，$Q_1=W_z$。考虑
+\begin{align*}
+ W_t&=P_1,\qquad (Q_1)_t=(P_1)_z,\\
+ (P_1)_t&=(Y+W)^2\big((Q_1)_z-zQ_1\big)
+        -\big((Y+W)^3-Y^3\big).
+\end{align*}
+把右端截断到 $z$ 的 $L$ 次多项式，初值为 $(G,0,G_z)$ 的相应截断。这里允许参数取复数。置 $E=|W|_{R(t)}+|P_1|_{R(t)}+|Q_1|_{R(t)}$。
+
+\subh{一致存在时间}
+在 $E\le1$ 时，$|Y+W|_R\le2$。取各系数的绝对值上导数求和，得
+\[
+ D^+E\le-12\,\partial_R E+4|(Q_1)_z|_R+|(P_1)_z|_R+
+ C(1+R(0))E\le C(1+R(0))E .
+\]
+初始范数可由参数控制，因为所有基函数均为整函数。因此充分小的同一复参数球上，全部截断解都存在至 $H$，并且 $E$ 可以一致地取到任意预定的小量。
+
+\subh{取极限与参数导数}
+在稍小的 $z$ 圆盘和参数球上，用 Cauchy 估计控制各阶空间与参数导数。时间导数由方程控制，反复缩小圆盘即可逐阶控制。截断舍去的幂级数尾部在每个严格较小的圆盘上一致趋零。取共同收敛子列，得到关于参数和 $z$ 全纯、关于 $t$ 光滑的真解。约束 $(Q_1-W_z)_t=0$ 和初值给出 $Q_1=W_z$。
+
+在参数零点，解为 $V=Y$。其参数导数满足线性化方程，且由零初值差的同一个递减半径估计保证唯一。下节用到的所有导数均可在取极限后的真解上计算。这里无须在 $Y=0$ 处除以 $Y$。
+\newpage
+\head{05\quad 线性化}{采用随时间增长的空间模式}
+记 $G$ 的某个参数方向为 $F(z)$，记相应的解导数为 $\dot V$。由 \eqref{core}，
+\begin{equation}
+ \dot V_{tt}=Y^2(\dot V_{zz}-z\dot V_z-3\dot V),
+ \qquad \dot V(z,0)=F(z),\quad \dot V_t(z,0)=0 .
+ \label{lin}
+\end{equation}
+对任意 $\kappa>0$，分别取两个整函数
+\[
+ F''-zF'=(3+\kappa) F,\qquad
+ (F(0),F'(0))=(1,0)\ \text{或}\ (0,1).
+\]
+用上标 $+$、$-$ 区分偶模式和奇模式。这些函数的存在也可由递推
+\begin{equation}
+ F^{(i+2)}(0)=(i+3+\kappa) F^{(i)}(0)\label{rec}
+\end{equation}
+直接验证，幂级数的收敛半径为无穷。沿上述方向，
+\[
+ \dot V=F^\pm_\kappa(z)B_\kappa(t),\qquad
+ B_\kappa''=\kappa Y^2 B_\kappa,\qquad B_\kappa(0)=1,\quad B_\kappa'(0)=0 .
+\]
+允许空间模式在实轴两端增长，因为第 4 节只使用有限圆盘，外侧的初值另行构造。
+
+\subh{零点图和速度的变化}
+第 4 节的解在中心附近一致 $C^1$ 接近 $Y$。由 $Y'(\tau_j)\ne0$，可在每个 $\tau_j$ 附近唯一找到一个简单时间零点，其他紧子区间上由远离零排除额外根。记 $z$ 坐标中的时刻和正速度为 $\Gamma_j$ 和 $W_j=(-1)^j V_t(z,\Gamma_j)$。隐函数定理及 $Y''(\tau_j)=0$ 给出
+\begin{equation}
+ \dot\Gamma_j=-F^\pm_\kappa\frac{B_\kappa(\tau_j)}{Y'(\tau_j)},\qquad
+ \dot W_j=(-1)^jF^\pm_\kappa B_\kappa'(\tau_j).
+ \label{change}
+\end{equation}
+从 $(\Gamma_j,W_j)$ 回到 $(\gamma_j,v_j)$ 只需复合 $z(x)$ 并给 $W_j$ 乘以 $Q(x)$。因 $z'(0)=1,Q(0)=1$，这是两个有限阶导数向量上的可逆线性变换。
+\newpage
+\head{06\quad 时间模式的分离}{证明各个时刻与速度互相独立}
+以下写 $B=B_\kappa$。由积分方程 $B\ge1,B'\ge0$。对任意固定的 $j$，
+\begin{equation}
+ 0\le \frac{B'(\tau_j)}{B(\tau_j)}\le\sqrt\kappa,\qquad
+ \frac{B'(\tau_j)}{B(\tau_j)}\longrightarrow\infty\quad(\kappa\to\infty).
+ \label{growth}
+\end{equation}
+而对 $i<j$，存在正常数 $c_{ij}$ 使
+\begin{equation}
+ \frac{B(\tau_i)}{B(\tau_j)}\le 2\exp(-c_{ij}\sqrt\kappa).
+ \label{gap}
+\end{equation}
+
+\subh{证明}
+令 $R=B'/B$，则 $R'=\kappa Y^2-R^2$。由 $|Y|\le1$ 得 $0\le R\le\sqrt\kappa$。在任一小区间 $[\tau_j-2d,\tau_j-d]$ 上，取 $d$ 足够小可使 $|Y|\ge a_d>0$。标量比较给出
+\[
+ R(\tau_j-d)\ge a_d\sqrt\kappa\tanh(a_d\sqrt\kappa\,d).
+\]
+末段由 $R'\ge-R^2$ 得
+\[
+ R(\tau_j)\ge\frac{1}{d+1/R(\tau_j-d)} .
+\]
+先令 $\kappa\to\infty$ 再令 $d\downarrow0$ 得 \eqref{growth}。在 $(\tau_i,\tau_j)$ 中另选长度为 $l>0$ 且 $|Y|\ge a>0$ 的子区间。其上 $B''\ge\kappa a^2B$，且入口处 $B'\ge0$，故增长因子至少为 $\cosh(a\sqrt\kappa\,l)$。这证明 \eqref{gap}。\cmark
+
+\subh{线性无关性}
+若对实多项式 $P_j,Q_j$ 有
+\[
+ \sum_{j=1}^N\big(P_j(\kappa)B_\kappa(\tau_j)+Q_j(\kappa)B_\kappa'(\tau_j)\big)=0
+ \quad(\kappa>0),
+\]
+取系数非全零的最大编号 $j$。除以 $B_\kappa(\tau_j)$，较早的项都比任何负幂衰减得快。若 $\deg P_j>\deg Q_j$，由 \eqref{growth} 上界，$P_j$ 占主导。若 $\deg P_j\le\deg Q_j$，由比值趋于无穷，$Q_j B_\kappa'/B_\kappa$ 占主导。零多项式的次数取负无穷。两种情形均矛盾。
+\newpage
+\head{07\quad 局部满射的线性部分}{从整函数族中选出有限个参数}
+设中心输出空间为
+\[
+ \mathcal J=\prod_{j=1}^N\big(\R^{m+1}\times\R^{m+1}\big),
+\]
+两组分量依次表示时刻和速度的 $0$ 至 $m$ 阶空间导数。先使用 $z$ 坐标的 $\Gamma_j,W_j$。
+
+\subh{模式张成整个输出空间}
+若某个实线性泛函消去式 \eqref{change} 中每个模式的输出，先代入所有偶模式。记
+\[
+ L_i(\kappa)=\prod_{k=0}^{i-1}(2k+3+\kappa),\qquad L_0=1.
+\]
+由式 \eqref{rec}，偶模式的 $2i$ 阶导数为 $L_i(\kappa)$，奇数阶导数为零。因此消去关系正具有第 6 节末的形式，各个 $P_j,Q_j$ 是 $L_i$ 的线性组合。由该节结论，各多项式均为零。而 $L_i$ 是次数依次为 $i$ 的首一多项式，故泛函的全部偶阶系数为零。
+
+再代入奇模式，$2i+1$ 阶导数为 $\prod_{k=0}^{i-1}(2k+4+\kappa)$，同理得到全部奇阶系数也为零。于是这些模式的输出张成 $\mathcal J$。在物理坐标中由第 5 节末的可逆性也成立。
+
+\subh{取出参数}
+从这族模式中取 $d=2N(m+1)$ 个，记为 $F_1,\ldots,F_d$，使输出构成一组基。设
+\[
+ G_\lambda(z)=\sum_{i=1}^d \lambda_i F_i(z),\qquad \lambda\in\R^d.
+\]
+第 4 节给出的中心解关于参数光滑，零点图和速度关于参数也光滑。导数矩阵可逆，故有限维逆函数定理给出定理 B 的局部满射，前提是该中心解可以接成所需的全空间解。
+
+后面的拼接允许把实参数球缩得任意小。只要球的半径仍为正，缩小后的像就仍含有目标数据的一个开邻域。论证不需要控制逆矩阵的大小随 $N,m$ 的变化，这也正是最后不能直接取无限次极限的原因。
+\newpage
+\head{08\quad 过渡区的空间剖面}{使光学坐标下的系数逐渐变平}
+固定一个非增的光滑函数 $\phi(s)$，在 $s\le1$ 为 $1$，在 $s\ge2$ 为 $0$，且
+\[
+ \|\phi^{(k)}\|_\infty\le C L^k(k!)^2 .
+\]
+这样的二阶 Gevrey 截断可用 $g(r)=e^{-1/r}$（$r>0$，其余取零）构造。把 $g(s-1)g(2-s)$ 从 $s$ 积分到 $2$ 并归一化即可。对正的 $r$，在半径 $r/2$ 的复圆上用 Cauchy 估计，得 $|g^{(k)}(r)|\le k!(2/r)^k e^{-c/r}$，对 $r$ 取上界即得所需阶数。
+
+取小参数 $\eps>0$ 和稍后选取的充分大的 $Z$。定义
+\begin{align}
+ s&=\eps\log(|z|/Z),\qquad b(z)=-z\phi(s),\nonumber\\
+ a(z)&=\exp\!\left(\int_0^z b(\xi)\,\dd\xi\right),\qquad
+ x(z)=\int_0^z a(\xi)\,\dd\xi .
+ \label{bform}
+\end{align}
+零附近按 $\phi=1$ 解释。$a$ 是偶函数，在 $|z|\le Z e^{1/\eps}$ 上恰为 $e^{-z^2/2}$。在 $|z|\ge Z e^{2/\eps}$ 上为正常数 $a_\infty$。因此 $x$ 是全直线的光滑微分同胚。
+
+\subh{过渡区方程}
+在两侧各自的 $0\le s\le3$ 内，将 \eqref{optP} 改写成
+\begin{align}
+ V_{tt}&=V^2\big(c^2V_{ss}+d_1 V_s+e_1 V\big),\label{strip}\\
+ c&=\eps Z^{-1}e^{-s/\eps},\qquad
+ d_1=-\eps\phi-\eps Z^{-2}e^{-2s/\eps},\qquad
+ e_1=-\phi-\eps\phi'.\nonumber
+\end{align}
+确实，$\partial_z=(\eps/z)\partial_s$，公式对 $z<0$ 也成立。在此区域以
+\[
+ V(s,0)=1+\phi(s) G_\lambda(\pm Z e^{s/\eps}),\qquad V_t(s,0)=0
+\]
+为初值。内侧与中心数据相同，外侧则为常数。
+\newpage
+\head{09\quad 过渡区的长时间存在}{把二阶空间项视为小扰动}
+只在此处把 $s$ 临时放到长度为 $8$ 的圆周上，取基本区间 $[-2,6]$。取二阶 Gevrey 截断 $\chi$，在 $[0,3]$ 等于一，在 $[-1,4]$ 之外为零。令 $\Phi=\chi\phi$，将 $c,d_1,e_1$ 及初始扰动分别乘 $\chi$ 作周期延拓。仍沿用原符号。所需的 \eqref{strip} 在 $[0,3]$ 上没有改变。
+
+\subh{小系数引理}
+固定 $H$。对任意给定的 $\eta>0$，先取 $\eps$ 小，再取 $Z$ 大，最后取 $|\lambda|$ 小，则过渡区解在 $0\le t\le H$ 上光滑，且在 $C^1$ 中与下式的 $V_0$ 相差小于 $\eta$，
+\[
+ (V_0)_{tt}=-\Phi V_0^3,\qquad V_0(s,0)=1,\qquad (V_0)_t(s,0)=0 .
+\]
+特别地，在 $0\le s\le1$ 有 $V_0=Y$，在 $2\le s\le3$ 有 $V_0=1$。证明见第 10 至 12 节。
+
+\subh{准备范数}
+写 $g_k=\partial_s^k g$，$w_k(r)=r^k/(k!)^2$，并定义
+\[
+ |g|_r=\sum_{k\ge0}w_k(r)\|g_k\|_\infty,\qquad
+ [g]_r=\sum_{k\ge0}w_k(r)\|g_k\|_2 .
+\]
+由 $w_k\binom kj=w_jw_{k-j}/\binom kj$，有 $|fg|_r\le|f|_r|g|_r$ 和 $[fg]_r\le|f|_r[g]_r$。
+
+可取固定的充分小 $r_0>0$，使 $\Phi,V_0,\partial_t V_0$ 及所需至二阶的空间导数在 $|\cdot|_{r_0}$ 中一致有界。理由是常微分方程的解关于参数 $\Phi$ 在 $[0,1]$ 的一个复邻域上解析，且在紧时间段上一致有界。此事实也可由复常微分方程的局部 Picard 迭代及有限次延拓得到。复合的 Gevrey 界在下一节写出。
+\newpage
+\head{10\quad 小系数引理的证明}{Gevrey 范数与差方程}
+若 $F$ 解析，$|F^{(j)}|/j!\le C L_1^j$ 于 $\Phi$ 的值域，且 $\|\Phi^{(i)}\|_\infty\le C L_2^i(i!)^2$，则对 $k\ge1$，复合的导数满足
+\[
+ \frac{\|\partial_s^k F(\Phi)\|_\infty}{k!}
+ \le C L_2^k \sum_{j=1}^k (C L_1)^j
+     \sum_{\substack{i_1+\cdots+i_j=k\\i_l\ge1}}\prod_l i_l!
+ \le C L_3^k k! .
+\]
+这里用了 $\prod i_l!\le k!$ 和所有有序分拆的个数为 $2^{k-1}$。这验证了第 9 节的复合估计，取较小的 $r_0$ 可再容许有限次求导。
+
+\subh{参数选择的顺序}
+给定任意 $\delta>0$，可以依次选择 $\eps,Z$ 使
+\begin{equation}
+ |c|_{r_0}+|d_1|_{r_0}+|e_1+\Phi|_{r_0}<\delta .
+ \label{small}
+\end{equation}
+先处理有 $\eps$ 因子的固定截断项。固定 $\eps$ 后，$\chi e^{-j s/\eps}$ 的上述范数对 $j=1,2$ 有限，乘 $Z^{-j}$ 即可使其任意小。对固定的 $\eps,Z$，由整函数与截断的乘积同理知道初始扰动的范数可取任意小。可一开始就把 $r_0$ 取得更小，使初始扰动的范数多乘任意固定次的 $k+1$ 仍然收敛。
+
+\subh{差方程和有限维近似}
+写 $W=V-V_0$，并记
+\begin{align*}
+ A&=cV,\quad B=d_1 V^2,\quad C_0=-\Phi(V^2+V V_0+V_0^2),\\
+ F_0&=A^2(V_0)_{ss}+B(V_0)_s+(e_1+\Phi)V^3 .
+\end{align*}
+取圆周上的 Fourier 正交投影 $\Pi_L$，保留频率编号 $|j|\le L$。在近似阶段令 $V=V_0+W$，解
+\begin{equation}
+ W_{tt}=\Pi_L\big(A^2 W_{ss}+B W_s+C_0 W+F_0\big)
+ \label{gal}
+\end{equation}
+并投影差的初值。投影与空间求导交换，且测试函数 $\partial_s^k W_t$ 属于投影空间。以下能量不等式中的常数均与 $L$ 无关。
+\newpage
+\head{11\quad 小系数引理的证明}{能量中的两个高阶项}
+令 $r=r_0e^{-3t}$，$r_*=r_0e^{-3H}>0$。定义
+\begin{align*}
+ E_k^2&=\|\partial_t W_k\|_2^2+\|A W_{k+1}\|_2^2+(k+1)^2\|W_k\|_2^2,\\
+ E&=\sum_{k\ge0}w_k E_k,\qquad
+ D_1=\sum_{k\ge0}(k+1)w_k E_k .
+\end{align*}
+在 $E\le1$ 的范围内，$|W|_r\le C_* E$。事实上，记 $f_k=w_k E_k$，由一维插值
+\[
+ w_k\|W_k\|_\infty\le
+ C\left(\frac{f_k}{k+1}+r_*^{-1/2}\sqrt{f_k f_{k+1}}\right).
+\]
+求和即可。固定低阶的 $\|W_s\|_\infty,\|W_t\|_\infty$ 也由 $C_* E$ 控制。下文 $C_*$ 可依赖 $H,r_0,r_*$ 和固定截断，但不依赖 $\delta\le1$。于是
+\[
+ |A|_r+|B|_r+\|A_t\|_\infty+\|A_s\|_\infty+
+ |F_0|_r\le C_*\delta,\qquad |C_0|_r\le C_* .
+\]
+
+\subh{最高阶项的抵消}
+将式 \eqref{gal} 求 $k$ 阶空间导数，以 $\partial_t W_k$ 测试。$A^2 W_{k+2}$ 分部积分后与能量中 $A W_{k+1}$ 的主项抵消。余项含 $2A_s A W_{k+1}$；一次落在系数上的交换项为 $2kA_s A W_{k+1}$。两者都由能量本身控制，无须除以 $A$。记
+\[
+ R_k=\sum_{j=2}^k\binom kj \partial_s^j(A^2) W_{k-j+2}.
+\]
+得上导数不等式
+\begin{align*}
+ D^+ E_k\le{}& (1+C_*\delta)(k+1)E_k+
+       \|A_t\|_\infty\|W_{k+1}\|_2+\|R_k\|_2\\
+ &+\|\partial_s^k(BW_s+C_0W+F_0)\|_2 .
+\end{align*}
+其中 $(k+1)E_k$ 来自能量的最后一项。在能量为零处可用 Hilbert 空间向量范数的上导数取同一估计。
+\newpage
+\head{12\quad 小系数引理的证明}{求和、吸收和取极限}
+由于 $w_{k-1}=k^2 w_k/r$，
+\[
+ [W_s]_r\le r_*^{-1}D_1.
+\]
+处理 $R_k$ 时置 $l=k-j$、$\alpha_j=w_j\|\partial_s^j(A^2)\|_\infty$。由权重公式，
+\begin{align*}
+ \sum_k w_k\|R_k\|_2
+ &\le r_*^{-2}\sum_{l\ge0,j\ge2}
+ \frac{(l+1)^2(l+2)^2}{\binom{l+j}{j}}\,\alpha_j\,w_{l+2}\|W_{l+2}\|_2\\
+ &\le 2r_*^{-2}|A^2|_r D_1 .
+\end{align*}
+第二步使用 $\binom{l+j}{j}\ge(l+1)(l+2)/2$，以及 $(l+3)\|W_{l+2}\|_2\le E_{l+2}$。这一步说明权重中使用 $(k!)^2$ 的原因。
+
+\subh{在整个预定时段内保持小量}
+用第 9 节的乘积估计和 $w_k'=-3k w_k$，第 11 节的不等式求和给出
+\[
+ D^+E\le -3(D_1-E)+(1+C_*\delta)D_1+C_*E+C_*\delta .
+\]
+有限维近似中，导数随阶数至多指数增长，以上逐项运算合法。取 $C_*\delta<1$（常数可增大），吸收 $D_1$ 后，由 Grönwall 不等式
+\[
+ E(t)\le C_H\big(E(0)+\delta\big),\qquad 0\le t\le H .
+\]
+在初始时刻，投影在各阶 $L^2$ 导数范数上均为压缩，故 $E(0)$ 关于 $L$ 一致趋零。先取 $\delta$ 小，再缩小参数球，使右端严格小于 $1/2$ 且足以给出所需的 $C^1$ 小量。由连续性排除首次达到 $E=1$，故各个有限维解存在至 $H$。
+
+由于 $r_*>0$，全部固定阶的空间导数和一次时间导数在 $L^2$ 中一致有界。用式 \eqref{gal}、Sobolev 乘积估计以及投影在各 $H^k$ 上的压缩性，递推得到任意固定阶的混合导数界。由紧性取子列得到光滑极限，投影尾部在每个固定阶上趋零。即得第 9 节的小系数引理。\cmark
+\newpage
+\head{13\quad 穿零处的拼接}{将比较解的所有零点图同时拉平}
+在第 8 节的 $s$ 坐标中考虑 $0<s<1$。在稍大于 $|z|\le Z e^{1/\eps}$ 的圆盘上用第 4 节构造中心解，转回 $s$ 变量，记为 $V^c$。记第 12 节得到的过渡区解为 $V^a$。在 $[1/8,7/8]\times[0,H]$ 上二者满足同一个方程 \eqref{strip} 且初值相同。固定 $\eps,Z$ 后，缩小参数球，可使 $V^c$ 在此矩形任意固定阶上充分接近 $Y$。
+
+\subh{线性差方程}
+令 $W=V^c-V^a$。直接作差，
+\[
+ W_{tt}=A^2 W_{ss}+B W_s+C W,\qquad
+ A=cV^c,\quad B=d_1 (V^c)^2 .
+\]
+其中 $C$ 光滑。由于 $c$ 在此闭区间上严格为正，$|B|\le C_1 |A|$，此处常数允许依赖所选取的 $\eps,Z$。$A$ 恰在 $N$ 张光滑的零点图 $t=g_j(s)$ 上为零，各图在 $C^2$ 中接近 $t=\tau_j$，且时间零点均横截。
+
+取支集互不相交的时间截断 $\chi_j$，在 $\tau_j$ 附近等于一，支集在 $(0,H)$ 内。令
+\[
+ r=t-\sum_j\chi_j(t)(g_j(s)-\tau_j).
+\]
+则 $r_t$ 一致接近一，$r_s$ 一致接近零，$r=0,H$ 两端不变。所有零点图变为 $r=\tau_j$。把 $W(s,t)$ 写成 $Z_1(s,r)$，置 $D=r_t^2-A^2r_s^2>1/2$，得到
+\begin{equation}
+ (Z_1)_{rr}=\alpha^2(Z_1)_{ss}+\beta(Z_1)_{sr}
+  +b_1(Z_1)_s+b_2(Z_1)_r+b_3 Z_1 ,
+ \label{flatp}
+\end{equation}
+其中 $\alpha=A/\sqrt D$、$\beta=2A^2r_s/D$、$b_1=B/D$，其余系数光滑，且 $|b_1|\le C_2|\alpha|$。在 $r=\tau_j$ 附近，$\alpha=(r-\tau_j)\tilde\alpha$，$\tilde\alpha$ 光滑且不为零。
+
+由于 $c$ 一致极小，先选 $Z$ 再选参数球，可以使 $|\alpha|+|\beta|<\mu$，其中 $\mu=1/(16(1+H))$。
+\newpage
+\head{14\quad 局部唯一性}{零点两侧的解确实相同}
+在 $I(r)=[1/8+\mu r,7/8-\mu r]$ 上积分，记
+\[
+ E(r)=\int_{I(r)}\big((Z_1)_r^2+\alpha^2(Z_1)_s^2+Z_1^2\big)\,\dd s .
+\]
+对 \eqref{flatp} 作能量估计。两端通量的绝对值至多为
+\[
+ \big|2\alpha^2 (Z_1)_s (Z_1)_r+\beta (Z_1)_r^2\big|
+ \le (|\alpha|+|\beta|)\big((Z_1)_r^2+\alpha^2(Z_1)_s^2\big),
+\]
+可由区间收缩项吸收。内部含 $\partial_s(\alpha^2)$ 的项用 $2\alpha\alpha_s$，一次空间导数项用 $|b_1|\le C_2|\alpha|$。远离零点时得到 $E'\le C E$。在单个零点层附近，只有 $\partial_r(\alpha^2)$ 需要奇异的上界，故
+\[
+ E'(r)\le C\left(1+\frac1{|r-\tau_j|}\right)E(r),\quad r\ne\tau_j .
+\]
+初始差为零，先得 $r<\tau_1$ 时差为零。由两解均光滑，$Z_1$ 在 $I(\tau_1)$ 上一切混合导数都为零。右侧从 $\tau_1+\ell$ 开始积分，有
+\[
+ E(r)\le C_r\,\ell^{-C}E(\tau_1+\ell),\qquad
+ E(\tau_1+\ell)=O_M(\ell^M)\quad\text{对任意 }M .
+\]
+后一式由 Taylor 展开和区间嵌套得到。令 $\ell\downarrow0$，便能跨过这一层。有限次重复，得到在 $s=1/2$ 的固定邻域内两解始终相同。
+
+\subh{外侧的拼接}
+在 $2<s<3$，比较解可直接取 $V^c=1$，此时 $\alpha=c>0$，无需变换时间，初始扰动已经消失。用相同的收缩区间估计，得过渡区解在 $s=5/2$ 的固定邻域中恒为一。以上两处匹配对正负两个 $z$ 半轴分别成立。因接缝位于解完全相同的开集内，拼接不会产生任何误差项。\cmark
+\newpage
+\head{15\quad 真正的紧支初值}{外侧接入小振幅解}
+令 $\rho\in C_c^\infty(\R)$ 非负，在 $[-2,2]$ 上等于一，在 $(-3,3)$ 上严格为正，在此区间外为零。设 $U^\rho$ 是其零初速度局部解。这里简述所需的局部存在事实。
+
+\subh{外侧短时间解}
+令 $U^\rho=\rho V$，$P_1=V_t$，$Q_1=\rho V_x$。解一阶系统
+\[
+ V_t=P_1,\qquad V^{-2}(P_1)_t-\rho(Q_1)_x=\rho' Q_1+\rho\rho'' V,
+ \qquad (Q_1)_t-\rho(P_1)_x=0
+\]
+并取初值 $(1,0,0)$。在 $V$ 接近一时为对称双曲系统，对 $V-1,P_1,Q_1$ 用标准光滑局部存在定理，且约束 $Q_1=\rho V_x$ 保持。存在固定 $h_0>0$ 使得 $U^\rho$ 在 $[0,h_0]$ 上光滑，由局部唯一性和有限传播可使其在 $|x|\le 7/4$ 上恒为一。
+
+第 8 节中 $a_\infty\le e^{-Z^2/2}$。固定 $\eps$ 后增大 $Z$，可使 $a_\infty H<h_0$，且
+\[
+ x(Z e^{3/\eps})\le \sqrt{\pi/2}+Z e^{3/\eps}e^{-Z^2/2}<3/2 .
+\]
+故外侧取 $a_\infty U^\rho(x,a_\infty t)$，由第 14 节它在两处外接缝的邻域内都与内解相同。
+
+\subh{初值公式}
+令 $z=z(x)$ 为式 \eqref{bform} 中的反函数，在 $z=0$ 附近按 $\phi=1$ 解释。构造所得初值统一写成
+\begin{equation}
+ f_\lambda(x)=\rho(x)\,a(z)
+ \left(1+\phi\big(\eps\log(|z|/Z)\big)G_\lambda(z)\right).
+ \label{initial}
+\end{equation}
+缩小参数球即得括号严格为正。故支集恰为 $[-3,3]$，初速度处处为零。整个拼接解在 $[0,H]$ 上光滑。中心处的输出仍由第 4 至 7 节的解析映射给出，外侧存在证明中的子列选择不影响中心参数导数。定理 B 得证。\cmark
+\newpage
+\head{16\quad 精确等比穿零}{在同一个空间点实现有限阶自相似数据}
+给定 $D>0$、$m\ge1$ 和 $N\ge2$。对 $q<1$ 记
+\[
+ \lambda_j=q^{j-1},\qquad
+ t_j=\frac P2+P\frac{1-\lambda_j}{1-q},\qquad
+ g=\frac{\sqrt2\,D(1-q)}P .
+\]
+以下等式中 $J^m$ 只取原点的有限阶导数，无须在整个区间上指定函数。取定理 B 的目标值为
+\begin{equation}
+ J^m\gamma_j=J^m(t_j+g x),\qquad
+ J^m v_j=J^m\left(\frac1{\sqrt2\lambda_j}Q(x/\lambda_j)\right).
+ \label{targets}
+\end{equation}
+当 $q\uparrow1$ 时，它们趋于定理 B 的中心值。于是对全部充分接近一的 $q<1$ 都可由真解精确实现。由 $U_x=-U_t\gamma_j'$，以及 $T_*-t_j=P\lambda_j/(1-q)$，得到式 \eqref{main}。
+
+\subh{由零点图数据还原混合导数}
+设 $\widetilde U_j(x,t)=(-1)^{j-1} U(\lambda_j x,t_j+\lambda_j t)$。每个 $\widetilde U_j$ 满足同一方程。其相应零点图 $t=\psi_j(x)$ 和图上时间导数的 $m$ 阶数据分别与 $g x$ 和 $-Q(x)/\sqrt2$ 的相同。说明这足以决定解在原点的 $m$ 阶数据。
+
+记 $F(x,s)=\widetilde U_j(x,s+\psi_j(x))$，略写 $\psi=\psi_j$。有
+\[
+ (1-F^2\psi'^2)F_{ss}
+ =F^2\big(F_{xx}-2\psi'F_{xs}-\psi''F_s\big).
+\]
+在 $s=0$ 上 $F=0$，$F_s$ 已知。将上式写成 $F_{ss}$ 等于 $F^2$ 乘以一个光滑表达式，按 $s$ 导数阶数递推。求 $\partial_x^a\partial_s^b F$、$b\ge2$ 时，右端只需 $b-2$ 阶时间微分和 $a$ 阶空间微分，出现的 $F$ 导数时间阶至多 $b-1$，总阶至多 $a+b$，$\psi$ 的阶数至多 $a+2\le a+b$。故所有 $\widetilde U_j$ 在原点至 $m$ 阶导数相同。还原变量得到 \eqref{jets}，定理 A 得证。\cmark
+\newpage
+\head{17\quad 为什么有限次仍不够}{把外推时刻固定为一}
+令 $\widehat U(x,t)=U(T_*x,T_* t)$。此时 $\widehat f(x)=f(T_*x)$ 仍光滑紧支，初速度仍为零。穿零时刻满足
+\[
+ \widehat t_j=1-\frac{2q^{j-1}}{3-q},\qquad
+ 1-\widehat t_{j+1}=q(1-\widehat t_j),\qquad
+ (1-\widehat t_j)|\widehat U_x(0,\widehat t_j)|=D .
+\]
+因此在同一个固定时间窗内，可以让真解的前 $N$ 次穿零精确符合一组有限时间累积的公式，且满足梯度尺度和任意事先给定的有限阶缩放关系。
+
+\subh{两处量词不能交换}
+已证的是：给定 $N,m,D$ 后，再选 $q$ 和 $f$。要由这条路线取得原问题的反例，一个充分条件是找到同一个 $q<1$ 和同一个 $f$，使零点公式对全部 $j$ 成立。此时若解在 $1$ 之前终止，已经是反例；若解存在到 $1$ 以前，$|\widehat U_x(0,\widehat t_j)|\to\infty$ 又阻止光滑延拓至 $1$。
+
+首先，逆函数定理没有给出对 $N$ 一致的像邻域。若 $q=q_N$ 接近一得太快，例如 $N(1-q_N)\to0$，则 $\widehat t_N\to0$，而非趋于一。
+
+其次，即使保留未归一化的时间，本文选取的外侧过渡也没有一致初值界。取 $Z\ge N$，在 $z=Z$ 处基准初值斜率为 $-Z$。可以把参数球缩小到该处斜率的变化小于一，仍保留定理 A。因此此选法有
+\[
+ \|f'\|_\infty\ge Z-1,\qquad
+ \|\widehat f'\|_\infty\ge T_*(Z-1).
+\]
+沿这组数据不能直接使用光滑紧性抽出一个反例。
+
+\subh{下一次可以继续缩短，也可以变长}
+用 $N+1$ 代替定理 B 中的 $N$。前 $N$ 次均取 \eqref{targets}，最后一次分别取
+\[
+ t_{N+1}^{(1)}=t_N+Pq^{N-1},\qquad t_{N+1}^{(2)}=t_N+P(2-q).
+\]
+其余目标相同。两组目标在 $q\uparrow1$ 时都趋于基准值，故同一个充分接近一的 $q$ 可同时实现。两份真解在前 $N$ 次穿零处至 $m$ 阶的导数全部相同，下一间隔却一短一长。有限次匹配不迫使几何规律持续。这也没有断言第二份解能够整体延拓。
+\newpage
+\head{18\quad 排除一种精确缩放}{整段静止会强制时间反射}
+设原解在 $[0,T)$ 上光滑，$f(x_*)\ne0$。对每个 $b<T$，从 $(x_*,b)$ 以 $\pm|U|$ 向过去作两条特征，记所围闭区间为 $I_b(t)$，$0\le t\le b$。这些区间在固定 $t$ 随 $b$ 增大而扩张，置
+\[
+ I_*(t)=\overline{\bigcup_{t<b<T} I_b(t)}.
+\]
+在任意这样的有限反向区间内，所有点都留在 $f(x_*)$ 所在的非零分支中。事实上 $f(x)=0$ 的竖线由 $U_{tt}=(UU_{xx})U$ 及零初速度恒为零，因而是静止特征，同族特征不能相交。其余竖线上的时间零点都横截。
+
+\subh{定理 C\quad 整个反向区间上的排除条件}
+若在某个 $a\in(0,T)$，有下面两式中的任一式
+\[
+ U_t(x,a)=0\quad(x\in I_*(a)),\qquad
+ U(x,a)=0\quad(x\in I_*(a)),
+\]
+则 $U(x_*,t)$ 在 $T$ 以前不可能有无限多个时间零点。沿用前稿的有限次穿零定理，$x_*$ 也不可能是终端奇点。
+
+\subh{证明}
+在第一种情形记 $\sigma=1$，第二种记 $\sigma=-1$。在 $I_*(a)$ 的内部，把 $[0,a]$ 上的解在 $t=a$ 处按符号 $\sigma$ 反射，在 $t=0$ 处按偶反射，反复拼接。每段仍满足原方程。连接的两边函数值与时间一阶导数相同，由方程对时间阶数递推，全部导数都相同。可得一份以 $4a$ 为周期的光滑比较解。
+
+对 $a<b<T$，$I_b(t)$ 在 $t\ge a$ 均包含于 $I_b(a)$。这个后一区间在 $I_*(a)$ 内部，因为继续放大顶点时刻后两端严格外移。由下一节的唯一性，原解在此反向区域内与周期比较解相同。令 $b\uparrow T$，得中心线上亦相同。周期解在中心线的所有零点均为单零点，所以有限时间内只有有限个。\cmark
+\newpage
+\head{19\quad 反向特征区间的唯一性}{为什么水平反射可以覆盖到顶点}
+设 $u$ 是给定的光滑解，另一个光滑解为 $\tilde u$，其差 $w=u-\tilde u$ 满足
+\[
+ w_{tt}=u^2 w_{xx}+(u+\tilde u)\tilde u_{xx} w .
+\]
+在一段闭反向特征区域中，假设底边的 $w,w_t$ 都为零，且其中 $u$ 的零点都横截。则整个区域内 $w=0$。
+
+\subh{局部能量}
+在 $u\ne0$ 处用通常的严格双曲能量即可。在横截零点附近写图为 $t=\gamma(x)$，改用 $r=t-\gamma(x)$。缩小邻域后 $1-u^2\gamma'^2>1/2$，方程具有 \eqref{flatp} 的形式，且 $\alpha=r\tilde\alpha$，$\tilde\alpha\ne0$。在此坐标下，原来两族特征的斜率 $\dd x/\dd r$ 为
+\[
+ -\beta/2\ \pm\ \sqrt{\alpha^2+\beta^2/4}.
+\]
+这可由 $\dd x/\dd t=\pm|u|$ 直接计算。第 14 节能量中，空间通量 $\beta w_r^2+2\alpha^2 w_r w_x$ 相对于 $w_r^2+\alpha^2w_x^2$ 的两个极值正是上述两个速度的相反数。因此直接用两条向内的特征作侧边时边界贡献仍非正。
+
+\subh{从已知相等的时间截面推进}
+若已知相等直到时刻 $t_0$，在其截面上一点附近取小的反向特征三角形。其底边落在已知区域，全部侧边都在上述局部坐标内。若此点为零点，可先将差在 $t\le t_0$ 的部分延为零，底边各阶导数由方程递推都为零。沿局部时间 $r$ 积分时，遇到原底边可截断积分，通量为零。因 $r$ 沿每条特征严格增加，故先在 $r<0$ 侧得到零，再用第 14 节的任意阶消失估计跨到 $r>0$ 侧。若小三角形仅在一侧，直接使用同一估计。
+
+更具体地，对截面上给定点的小邻域，所有充分接近 $t_0$ 的未来顶点向过去到 $t_0$ 的小三角形都留在该坐标邻域内。大区域边缘处也如此，因为反向子三角形包含在大区域内。对紧截面取有限覆盖即可继续推进，最后由连续性到达顶点。第 18 节的比较由此成立。\cmark
+\newpage
+\head{20\quad 对自相似反例的限制}{从初始时刻开始的完整重复}
+一个自然的尝试是令 $0<q<1$、$A\ne0$、$\lambda=q|A|$，在收缩区间中要求
+\begin{equation}
+ U(x_*+\lambda y,T(1-q)+qt)=A\,U(x_*+y,t).
+ \label{repeat}
+\end{equation}
+若式 \eqref{repeat} 从 $t=0$ 起成立，且在第一次缩放时覆盖完整的 $I_*(T(1-q))$，则对 $t$ 求导并取零时刻，得到
+\[
+ U_t(x,T(1-q))=0 \qquad \big(x\in I_*(T(1-q))\big).
+\]
+定理 C 排除中心无限次穿零。因此，按这种办法直接从零速度切片寻找精确重复的有限时间奇性不能成功。定理 A 只匹配有限组点上的导数，完全不要求整段满足式 \eqref{repeat}。
+
+\subh{另一个尝试\quad 从分离变量解小幅变形}
+现在不再要求缩放从初始时刻开始。考虑参数 $\varepsilon>0$，令 $\delta=1-\varepsilon t$，$s=-\varepsilon^{-1}\log\delta$，取
+\[
+ y=x/\delta^\beta,\qquad U=\delta^\alpha W_\varepsilon(y,s),
+ \qquad\beta=\alpha+1>0 .
+\]
+若 $W_\varepsilon$ 在 $s$ 上周期，则相应的物理时间间隔按等比缩短。写 $L=\beta y\partial_y-\alpha$。剖面方程为
+\begin{equation}
+ (\partial_s+\varepsilon(L+1))(\partial_s+\varepsilon L)W_\varepsilon
+       = W_\varepsilon^2 (W_\varepsilon)_{yy}.
+ \label{profile}
+\end{equation}
+这一次考察 $W_0=Q(y)Y(s)$ 的小参数变形。允许时间周期改变，具体写成
+\[
+ W_\varepsilon(y,s)=F_\varepsilon(y,\omega_\varepsilon s),\qquad
+ F_\varepsilon(y,\theta+2P)=F_\varepsilon(y,\theta),\qquad \omega_0=1.
+\]
+假设 $\omega_\varepsilon$ 在零处可微，$F_\varepsilon$ 在 $|y|<\sqrt{\pi/2}$ 的每个紧子区间上关于 $\varepsilon$ 在零处 $C^2$ 范数可微。下一节给出这一尝试必须面对的端点发散。
+\newpage
+\head{21\quad 一个一阶障碍}{周期剖面的变形在两个空间端点都必须无界}
+\subh{定理 D}
+在第 20 节末的可微性条件下，记 $F_1=\partial_\varepsilon F_\varepsilon|_0$，$l=\sqrt{\pi/2}$，$y=y(z)$ 由 \eqref{opt} 给出，令 $I=\int_0^{2P}(Y')^2\,\dd\theta>0$。则
+\begin{equation}
+ \lim_{z\to\pm\infty}
+ \frac1{|z|}\int_0^{2P} Y^2Y' F_1(y(z),\theta)\,\dd\theta
+ =-\beta l I .
+ \label{edgeobs}
+\end{equation}
+特别地，不存在空间上一致有界的一阶变形。即使允许调整周期，这个结论也成立。
+
+\subh{证明}
+令 $G=F_1/Q$，式 \eqref{profile} 线性化后除以 $Q$，由 \eqref{lin} 有
+\[
+ G_{\theta\theta}+3Y^2 G-Y^2(G_{zz}-zG_z)=
+ -\left(1-2\alpha+2\beta y\frac{Q'}{Q}\right)Y'
+ -2\omega'_0Y'' .
+\]
+乘 $Y'$ 在一周期上积分。因 $Y'''+3Y^2Y'=0$，时间部分在分部积分后消失，周期变化项也因 $\int Y'Y''=0$ 消失。写 $M(z)=\int_0^{2P}Y^2Y'G\,\dd\theta$，得
+\[
+ (e^{-z^2/2}M')'=I\big((1-2\alpha)e^{-z^2/2}-2\beta y(z) z\big).
+\]
+由 $y(z)\to\pm l$，积分一次得 $e^{-z^2/2}M'(z)\sim-\beta l I\,z|z|$。再对 $M(z)$ 和 $|z|e^{z^2/2}$ 的比值用洛必达法则，便得 \eqref{edgeobs}。\cmark
+
+\subh{对搜索方向的含义}
+本结论只排除从该分离变量解出发、具有有界一阶变形的周期剖面族。若靠近端点时参数展开失效，或者从另一基准剖面出发，不能使用这一排除。第 18 至 21 节的两个障碍也都不能排除一般的非周期振荡。
+\newpage
+\head{22\quad 相同历史与不同的下一次穿零}{只改动初始直线右侧一个任意短的区间}
+这里进一步加强第 17 节的最后一个结论。只观察中心附近的解，即便知道前 $N$ 次穿零以前的完整历史，也不能判定下一间隔会继续缩短。具体的自由度来自一条尚未到达中心的特征。
+
+\subh{定理 E\quad 单侧扰动}
+固定 $N,m,D$ 如定理 A，另给 $\ell>0$。写 $K=N+1$，$H=KP$，记
+\[
+ d(t)=\int_0^t |Y(s)|\,\dd s,\qquad d_j=d(\tau_j)=\frac{(2j-1)\pi}{2\sqrt2},\qquad
+ x_K=\int_0^{d_K} e^{-z^2/2}\,\dd z .
+\]
+对所有充分接近一的 $q<1$，可取两份初值 $f_1,f_2$，均满足定理 A 的要求，支集都为 $[-3,3]$。两份解均在 $\R\times[0,H]$ 光滑，且有以下性质。
+\begin{enumerate}
+ \item $f_2-f_1$ 的支集包含在以 $x_K$ 为中心、长度小于 $\ell$ 的一个正半轴区间内。
+ \item 存在 $\delta_x,\delta_t>0$，使
+ \[
+ U^1(x,t)=U^2(x,t)\quad
+ (|x|\le\delta_x,\ 0\le t\le\tau_N+\delta_t).
+ \]
+ 这个时间段包含前 $N$ 次中心穿零。这些穿零满足 \eqref{main} 和 \eqref{jets}。
+ \item 在 $x=0$，两份解从第 $N$ 次至第 $K$ 次的间隔分别为
+ \[
+ Pq^{N-1}\quad\text{和}\quad P(2-q).
+ \]
+ 前者小于上一间隔，后者大于上一间隔。第一份解还满足定理 A 到第 $K$ 次的全部公式。
+\end{enumerate}
+
+更一般地，第一份解的前 $K$ 组输出和第二份解的第 $K$ 组输出可以在各自的基准值附近同时任意给定。这里每一组是定理 B 中的 $(J^m\gamma_j,J^m v_j)$。
+
+\subh{证明的关键}
+原来的整函数扰动不能在某段开区间上完全消失。下面先让扰动可以局部截断，再证明截断到 $d_K$ 附近之后仍能独立调节新一组输出。
+\newpage
+\head{23\quad 中心局部扰动}{允许固定支集上的光滑参数族}
+取 $0<\eta<1/4$ 充分小，使 $d_K-2\eta>d_N$，且 $[d_K-2\eta,d_K+2\eta]$ 的 $x$ 像落在定理 E 的小区间内。记 $R=d_K+3$，$L=R+4H+2$，第 8 节中取 $Z>L+2$。除原来的 $G_\lambda$ 外，允许加上由有限个函数生成的
+\[
+ h_\mu(z)=\sum_i\mu_i h_i(z),\qquad
+ \operatorname{supp}h_i\subset[d_K-2\eta,d_K+2\eta].
+\]
+取 $h_i$ 属于 $3/2$ 阶 Gevrey 类，即 $\|h_i^{(k)}\|_\infty\le C B^k(k!)^{3/2}$。这种截断函数可仿第 8 节用 $e^{-1/r^2}$ 构造。对 $0<r$ 在小半径 $r/8$ 圆周上应用 Cauchy 估计得到 $k!(8/r)^k e^{-c/r^2}$，取上界即可。
+
+\subh{局部存在及线性化}
+将 $[-L,L]$ 放入一个较大的圆周上。取同阶截断，使得周期系数 $b_0=-z$ 在该区间成立，把 $G_\lambda$ 同样截断为 $G_\lambda^0$。在圆周上考虑
+\[
+ V_{tt}=V^2(V_{zz}+b_0V_z-V),\qquad
+ V(z,0)=1+G_\lambda^0+h_\mu,\qquad V_t(z,0)=0 .
+\]
+置 $\theta=(\lambda,\mu)$。在 $\theta$ 充分小时，存在至 $H$ 的光滑解，且对一切固定阶 $a$ 有
+\begin{equation}
+ \|V-Y\|_{C^a}\le C_a|\theta|.
+ \label{circbound}
+\end{equation}
+解关于参数连续，在零点可微。导数满足 \eqref{lin}，其中 $-z$ 换为 $b_0$，初值为相应的扰动方向。以下两节给出证明。
+
+\subh{与前面小系数引理的区别}
+当前主部波速接近 $|Y|$，不能假设其时间导数小。利用基准解在空间上恒定，同时把阶数由 $2$ 降为 $3/2$，能量法仍可在整个有限时间段内控制扰动。
+\newpage
+\head{24\quad 具有支集限制的扰动}{主系数不小，所有高阶空间变化都小}
+置 $W=V-Y$。如第 10 至 12 节对差作 Fourier 投影。差方程右端为
+\[
+ A^2 W_{zz}+B_1 W_z+C_1 W,\quad
+ A=V,\quad B_1=b_0 V^2,\quad C_1=-(V^2+VY+Y^2).
+\]
+沿用第 11 节的 $E_k,E,D_1$ 和第 9 节的范数，以 $z$ 为空间变量。新权重为 $w_k=r^k/(k!)^{3/2}$，$r=r_0e^{-3t}$。固定充分小的 $r_0>0$，使系数和初始扰动基函数在该半径的范数中均有界，且容许多乘固定次的 $k+1$。记 $r_*=r_0e^{-3H}$。
+
+在 $E\le1$ 时，插值估计仍成立，因为 $w_k/w_{k+1}=(k+1)^{3/2}/r$ 比第 11 节更小。因此 $|W|_r+\|W_z\|_\infty+\|W_t\|_\infty\le C E$。有
+\[
+ \|A_t\|_\infty+|B_1|_r+|C_1|_r\le C,\qquad
+ \|A_z\|_\infty+|A^2-Y^2|_r\le C E .
+\]
+第 11 节中只求一次系数导数的项由 $C E D_1$ 控制。对 $R_k$，改用
+\[
+ \frac{(l+1)^{3/2}(l+2)^{3/2}}{\binom{l+j}{j}^{1/2}}
+ \le\sqrt2(l+1)(l+2),\qquad j\ge2 .
+\]
+由于空间导数可全部落在 $A^2-Y^2$ 上，求和后仍得 $C E D_1$。另外，
+\[
+ [W_z]_r\le r_*^{-1}\sum_{k\ge0}(k+1)^{1/2} w_k E_k.
+\]
+它同时控制 $\|A_t\|_\infty[W_z]_r$ 和 $[B_1W_z]_r$ 中的导数损失。用 $C\sqrt{k+1}\le(k+1)/2+C'$ 得
+\[
+ D^+E\le -3(D_1-E)+(3/2+C E)D_1+C'E .
+\]
+初始能量为 $O(|\theta|)$，故先在 $C E\le1/2$ 下估计，再取足够小的参数，得 $E\le C_H|\theta|$。按第 12 节的紧性论证取极限。因差方程每项都含 $W$ 或其导数，递推混合导数也保留 $O(|\theta|)$，这证明 \eqref{circbound}。
+\newpage
+\head{25\quad 参数依赖与有限传播}{为何这段扰动到第 $N$ 次仍不会影响中心}
+相同参数的两个小解作差，主系数取第一个解的平方，其一阶空间项的系数为 $b_0 V^2$，其余为光滑零阶项。由 \eqref{circbound}，零点恰为接近 $\tau_j$ 的各张横截光滑图。按第 13、14 节拉平后在整个圆周上积分，无边界项，得光滑解唯一。因而一致的高阶界和子列紧性给出参数连续性。
+
+对 $\theta\to0$，沿任意方向收敛的子列 $\theta/|\theta|\to e$，量 $(V-Y)/|\theta|$ 在每一固定阶上有界。取子列后其极限满足沿 $e$ 的线性化方程，后者由相同的唯一性论证只有一解。方向导数对 $e$ 线性，有限维单位球面的紧性便给出在零点的全微分。此外，线性方程可直接用第 24 节的估计，其 $A=Y$，$A_z=0$，所以任意初始扰动 $g$ 都有
+\begin{equation}
+ \|\dot V\|_{C^a}\le C_{a,H}\sum_{k\ge0}(k+1)^2w_k(r_0)\|g^{(k)}\|_2 .
+ \label{lincirc}
+\end{equation}
+这里假定右端有限，初速度为零。初始能量中 $g^{(k+1)}$ 一项也由该和控制。
+
+\subh{恢复到整条实线}
+在 $R<|z|<L$，圆周解与原来第 4 节的中心解初值相同。拉平后可使 $|\alpha|+|\beta|<2$，用两端各缩进 $2r$ 的区间作第 14 节的比较，在 $|z|=R+2H+1$ 附近两解恒等。故可在此处拼接，外侧完全沿用第 8 至 15 节。得到的初值是式 \eqref{initial} 加上 $a(z)h_\mu(z)$，实参数充分小时正性保持。
+
+比较有、无 $h_\mu$ 的解，在拉平后的时间变量 $r$ 中，可以使 $|\alpha|+|\beta|\le|Y(r)|+\nu$，其中 $\nu>0$ 任意预先给定。因为二者在 $|z|\le d_K-2\eta$ 上初值相同，第 14 节给出在
+\[
+ |z|\le d_K-2\eta-d(r)-\nu r
+\]
+内恒等。由 $d_N<d_K-2\eta$，先选 $\nu$ 小，再用 $r$ 一致接近 $t$，便得定理 E 中公共的中心时空矩形。
+\newpage
+\head{26\quad 向右增长的空间模式}{用单个方向区分所有阶的导数}
+本节对 $\kappa\ge1$ 取
+\[
+ F_\kappa(z)=
+ \frac{\displaystyle\int_0^\infty s^{\kappa+2}\exp(-s^2/2+sz)\,\dd s}
+      {\displaystyle\int_0^\infty s^{\kappa+2}\exp(-s^2/2)\,\dd s}.
+\]
+这是整函数，$|F_\kappa(z)|\le F_\kappa(\Re z)$，后者严格递增。分部积分得 $F_\kappa''-zF_\kappa'=(3+\kappa)F_\kappa$。它的初值满足
+\[
+ F_\kappa(0)=1,\qquad
+ \frac{\kappa+3}{\sqrt{\kappa+4}}\le F_\kappa'(0)\le\sqrt{\kappa+3}.
+\]
+事实上，分母归一化后的正测度以 $F_\kappa^{(i)}(0)$ 为第 $i$ 阶矩。对一阶矩用二阶矩估计得上界，二阶矩的平方不超过一阶矩乘以三阶矩，再用 \eqref{rec} 得下界。因此 $F_\kappa^{(i)}(0)\asymp\kappa^{i/2}$。在 $z\ge0$，取 $p=\sqrt{\kappa+3}$，对向量 $(F_\kappa,F_\kappa'/p)$ 的一阶系统作估计，得
+\begin{equation}
+ F_\kappa(z)\le\sqrt2\exp(p z+z^2/2).
+ \label{Fexp}
+\end{equation}
+
+\subh{时间模式的精细估计}
+令 $\tau=\tau_K$，$d=d_K$。第 5 节的时间模式满足
+\begin{equation}
+ B_\kappa'(\tau)/B_\kappa(\tau)\asymp\kappa^{1/4},\qquad
+ B_\kappa(\tau)\ge c_\eta\exp\big((d-\eta/4)\sqrt\kappa\big) .
+ \label{Bexp}
+\end{equation}
+第一式在 $\kappa$ 大时取 $a=\kappa^{-1/4}$。在 $[\tau-2a,\tau-a]$ 上 $|Y|\ge c a$，第 6 节的两步比较得下界。在 $[\tau-a,\tau]$ 上 $|Y|\le C a$，用 $R'\le C^2\kappa^{1/2}-R^2$，由左端发散的上比较解得 $R(\tau)\le C\kappa^{1/4}\coth C$。第二式只需取固定的有限区间分割，使 $|Y|$ 在 $[0,\tau]$ 上的积分下和大于 $d-\eta/4$。每段用第 6 节的双曲余弦估计并相乘即可。
+\newpage
+\head{27\quad 截断后的线性化}{局部扰动仍能独立控制最后一组输出}
+以下仍写 $d=d_K$、$\tau=\tau_K$。取 $3/2$ 阶 Gevrey 函数 $\chi_l$ 在 $z\le d-2\eta$ 为零、在 $z\ge d-\eta$ 为一。取同阶 $\chi_r$ 在 $z\le d+\eta$ 为一、在 $z\ge d+2\eta$ 为零。使用初始方向
+\[
+ h_\kappa(z)=\chi_l(z)\chi_r(z) F_\kappa(z).
+\]
+考察第 $K$ 组输出的微分，先在 $z$ 坐标中计算。无截断的显式线性解为 $F_\kappa B_\kappa$。其初始方向减去 $h_\kappa$，在 $[-d-\eta/2,d+\eta/2]$ 上等于 $(1-\chi_l)F_\kappa$。给后者乘上固定的同阶紧支截断，使它在该区间保持不变，在 $[-L,L]$ 外为零，所得函数记为 $g_\kappa$。线性方程波速 $|Y(t)|$，由第 25 节的收缩区间比较，原来与截断后的线性解之差，在 $(0,\tau)$ 的邻域恰为 $g_\kappa$ 的线性响应。
+
+\subh{估计所舍去的部分}
+在 $g_\kappa$ 的支集上有 $z\le d-\eta$。在每个这样的点取半径 $\eta/4$ 的复圆，利用单调性和 \eqref{Fexp}，得
+\[
+ |F_\kappa^{(k)}(z)|\le C_\eta k!(4/\eta)^k
+              \exp\big((d-3\eta/4)\sqrt\kappa\big).
+\]
+截断函数是固定的，故可取充分小但与 $\kappa$ 无关的 $r_0$，使 \eqref{lincirc} 右边的和至多为常数乘上述指数因子。除以 $B_\kappa(\tau)$，由 \eqref{Bexp} 得全部固定阶的输出误差均为 $O(e^{-\eta\sqrt\kappa/2})$。
+
+\subh{秩的判定}
+由式 \eqref{change}，无截断输出除以 $B_\kappa(\tau)$ 后，第 $i$ 阶的时刻和速度分量绝对值分别与 $\kappa^{i/2}$、$\kappa^{i/2+1/4}$ 同阶。$0\le i\le m$ 时所有这些幂次两两不同。若非零线性泛函消去每一个截断输出，最大幂次的非零项便无法抵消。故可以选出 $2(m+1)$ 个 $h_i$，其第 $K$ 组线性输出构成一组基。由第 5 节，回到物理坐标后仍为基。
+\newpage
+\head{28\quad 同时实现两份真解}{不改变中心历史就可以改变下一次穿零}
+将定理 B 应用于 $K=N+1$，用 $\lambda$ 控制第一份解。第二份解取同一个 $\lambda$，再加入第 27 节构造的一组以 $\mu$ 为参数的单侧扰动。令 $\mathcal O_j$ 表示第 $j$ 组输出，考虑映射
+\[
+ (\lambda,\mu)\ \longmapsto\
+ \left(\big(\mathcal O_j(U^1)\big)_{j=1}^{K},
+               \mathcal O_K(U^2)\right).
+\]
+由第 25 节和简单零点的隐函数定理，此映射连续且在参数原点可微。具体地，任取足够高阶的 $C^a$ 范数，简单根的时刻和各阶导数可由隐式方程及其有限次微分求得，分母中的 $U_t$ 在相应零点附近有统一的绝对值下界。其在原点的导数为分块下三角矩阵，对角块分别由第 7 节与第 27 节保证可逆。
+
+\subh{只需在原点可微}
+平移输出并复合导数的逆映射，得到 $F(p)=p+o(|p|)$，$p=(\lambda,\mu)$。固定充分小的 $r>0$，在 $|p|\le r$ 上使 $|F(p)-p|\le r/2$。对 $|y|\le r/2$，连续映射 $p\mapsto y+p-F(p)$ 将此闭球映入自身。由 Brouwer 不动点定理，存在 $p$ 使 $F(p)=y$。故上述联合输出包含基准值的一个邻域。
+
+\subh{应用}
+第一份解取第 16 节的全部 $K$ 组目标。第二份解的第 $K$ 组目标只把 $t_K$ 替换为 $t_N+P(2-q)$。全部目标在 $q\uparrow1$ 时趋于基准值，故同时可实现。第 25 节保证第二份解在共同矩形内与第一份解完全相同，所以其前 $N$ 组输出也相同。这证明定理 E。\cmark
+
+\subh{对反例问题的限制}
+这里相同的是中心矩形上的时空函数，因而两解在那里所有阶导数都相同。两份完整初值有差异，未违反初值问题的唯一性。这个例子排除了仅由中心有限时间内的缩放规律推出下一次仍按该规律穿零。它不判定这两份解在任意长时间上的光滑性。
+\newpage
+\head{29\quad 一个具体的待检验初值}{如何把周期计算严格转回紧支集问题}
+再考虑完全显式的实值初始位移。定义
+\[
+ g(s)=\begin{cases}\exp(-1/s),&s>0,\\0,&s\le0,\end{cases}\qquad
+ \chi(x)=\frac{g(21-|x|)}{g(21-|x|)+g(|x|-20)} .
+\]
+取
+\begin{equation}
+ f(x)=\left(1+\frac35\cos(\pi x)\right)\chi(x),\qquad U_t(x,0)=0.
+ \label{candidate}
+\end{equation}
+它光滑、紧支、非负，支集为 $[-21,21]$。以下是选取这个候选进行周期数值试验的数学依据。没有证明它爆破。
+
+\subh{一个充分条件}
+设 $u$ 是初始位移 $1+\frac35\cos(\pi x)$、零初速度的 $2$ 周期光滑解，在 $[0,T)$ 上存在，$T<\infty$。若
+\[
+ \int_0^T\max_{[-1,1]}|u(x,t)|\,\dd t<19 ,
+\]
+则以下任一现象都能使 \eqref{candidate} 成为原题的反例。
+\begin{enumerate}
+ \item 在某个固定位置 $x_*\in[-1,1]$，$u(x_*,t)$ 有无穷多个零点。
+ \item 存在固定的 $a,b\ge0$，使 $\partial_x^a\partial_t^b u$ 在 $[-1,1]\times[0,T)$ 上无界。
+\end{enumerate}
+
+\subh{证明}
+假设紧支问题有整体光滑解。对 $|x|\le1$ 和 $t<T$，周期解的两条反向特征一直在 $(-20,20)$ 内。由于周期初值处处严格为正，每个时间零点都横截。以周期解为主系数，按第 19 节的局部唯一性比较，可得两解在 $[-1,1]\times[0,T)$ 一致。第二个现象立刻与紧集上的有界性矛盾。第一个现象意味着 $U(x_*,T)=U_t(x_*,T)=0$，再用固定位置的线性常微分方程唯一性，得 $f(x_*)=0$，也矛盾。\cmark
+
+这个比较只在周期解已知光滑的时间内使用。若紧支问题的其他位置先出现奇性，本身也已经达到反例的目的。下一节中的离散计算没有提供上述充分条件所需的严格界。
+\newpage
+\head{30\quad 固定空间位置的数值筛查}{早期时刻接近，后期计数有分歧}
+计算第 29 节的周期解，利用关于 $x=0$、$x=1$ 的反射对称性，在 $[0,1]$ 上取 $M$ 个等长小区间。设 $h=1/M$，用下式近似二阶空间导数，$\Delta_k u_i=u_{i+k}-2u_i+u_{i-k}$，
+\[
+ D_h^2 u_i=h^{-2}\left(\frac85\Delta_1u_i-\frac15\Delta_2u_i+
+ \frac8{315}\Delta_3u_i-\frac1{560}\Delta_4u_i\right).
+\]
+对 $(u_i,p_i)'=(p_i,u_i^2D_h^2u_i)$ 用经典四阶 Runge--Kutta 方法。步长取 $c h/\max_i|u_i|$，末步截到终点 $9.76$。探测点固定为 $x_*=61/256$，是每组网格的节点。检测相邻时间层间的变号，并线性插值。以下为双精度实验，$n_*$ 是该点在计算终点前检测到的变号总数。
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$M$ & $c$ & 第 4 次 & 第 6 次 & 第 8 次 & 第 10 次 & $n_*$\\
+\midrule
+4096 & 0.85 & 6.07910 & 7.55021 & 9.08553 & 9.70854 & 10 \\
+8192 & 0.85 & 6.07903 & 7.55468 & 8.91848 & 9.57748 & 10 \\
+16384 & 0.85 & 6.07902 & 7.55463 & 8.30141 & 8.91230 & 18 \\
+16384 & 0.55 & 6.07901 & 7.55400 & 8.30030 & 8.88534 & 16 \\
+32768 & 0.85 & 6.07901 & 7.55852 & 8.28311 & 9.11269 & 11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+前三个时刻的前五位小数在这些试验中一致，约为 $0.87226,2.70574,4.63947$。在 $M=16384$ 时，仅将 $c$ 从 $0.85$ 改为 $0.55$，第八次时刻相差约 $0.0011$，但变号总数由 $18$ 降到 $16$。再看最细网格，仅检测到 $11$ 次。早期时刻的接近无法证明无限序列收敛。
+
+\subh{复算方法与局限}
+配套文件为 \texttt{wave\_1d\_probe.cpp}。在 x86-64 环境以 GCC 14.2 编译，示例命令为
+\begin{verbatim}
+g++ -std=c++17 -O3 -march=native -ffp-contract=off \
+    wave_1d_probe.cpp -o probe
+./probe 16384 0.85 9.76 61
+\end{verbatim}
+离散最大波速的时间积分约为 $8.3$。它并非第 29 节所需的严格上界。程序没有作区间运算或给出连续方程的误差界，插值也可能漏掉步内的多次穿零。此节数值不参与任何定理的证明。
+\newpage
+\head{31\quad 另一条路线}{一个确切的爆破解为何不能直接截断}
+去掉紧支集条件后，有一个显式构造可以做到零初速度与有限时间爆破。这个例子也能说明，为什么只在越来越大的紧集上逼近该初值仍然不够。
+
+令
+\[
+ X(z)=\int_0^z e^{s^2/2}\,\dd s,\qquad Q_+(X(z))=e^{z^2/2}.
+\]
+这是全直线上的正光滑函数，$Q_+'=z$，$Q_+Q_+''=1$。取 $A''=A^3$、$A(0)=1$、$A'(0)=0$。则
+\[
+ U^+(x,t)=Q_+(x)A(t),\qquad
+ A'(t)^2=\frac{A(t)^4-1}{2},\qquad
+ T_c=\sqrt2\int_1^\infty\frac{\dd s}{\sqrt{s^4-1}}=\frac P2 .
+\]
+这是原微分方程的光滑解，$A(t)\to\infty$ 当 $t\uparrow T_c$。给定任一 $t<T_c$，其反向特征都在有限区间中，故光滑解的局部唯一性也排除了同初值的其他整体光滑解。
+
+\subh{切断初值需要多远}
+在 $z$ 坐标下波速为 $A(t)$。从 $(0,t)$ 向过去走到初始直线，两个端点的 $z$ 坐标为 $\pm D(t)$，其中
+\[
+ D(t)=\int_0^t A(s)\,\dd s
+ =\frac{1}{\sqrt2}\operatorname{arcosh}\big(A(t)^2\big).
+\]
+所以要用有限传播保证中心与该解一直相同直到 $A(t)=B$，只需让初值在 $[-X(D(t)),X(D(t))]$ 上完全相同。然而当 $B\to\infty$ 时，所需的这段比较区间增长到整条实线。没有一个固定紧支初值可以覆盖所有这些区间。
+
+\subh{这也符合穿零判据}
+固定点处 $U^+$ 始终为正，初始位移无界。前稿关于紧支初值的有限次穿零延拓结论并不适用于它。将其当作紧支反例会把每个 $t<T_c$ 所需的有限区间误认为一个共同的有限区间。
+\newpage
+\head{32\quad 紧支逼近}{任意大的有限放大也能由整条实线上的真解实现}
+\subh{命题}
+给定 $B>1$ 和 $R_0>0$，令 $H<T_c$ 满足 $A(H)=B$。存在非负光滑紧支初始位移、初速度为零的真解，在整条实线上光滑存在到 $H$ 之后，且
+\[
+ U(x,t)=Q_+(x) A(t)\qquad (|x|\le R_0,\ 0\le t\le H).
+\]
+特别地，$U(0,0)=1$，$U(0,H)=B$。这里不对不同 $B$ 所用的初值给出共同的全局上界。
+
+\subh{证明}
+任取 $H_1\in(H,T_c)$。沿用第 8 节的坐标构造，将式 \eqref{bform} 中的 $b$ 改为 $b(z)=z\phi(s)$。于是中心区 $s\le1$ 内有 $a=e^{z^2/2}$，可取精确解 $V=A(t)$。在过渡区，式 \eqref{strip} 的系数变为
+\[
+ c=\eps Z^{-1}e^{-s/\eps},\qquad
+ d_1=\eps\phi-\eps Z^{-2}e^{-2s/\eps},\qquad e_1=\phi+\eps\phi'.
+\]
+取相同的圆周延拓和初值 $V=1,V_t=0$。现在 $V_0$ 解 $(V_0)_{tt}=\Phi V_0^3$，即 $V_0=A(\sqrt{\Phi}\,t)$，在 $[0,H_1]$ 上一致有界且不小于一。关于 $\Phi$ 的解析性仍由常微分方程保证，包含 $\Phi=0$ 处。将第 10 节的 $-\Phi$ 换为 $+\Phi$，小系数为 $c,d_1,e_1-\Phi$，第 11、12 节能量证明完全适用。两处拼接均严格双曲，取 $Z$ 足够大使内接缝在 $|x|>R_0$ 即可。
+
+外侧常数 $a_\infty$ 虽大，仍然有限。选取充分大的 $M$ 同时满足 $a_\infty H_1/M<h_0$ 和 $x(Z e^{3/\eps})<M$。取外侧解 $a_\infty U^\rho(x/M,a_\infty t/M)$，则它在外接缝附近恒为 $a_\infty$。拼接给出所需的光滑紧支初值及真解。\cmark
+
+\subh{结论}
+第 1 至 28 节实现了任意有限次加速穿零，本节实现了任意大的有限放大。两者都使用随目标变化的紧支初值。第 29 节的单个显式候选仍需检验。下列附录说明，另一个具有无限次穿零的构造为何不能作为真解。
+\newpage
+\head{附录 A1\quad 特征线检验的限度}{同时通过无穷阶检验的伪候选}
+下面给出另一条反例搜索路线的检验。与正文定理 A 的真解不同，本附录构造的函数在某些开集上不满足原方程。构造的用途是说明即使把单条线上的微分约束全部加上，仍要检验线与线之间的方程。
+
+\subh{命题}
+存在有限的 $T$ 及 $C^\infty(\R\times[0,T))$ 函数 $V$，初始位移光滑紧支且非负，初速度为零。令 $R=V_{tt}-V^2 V_{xx}$。可使以下条件同时成立。
+
+\textbf{中心区域。} 在 $|x|<c(T-t)$ 内有 $R=0$。$V(0,t)$ 的时间零点组成无限序列 $a_j\uparrow T$，且 $T-a_{j+1}=(T-a_j)/2$。穿零速度和该点的空间梯度绝对值都逐次加倍。
+
+\textbf{两侧边界。} 有两条向内的特征 $X_-'=|V(X_-,t)|$、$X_+'=-|V(X_+,t)|$，$X_-<0<X_+$，$|X_\pm|\asymp T-t$。两线上均在相同的 $a_j$ 穿零，且
+\[
+ \partial_t^i\partial_x^k R(X_\pm(t),t)=0\qquad(i,k\ge0,\ t<T).
+\]
+
+\textbf{外部和初始段。} 在 $|x|>C(T-t)$ 以及某个完整的初始时段内均有 $R=0$。全空间上
+\[
+ \sup_{x,t<T}\big(|V|+(T-t)(|V_x|+|V_t|)\big)<\infty .
+\]
+然而 $R$ 不恒为零。甚至不存在一份零初速度的真解具有本构造中的两条边界轨迹和边界取值。最后一句在附录 A8 证明。
+
+\subh{做法}
+在两侧特征线上先指定函数值和所有空间导数。用依次缩小支集的扰动逐阶消去两次穿零之间的相容性误差。中心区域另由以 $x$ 为演化变量的严格双曲问题和局部仿射解构造。只有附录使用这种非精确拼接。
+\newpage
+\head{附录 A2\quad 一条正号线}{空间导数满足的完整递推式}
+在一段正值弧上写 $X'=u(X,t)$，令
+\[
+ y_j(t)=\partial_x^j u(X(t),t),\qquad y=y_0>0,\quad w=y_1 .
+\]
+对 $u_{tt}=u^2u_{xx}$ 求 $j$ 阶空间导数，并用全导数消去混合偏导数，得到
+\begin{align}
+ y''&=w y'+2y w',\label{ray0}\\
+ 2y y_{j+1}'+(y'+2j y w)y_{j+1}
+  &=y_j''-R_j,\qquad j\ge1,\label{rayj}\\
+ R_j&=\sum_{k=2}^{j}\binom jk
+       \left(\sum_{l=0}^k\binom kl y_l y_{k-l}\right)y_{j-k+2}.\nonumber
+\end{align}
+确实，两次沿线求导时有
+\[
+ y_j''=\partial_x^j(u_{tt})+2y y_{j+1}'+y' y_{j+1}-y^2 y_{j+2}.
+\]
+代入后最高阶项相消。反过来，以上递推恰好使各阶空间残差为零。对残差沿线反复求导，又可得所有混合残差为零。
+
+\subh{高阶约束不能省略}
+写 $J=\exp\int w$，则
+\[
+ (J^j\sqrt y\,y_{j+1})'=
+       J^j (y_j''-R_j)/(2\sqrt y).
+\]
+例如若弧的两端都是简单零点，且 $u_{xx}$ 光滑有界，就必须有
+\[
+ \int_{\rm arc} J(t)\frac{w''(t)}{\sqrt{y(t)}}\,\dd t=0 .
+\]
+只求解 \eqref{ray0} 并不能保证这一条件。下面将从一段末尾为严格线性、$w=0$ 的弧出发，先修正 $y_2$，再修正 $y_3$，一直继续。最后每个固定的 $y_j$（$j\ge1$）在末端都将以任意阶消失。
+\newpage
+\head{附录 A3\quad 基础弧}{使穿零速度恰好加倍}
+先构造一段从 $y(0)=0,y'(0)=1$ 出发的正值弧，$w$ 在两端附近恒零。设 $S=y'-2wy$，则 \eqref{ray0} 可写为
+\[
+ y'=S+2wy,\qquad S'=-w S-2w^2y .
+\]
+先用分段常数 $w$ 计算，跨越跳点时保持 $y,S$ 连续。取 $w=0$ 至 $t=1$，再取 $w=-10$ 持续 $l$，然后恢复为零。中段有
+\[
+ y(1+s)=1-\frac{19}{10}(1-e^{-10s}),\quad
+ y'(1+s)=-19e^{-10s}.
+\]
+恢复为零后的斜率为 $-18+19 e^{-10l}$。当 $e^{-10l}$ 分别取 $15/19$ 和 $17/19$ 时，斜率为 $-3$ 和 $-1$，而中段 $y$ 一直大于 $1/2$。
+
+将矩形脉冲与一个支集充分小的光滑非负单位积分核卷积。因 $w$ 一致有界，系数矩阵在 $L^1$ 中趋于原矩阵，且对上述两个长度之间的所有 $l$ 一致。故正性和两个端点对 $-2$ 的夹逼保持。再用对 $l$ 的连续依赖，得到一段末尾斜率精确为 $-2$ 的光滑脉冲。保持 $w=0$ 至 $y$ 线性下降到零，记此时为 $b$。
+
+\subh{起始弧}
+另取起点为 $y(0)=1,y'(0)=0$ 的弧，先保持一段常值，再施加非零的光滑小脉冲 $w$。脉冲期间 $y>0$，而
+\[
+ (J S)'=-2J w^2 y ,
+\]
+故脉冲结束后斜率为某个 $-v<0$。再作线性延伸至零。起始常值段稍后可任意加长。
+
+两类弧均从 $y_j=0$（$j\ge1$）的无扰动区段开始，在正值内部用 \eqref{rayj} 逐阶解常微分方程。此时还未保证高阶量在右端有界。以下修正不会改变各段的端点时刻和斜率。
+\newpage
+\head{附录 A4\quad 逐阶修正}{把第 $n$ 阶的相容性条件移到一个小区间}
+先处理单独一段弧。为了统一记号，末端记为 $b$，末段的 $y=a(b-t)$，$a>0$。起始弧取 $a=v$，后续采用的弧取 $a=2$。在第 $n$ 步开始时，$n\ge2$，假定某个末段上
+\[
+ y=a(b-t),\qquad y_j=0\quad (1\le j<n) .
+\]
+这对 $n=2$ 已经成立。由式 \eqref{rayj}，在该末段有 $y_n=C_n/\sqrt y$，其中 $C_n$ 是前面各步已确定的有限常数。
+
+选取尚未改动的更小区间 $b-2\eta\le t\le b-\eta$，记
+\[
+ s=(t-b)/\eta,\qquad z_j(s)=a^{j-1}\eta^{2j-1}y_j(b+\eta s).
+\]
+这个缩放对应于时间尺度 $\eta$、函数值尺度 $a\eta$ 和空间尺度 $a\eta^2$。直接代入得 \eqref{ray0}、\eqref{rayj} 形式不变。在 $s=-2$ 的输入为
+\[
+ z_0=2,\quad z_0'=-1,\quad
+ z_j=0\ (1\le j<n),\qquad z_n=O_n(\eta^{2n-3/2}).
+\]
+其中常数可以依赖已经完成的步骤。用 $\psi\in C_c^\infty(-2,-1)$ 指定 $z_1=\psi$，先解 $z_0$，再依次解 $z_2,\ldots,z_n$。对充分小的有限维控制参数，这些解在整段中光滑存在且 $z_0>1/2$。
+
+\subh{终端映射}
+目标是在 $s=-1$ 实现
+\[
+ (z_0,z_0',z_2,\dots,z_n)=(1,-1,0,\dots,0).
+\]
+当 $z_n(-2)=0$ 且 $\psi=0$ 时，基准解恰为 $z_0=-s,z_1=\cdots=z_n=0$。下一节证明控制对终端映射的微分满射。由此只需 $n+1$ 个固定光滑函数的线性组合，就可以抵消小的输入误差。因为控制在终点附近消失，上述终值又保证 $y$ 线性、$y_1,\dots,y_n$ 在更靠近 $b$ 的整个尾段皆为零。高于 $n$ 阶的量仍在 $t<b$ 上由递推确定，留给后面的步骤。
+\newpage
+\head{附录 A5\quad 终端映射的满射性}{各阶条件对应于互不相同的幂矩}
+对基准解线性化。$p=\delta z_0$ 满足 $p''=-\psi-2s\psi'$，初始数据为零，故
+\[
+ p'(-1)=\int_{-2}^{-1}\psi\,\dd s,\qquad
+ p(-1)=\int_{-2}^{-1}(-3s-1)\psi\,\dd s .
+\]
+令 $r=-s$，$q_j(r)=\delta z_j(-r)$，则 $q_1(r)=\psi(-r)$，并有
+\[
+ (\sqrt r\,q_{j+1})'=-\frac{q_j''}{2\sqrt r}\quad(j\ge1),\qquad
+ q_{j+1}(2)=0 .
+\]
+这里 $R_j$ 的一阶变分为零。所有 $q_j$ 在 $r=2$ 附近恒零。记 $I_p(q)=\int_1^2 r^{-p}q(r)\,\dd r$。先有 $q_2(1)=\frac38 I_{5/2}(q_1)$。一般地，
+\begin{align*}
+ q_{j+1}(1)&=\tfrac12\int_1^2 r^{-1/2}q_j''\,\dd r ,\\
+ (\tfrac12-p)I_p(q_{j+1})&=-q_{j+1}(1)+\tfrac12\int_1^2 r^{-p}q_j''\,\dd r ,\\
+ \int_1^2 r^{-p}q_j''\,\dd r&=-q_j'(1)-p q_j(1)+p(p+1)I_{p+2}(q_j).
+\end{align*}
+第二式由递推乘 $r^{1/2-p}$ 积分而得。因 $q_1$ 在 $1$ 附近为零，递推还说明 $q_j$ 在 $1$ 的所有导数均为 $q_2(1),\ldots,q_j(1)$ 的线性组合。
+
+从第一式用第三式展开，再反复用第二、三式，得 $q_n(1)$ 模去较低阶终值后，是
+\[
+ I_{5/2+2(n-2)}(q_1)
+\]
+的非零倍数。每次降阶的系数为 $p(p+1)/(1-2p)$，其中 $p\ge5/2$。这一列幂函数与 $1,r$ 在 $(1,2)$ 线性无关，换元 $\log r$ 即得。因此终端微分满射。选取给出基的 $n+1$ 个控制函数，应用有限维隐函数定理。所得控制和对应的 $z_0+s,z_1,\dots,z_n$ 在每个固定 $C^k$ 范数中均为 $O_{n,k}(\eta^{2n-3/2})$，且终值恰达到目标。\cmark
+\newpage
+\head{附录 A6\quad 无穷次修正和缩放}{把各段弧连成两条收缩特征}
+回到原变量，令 $d_0=y-a(b-t)$，$d_j=y_j$（$j\ge1$）。在第 $n$ 步改动的区间上，
+\[
+ |\partial_t^k d_j|\le C_{n,k}\eta^{\,2n-2j-1/2-k}\quad(0\le j\le n).
+\]
+依次取 $\eta=\eta_n$，使 $\eta_n<\eta_{n-1}/4$，支集位于上一步留下的线性段内，并使 $j,k\le\lfloor n/4\rfloor$ 的上述界均小于 $2^{-n}\eta_n^{n/2}$。这些有限个条件可同时实现。再保证每一步中 $z_0>1/2$。
+
+任一固定阶 $j$，从第 $\max(2,j)$ 步结束后，在以后各个改动区间的空隙里 $d_j$ 恒零。在区间内 $b-t$ 与 $\eta_n$ 可比，故 $d_j$ 及其每个固定阶的导数均快于 $b-t$ 的任意幂趋零。这给出光滑的端点延拓，并保持全部递推。所得末端的所有导数与线性段相同，未必有最终的线性开区间。
+
+\subh{缩放连接}
+记修正后的起始弧为 $y^{\rm in}$，首次到零的时刻为 $a_1$，斜率为 $-v$。将另一条修正弧记为 $y$，长度 $b$，两端斜率为 $1,-2$。令
+\[
+ h_j=\frac1{v\,2^{j-1}},\qquad a_{j+1}=a_j+b h_j,\qquad T=a_1+2b/v .
+\]
+在首段用 $Y=y^{\rm in}$，在 $a_j\le t\le a_{j+1}$ 上用
+\[
+ s=(t-a_j)/h_j,\qquad Y(t)=(-1)^j y(s),\qquad
+ X_\pm(t)=\pm\int_t^T |Y(r)|\,\dd r ,
+\]
+其中最后一式也定义首段的轨迹。于是 $Y$ 光滑，$X_\pm$ 为 $C^1$，分段光滑，$|X_\pm|\asymp T-t$。最后一点由每段余下的完整弧积分为正及几何级数得到。沿两线指定的第 $k$ 阶空间导数为
+\[
+ (-1)^j(\mp1)^k h_j^{-k} y_k(s),
+\]
+首段为 $(\mp1)^k y^{\rm in}_k(t)$。这正是正号弧经时空同步缩放、变号及必要的空间反射所得。
+\newpage
+\head{附录 A7\quad 实现这些导数}{边界、中心与外侧的构造}
+对每类弧，取光滑紧支截断 $\chi$，在零附近为一。令
+\[
+ H(\xi,s)=\sum_{k\ge1} y_k(s)\frac{\xi^k}{k!}\chi(\xi/\ell_k).
+\]
+逐项取 $\ell_k>0$ 足够小，使第 $k$ 项在整段弧与实轴之积上的 $C^{k-1}$ 范数至多为 $2^{-k}$。故级数光滑，具有要求的各阶空间导数，且在两端对 $s$ 无穷阶消失。靠近两线分别取
+\[
+ V=Y(t)+(-1)^j H\!\left((\mp1)(x-X_\pm(t))/h_j,s\right).
+\]
+首段取对应的未缩放公式。虽 $X_\pm$ 在穿零处通常只有 $C^1$，每侧各阶导数有单侧极限，乘上平坦项后仍光滑。由附录 A2 和连续性，沿两线所有混合残差均为零。
+
+\subh{中心真解}
+对标准弧 $[0,b]$ 另取中心数据 $u(0,s)=A(s)$、$u_x(0,s)=B(s)$。令 $A$ 在内部为正，$(A,B)$ 在起端附近为 $(s,1)$，末端附近为 $(2(b-s),-2)$。在避开端点的紧区间上解
+\[
+ u_{xx}=u^{-2}u_{ss}.
+\]
+此时以 $x$ 为时间是严格双曲问题，数据向两侧稍作正值延伸，由光滑局部存在性得统一小宽度。两端采用仿射解 $s+x$、$2(b-s)-2x$，在重叠区缩小宽度后由唯一性相合。起始弧同理，先用 $(1,0)$，末段用 $(v(a_1-t),-v)$。在各段取 $(-1)^j u(x/h_j,s)$。仿射公式逐段完全匹配，给出 $|x|<c_0(T-t)$ 上的真解，穿零处两种一阶导数的绝对值都等于 $1/h_j$。
+
+\subh{留出过渡区}
+取第 15 节的 $U^\rho(x/M,t/M)$，$M$ 充分大，使它在全部改动区内恒为一。用 $x/(T-t)$ 的光滑截断分别在中心和两线附近换成上述函数。因 $|X_\pm|/(T-t)$ 有正下界和有限上界，可取三个互不相交的区带。初始一段各函数全为一。由 $h_j\asymp T-t$ 和每种弧上固定的光滑界，即得附录 A1 的全部估计。
+\newpage
+\head{附录 A8\quad 为什么不可能补全}{零初速度和两条边界的常值段已决定内部初值}
+在起始弧上加长等待时间 $L$，使
+\[
+ L>D_0:=\int_L^T |Y(t)|\,\dd t,\qquad R_0=L+D_0 .
+\]
+这里 $Y=1$ 于 $[0,L]$，其后仅平移同样的固定弧，故 $D_0$ 与 $L$ 无关。取 $L$ 为第一段常值的终点，于是 $Y$ 在 $L$ 后任意近处都不能恒为一。两侧轨迹在等待时间内分别为 $-R_0+t$ 和 $R_0-t$。
+
+假设有真解 $u$ 具有这两条轨迹及取值，且初速度为零。偶反射后在负时间也光滑。在左边引入 $s=x+R_0$、$w=u-1$，则
+\[
+ w(s,\pm s)=0\quad(0\le s\le L),\qquad w_{ss}=u^{-2}w_{tt}
+\]
+其中第二式先在 $u$ 接近一处使用。对 $s$ 求导计算
+\[
+ E(s)=\int_{-s}^{s}\big(w_s^2+u^{-2}w_t^2+w^2\big)\,\dd t .
+\]
+因两端 $u=1$，边界项分别为 $(w_s\pm w_t)^2=0$。在 $u$ 接近一时内部项由 $C E$ 控制。由 $E(0)=0$ 得 $w=0$，再由连续性延伸到 $s=L$，无需事先假设整片区域严格双曲。
+
+取 $m_0>1$ 使 $m_0D_0<L$。从 $s=L$ 继续在 $|t|\le L-m_0(s-L)$ 上估计。只要 $u$ 充分接近一，就有 $1/|u|\le m_0$，两侧边界项非正。相同的连续性论证给出 $s\le R_0$ 的该区域内 $u=1$。特别地初始位移在 $[-R_0,0]$ 上为一。右侧对称论证给出 $[0,R_0]$ 上也为一。
+
+回到以 $t$ 为时间的方程，在 $|x|\le R_0-(1+\varepsilon)t$ 内比较常值解，在 $u$ 充分接近一时边界项非正，故这里恒有 $u=1$。令 $\varepsilon\downarrow0$，由连续性包括边界。又因 $X_\pm'=\mp|u(X_\pm,t)|$ 的轨迹唯一，两线在 $t<\min(T,R_0)$ 都必须沿常值解的边界前进。这与 $L<\min(T,R_0)$ 及 $Y$ 刚离开常值段即有变化矛盾。因而过渡区的残差不可能全部消去。\cmark
+\end{document}

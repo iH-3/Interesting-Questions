@@ -1,0 +1,652 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}从零点曲线估计下一次穿零时间}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.23}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Res}{\mathcal{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dmin}{D_{-}}\newcommand{\dplus}{D_{+}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ssm}{\mathcal S}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\pstar}{q_{*}}
+\newcommand{\bdry}{\partial}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cmark}{\hfill\(\square\)}
+\allowdisplaybreaks[1]
+\newcommand{\mn}{\mathcal M}
+\newcommand{\pos}{\mathcal P}
+\newcommand{\osc}{\mathcal E}
+\newcommand{\tm}{T_{\max}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\De}{\mathfrak D}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Dom}{\mathcal I}
+\newcommand{\quot}{\mathfrak q}
+\newcommand{\J}{\mathcal J}
+\newcommand{\supp}{\operatorname{supp}}
+\head{01\quad 原问题}{一维退化波方程的零点曲线与穿零间隔}
+考虑实值光滑解
+\begin{equation}
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x)\in C_c^\infty(\R),\qquad U_t(x,0)=0 .
+ \tag{P}
+\end{equation}
+下文只给 $f(x)\ne0$ 的竖线上的时间零点编号。第 $j$ 次零点的时刻写作 $\gamma_j(x)$。在任一新增零点定义
+\[
+ \boxed{\quad
+ \cK(x,t)=\max\left\{\sqrt{|U_{xt}|},\
+ \sqrt[3]{|U_tU_{xx}-U_xU_{xt}|}\right\}(x,t).
+ \quad}
+\]
+\subh{定理 A\quad 只检查上一次穿零的数据}
+设 $P=(x_*,b)$ 是该竖线的第 $j+1$ 次零点，$j\ge1$。令 $J$ 为开集 $\{x:\gamma_j(x)\text{ 存在且 }\gamma_j(x)<b\}$ 中包含 $x_*$ 的连通分支。则
+\begin{equation}
+ \boxed{\qquad \max_{x\in J}(b-\gamma_j(x))\,\cK(x,\gamma_j(x))>\frac45 .\qquad}
+ \label{sharp}
+\end{equation}
+常数 $4/5$ 用有理数分段比较证明，未主张最优。若从 $P$ 向过去的两条特征所截取的上一次零点曲线恰为 $t=a$，则有更强的解析估计
+\begin{equation}
+ (b-a)^2\max_{\text{所截取的曲线}}|U_{xt}|\ \ge\ \frac{27}4 .
+ \label{flat}
+\end{equation}
+\subh{对最大存在时间的推论}
+以前稿的有限次穿零延拓定理为基础，若最大光滑时间 $T$ 有限，就必须有
+\begin{equation}
+ \limsup_{\substack{t\uparrow T,\ U(x,t)=0\\ f(x)\ne0}}
+ (T-t)\cK(x,t)\ge \frac45 .
+ \label{necessary}
+\end{equation}
+甚至可排除在充分晚的全部新增零点上一致满足 $(T-t)\cK\le4/5$ 的情形。第 3 至 8 节另证一个只涉及穿零速度和穿零时刻的函数值之差的判据。第 14 至 16 节给出逐次计数和级数条件。
+
+上述结论限制了有限时间内无限次穿零所需的变化。仍未判定每个非零 $f$ 是否都给出整体光滑解。$f=0$ 时唯一解恒为零。
+\newpage
+\head{02\quad 两种区间}{上一条零点曲线应该取多长}
+在 $f$ 非零的一个分支内，固定 $x$ 后，$U_{tt}=(U U_{xx})U$ 是以已知系数写出的线性常微分方程。因此 $f(x)=0$ 处解恒为零，而在 $f(x)\ne0$ 处每个时间零点都有 $U_t\ne0$。隐函数定理给出光滑的 $\gamma_j$。固定 $b$ 在光滑存在区间内，在 $[0,b]$ 上写 $U=fV$，其中
+\[
+ V_{tt}=(U U_{xx})V,\quad V(x,0)=1,\quad V_t(x,0)=0.
+\]
+$V$ 光滑且在 $\{f=0\}$ 上恒为一，故截至 $b$ 的新增零点与初始零集有正距离。单零点的局部延伸和紧性还给出穿零次数的一致上界。若 $x$ 趋近第 1 节中 $J$ 的任一端点，$\gamma_j$ 必趋于 $b$，否则仍可延伸为小于 $b$ 的同一编号的零点。两端点处的零点也横截，故 $\gamma_j$ 光滑延伸到 $\overline J$。
+
+\subh{反向特征区域}
+从 $P$ 以速度 $\pm |U|$ 向过去追到第 $j$ 次零点，横坐标分别记作 $c,d$，$c<x_*<d$。令 $\Gamma$ 是 $[c,d]$ 上的第 $j$ 次零点图，$\cT$ 为两侧与 $\Gamma$ 围成的闭区域。
+
+沿 $|X'|\le|U|$ 的曲线向未来走，穿零计数只增不减。因为在零点图附近，几乎处处有 $(t-\gamma_i(X(t)))'\ge1-|\gamma_i'||U|\ge 1/2$。两侧从顶点反推必先遇到第 $j$ 次零点。完整反向特征区域中顶点之前的任何一点都能沿允许曲线走到顶点，因而计数至多为 $j$。对 $c<x<d$，异于 $x_*$ 的竖线向未来到达侧边时已经计数 $j$，所以第 $j$ 次零点存在。得 $[c,d]\subset J$，且 $\cT$ 除底边和顶点外没有零点。其内任一点向过去追溯到 $\Gamma$ 的更小区域也完全在 $\cT$ 中。
+
+\subh{零点曲线上的坐标}
+在 $\cT$ 上取固定符号 $u=\pm U$ 使内部为正。写 $\gamma=\gamma_j$，$v(x)=u_t(x,\gamma(x))>0$。同一符号在整个 $J$ 上的第 $j$ 次穿零后适用。定义
+\begin{equation}
+ y(x)=\int_{x_*}^x\frac{\dd\xi}{v(\xi)},\quad
+ \partial_y=v\partial_x,\quad
+ (\log v)_y=v'(x),\quad
+ \gamma_y=-u_x|_\Gamma,\quad
+ \gamma_{yy}=-(U_t U_{xx}-U_xU_{xt})|_\Gamma .
+ \label{trace}
+\end{equation}
+最后两式由 $u(x,\gamma(x))=0$ 和 $u_{tt}|_\Gamma=0$ 得到，这里对整个 $J$ 也使用同样的限制记号。下文 $v,\gamma$ 亦视作 $y$ 的函数。
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.80cm,>=stealth,font=\small]
+  \path[fill=teal!7] (-2.55,.85) .. controls (-2.55,1.88) and (0,1.95) .. (0,3.2)
+    .. controls (0,2.08) and (2.1,1.92) .. (2.1,.98)
+    .. controls (.70,.58) and (-1.2,.24) .. (-2.55,.85);
+  \draw[muted,dashed] (-5.25,3.2) node[left] {$t=b$} --(5.1,3.2);
+  \draw[muted] (-4.8,3.2) .. controls (-4.1,2) and (-3.55,1.30) .. (-2.55,.85);
+  \draw[muted] (2.1,.98) .. controls (3.5,1.38) and (3.5,2.3) .. (4.6,3.2);
+  \draw[ink,thick] (-2.55,.85) .. controls (-2.55,1.88) and (0,1.95) .. (0,3.2)
+    .. controls (0,2.08) and (2.1,1.92) .. (2.1,.98);
+  \draw[teal,very thick] (2.1,.98) .. controls (.70,.58) and (-1.2,.24) .. (-2.55,.85);
+  \draw[muted,densely dotted] (-2.55,.85)--(-2.55,-.1) node[below] {$c$};
+  \draw[muted,densely dotted] (2.1,.98)--(2.1,-.1) node[below] {$d$};
+  \draw[muted,densely dotted] (-4.8,3.2)--(-4.8,-.18) (4.6,3.2)--(4.6,-.18);
+  \draw[muted,<->] (-4.8,-.65)--(4.6,-.65) node[midway,fill=white] {$J$};
+  \fill[ink] (0,3.2) circle (2pt) node[above] {$P$}
+      (-2.55,.85) circle (1.6pt) (2.1,.98) circle (1.6pt);
+  \node[ink] at (0,1.45) {$\mathcal T$};
+  \node[teal] at (-.4,.16) {$\Gamma$};
+  \node[muted,anchor=west] at (4.71,1.78) {$t=\gamma(x)$};
+\end{tikzpicture}\\[1pt]
+{\small\sffamily\color{muted}绿色弧段为实际底边。沿同一条零点曲线延至虚线高度，得到整个 $J$。}
+\end{center}
+\newpage
+\head{03\quad 只用函数值的判据}{零点时刻与速度在小区间上必须有变化}
+第 3 至 8 节只用实际截取的 $\Gamma$。令 $\sigma(y)=b-\gamma(y)>0$。对 $0<r\le16$ 定义
+\begin{equation}
+ \omega(r)=
+ \sup_{\substack{y,\bar y\in y([c,d])\\0<|\bar y-y|\le r\sigma(y)^2}}
+ \left(\left|\log\frac{v(\bar y)}{v(y)}\right|
+   +\frac{|\gamma(\bar y)-\gamma(y)|}{\sqrt{|\bar y-y|}}\right).
+ \label{mod}
+\end{equation}
+两点有先后之分，距离截断用第一个点的 $\sigma$。这个函数非减，光滑数据使其在 $r\downarrow0$ 时为 $O(\sqrt r)$。
+
+\subh{定理 B\quad 带权连续模的下界}
+只要存在第 2 节所述的下一次零点 $P$，就有
+\begin{equation}
+ \boxed{\qquad \De:=\omega(16)+\int_0^{16}\omega(r)\,\frac{\dd r}{r^{5/4}}>10^{-6} .\qquad}
+ \label{dini}
+\end{equation}
+这里数值取宽松的有理常数。它用于给出直接可用的判据。判据不含 $U_{xx}$ 或 $U_{xt}$ 的点值。
+
+\subh{尺度与证明顺序}
+从穿零速度为 $v$ 的点出发，在短时间 $\lambda$ 内，振幅约为 $v\lambda$，特征线走过的距离约为 $v\lambda^2/2$。在 $y$ 坐标中，相应距离约为 $\lambda^2/2$。式 \eqref{mod} 的截止距离正取这个量级。证明中将严格给出所需的上界。
+
+反设 $\De\le10^{-6}$。置 $M=10^{-3}$。记 $0<\nu\le1$，则非减性和换元 $r=16\nu^2$ 给出
+\begin{equation}
+ \omega(16\nu^2)\le \De\sqrt\nu,\qquad
+ \int_0^1\omega(16\nu^2)\frac{\dd\nu}{\nu^{3/2}}\le\De .
+ \label{dinim}
+\end{equation}
+第一式用 $\De\ge\omega(16\nu^2)(2/\sqrt\nu-1)$。先用通量恒等式控制振幅误差，再沿两族特征作分部积分，避免对 $\gamma$ 和 $v$ 作高阶求导。两步的先后次序使误差中涉及未知梯度的部分成为二次项。
+\newpage
+\head{04\quad 反向特征的几何}{控制更小区域的宽度和底边}
+在 $\cT$ 中定义
+\[
+ h=t-\gamma(x),\quad \sigma=b-\gamma(x),\quad
+ \mu=h/\sigma,\quad K=u/h,\quad q=K/v,\quad w=u_x,\quad z=u_t/u.
+\]
+这里 $0<\mu\le1$，$q$ 在底边连续取值一。先在某个截至 $t_0<b$ 的截段上假设
+\begin{equation}
+ |q-1|\le 1/10,\qquad
+ h\max_{\pm}|z\pm w-1/h|\le M\sqrt\mu .
+ \label{boot}
+\end{equation}
+在 $\Gamma$ 的邻域内这两个条件严格成立。事实上 $u=vh+O(h^3)$，$u_t=v+O(h^2)$，$w$ 有界，故第二式左边除以 $\sqrt\mu$ 后趋于零。下文给出统一的严格改进。
+
+\subh{任取截段内一点}
+记该点为 $A$，以上各量加下标 $A$。令 $\cT(A)$ 为它向过去到 $\Gamma$ 的反向特征区域，$e_A=\omega(4\mu_A^2)$。对区域内任一点 $B$，有
+\begin{align}
+ |y_B-y_A|&\le 4h_A^2,\qquad |\gamma_B-\gamma_A|\le 2e_A h_A,\qquad
+ |\log(v_B/v_A)|\le e_A ,\label{geom}\\
+ t_A-t_B&\le1.01 h_A,\quad h_B\le1.01 h_A,\quad
+ 0.99\le\sigma_B/\sigma_A\le1.01,\quad\mu_B\le1.1\mu_A.\nonumber
+\end{align}
+确实，可沿允许曲线从 $A$ 走到 $B$。在首次可能到达距离 $4h_A^2$ 前，式 \eqref{mod} 保证对 $\gamma,v$ 的两个估计。因 $t\ge\gamma$，已经得到时间差和 $h$ 的上界。又 $|\dot y|\le u/v=q h\le1.1\cdot1.01 h_A$，故不可能走到所设距离。其余各式随即成立。
+
+\subh{与射线起点的比较}
+若 $A$ 在从 $Y\in\Gamma$ 发出的任一特征上，设 $\lambda=t_A-\gamma(Y)$、$\sigma_0=b-\gamma(Y)$、$\nu=\lambda/\sigma_0$。则
+\begin{equation}
+ |\lambda/h_A-1|\le 2e_A,\qquad
+ 0.99\le\mu_A/\nu\le1.01,\qquad e_A\le\omega(16\nu^2).
+ \label{foot}
+\end{equation}
+这里第二式直接使用 $|\sigma_0-\sigma_A|\le 2e_A h_A$ 和 $e_A\le10^{-6}$。
+\newpage
+\head{05\quad 振幅的比较}{用通量恒等式保留梯度的二次小量}
+对第 4 节的 $A$，设 $\Gamma_A$ 为 $\cT(A)$ 的底边，积分 $\dd x$ 指底边在空间轴上的投影。由
+\[
+ (u_t)_t-(u^2 u_x)_x=-2u w^2
+\]
+在区域上积分，得
+\begin{equation}
+ u(A)^2+2\iint_{\cT(A)}u w^2\,\dd x\,\dd t
+  =\int_{\Gamma_A} v\,\dd x .
+ \label{mass}
+\end{equation}
+两侧的向外通量均为沿边界 $u^2/2$ 的时间导数，底边 $u=0$，故没有 $\gamma'$ 的贡献。
+
+置 $\cQ_A=\sup_{\cT(A)}|q-1|$。沿两条侧边用 $|\dot x|=u$ 换元，得到
+\[
+ \frac{\int_{\Gamma_A}v\,\dd x}{v_A^2h_A^2}
+ =\sum_{\rm sides}\int_{t_{\rm in}}^{t_A}
+ \left(\frac{v(X(t))}{v_A}\right)^2 q(X(t),t)
+ \frac{t-\gamma(X(t))}{h_A^2}\,\dd t .
+\]
+每一侧去掉速度比和 $q$ 后，积分与 $1/2$ 相差至多 $3e_A$。这是因为 $t-\gamma(X(t))$ 与 $t-\gamma_A$ 相差至多 $2e_Ah_A$，起点时间也与 $\gamma_A$ 相差至多 $2e_Ah_A$。速度比的平方与一相差至多 $3e_A$。故右边与一相差至多 $\cQ_A+15e_A$。
+
+由 \eqref{boot} 得 $|h w|\le M\sqrt\mu$，因此在 $\cT(A)$ 内 $u w^2\le1.2v_A M^2/\sigma_A$。式 \eqref{geom} 给出区域的空间宽度至多 $8.1v_A h_A^2$，时间长度至多 $1.01h_A$。从而
+\[
+ |q_A^2-1|\le \cQ_A+15e_A+30 M^2\mu_A.
+\]
+再对 $\cT(A)$ 中各点 $B$ 使用此式。由于 $\cT(B)\subset\cT(A)$，$e_B\le\omega(8\mu_A^2)$ 且 $q_B+1\ge1.9$，取上确界后得到
+\begin{equation}
+ \boxed{\quad \cQ_A\le20\omega(8\mu_A^2)+40M^2\mu_A .\quad}
+ \label{Qest}
+\end{equation}
+这里正是左边的系数 $1.9$ 大于右边 $\cQ_A$ 的系数一，使比较可以完成。
+\newpage
+\head{06\quad 沿单条特征线}{用该线出发后的时间消去奇异项}
+取速度为 $-u$ 的特征，从 $Y\in\Gamma$ 出发，用第 4 节的 $\lambda,\sigma_0,\nu$。沿线记
+\[
+ R=z+w-\frac1\lambda,\qquad S=z-w-\frac1\lambda,\qquad
+ e(\lambda)=\log\frac{u(X(t),t)}{v(Y)\lambda}.
+\]
+这里的 $R,S$ 已减去奇异部分。由 \eqref{geom}、\eqref{foot} 及 \eqref{Qest}，有
+\begin{align}
+ |e(\lambda)|&\le30\omega(16\nu^2)+60 M^2\nu,\label{logest}\\
+ \lambda\max(|R|,|S|)&\le 3M\sqrt\nu .\label{rough}
+\end{align}
+第一式把对数分成 $\log q+\log(v/v(Y))+\log(h/\lambda)$，使用 $|\log q|\le |q-1|/0.9$。第二式由 \eqref{boot} 以 $\lambda/h$ 换尺度，再加 $|\lambda/h-1|$，最后使用 \eqref{dinim}。
+
+\subh{消去交叉项中的导数}
+原方程给出 $(\partial_t-u\partial_x)(z+w)=-z(z-w)$，而沿线 $e'=S$。代入后得到
+\begin{equation}
+ \frac{\dd}{\dd\lambda}(\sqrt\lambda R)
+ =-\frac{3}{2\sqrt\lambda}e'
+  -\frac{\sqrt\lambda}2 S(R+S).
+ \label{ray}
+\end{equation}
+对每条固定的特征，在 $\lambda=0$ 有 $X(t)-X(t_{\rm in})=O(\lambda^2)$、$u=v(Y)\lambda+O(\lambda^2)$。光滑性给出 $R,S=O(1)$ 及 $e=O(\lambda)$，故分部积分的下端项消失。
+\begin{align}
+ \lambda |R|
+ &\le \tfrac32|e(\lambda)|
+  +\tfrac34\sqrt\lambda\int_0^\lambda |e(s)|s^{-3/2}\,\dd s
+  +\frac{\sqrt\lambda}2\int_0^\lambda \sqrt{s}\,|S(R+S)|\,\dd s .\label{rayint}
+\end{align}
+最右项由 \eqref{rough} 至多为 $18 M^2\nu$。中间一项使用 \eqref{logest} 时，含连续模的部分由 \eqref{dinim} 至多为 $(45/2)\De\sqrt\nu$，另一部分至多为 $90M^2\nu$。因此
+\begin{equation}
+ \lambda |R|\le(68\De+198M^2)\sqrt\nu .
+ \label{improve}
+\end{equation}
+对速度为 $+u$ 的特征交换 $R,S$，相同证明控制 $z-w-1/\lambda$。
+\newpage
+\head{07\quad 证明定理 B}{一个只依赖零点曲线的延拓条件}
+对任意点取通过它的相应特征，沿线应用 \eqref{improve}，再把 $\lambda$ 换回 $h$。由 \eqref{foot}、\eqref{dinim}，
+\[
+ h\max_{\pm}|z\pm w-1/h|
+ \le (100\De+300M^2)\sqrt\mu
+ \le 0.0004\sqrt\mu<M\sqrt\mu.
+\]
+同时 \eqref{Qest} 给出 $|q-1|\le20\De+40M^2<0.001$。两者都严格改进了 \eqref{boot}。将第二个受控量除以 $\sqrt\mu$ 后，在底边延拓为零。对任何早于 $b$ 的紧截段，用连续性或首次接触论证即可维持两个界。若有首次接触，该截段上的上述严格改进直接与之矛盾。
+
+于是沿 $x=x_*$ 趋于上顶点时
+\[
+ u(x_*,t)\ge 0.9\,v(x_*)\big(t-\gamma(x_*)\big),
+\]
+右端有严格正的极限。这与 $u(P)=0$ 矛盾，证明了式 \eqref{dini}。\cmark
+
+\subh{只检查上一段曲线上的两个点值量}
+记 $A_0=\sup_\Gamma\sigma |U_x|$，$B_0=\sup_\Gamma\sigma^2 |U_{xt}|$。由式 \eqref{trace}，
+$|(\sigma^2)_y|\le2A_0$。当 $A_0\le1/64$ 且 $|\bar y-y|\le16\sigma(y)^2$ 时，两点之间始终有 $\sigma^2\ge\sigma(y)^2/2$。故
+\[
+ \omega(r)\le2 B_0 r+\sqrt2 A_0\sqrt r,\qquad
+ \De\le\frac{160}{3}B_0+12\sqrt2 A_0 .
+\]
+若 $A_0>1/64$，后一式右边本身已经大于 $10^{-6}$。因此无条件有
+\begin{equation}
+ \boxed{\quad \frac{160}{3}\sup_{\Gamma}(b-t)^2 |U_{xt}|
+     +12\sqrt2\sup_{\Gamma}(b-t)|U_x|>10^{-6}.\quad}
+ \label{simple}
+\end{equation}
+这个版本只在实际的反向特征区域底边取上确界。它不使用零点图的二阶导数。第 1 节定理 A 使用另外一组导数，并要沿零点曲线延伸到 $J$ 的两端。
+\newpage
+\head{08\quad 正则性与尺度}{两个指数及其临界情形}
+设 $H=\max_{\Gamma}(b-\gamma)$。用 $[F]_\theta$ 表示函数 $F$ 在底边的 $y$ 区间上的 Hölder 半范数。取 $1/4<\alpha\le1$ 和 $3/4<\beta\le1$。有
+\begin{equation}
+ \boxed{\quad
+ C_\alpha H^{2\alpha}[\log v]_\alpha+
+ C_{\beta-1/2}H^{2\beta-1}[\gamma]_\beta>10^{-6},\quad}
+ \label{holder}
+\end{equation}
+其中
+\[
+ C_p=16^p+\frac{16^{p-1/4}}{p-1/4}\qquad(p>1/4).
+\]
+这是因为 $\omega(r)$ 至多为 $r^\alpha H^{2\alpha}[\log v]_\alpha+
+ r^{\beta-1/2}H^{2\beta-1}[\gamma]_\beta$。对两项分别积分即可。这两个指数来自 \eqref{rayint} 中的 $s^{-3/2}$ 及特征的二次位移。未证明指数最优。
+
+\subh{临界指数的一种充分条件}
+对于一列 $H\to0$ 的反向特征区域，若存在统一的 $C,\eta>0$，在 $d=|y-y'|$ 充分小且 $d>0$ 时都有
+\[
+ |\log v(y)-\log v(y')|\le C\frac{d^{1/4}}{\log^{1+\eta}(\e/d)},\qquad
+ |\gamma(y)-\gamma(y')|\le C\frac{d^{3/4}}{\log^{1+\eta}(\e/d)},
+\]
+则 $\omega(r)\le 2C H^{1/2}r^{1/4}\log^{-1-\eta}(\e/(rH^2))$。在式 \eqref{dini} 中积分，得 $\De\to0$，产生矛盾。仅有临界 Hölder 半范数有界时，这个积分估计不收敛。
+
+\subh{一种积分型推论}
+取 $p>4/3,\ q_0>4$。由一维 Hölder 不等式，式 \eqref{holder} 中可取 $\alpha=1-1/p,\ \beta=1-1/q_0$，并把两个半范数分别换成
+\[
+ \left(\int_c^d |U_{xt}(x,\gamma(x))|^p\,\frac{\dd x}{v(x)}\right)^{1/p},\qquad
+ \left(\int_c^d |U_x(x,\gamma(x))|^{q_0}\,\frac{\dd x}{v(x)}\right)^{1/q_0}.
+\]
+因为 $(\log v)_y=v'$，$\gamma_y=-u_x$，这一步不涉及在两个零点之间的任何积分。若上述两个量在全部足够晚的底边上一致有界，则不能在有限时间内无限次穿零。
+\newpage
+\head{09\quad 转向定理 A}{通过水平截面截取整段零点曲线}
+现在考虑第 1 节的 $J$。在这整个区间上仍写 $\sigma=b-\gamma$。定义
+\[
+ a=\sigma\gamma_y,\qquad B_0=\sigma^2(\log v)_y,\qquad
+ D_0=\sigma^3\gamma_{yy},\qquad C_0=\sigma^3 v^2\gamma''(x)=D_0-aB_0 .
+\]
+这里 $\gamma''(x)$ 是对原空间坐标的二阶导数。反设式 \eqref{sharp} 不成立，由 \eqref{trace} 有 $|B_0|\le16/25$、$|D_0|\le64/125$。
+
+\subh{端点给出的斜率界}
+由于 $\sigma$ 在 $J$ 两端趋于零，$a$ 也在两端取零。若 $|a|$ 的最大值非零，则在其最大点有
+\[
+ 0=\sigma^2 a_y=-a^2+D_0 .
+\]
+于是
+\begin{equation}
+ |a|\le A:=18/25,\qquad |B_0|\le B:=16/25,\qquad
+ |C_0|\le G:=64/125+AB=608/625 .
+ \label{constants}
+\end{equation}
+这里 $(18/25)^2>64/125$。这说明为何要把底边向两端延伸到时间 $b$。若只知道 $[c,d]$ 上的 $B_0,D_0$，一般不能用这个极值论证。
+
+\subh{在实际区域内除去时间零点}
+回到 $\cT$，仍置 $h=t-\gamma(x)$、$\mu=h/\sigma$、$K=u/h$、$q=K/v$，并设
+\[
+ H=K_x,\qquad L=\frac{K_t}{u},\qquad E_s=\sigma^2(H+s L),\quad s\in\{1,-1\}.
+\]
+此处 $H$ 为导数，和第 8 节的时间长度记号独立。因为 $u=vh+O(h^3)$ 的余项为 $h^3$ 乘以光滑函数，$K$ 光滑延至底边，$L$ 也光滑延至底边且取值零。因此
+\[
+ q|_\Gamma=1,\qquad E_+|_\Gamma=E_-|_\Gamma=B_0 .
+\]
+对 $\Gamma$ 上的每条竖线，最高只追踪到它离开 $\cT$ 的时刻。上顶点所在竖线在 $\mu\uparrow1$ 时 $q\to0$。下文要从式 \eqref{constants} 推出 $q$ 在该线上始终有一个正下界。
+\newpage
+\head{10\quad 一阶特征系统}{比较所需的两个标量函数}
+写 $P_0=\sigma K\gamma'=a q$，$D_{-s}=\partial_t-s u\partial_x$。由 $u=hK$ 有
+\begin{align*}
+ H_t&=u L_x+(hH-K\gamma')L,\\
+ L_t&=u H_x-2K\gamma'H-K^2\gamma''-3L/h-hL^2.
+\end{align*}
+第二式可用 $z=1/h+hL$ 及 $z_t=u u_{xx}-z^2$ 验算。由于 $\sigma_x=-\gamma'$，代入可得
+\begin{align}
+ \sigma D_{-s}\mu&=1+s\mu(1-\mu)P_0,\label{mu}\\
+ \sigma D_{-s} E_s
+ &=-2s(1-\mu)P_0 E_s-s q^2 C_0\nonumber\\
+ &\quad+\left(s P_0+s\mu E_{-s}-\frac3\mu\right)
+                   \frac{E_s-E_{-s}}2 .\label{pair}
+\end{align}
+沿竖线以 $\mu$ 作参数则有
+\begin{equation}
+ \partial_\mu\log q=\mu(E_+-E_-)/2 .
+ \label{vert}
+\end{equation}
+
+\subh{上界的条件}
+设 $m(\mu),Q(\mu)$ 是 $[0,1]$ 上连续、非减、分段光滑的有限函数，$m(0)>B,\ Q(0)>1$。记
+\[
+ p=AQ,\qquad d=1-\mu(1-\mu)p,\qquad
+ k(\mu)=\max\{2(1-\mu),\,2\mu-1\}.
+\]
+要求 $d>0$，且对 $0<\mu\le1$，用左导数满足
+\begin{align}
+ m' &>\frac{G Q^2+\left(k(\mu)p+(\mu m-3/\mu)_+\right)m}{d},
+ \label{maj}\\
+ Q' &>\mu mQ .\nonumber
+\end{align}
+若有这两个函数，下一节将证明
+\begin{equation}
+ |E_s|\le m(\mu),\qquad Q(\mu)^{-1}\le q\le Q(\mu).
+ \label{bounds}
+\end{equation}
+下界与上顶点处 $q\to0$ 已经矛盾。这样便把证明归结为构造两条折线。
+\newpage
+\head{11\quad 首次接触}{比较原则与两种符号}
+若 \eqref{bounds} 的严格形式首次失效，取发生接触的最小 $\mu$。底边上严格成立。若接触只可能在上顶点，则 $q\to0$ 已使更早时刻发生接触。因此最小值在光滑正值处取得，允许在侧边。这个论证可以先取一个使 $q<1/Q(1)$ 的顶点下方的点，只在不超过其 $\mu$ 的紧集内进行。
+
+由 \eqref{vert}，沿接触点向过去的竖线有 $|\partial_\mu\log q|\le\mu m<Q'/Q$。所以不能由 $q$ 或 $1/q$ 首先接触。设 $|E_s|=m$。式 \eqref{mu} 保证沿所选特征向过去局部有更小的 $\mu$，而该段仍在 $\cT$。因而
+\begin{equation}
+ \sigma D_{-s}|E_s|\ \ge\ m'\sigma D_{-s}\mu\ \ge\ m'd .
+ \label{contact}
+\end{equation}
+
+\subh{控制可能增大的项}
+接触点上有
+\[
+ 0\le\sgn(E_s)\frac{E_s-E_{-s}}2\le m,\qquad |P_0|\le p .
+\]
+因此在式 \eqref{pair} 中，最后一项乘 $\sgn(E_s)$ 后至多为
+\[
+ \big((sP_0)_++(\mu m-3/\mu)_+\big)m .
+\]
+它与第一项中包含 $P_0$ 的部分合并后，$m$ 前的相应系数为
+\[
+ -2(1-\mu)sP_0+(sP_0)_+
+ =
+ \begin{cases}
+ 2(1-\mu)|P_0|,&sP_0\le0,\\
+ (2\mu-1)|P_0|,&sP_0\ge0 .
+ \end{cases}
+\]
+两种情况均至多为 $k(\mu)p$。再用 $|C_0|\le G$，得
+\[
+ \sigma D_{-s}|E_s|
+ \le G Q^2+\left(k(\mu)p+(\mu m-3/\mu)_+\right)m
+ < m'd .
+\]
+这与 \eqref{contact} 矛盾。此处 $-3/\mu$ 在接触点具有有利符号，估计没有把它换成绝对值。由此证得比较原则。\cmark
+
+\newpage
+\head{12\quad 有理数证书}{验证折线在整个区间上满足严格不等式}
+以下给出构造式 \eqref{maj} 中折线的全部算法。取 $N=2048$，$L_0=10^{10}$，$\rho(x)=(\lfloor L_0 x\rfloor+1)/L_0$。初值为 $m_0=\rho(B),\ Q_0=\rho(1)$。在第 $i$ 段 $[\ell,r]=[i/N,(i+1)/N]$，给定左端值 $m_i,Q_i$，从候选右端 $a=m_i,b=Q_i$ 开始迭代。这里 $a,b$ 仅是数值算法内的变量。置
+\begin{align*}
+ p_*&=A b,\quad d_*=1-r(1-\ell)p_*,\quad k_*=\max\{2(1-\ell),2r-1\},\\
+ F_*&=\big[G b^2+\{k_*p_*+(r a-3/r)_+\}a\big]/d_*,
+ \qquad G_*=r a b.
+\end{align*}
+检查 $d_*>0$。若 $N(a-m_i)>F_*$、$N(b-Q_i)>G_*$，接受 $(m_{i+1},Q_{i+1})=(a,b)$。否则同时更新
+\[
+ a\leftarrow\max\{a,\rho(m_i+F_*/N)\},\qquad
+ b\leftarrow\max\{b,\rho(Q_i+G_*/N)\}
+\]
+后重试。沿每一段作线性插值，$d_*$ 是分母的下界，$F_*,G_*$ 是两个右端在整段上的上界。故在这里检查斜率就证明了整个连续区间上的 \eqref{maj}，包括各折点所需的左导数。
+
+\subh{精确复核结果}
+下表列出节点值乘以 $10^{10}$ 的整数。附件 \texttt{verify\_wave\_1d\_trace.py} 使用 Python 标准库的有理数运算。
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$i$ & $10^{10}m_i$ & $10^{10}Q_i$\\\midrule
+512  & 12209084896 & 10320991103\\
+1024 & 20667276717 & 12065385022\\
+1536 & 34293078640 & 18480475831\\
+2048 & 264579270901 & 94743953752\\
+\bottomrule
+\end{tabular}
+\end{center}
+每段最多检查九次，全部 $d_*>7/10$，终点 $m_N<27,\ Q_N<10$。因而 $q>1/10$，从而证明定理 A 的式 \eqref{sharp}。\cmark
+\newpage
+\head{13\quad 水平底边}{可以直接求解的比较方程}
+假设只有实际底边 $\Gamma$ 水平，$\gamma=a$。这里无需对延长后的 $J$ 作任何假设。令 $\ell=b-a$，$B_*=\max_\Gamma |v'|$，$h=t-a$，用第 9 节的 $K,H,L$。改用未乘 $\sigma^2$ 的变量 $Z_s=H+sL$。式 \eqref{pair} 化成
+\[
+ D_{-s}Z_s=\left(s h Z_{-s}-3/h\right)\frac{Z_s-Z_{-s}}2,\qquad
+ Z_s|_{h=0}=v'.
+\]
+在 $|Z_s|$ 接触两者共同的上界 $m$ 时，
+\[
+ D_{-s}|Z_s|\le m(hm-3/h)_+ .
+\]
+于是标量比较方程为
+\begin{equation}
+ m'=m(hm-3/h)_+,\qquad m(0)=B_* .
+ \label{flatore}
+\end{equation}
+在这个解的任一有界紧时段，先对初值和右端各加小正常数作严格比较，再取极限。因为 $m$ 有界时右端在 $h=0$ 附近恒为零，且在有界 $m$ 区间对 $m$ 一致局部 Lipschitz，这一极限合法。
+
+若 $B_*=0$，上界恒为零，故 $K$ 不变，不会有上顶点。若 $B_*>0$，置 $h_0=\sqrt{3/B_*}$。到 $h_0$ 以前 $m=B_*$。此后令 $n=1/m$，有 $n'=3n/h-h$，所以
+\[
+ n=h^2\left(1-\frac{2h}{3h_0}\right),\qquad h_0\le h<\frac32 h_0 .
+\]
+此段 $h^2 m\ge3$，与选用的方程分支相符。若 $\ell<3h_0/2$，则沿顶点竖线 $|\partial_h\log K|=|hL|\le h m(h)$ 可积到 $h=\ell$，$K$ 不可能趋零。故
+\[
+ \boxed{\qquad (b-a)^2\max_{\Gamma}|v'|\ \ge\ \frac{27}4 .\qquad}
+\]
+由 $|v'|=|U_{xt}|$，这就证明了 \eqref{flat}。\cmark
+
+水平底边只限制穿零时刻，允许穿零速度随空间位置改变。前式特别说明恒定的穿零速度与水平底边一起出现时，该段底边所决定的区域无法再以零点为顶点。
+\newpage
+\head{14\quad 从局部回到原问题}{每一轮首次穿零的时刻}
+此处使用前稿《一维退化波方程的有限次穿零与光滑延拓》式 (1) 的结论。若 $T<\infty$ 是最大光滑存在时间，则存在 $f(x)\ne0$ 的点，在 $[0,T)$ 内穿零无限次。前面两个局部定理及式 \eqref{simple} 的证明均独立于这一结论。
+
+令 $t_j$ 为全空间首次出现第 $j$ 次穿零的时刻。只要第 $j$ 次穿零已经在光滑时段内出现，这个最小值就能取到。事实上，在该时刻以前的紧时间段上，所有新增零点都与初始零集分隔，且同一编号的零点在极限处仍具有原编号。若 $T<\infty$ 为最大时间，所有 $t_j$ 都存在，且
+\[
+ 0<t_1<t_2<\cdots,\qquad t_j\uparrow T .
+\]
+严格递增由取到 $t_{j+1}$ 的点已更早经历第 $j$ 次零点得到。任何 $t<T$ 以前计数一致有界，故极限为 $T$。
+
+\subh{只需一段上一条零点曲线}
+选 $x_j$ 使 $P_j=(x_j,t_{j+1})$ 为第 $j+1$ 次零点。令 $J_j,\Gamma_j$ 分别为第 1、2 节里以 $P_j$ 为顶点的两种区间与曲线。记
+\[
+ K_j=\max_{x\in\overline{J_j}}\cK(x,\gamma_j(x)),\qquad
+ L_j=\max_{\Gamma_j}\max\{|U_x|,\sqrt{|U_{xt}|}\},\qquad
+ \Delta_j=t_{j+1}-t_j .
+\]
+定理 A 给出
+\begin{equation}
+ \Delta_j K_j>4/5 .\label{increment}
+\end{equation}
+由于式 \eqref{simple} 的两项分别至多为 $(160/3)(\Delta_jL_j)^2$ 和 $12\sqrt2\Delta_j L_j$，还有
+\begin{equation}
+ \Delta_j L_j> 5\cdot10^{-8} .\label{increment2}
+\end{equation}
+事实上 $12\sqrt2\cdot5\cdot10^{-8}+(160/3)(5\cdot10^{-8})^2<10^{-6}$。若 $t_{j+1}$ 有多处同时实现，上述估计适用于其中任意一处对应的曲线。也可把 $K_j$ 或 $L_j$ 换成整段 $[t_j,t_{j+1}]$ 中所有第 $j$ 次零点上的相应最大值。
+\newpage
+\head{15\quad 级数判据}{需要多快的增长才能在有限时间内穿零无限次}
+对任意实际出现的第 $n$ 次穿零，由 \eqref{increment}、\eqref{increment2} 可得
+\begin{equation}
+ t_n\ge t_1+\sum_{j=1}^{n-1}
+ \max\left\{\frac4{5 K_j},\,\frac{5\cdot10^{-8}}{L_j}\right\}.
+ \label{sum}
+\end{equation}
+故若 $T<\infty$ 为最大光滑存在时间，必有
+\begin{equation}
+ \boxed{\quad \sum_{j=1}^{\infty}\frac1{K_j}<\infty,\qquad
+ \sum_{j=1}^{\infty}\frac1{L_j}<\infty .\quad}
+ \label{series}
+\end{equation}
+给定任意 $T_0<\infty$。若在 $T_0$ 前完成的轮次都满足 $K_j\le C(T_0,f)\,j\log(j+1)$，则由级数发散可排除 $T\le T_0$。改用 $L_j$ 也成立。这里要求同一个常数适用于这些轮次。
+
+\subh{比单独的无界性更强}
+设 $K_n^*=\max_{1\le j\le n}K_j$。若 $T$ 有限，由 \eqref{series}，
+\[
+ \frac{\lfloor n/2\rfloor}{K_n^*}\le
+ \sum_{j=\lceil n/2\rceil}^n\frac1{K_j}\longrightarrow0 .
+\]
+故 $K_n^*/n\to\infty$。并且 $\limsup K_j/(j\log(j+1))=\infty$。对 $L_j$ 同样成立。这里不声称原序列 $K_j/j$ 本身趋于无穷。
+
+\subh{在真实零点上选取时刻}
+由式 \eqref{sharp}，对每个 $j$ 可以在上一条曲线上选取 $Q_j=(y_j,s_j)$，此处 $y_j$ 为原空间坐标，使
+\[
+ t_j\le s_j<t_{j+1},\qquad
+ (T-s_j)\cK(Q_j)>(t_{j+1}-s_j)\cK(Q_j)>4/5 .
+\]
+因此得到第 1 节的式 \eqref{necessary}。参数 $T$ 是真实最大时间，局部证明始终使用更早的实际顶点时间。这里不能仅从一列严格不等式断言上极限也严格大于 $4/5$。
+\newpage
+\head{16\quad 分数阶条件}{只依赖零点时刻和穿零速度的序列}
+对每个 $\Gamma_j$，仍按第 2 节另取该段自己的坐标 $y$，记 $v_j=|U_t|_{\Gamma_j}$。令
+\[
+ P_j=[\log v_j]_{\alpha},\qquad Q_j=[\gamma_j]_{\beta},\qquad
+ 1/4<\alpha\le1,\quad 3/4<\beta\le1 .
+\]
+本节 $P_j,Q_j$ 表示半范数。因为 $H_j:=\max_{\Gamma_j}(t_{j+1}-\gamma_j)\le\Delta_j$，由 \eqref{holder}，两项中至少一项大于 $5\cdot10^{-7}$。定义
+\[
+ Z_j=\max\left\{\left(2\cdot10^6 C_\alpha P_j\right)^{1/(2\alpha)},\
+ \left(2\cdot10^6 C_{\beta-1/2}Q_j\right)^{1/(2\beta-1)}\right\}.
+\]
+于是 $\Delta_j Z_j>1$。有限最大时间同样要求
+\begin{equation}
+ \boxed{\qquad \sum_{j=1}^\infty Z_j^{-1}<\infty .\qquad}
+ \label{frac}
+\end{equation}
+\subh{选取一组具体指数}
+取 $\alpha=1/2,\ \beta=1$。因 $C_{1/2}=12$，式 \eqref{holder} 直接变成
+\begin{equation}
+ \Delta_j\big([\log v_j]_{1/2}+\max_{\Gamma_j}|U_x|\big)>10^{-6}/12 .
+ \label{concrete}
+\end{equation}
+用第 8 节的积分形式还能把第一项换成
+\[
+ \left(\int_{\Gamma_j}|U_{xt}|^2\frac{\dd x}{|U_t|}\right)^{1/2}.
+\]
+这里可以容许 $v_j$ 整体趋小或整体增大。半范数对 $\log v_j$ 加常数不敏感，但测量区间的坐标也随 $v_j$ 变化，在使用此结论时必须保留该坐标。
+
+\subh{依然需要从初值证明什么}
+只需对每个有限时间上限，从初值推出足以使 \eqref{series} 中至少一个级数或 \eqref{frac} 发散的逐次上界，即可排除无限次穿零。这里的估计仅把所需的控制限制在零点曲线上，尚未证明这样的增长界成立。
+\newpage
+\head{17\quad 补充恒等式}{用底边数据控制振幅上升时的特征导数}
+本节回到一个实际反向特征区域 $\cT(A)$，顶点可以是非零点或下一次零点。重新记 $R=u_t+uw$、$S=u_t-uw$，$w=u_x$。置 $F(r)=(r_+)^3$。由
+\[
+ (\partial_t-u\partial_x)R=w S,\qquad
+ (\partial_t+u\partial_x)S=-w R
+\]
+得到
+\begin{align}
+ \partial_t(F(R)+F(S))+\partial_x\{u(F(S)-F(R))\}
+ &=-\mathcal L,\nonumber\\
+ \mathcal L&=w\big(F(R)-F(S)-F'(R)S+F'(S)R\big).
+ \label{cubic}
+\end{align}
+当 $R,S\ge0$ 时，$\mathcal L=(R-S)^4/(2u)$。当 $R\ge0\ge S$ 时，$\mathcal L=(R-S)R^2(R-3S)/(2u)$，交换两者同理。当二者都非正时为零。于是
+\[
+ \mathcal L\ge \frac{(R_+-S_+)^4}{2u}\ge0\qquad(u>0).
+\]
+零点处以式 \eqref{cubic} 的无分母表达式定义。设左右侧边分别为 $l,r$，其底端时刻为 $a_l,a_r$，顶点时刻为 $t_A$。积分得
+\begin{equation}
+ \int_{a_l}^{t_A}u_l(R_l)_+^3\,\dd t+
+ \int_{a_r}^{t_A}u_r(S_r)_+^3\,\dd t+
+ \tfrac12\iint_{\cT(A)}\mathcal L\,\dd x\,\dd t
+ =\int_{\Gamma_A} v^3\,\dd x .
+ \label{cubicflux}
+\end{equation}
+沿左侧 $\dd u/\dd t=R$，沿右侧 $\dd u/\dd t=S$。对 $u^{4/3}$ 用微积分基本定理和 Hölder 不等式，有
+\[
+ \frac{27}{64} u(A)^4
+ \left((t_A-a_l)^{-2}+(t_A-a_r)^{-2}\right)
+ \le \int_{\Gamma_A}v^3\,\dd x .
+\]
+以上用于两条侧边均非退化的情形。正部的选取使得穿出同号区域时 $R=S<0$ 的速度不在此通量中。时间反演给出用下一条零点图控制负部的公式。两式没有直接给出下一次穿零速度对上一次穿零速度的收缩关系。
+\newpage
+\head{18\quad 例子与核验}{在分离变量解上检验水平底边的估计}
+令
+\[
+ x(p)=\int_0^p\e^{-s^2/2}\,\dd s,\quad F(x(p))=\e^{-p^2/2},\qquad
+ A''=-A^3,\quad A(0)=1,\quad A'(0)=0 .
+\]
+有 $F'=-p$、$F F''=-1$，故 $U=A(t)F(x)$ 在空间区间内部是一个精确解。取 $A$ 的一个正半周期 $(a,b)$，在该段 $2(A')^2+A^4=1$。两次穿零都发生在水平线上，底边速度为 $v=F/\sqrt2$。
+\[
+ b-a=2\sqrt2\int_0^1(1-r^4)^{-1/2}\,\dd r,\qquad
+ \int_a^b A(t)\,\dd t=\pi/\sqrt2 .
+\]
+由于沿特征 $\dot p=\pm A$，从 $(0,b)$ 反向到 $a$ 得 $|p|\le\pi/\sqrt2$ 的底边。因此
+\[
+ \max_{\Gamma}|v'|=\pi/2,\qquad
+ (b-a)^2\max_{\Gamma}|v'|
+ =4\pi\left(\int_0^1(1-r^4)^{-1/2}\,\dd r\right)^2
+ >4\pi>27/4 .
+\]
+此处 $y=\sqrt2 p$，而 $\log v=-y^2/4-\log\sqrt2$。这个例子中各半周期的时间长度相等。该空间函数在原区间端点的导数发散，不能把它直接零延拓为紧支光滑初值。
+
+\subh{证明所用材料}
+本文第 2 至 13 节、第 17 节给出局部估计的推导。式 \eqref{sharp} 的有理数比较完整列于第 12 节。第 14 节引用的延拓定理及第 5 节的通量公式分别见以下前稿。
+
+{\small\texttt{wave\_1d\_finite\_crossings.pdf}\quad 第 1 节，式 (1)。\par
+\texttt{wave\_1d\_gap.pdf}\quad 第 14 节，式 (28)。}
+
+\subh{结论范围}
+对任意紧支光滑位移和零初速度，有限时间奇性若发生，前后相邻的零点曲线必须满足本文的变化下界及级数条件。尚未从任意初值排除这些条件同时成立的可能，也没有构造使解在有限时间内无限次穿零的紧支光滑初值。
+\end{document}

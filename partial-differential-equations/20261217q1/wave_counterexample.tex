@@ -1,0 +1,396 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}非线性波方程\quad /\quad 整体正则性}
+\fancyhead[R]{\small\sffamily\color{muted}零初速度与紧支集初值}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.23}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Res}{\mathcal{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dmin}{D_{-}}\newcommand{\dplus}{D_{+}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ssm}{\mathcal S}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\pstar}{q_{*}}
+\newcommand{\bdry}{\partial}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cmark}{\hfill\(\square\)}
+\allowdisplaybreaks[1]
+\begin{document}
+\head{01\quad 主要结论}{退化波方程的有限时间二阶导数爆破}
+给定 $f\in C_c^\infty(\R^n)$，考虑实值解的 Cauchy 问题
+\begin{equation}
+ U_{tt}=U^2\Delta U,\qquad U(x,0)=f(x),\qquad U_t(x,0)=0.\tag{P}
+\end{equation}
+任意这样的初始位移都能产生整体光滑解吗？
+
+\subh{定理}
+对每个 $n\ge 2$，均存在非负、非零的 $f\in C_c^\infty(\R^n)$ 和有限的 $T>0$，使得
+(P) 在 $\R^n\times[0,T]$ 上没有 $C^2$ 解。对 $n=2,3$ 可取径向初值。$n\ge 3$ 的证明可以完全脱离数值计算。二维证明另外使用一组有限的有理数不等式，文末给出复核方法。
+
+更具体地，构造给出 $0<d<1/2$，记
+\[
+ T=1/d,\qquad s=1-dt,\qquad b=1/d,\qquad a=b-1,\qquad A=(1-d)(1-2d).
+\]
+若解存在至任意 $t_0<T$，在该段时间内靠近 $T$ 的部分，原点处必满足
+\begin{equation}
+ \boxed{\quad U(0,t)=s^a,\qquad \Delta U(0,t)=A s^{-a-2}.\quad}
+ \label{eq:blow}
+\end{equation}
+即存在固定 $t_*<T$，等式在 $[t_*,t_0]$ 成立，只要 $t_0\ge t_*$。因此若解先在别处失去正则性，结论已经成立。否则原点处的二阶空间导数不可能连续延拓至 $T$。
+
+\subh{怎样同时实现两个初始条件}
+直接取自相似解，通常会得到非零的初速度。构造分成三步。
+
+\textbf{第一步}\quad 构造一个在收缩特征锥上光滑的正径向解，使其在锥尖具有式 \eqref{eq:blow} 的行为。关键在于通过相似方程的奇点。只在开锥内部求解无法保证初值的光滑性。
+
+\textbf{第二步}\quad 以半径 $r$ 为演化变量，把原来的时间 $t$ 当作一维空间变量。在 $r=0$ 上规定偶函数，令其靠近 $t=\pm T$ 时等于相似解的中心值。证明两侧的特征线在 $t=0$ 相遇，得到偶解，因而 $U_t(\cdot,0)=0$。
+
+\textbf{第三步}\quad 延拓并截断 $t=0$ 上的位移，利用收缩区域上的能量唯一性，证明外部初值无法改变锥内的解。第 8 节完成此步。只关心 $n\ge3$ 的读者可跳过第 6、7 节。
+
+\subh{局部存在及结论的范围}
+初值确实有局部光滑解。取 $U=fV$，置 $P_0=V_t$，$Q_0=f\nabla V$，解系统
+\[
+ V_t=P_0,\quad V^{-2}(P_0)_t-f\operatorname{div}Q_0=\nabla f\cdot Q_0+fV\Delta f,\quad
+ (Q_0)_t=f\nabla P_0.
+\]
+数据为 $(1,0,0)$。在 $V$ 接近 $1$ 时这是对称双曲系统，且约束 $Q_0=f\nabla V$ 保持。定理否定了对任意初值都整体存在的说法。零初值仍产生零解。第 10 节讨论一维情形。
+
+\newpage
+\head{02\quad 收缩特征锥}{从径向方程到两个端点的匹配}
+暂取空间维数 $N=2$ 或 $3$，用 $u(r,t)$ 表示径向解，$r=|x|$。正值区域中的方程为
+\begin{equation}
+ u_{tt}=u^2\left(u_{rr}+\frac{N-1}{r}u_r\right).
+ \label{eq:radial}
+\end{equation}
+在 $t=T$ 附近作代换
+\[
+ u_+(r,t)=s^a W(y),\quad y=r/s^b,\quad W(0)=1,\quad W'(0)=0.
+\]
+用 $d\,b=1$、$a=b-1$，直接求导并消去 $s^{a-2}$，得
+\begin{equation}
+ (W^2-y^2)W''=A W+\left((3d-1)y-(N-1)W^2/y\right)W'.
+ \label{eq:W}
+\end{equation}
+若 $W$ 在零点光滑且为偶函数，则 $NW''(0)=A$。于是
+$\Delta u_+(0,t)=A s^{a-2b}=A s^{-a-2}$。需要把 $W$ 从中心一直构造到第一个满足 $W(y_*)=y_*$ 的点，在那里仍有光滑延拓。此时
+\[
+ r=y_*s^b\quad\Longrightarrow\quad \frac{\dd r}{\dd t}=-y_*s^{b-1}=-u_+(r,t).
+\]
+这条曲线向内收缩，其上方程仍严格双曲，奇异性来自相似坐标。
+
+\subh{降阶}
+令 $z=y/W$，$p=z^2$，$q=yW'/W$。在 $q<1$ 时 $p$ 随 $y$ 严格递增。由
+$y p'=2p(1-q)$ 及 $y\,\dd q/\dd y=q(1-q)+y^2 W''/W$ 得
+\begin{align}
+ \Res[q]&=2p(1-p)(1-q)\frac{\dd q}{\dd p}
+       -A p+[N-2+(2-3d)p]q+(1-p)q^2=0.\label{eq:reduced}
+\end{align}
+中心条件给出 $q(0)=0$，$q'(0)=A/N$。写 $C=N-3d$，则在 $p=1$ 处光滑通过要求
+\begin{equation}
+ q(1)=q_*:=\frac A C,\qquad q'(1)=B:=\frac{q_*(N-2+q_*)}{C-2+2q_*}.
+ \label{eq:sonic}
+\end{equation}
+第二个等式由 \eqref{eq:reduced} 对 $p$ 求导后取 $p=1$ 得到。
+
+\subh{端点局部解}
+参数区间分别取
+\[
+ I_3=[1/11,1/5],\qquad I_2=[4/25,41/250].
+\]
+在 $p=0$ 令 $x=p$，在 $p=1$ 令 $x=1-p$。方程均可写为 $xv'=F(x,v;d)$，其中 $v$ 为 $q$ 减去相应端点值，$F$ 解析且 $F(0,0;d)=0$。两个端点处 $F_v(0,0;d)$ 分别为
+\[
+ -\frac{N-2}{2},\qquad \lambda=\frac{C}{2(1-q_*)}\in(1,2).
+\]
+最后的不等式由上述区间直接代入可验。故两端各有局部解析解，记为 $q_c$ 和 $q_s$。下一页给出存在性与匹配细节。
+
+\newpage
+\head{03\quad 相似剖面的存在性}{参数连续性与两端比较}
+\subh{奇点局部解的一个直接证明}
+令 $\mu=F_v(0,0;d)$，取 $v=c_1 x+x^2 w$，$c_1=F_x(0,0;d)/(1-\mu)$，则
+$xw'=(\mu-2)w+G(x,w;d)$，其中 $G(0,w;d)$ 与 $w$ 无关。等价的积分方程为
+\[
+ w(x)=\int_0^1\theta^{1-\mu}G(\theta x,w(\theta x);d)\,\dd\theta .
+\]
+因 $\mu<2$ 一致成立，且 $G_w=O(x)$ 在有界 $w$ 集上一致成立，在充分小的复圆盘内，右端对有界全纯函数的一个充分大闭球是压缩映射。取实轴上的限制即得解析解。迭代一致收敛也给出对参数的连续依赖。
+
+在 $0<p<1$ 上，$q=0$ 与 $q=q_*$ 分别是严格下、上解，因为
+$\Res[0]=-Ap<0$，$\Res[q_*]=(1-p)q_*(N-2+q_*)>0$。故 $0<q_c<q_*<1$，中心解能延拓到每个 $p<1$。
+
+\subh{比较准则}
+设多项式 $H$ 满足 $H(0)=0$、$H(1)=q_*$、$H'(1)=B$，且 $0\le H<1$。若
+\[
+ \Res[H]=p^m(1-p)^2 D(p),\quad m\ge1,\qquad D>0\ \text{于 }[0,1],
+\]
+则 $q_c<H$ 于 $(0,1)$。事实上，$H-q_c$ 在零点的首个非零项是
+$D(0)p^m/(2m+N-2)$，由 \eqref{eq:reduced} 比较系数即得，其后由常微分方程比较保持严格不等式。在另一端比较二次项，
+\[
+ q_s-H=\frac{D(1)}{2(1-q_*)(2-\lambda)}(1-p)^2+O((1-p)^3).
+\]
+于是靠近 $1$ 有 $q_c<q_s$。若 $D<0$，两个比较方向都反转。在参数区间的两个端点构造相反符号的 $D$ 后，取固定的充分靠近 $1$ 的 $p_0<1$，对 $q_c(p_0;d)-q_s(p_0;d)$ 用介值定理，即得一个匹配参数。普通点唯一性保证两解在重叠部分相同。
+
+\subh{三维的显式比较}
+取 $H=q_*p+(B-q_*)p(p-1)$。当 $d=1/11$ 与 $1/5$ 时，$H$ 分别为
+$3p/11$ 与 $(p+p^2)/10$。两者 $m=1$，且依次有
+\[
+ D(p)=9/121>0,\qquad D(p)=(3p^2+7p-18)/100<0 .
+\]
+二维的多项式列于第 6 节。匹配之后，由
+\begin{equation}
+ W(y(p))=\exp\left(\int_0^p\frac{q(v)}{2v(1-q(v))}\,\dd v\right),\qquad y(p)=\sqrt p\,W(y(p))
+ \label{eq:recover}
+\end{equation}
+恢复剖面。$\dd y/\dd z=W/(1-q)>0$，$W$ 在中心为 $y$ 的解析偶函数，在 $y_*=y(1)$ 处解析延拓。式 \eqref{eq:recover} 也给出 $W(y_*)=y_*$。
+
+\newpage
+\head{04\quad 时间偶对称}{以半径为演化变量的局部构造}
+写 $k=N-1$，将 \eqref{eq:radial} 改写为
+\begin{equation}
+ u_{rr}+\frac{k}{r}u_r=u^{-2}u_{tt},\qquad
+ u(0,t)=H_0(t)>0,\qquad u_r(0,t)=0.\label{eq:side}
+\end{equation}
+在 $|t|<T$ 取光滑偶函数 $H_0$，当 $|t|\ge\eps=1/1000$ 时使其等于 $(1-d|t|)^a$。可将 $|t|$ 与支于 $(-\eps,\eps)$ 的非负、偶、积分为一的光滑核卷积后代替 $|t|$。所得函数 $\phi$ 在 $|t|\le\eps$ 上介于 $0$ 与 $\eps$ 之间，且 $|\phi'|\le1$。取 $H_0=(1-d\phi)^a$。
+
+\subh{轴上的可解性与相容性}
+在任何紧嵌于 $(-T,T)$ 的时间区间上，\eqref{eq:side} 有局部唯一正光滑解，关于 $r$ 光滑偶延拓。为说明这一点，把稍大的区间上的正数据光滑延为正周期函数。置 $Y=u_r$，$X=u_t/u$，则
+\begin{equation}
+ u_r=Y,\qquad Y_r-u^{-1}X_t=X^2/u-kY/r,\qquad
+ X_r-u^{-1}Y_t=-XY/u.
+ \label{eq:system}
+\end{equation}
+先以 $r+\delta$ 代替分母 $r$，取 $(u,Y,X)|_{r=0}=(H_0,0,H_0'/H_0)$。这是对称双曲系统。对 $t$ 微分至 $m$ 阶并作周期积分，最高阶的混合项相消，奇异项贡献为 $-k\|Y\|_{H^m}^2/(r+\delta)$。在 $u\ge c>0$ 时，乘积法则及一维 Sobolev 嵌入给出
+\[
+ \tfrac12 E_m'\le C_m(c,\|(u,Y,X)\|_{W^{1,\infty}})(1+E_m),
+ \qquad E_m=\|(u,Y,X)\|_{H^m}^2,\quad m\ge3 .
+\]
+先用 $m=3$ 和 $u_r=Y$ 取统一小区间，再估计各高阶。并且
+\[
+ Y=(r+\delta)^{-k}\int_0^r(\sigma+\delta)^k u^{-1}(X_t+X^2)(\sigma,t)\,\dd\sigma
+\]
+给出各阶 $t$ 范数中 $Y=O(r)$，故所有未知量的一阶 $r$ 导数一致有界。紧性取极限，$X=u_t/u$ 由 $(uX-u_t)_r=0$ 保持。极限满足
+$Y=r\int_0^1\theta^k(u^{-2}u_{tt})(\theta r,t)\,\dd\theta$，由此递推 $r$ 正则性，所有奇阶 $r$ 导数在轴上为零。差的能量同样有非正奇异项，得到唯一性。在收缩区间上保留边界通量，得到速度 $1/u$ 的局部依赖性。
+
+\subh{接上两个锥尖}
+靠近 $t=T$ 用 $u_+$，靠近 $-T$ 用 $u_+(r,-t)$。在远离锥尖且 $|t|>\eps$ 的重叠区间内，轴上数据相同，故小 $r$ 时两种构造一致。这样在充分小的 $r>0$ 上得到了整个闭区间 $|t|\le h(r)$ 上的正光滑解，其中 $h(r)=T(1-(r/y_*)^d)$。其端点满足 $h'=-1/u(r,h)$。由构造，解关于 $t$ 偶对称。
+
+\newpage
+\head{05\quad 三维情形}{控制一阶导数并使特征线相遇}
+从第 4 节所得的小半径 $r_0>0$ 起，在 $|t|\le h(r)$ 上向外求解，并令 $h'=-1/u(r,h)$。记
+\[
+ R=u_r+u_t/u,\quad S=u_r-u_t/u,\quad
+ P=rR/u,\quad Q=rS/u,\qquad D_\pm=\partial_r\pm u^{-1}\partial_t .
+\]
+注意 $\dmin u=S$，$\dplus u=R$。由 \eqref{eq:system} 得
+\begin{align}
+ r\dmin R&=-\tfrac k2(R+S)-\tfrac12 S(P-Q),\label{eq:R}\\
+ r\dmin P&=(1-k/2)P-kQ/2-3PQ/2+Q^2/2.\label{eq:P}
+\end{align}
+交换 $R,S$ 和 $P,Q$，并以 $\dplus$ 代替 $\dmin$，即得另外两式。上边界为 $\dmin$ 特征，下边界为 $\dplus$ 特征。因此在半径增大时，不需要从外部补充数据。
+
+\subh{下界}
+对 $N=3$ 有 $k=2$，从而
+\[
+ r\dmin(P+2/3)=-\tfrac32 Q(P+2/3)+Q^2/2 .
+\]
+故 $P,Q\ge-2/3$ 一旦成立就会保持。在远离锥尖的部分，$r\to0$ 时 $P,Q\to0$ 一致成立。在上锥尖的相似区域，
+\begin{equation}
+ P=q+z(q-1+d),\qquad Q=q-z(q-1+d).\label{eq:tip}
+\end{equation}
+直接代入得 $\Res[p/8]<0$ 于 $0<p<1$，故 $q\ge p/8$。于是
+$P\ge z^2(1+z)/8-10z/11\ge -29/44>-2/3$，且 $Q\ge0$。下锥尖由对称性得到。选定充分小的 $r_0$ 后，$P,Q$ 的下界保持，且 $u_r/u\ge-2/(3r)$ 保证 $u$ 在有限半径区间内有正下界。
+
+\subh{上界}
+置 $L=R+u/r$，$M=S+u/r$。在 $L\ge M$ 处，$P\ge Q\ge-2/3$，因而
+\[
+ r\dmin L=-L-\frac{u}{2r}Q(P-Q)
+ \le -L+\frac{u}{3r}(P+2/3)\le-\tfrac23 L .
+\]
+对 $M$ 有对称的估计。沿特征比较 $r^{2/3}L,r^{2/3}M$ 与共同常数，即得
+$L,M\le C_0r^{-2/3}$。因 $u_r+u/r=(L+M)/2$，积分得 $u\le C_1 r^{1/3}$。在这里固定 $t$ 的竖线段始终落在此前更宽的区间内。
+
+\subh{闭合}
+于是 $h'\le-C_1^{-1}r^{-1/3}$。如果一直有 $h>0$，其积分将使 $h$ 变负，故两端点在有限半径 $r=R_0$ 处相遇。在每个有限的演化区间内，$u,1/u,R,S$ 受控，第 8 节说明这足以保证一直光滑至相遇点。这些特征比较也可在任意已有的紧截段上严格化。把共同上界加上 $\eta\exp(Cr)$，在首次接触点用输运不等式排除接触，再令 $\eta\downarrow0$。下界的情形同理。
+
+\newpage
+\head{06\quad 二维情形}{剖面比较与相似区域的边界}
+\subh{匹配二维剖面}
+取 $N=2$。在 $d=4/25,41/250$ 各构造一个五次多项式 $H$。从 $H_0^{\flat}=0$ 起，递推
+\[
+ H_j^{\flat}=H_{j-1}^{\flat}
+   -\frac{[p^j]\Res[H_{j-1}^{\flat}]}{2j}p^j,\qquad j=1,2,3 .
+\]
+令 $x=q_*-H_3^{\flat}(1)$、$w=B-(H_3^{\flat})'(1)$，取
+$H=H_3^{\flat}+(5x-w)p^4+(w-4x)p^5$。则 $D=\Res[H]/(p^4(1-p)^2)$ 为五次多项式。以下给出 Bernstein 系数的包含区间，各有限小数均表示有理数。
+\[
+\begin{array}{c|cc}
+ d&H\text{ 的系数}&D\text{ 的系数}\\\hline
+ 4/25 &[0,0.38] &[0.043,0.078]\\
+ 41/250 &[0,0.38]&[-0.159,-0.004]
+\end{array}
+\]
+具体地，对 $\sum_{j=0}^5a_jp^j$，第 $i$ 个系数是 $\sum_{j=0}^i a_j\binom ij/\binom5j$。基函数非负且和为一，故第 3 节的匹配成立。另由 $\Res[cp]/p=2c-A-(3dc+c^2)p+c^2p^2$，分别取 $c=0.28,0.38$，得
+\begin{equation}
+ 0.28p\le q(p)\le 0.38p. \label{eq:q2}
+\end{equation}
+
+\subh{相似解保持在哪个区域}
+在上半部，从 $(0,\eps)$ 出发沿 $\dplus$ 特征 $t=\ell(r)$ 走到它与 $t=h(r)$ 的交点，记交点为 $(r_c,t_c)$。在 $\ell(r)\le t\le h(r)$ 上解等于 $u_+$。这是因为两边都是相似解的特征线，且轴上数据一致。先在小 $r$ 上用第 4 节的结论，再在任一正半径截面上用特征区间唯一性。下半部反射即可。两条曲线在交点前的参数式能直接用相似解算出。
+
+沿 $\ell$ 有 $\dd\log s/\dd\log r=-d\cdot z$。由 $\dd\log y/\dd\log r=1+z$，得到
+\begin{align*}
+ s&=(1-d\eps)\exp(-d I(z)),&
+ I(z)&=\int_0^z\frac{\dd v}{(1+v)(1-q(v^2))},\\
+ r&=(1-d\eps)^b\frac{z}{1+z}\exp(J(z)),&
+ J(z)&=\int_0^z\frac{q(v^2)\,\dd v}{v(1+v)(1-q(v^2))}.
+\end{align*}
+这里用到了 $W(0)=1$。$z$ 随 $r$ 增大至 $1$，即到达交点。由 \eqref{eq:q2} 及 $1/(1-0.38v^2)\le1+0.38v^2/0.62$，
+\[
+ J(1)\le0.38(1-\log 2)+\frac{0.38^2}{0.62}(5/6-\log 2)<0.15,
+ \qquad I(1)\le\log 2+J(1)<0.844.
+\]
+故 $0.49<r_c<0.59$，$t_c\le\eps+I(1)<0.85$，$u(r_c,t_c)=r_c/s<0.68$。
+
+\newpage
+\head{07\quad 二维情形}{中心区域的延拓估计}
+只需估计 $r\le r_c$ 时的 $|t|\le\ell(r)$，以及 $r\ge r_c$ 时的 $|t|\le h(r)$。前一区域的上侧只有 $R$ 沿 $\dmin$ 进入，下侧只有 $S$ 沿 $\dplus$ 进入。由 \eqref{eq:tip}，上侧有
+\[
+ R=\frac{q/z+q-1+d}{s}\in[-0.85,0],\qquad
+ -P\le G(z):=0.84z-0.28z^2(1+z).
+\]
+确实 $s\ge0.999(1-0.27z)$，由 $I(z)\le z/0.62$ 得到。分子在 $[-0.84+0.28z,0]$ 内。下侧的估计由对称性给出。
+
+\subh{小半径 $0\le r\le0.2$}
+令 $l_0=0.998$，$j_0=0.85$，$l=(l_0^2-2j_0l_0r)^{1/2}$，$j=j_0 l_0/l$。在轴上中心区内有 $l_0\le H_0\le1$、$|H_0'/H_0|\le j_0$。我们有
+\[
+ |R|,|S|\le j,\qquad l\le u\le 1+l_0-l .
+\]
+在 $|R|=j$ 且 $|S|\le j$ 时，\eqref{eq:R} 的阻尼项对 $|R|$ 非正，其余项至多 $j^2/u\le j^2/l=j'$。$S$ 同理。沿 $\dplus$ 积分 $\dplus u=R$ 或沿 $\dmin$ 积分 $\dmin u=S$ 即得 $u$ 的界，因 $l'=-j$。追溯时，在上半部向后沿 $\dplus$ 至轴或 $t=0$，若碰到 $t=0$ 可沿该直线用 $|u_r|\le j$。下半部对称。严格比较可先降低 $l_0$、增大 $j_0$ 并在 $j'$ 中加正小量，再取极限。故在 $r=0.2$，
+\[
+ P,Q\ge-0.28,\qquad R,S\le1.06,\qquad u\le1.2 .
+\]
+
+\subh{其余半径}
+令 $m,K,V$ 为第 9 节给出的非减分段线性函数，初值依次为 $0.28,1.06,1.2$。在 $[0.2,3]$ 上满足
+\begin{equation}
+ m'\ge\frac{1-2m+9m^2}{8r},\quad
+ K'\ge\frac{(m-1)K+m(1+m)V/r}{2r},\quad V'\ge K .
+ \label{eq:bar}
+\end{equation}
+于是 $P,Q\ge-m$，$R,S\le K$，$u\le V$。首先，\eqref{eq:P} 右端在 $P=-m$ 时对 $Q$ 取最小值为 $-(1-2m+9m^2)/8$。其次，$R=K\ge S$ 时 \eqref{eq:R} 右端对 $Q\in[-m,P]$ 为凸函数，其两个端点值为
+\[
+ ((m-1)K+m(1+m)u/r)/2,\qquad -K .
+\]
+最后沿特征积分得到 $u$ 的上界，追溯至 $r=0.2$ 或沿 $t=0$ 回到该半径即可。入射边界上的 $u$ 也至多为 $1$，因为沿 $\ell$ 有 $\dplus u=R\le0$。$u_r/u\ge-m/r$ 结合边界正性给出有限区间的正下界。第 9 节核对入射的 $P,Q$ 下界及相遇时间。
+
+\newpage
+\head{08\quad 回到初值问题}{光滑延拓、截断与高维嵌入}
+\subh{延拓到相遇点}
+先说明第 5、7 节控制的量为何足够。远离 $r=0$ 后，在任意有限闭区间内，只要 $u,1/u,R,S$ 有界，$u_r,u_t$ 就有界。将 \eqref{eq:R} 和对称式关于 $t$ 微分，最高阶导数 $R_t,S_t$ 满足线性输运系统，其系数只含已控制的量。沿特征积分及 Grönwall 不等式给出一致界。反复求导时用 $u_t=u(R-S)/2$ 消去 $u$ 的高阶 $t$ 导数，归纳可控所有 $t$ 导数，再由方程控制混合导数。
+
+严格说，演化的完整区间始终是 $[-h(r),h(r)]$，第 7 节只在估计时把它分开。相似区域在 $r\ge r_0>0$ 的闭部分上各阶有界。$h$ 的两端点沿特征移动，故沿任一输运线向后不越出完整区间。若最大半径有限而区间尚未闭合，各阶导数一致有界给出极限截面上的光滑数据。将它们平滑延至稍大区间并保持 $u>0$，由常规一维对称双曲局部存在性可以继续，矛盾。若 $h\downarrow0$，各阶混合导数沿 $t=0$ 也有有限极限，且由再高一阶导数有界，在闭合区域内趋于同一极限。故 $r\mapsto u(r,0)$ 在 $R_0$ 处光滑到边界。两侧对称性与唯一性给出 $u_t(r,0)=0$。
+
+\subh{构造全空间数据}
+将 $u(\cdot,0)$ 从 $[0,R_0]$ 光滑延至稍大的区间，保持正值，然后在外部乘非负光滑截断。延拓可在 $R_0$ 指定所有单侧导数后用 Borel 延拓定理实现。轴上偶性保证 $f_N(x)=u(|x|,0)$ 在原点光滑。记 $\rho(t)$ 为 $h$ 的反函数，则 $\rho(0)=R_0$，$\rho'=-u(\rho,t)$，$\rho(t)\to0$ 当 $t\uparrow T$。
+
+设 $n\ge N$，用 $x\in\R^N$，$z'\in\R^{n-N}$。模型 $v=u(|x|,t)$ 与 $z'$ 无关，在闭锥每个 $t\le t_0<T$ 的截段上光滑且有正下界。整个锥上 $v$ 有有限上界 $M$，由锥尖公式和其余区域的紧性即知。取 $L>MT+1$，令 $f=f_N(x)\chi(z')$，其中 $\chi$ 非负光滑紧支且在 $|z'|\le L$ 恒等于一。若 $n=N$，略去额外因子。
+
+\subh{局部唯一性迫使爆破}
+若存在全空间 $C^2$ 解 $U$，则 $w=U-v$ 满足
+$w_{tt}-v^2\Delta w=(U+v)\Delta U\,w$。在 $|x|\le\rho(t),\ |z'|\le L-Mt$ 上积分
+$e=(w_t^2+v^2|\nabla w|^2+w^2)/2$。法向收缩速率 $c$ 是 $v$ 或 $M$，通量
+$v^2 w_t\partial_\nu w-ce\le0$。内部项
+$(1+(U+v)\Delta U)ww_t+vv_t|\nabla w|^2-2vw_t\nabla v\cdot\nabla w$
+在截段上由 $C(t_0)e$ 控制。初始能量为零，故 $w=0$。任取 $t_0<T$，得到 \eqref{eq:blow}，与 $C^2$ 延拓矛盾。\cmark
+
+\subh{任意小的初值}
+若 $U$ 解 (P)，则 $\alpha U(x,\alpha t)$ 对应数据 $(\alpha f,0)$。反向缩放可知，对于本例 $f$ 的每一个正倍数，都没有整体 $C^2$ 解。令 $\alpha\downarrow0$，这些初值在相同的紧集上连同各阶导数一致趋于零。
+
+\newpage
+\head{09\quad 二维的有限算术核验}{比较函数与特征相遇时间}
+本节补足第 7 节所用的数值界。只计算有理数上下界，无需求偏微分方程的数值解。记 $[w]^+=10^{-9}\lceil 10^9 w\rceil$，$\delta=1/1000$。对 $i=200,\ldots,2999$，取
+\[
+ a_i=i\delta,\quad b_i=(i+1)\delta,\quad
+ M_i=m_i+0.01,\quad L_i=K_i+0.1,\quad
+ B_i=\begin{cases}K_i/b_i & M_i\le1,\\ L_i/a_i & M_i>1.\end{cases}
+\]
+从 $(m_{200},K_{200},V_{200})=(0.28,1.06,1.2)$ 开始，递推
+\begin{align*}
+ m_{i+1}&=\left[m_i+\delta\frac{1-2M_i+9M_i^2}{8a_i}\right]^+,\qquad
+ V_{i+1}=V_i+\delta L_i,\\
+ K_{i+1}&=\left[K_i+\tfrac\delta2\max\left(0,(M_i-1)B_i+
+     \frac{M_i(1+M_i)V_{i+1}}{a_i^2}\right)\right]^+ .
+\end{align*}
+逐步核对 $m_{i+1}\le M_i,\ K_{i+1}\le L_i$。在相邻节点间作线性插值。因 $1-2m+9m^2$ 在 $m\ge0.28$ 时递增，且负项上界要用 $K/r$ 的下界，上述取整保证每个子区间内部都满足 \eqref{eq:bar}。
+
+\subh{入射的下界}
+在第 6 节的曲线上，$r\ge0.999 z/(1+z)$。由第 7 节的 $G$ 和本节的递推得到下表。前三列区间的 $G$ 上界可用 $z\le r/(0.999-r)$ 在各自右端代入。全区间的 $G<0.36$ 可用其在 $z=0.72$ 处的切线验证。
+\[
+\begin{array}{c|cccc}
+ r &[0.2,0.27]&[0.27,0.32]&[0.32,0.34]&[0.34,r_c]\\\hline
+ G(z)\text{ 的上界} &0.26&0.31&0.33&0.36\\
+ m(r)\text{ 的下界} &0.28&0.32&0.34&0.36
+\end{array}
+\]
+上边界的 $P\ge-m$，下边界的 $Q\ge-m$，比较得证。
+
+\subh{相遇时间}
+从 $v_{590}=0.68,\ t_{590}=0.85$ 起，对 $590\le i<3000$ 递推
+\[
+ v_{i+1}=[v_i+\delta K_{i+1}]^+,\qquad t_{i+1}=[t_i-\delta/v_{i+1}]^+ .
+\]
+从实际交点 $r_c$ 起经过长度 $(i-590)\delta$，只要尚未相遇，边界上的 $u$ 和 $h$ 就分别不超过 $v_i,t_i$。因为沿边界 $\dd u/\dd r=S\le K$，$h'=-1/u$，且 $r_c<0.59$、$K$ 非减。递推给出 $m_{3000}<4, K_{3000}<12, V_{3000}<14, t_{3000}<-0.06$。故相遇发生在 $r=3$ 之前。附带的 Python 程序仅用标准库，对多项式及上述不等式作精确复核。
+
+\newpage
+\head{10\quad 一维的限制}{哪一种聚焦机制在一维失效}
+第 8 节的嵌入可以增加空间维数。若试图直接把第 2 节的构造用于一个空间变量，则相似剖面的两个光滑性条件会发生矛盾。这能具体说明维数的作用。
+
+\subh{一维相似剖面的障碍}
+取 $0<d<1$，$a=1/d-1>0$，在 $x=0$ 两侧考虑 $u=s^a W(x/s^b)$，其中 $W(0)=1$，不预设 $W$ 为偶函数。假设在两侧都能以正的 $C^2$ 剖面到达首次 $W(y)=|y|$ 的位置。对任意一侧，令 $y$ 表示向该侧的正距离，必要时用 $W(-y)$ 代替 $W(y)$。式 \eqref{eq:W} 化为
+\[
+ (W^2-y^2)W''=A W+(3d-1)yW' .
+\]
+在首个相遇点 $y_*$ 之前，$W>y$。因此 $W'(y_*)\le1$，并且
+\[
+ A+(3d-1)W'(y_*)=0.
+\]
+
+\textbf{若 $0<d<1/2$，} 则 $A>0$。选 $W'(0)\ge0$ 的一侧。凡 $W'=0$ 且 $y<y_*$，方程都给出 $W''>0$，所以 $W'>0$ 于 $(0,y_*)$。对于 $d\ge1/3$，相遇点等式直接矛盾。对于 $d<1/3$，该等式要求
+\[
+ W'(y_*)=\frac{1-3d+2d^2}{1-3d}>1,
+\]
+也不可能。
+
+\textbf{若 $1/2<d<1$，} 则 $A<0$。选 $W'(0)\le0$ 的一侧，同理得 $W'<0$ 于 $(0,y_*)$，与相遇点等式所需的正斜率矛盾。
+
+\textbf{若 $d=1/2$，} 则 $A=0$。若 $W'(0)\ne0$，取初始斜率为正的一侧，此时 $W''>0$ 一直保持，无法在相遇点达到零斜率。若 $W'(0)=0$，由常微分方程唯一性，$W\equiv1$ 至相遇点，中心值为 $s$，没有上述爆破行为。
+
+\subh{与普通穿零的区别}
+在任何维数，若 $U$ 是 $C^2$ 解且 $f(x_0)\ne0$，固定 $x_0$ 后 $y=U(x_0,t)$ 满足 $y''=c(t)y$，其中 $c=U\Delta U$ 连续。因此一旦 $y=0$，必有 $y'\ne0$。本例中 $a>1$，而 $U(0,t)\to0$、$U_t(0,t)\to0$ 同时发生。系数 $U\Delta U=A/s^2$ 正好发散，直接显示出常微分方程唯一性为何不能穿过锥尖。
+
+一维的剖面障碍只排除了上述类型的相似反例。对任意一维紧支集光滑位移能否保证整体光滑解，这份证明未作判定。
+
+\end{document}

@@ -1,0 +1,759 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}特征线的收缩与光滑延拓}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.23}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Res}{\mathcal{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dmin}{D_{-}}\newcommand{\dplus}{D_{+}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ssm}{\mathcal S}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\pstar}{q_{*}}
+\newcommand{\bdry}{\partial}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cmark}{\hfill\(\square\)}
+\allowdisplaybreaks[1]
+\newcommand{\mn}{\mathcal M}
+\newcommand{\pos}{\mathcal P}
+\newcommand{\osc}{\mathcal E}
+\newcommand{\tm}{T_{\max}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\newcommand{\kt}{\kappa}
+\newcommand{\Bt}{B_T}
+\head{01\quad 一维初值问题}{一维退化波方程的特征线收缩与光滑延拓}
+考虑实值初值问题
+\begin{equation}
+ U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x)\in C_c^\infty(\R),\qquad U_t(x,0)=0.\tag{P}
+\end{equation}
+记 $Z=\{x:f(x)=0\}$。设解在 $[0,T)$ 上光滑，$0<T<\infty$。写
+\[
+ \delta=T-t,\quad \tau=\log(T/\delta),\quad m(t)=\|U_x(\cdot,t)\|_\infty,\quad
+ D(t)=\delta\int_0^t m(s)^2\,\dd s,\quad B_T=\limsup_{t\uparrow T}\sqrt{D(t)} .
+\]
+对 $x\notin Z$，记 $N_T(x)$ 为 $U(x,\cdot)$ 在 $(0,T)$ 内的零点数，可以为无穷。$f\equiv0$ 时解恒为零，以下只讨论非零初值。
+
+\subh{定理}
+若 $B_T<\infty$ 且每个 $x\notin Z$ 都有 $N_T(x)<\infty$，则解可以光滑延拓到 $T$ 之后。穿零次数不必预先有统一上界。等价地，有限最大光滑存在时间 $T$ 必须满足
+\begin{equation}
+ \boxed{\quad B_T=\infty\quad\text{或}\quad
+  \exists x_*\notin Z,\quad N_T(x_*)=\infty.\quad}\label{main}
+\end{equation}
+此外无论是否反复穿零，有限最大时间都须满足 $B_T\ge\kt=3-2\sqrt2$。
+
+\subh{定量加强}
+记 $\Lambda(\tau)=\big((1+\tau)/\log(e+\tau)\big)^{1/3}$。如果 $T$ 是有限最大时间，且每一个 $x\notin Z$ 的穿零次数有限，则同时有
+\begin{equation}
+ \boxed{\quad
+ \limsup_{t\uparrow T}\frac{\delta m(t)}{\Lambda(\tau)}>0,\qquad
+ \limsup_{t\uparrow T}\frac{D(t)}{\Lambda(\tau)^2}>0.
+ \quad}\label{strong}
+\end{equation}
+两式均允许上极限为无穷。特别地，$m(t)\le C/(T-t)$ 无论常数多大，都不能在各点穿零次数有限时产生奇性。第 21 至 23 节还给出局部形式。
+
+\subh{证明思路}
+第 2 至 5 节处理初始零点、穿零计数和振幅估计。第 6 至 11 节是证明的核心。若正部估计失败，可取一条趋向给定点的特征线，其归一化对数导数始终至少为 $8$。在所有这样的负号特征中取最靠左的一条。邻线若能离开它，就必须在反向的正号特征上占据一定的时间长度。沿线收缩和一个平方积分估计共同排除了这种可能。第 12 至 14 节完成高阶估计与延拓。第 15 至 23 节给出补充估计与对数加强。
+
+本文仍未从任意初值排除 \eqref{main} 的两种可能，也未构造一维反例。
+\newpage
+\head{02\quad 初始零点}{局部存在与固定零点附近的控制}
+\subh{因子分解}
+固定 $x$ 后，$U$ 满足线性常微分方程 $U_{tt}=(U U_{xx})U$。因此 $x\in Z$ 时有 $U(x,t)=0$。在任何光滑存在区间上，解关于参数 $x$ 光滑的常微分方程
+\[
+ V_{tt}=(U U_{xx})V,\qquad V(x,0)=1,\quad V_t(x,0)=0
+\]
+便得 $U=fV$，且 $V|_Z=1$。若 $x\notin Z$，则 $U,U_t$ 不可能同时为零。
+
+反过来，设 $P=V_t$、$Q=fV_x$，解
+\begin{equation}
+ V_t=P,\qquad V^{-2}P_t-fQ_x=f'Q+ff''V,\qquad Q_t-fP_x=0
+ \label{fact}
+\end{equation}
+并取初值 $(1,0,0)$。这是 $V$ 接近 $1$ 时的对称双曲系统，约束 $Q=fV_x$ 保持，故 $U=fV$ 给出局部光滑解。以 $V-1$ 作为第一未知量即可在全直线上应用通常的局部理论。任意光滑解的因子在短时间内也满足该系统，故唯一。这里可由常微分方程和 $U=fV$ 直接代入，无需在 $Z$ 上除以 $f$。
+
+\subh{固定零点附近不能首先失去光滑性}
+对任意给定的有限 $T>0$ 和 $x_0\in Z$，在 $x_0$ 某个固定邻域内，原解只要存在就与一个定义至 $T$ 之后的光滑模型一致，且其因子 $V$ 可以保持大于 $1/2$。以下说明这个局部结论，避免把全空间上的退化点当作严格双曲点。
+
+令 $x=x_0+\delta y$，$U=\delta W$，则 $W$ 仍解同一方程，初值
+$g_\delta(y)=f(x_0+\delta y)/\delta$ 在 $|y|\le2$ 上以各阶光滑范数趋于 $f'(x_0)y$。在 \eqref{fact} 中将 $f$ 换成 $G_\delta=\chi g_\delta$，将乘积系数 $ff''$ 单独换成 $B_\delta=\chi g_\delta g_\delta''$，其中光滑截断 $\chi$ 在 $[-1,1]$ 上为一，在 $[-2,2]$ 外为零。
+
+$G_\delta$ 一致光滑有界，$B_\delta\to0$。极限系统有常解 $(1,0,0)$。对任意固定 $T+1$，由对称双曲系统的能量估计与连续依赖性，取 $\delta$ 充分小可使模型解存在至 $T+1$ 且 $1/2<V<2$。具体地，在扰动的 $H^3$ 范数 $E$ 足够小的区间上，$E'\le C(E+\|B_\delta\|_{H^3})$，常数与 $\delta$ 无关。高阶估计随后逐阶给出。
+
+在 $|y|\le1$ 内模型 $W=g_\delta V$ 满足原方程，$|W|\le C|y|$。比较区域取 $|y|\le\exp(-Ct)$。差 $w$ 满足 $w_{tt}-W^2w_{yy}=b w$，$b$ 在原解的每个紧时间截段上有界。积分 $w_t^2+W^2 w_y^2+w^2$ 时，边界通量非正，$WW_t=W^2 V_t/V$，故零初始能量保持。于是模型在收缩区间内与原解相同。对包住支集的大闭区间内的 $Z$ 用有限覆盖即可。
+
+\newpage
+\head{03\quad 穿零计数}{沿特征线排除连续两次穿零}
+对 $x\notin Z$，记 $N(x,t)$ 为 $(0,t]$ 内的穿零次数。第 2 节表明，每次穿零均有 $U_t\ne0$，所以在每个紧时间截段上次数有限。在 $U\ne0$ 的点附近，$N$ 局部为常数。在一次穿零附近，由隐函数定理，零点曲线写作 $t=\gamma(x)$，并且从下往上经过此曲线时计数增加一。
+
+考虑速度为 $\pm U$ 的特征线。初始零点都是静止特征，其他特征始终留在同一初始非零分支内。经过零点时 $X'=0$，所以 $\frac{\dd}{\dd t}(t-\gamma(X(t)))=1$。故沿这两族特征，$N$ 只在穿零时跳增一，其余时候不变。沿竖线也成立。
+
+\subh{一个标量微分方程}
+沿 $X'=-U$，记 $w=U_x$，在相邻零点之间置 $r=U_t/U+w$。由 (P)
+\begin{equation}
+ r'=-r^2+3wr-2w^2.\label{ric}
+\end{equation}
+若 $X$ 在 $t_j$ 穿零，则沿线 $U'=U_t$ 于该点，故 $r=1/(t-t_j)+O(1)$。两次相邻穿零之间，$r$ 必从正无穷走向负无穷。
+
+设 $\Bt<\kt$。取 $\Bt<A<\kt$，在 $t\ge t_0$ 上有
+\begin{equation}
+ \int_0^t m(s)^2\,\dd s\le A^2/(T-t).\label{average}
+\end{equation}
+取 $b=(1-3A)/2>0$。由 $1-6A+A^2>0$ 得 $b^2+3Ab+2A^2<b$。若 $t_0$ 后同一条负号特征有相邻两次穿零，取二者之间 $r$ 首次达到 $-b/(T-t)$ 的时刻 $t$。从此前最后一次 $r=0$ 的时刻 $s_0$ 积分，得
+\[
+ \frac b{T-t}
+ \le\int_{s_0}^t\left(\frac{b^2}{(T-s)^2}+\frac{3b m(s)}{T-s}+2m(s)^2\right)\dd s
+ \le\frac{b^2+3Ab+2A^2}{T-t}.
+\]
+最后一步用 Cauchy 不等式和 \eqref{average}。矛盾。
+
+\subh{从特征线回到固定空间点}
+第 2 节的因子在 $Z$ 上恒为一，故在 $[0,t_0]$ 内 $Z$ 附近没有新增零点。其余部分由紧性及横截性可知 $N(\cdot,t_0)$ 一致有界。具体地，固定空间点的有限个零时刻分别在一个小邻域内延伸为光滑图，余下的紧时间集与零隔开。取有限覆盖即可。从任意 $(x,t)$ 反向追溯到 $t_0$，可知
+\[
+ N(x,t)\le 1+\sup_{y\notin Z}N(y,t_0).
+\]
+所以 $\Bt<\kt$ 时，所有固定空间点的穿零次数都有限。
+
+\newpage
+\head{04\quad 变号解的积分公式}{反向特征区域中的振幅与穿零速度}
+用 $u=|U|$，置 $\delta=T-t$，$\tau=\log(T/\delta)$，$v=\delta U$，$W(\tau)=\delta m(t)$，并记
+\[
+ D(t)=(T-t)\int_0^t m(s)^2\,\dd s.
+\]
+取 $x\notin Z$，从 $(x,t)$ 向过去追溯速度为 $\pm u$ 的两条特征，初始标签为 $c<d$，记其在时刻 $s$ 围出的闭区间为 $I(s)$，对应的开特征区域为 $\mathcal C$。这两条特征遇到零点时会交换带符号的特征族。它们仍在同一初始非零分支内。由第 3 节，区域中各点的穿零计数均不超过 $N(x,t)$，因为可沿特征走到侧边再走向顶点。
+
+\subh{穿零项的系数}
+对 $y\in[c,d]$，记所有时间零点为 $s_j(y)$，按时间顺序编号。分布意义下
+\[
+ u_{tt}=\tfrac13(u^3)_{xx}-2uU_x^2+
+ 2\sum_j |U_t(y,s_j(y))|\,\delta_{s_j(y)} .
+\]
+此处 $\delta_{s_j(y)}$ 是时间上的点质量。事实上 $u_t$ 在简单零点处的跳跃恰为 $2|U_t|$，而 $|U|^3$ 有连续二阶导数。在紧时间截段上可用有限个局部零点图验证公式。
+
+写 $u_l,u_r$ 为左右端点值。对 $\int_{I(s)} u_t\,\dd y+(u_l^2+u_r^2)/2$ 求导。端点速度是 $u_l,-u_r$，故从移动边界和空间二阶导数产生的项恰被端点平方的导数抵消。积分到顶点，得到
+\begin{align}
+ u(x,t)^2+2\iint_{\mathcal C}uU_x^2\,\dd y\,\dd s
+ &=\tfrac12(f(c)^2+f(d)^2)\nonumber\\
+ &\quad +2\int_c^d\;\sum_{j:\,(y,s_j(y))\in\mathcal C}|U_t(y,s_j(y))|\,\dd y .\label{jump}
+\end{align}
+这里用了零初速度。若零点图含水平段，可将上述时间求导理解为测度求导。侧边在穿零处速度为零，与每一零点图横截，故侧边不承载穿零测度。顶点处区间长度趋于零，$u_t$ 有界，端点平方之和的一半趋于 $u(x,t)^2$。
+
+\subh{按穿零次数归纳的起点}
+当 $N(x,t)=0$ 时，穿零项消失，因而 $|U(x,t)|\le\|f\|_\infty$。在已发生穿零的区域内，式 \eqref{jump} 只需要用到该点以前各次穿零的速度。下一节由此逐次控制 $v$ 的衰减。
+\newpage
+\head{05\quad 逐次控制振幅}{允许梯度积分随对数时间增长}
+假设对某常数 $C$ 有 $D(t)\le C(1+\tau)$。固定非负整数 $n$，令 $a_n=4^{-n}$。证明
+\begin{equation}
+ \sup_{x\notin Z,\ N(x,t)\le n}|v(x,\tau)|\le C_n e^{-a_n\tau}.\label{small}
+\end{equation}
+初始零点由 $U=0$ 另行处理。$n=0$ 已由第 4 节证明。以下常数可以依赖 $n$，空集上的非负量上界取零。
+
+\subh{从振幅到穿零速度}
+对任意 $\sigma\ge1$，由 $\dd\tau=\dd t/\delta$ 且 $\delta(\sigma-1)=e\delta(\sigma)$ 有 $\int_{\sigma-1}^\sigma W^2\le eC(1+\sigma)$。令 $P_0=\delta^2U_t=v_\tau+v$、$R=P_0+vv_x$、$S=P_0-vv_x$，写 $D_\pm=\partial_\tau\pm v\partial_x$。由 (P)
+\[
+ D_-R=-2R+v_x S,\quad D_+S=-2S-v_x R,\quad
+ D_-v=R-(1+2v_x)v,\quad D_+v=S-(1-2v_x)v .
+\]
+这四式处处成立。假定 \eqref{small} 对 $n$ 成立，记 $a=a_n$。对任意有限终点 $L$，取 $0\le\sigma\le L$、$N\le n$ 区域中 $e^{a\sigma/2}\max(|R|,|S|)$ 的上确界 $M_L$。若非零，选一点至少达到其一半，先设由 $|R|$ 给出，记此值的未加权大小为 $M$。若 $\sigma\le1$，则已有一致界。
+
+若 $\sigma>1$，令 $h=c/(1+\sigma)$，$0<c<1$ 待定。沿此点的负号特征反向追溯 $h$，全程 $N\le n$，所以 $|R|,|S|\le2e^{1/2}M$。由 Cauchy 不等式，$\int_{\sigma-h}^\sigma W\le\sqrt{eCc}$。取 $c$ 充分小使 $2e^{1/2}(2c+\sqrt{eCc})<1/2$，则 $R$ 的变化量小于 $M/2$。因此 $R$ 保持同号且 $|R|\ge M/2$。对 $D_-v+(1+2v_x)v=R$ 使用积分因子，由 \eqref{small} 得 $h M\le C_n' e^{-a\sigma}$。另一族同理。于是 $M_L\le C_n''\sup_{\sigma\ge0}(1+\sigma)e^{-a\sigma/2}<\infty$，与 $L$ 无关。
+
+\subh{完成归纳}
+从穿零前一侧取极限，得到前 $n+1$ 次穿零时 $\delta^2 |U_t|\le C_n' e^{-a\tau/2}$。在 \eqref{jump} 中，若顶点 $N\le n+1$，各速度均不超过 $C_n''e^{(2-a/2)\tau}$，因为穿零时刻不晚于顶点。又 $d-c$ 不超过初始支集的直径。乘以 $\delta^2$ 得 $|v|^2\le C_n''' e^{-a\tau/2}$，即 \eqref{small} 对 $n+1$ 成立。\cmark
+\newpage
+\head{06\quad 最后一次穿零之后}{归一化变量与局部估计}
+固定 $x_*\notin Z$，设 $k=N_T(x_*)<\infty$。以下仍用
+\[
+ \delta=T-t=Te^{-\tau},\qquad W(\tau)=\delta m(t).
+\]
+
+
+取 $t_b<T$ 使 $U(x_*,t)$ 在 $[t_b,T)$ 内无零点。取 $x_*$ 的小开区间 $J\Subset\R\setminus Z$，在 $t_b$ 时 $J$ 内有 $N=k$ 且 $U\ne0$。必要时将解变号，使 $u=\pm U$ 在此时为正。仍以 $v=\delta u$ 表示变号后的重标度解。定义
+\[
+ \Omega=\{(x,\tau):x\in J,\ t_b\le t<T,\ N(x,t)=k,\ u(x,t)\ne0\}.
+\]
+在 $\Omega$ 中 $u>0$。从其内部沿竖线或任一族特征向过去追溯，只要 $t\ge t_b$ 且未离开 $J$，就仍在 $\Omega$ 中。因为沿线计数向过去不增，而 $J$ 内计数至少为 $k$。
+
+\subh{特征微分方程}
+第 5 节的带符号变量已完成其作用。以下在 $\Omega$ 中另记
+\[
+ r=u_t/u+u_x,\quad s=u_t/u-u_x,\qquad
+ P=\delta r,\quad Q=\delta s,\quad z=(P+Q)/2,\quad w=v_x=(P-Q)/2 .
+\]
+沿负号特征 $X'=-v$，撇号表示对 $\tau$ 的全导数。有
+\begin{align}
+ (\log v)'&=Q-1,\qquad
+ P'=-P-\tfrac12 Q(P+Q)= -P+P^2/8-\tfrac12(Q+P/2)^2,\label{ode}\\
+ (\sqrt u\,r)'&=-\delta\sqrt u\,s^2/2\le0.\label{pdec}
+\end{align}
+正号特征上交换 $P,Q$ 和 $r,s$ 即可。特别地，若 $P$ 在某时刻至少为 $c\in(0,8]$，则沿线向过去始终至少为 $c$。更准确地，若 $P(b)>0$，则
+\begin{equation}
+ \frac1{P(a)}\le\frac18+e^{-(b-a)}\left(\frac1{P(b)}-\frac18\right),
+ \qquad a\le b .\label{back}
+\end{equation}
+这是对 $P'\le-P+P^2/8$ 的倒数不等式积分所得。
+
+\subh{更一般的局部命题}
+下文只需要在 $x_*\in J_1\Subset J$ 的某个开区间上有
+\begin{equation}
+ \sup_{x\in J_1\cap\Omega_\tau}v(x,\tau)\to0,\qquad
+ P,Q\le K\quad\text{于充分晚的 }J_1\cap\Omega_\tau .\label{local}
+\end{equation}
+这里 $\Omega_\tau$ 是相应的空间截面，$K>8$ 为任意固定常数。第 7 至 14 节证明这两个条件足以在 $(x_*,T)$ 附近延拓。第 7 节先核对定理假设确实能推出 \eqref{local}。
+
+\newpage
+\head{07\quad 从大值抽取特征线}{沿极限特征线的正下界}
+\subh{定理假设如何给出局部条件}
+由 \eqref{ric} 知沿负号特征，以物理时间求导有
+\[
+ \frac{\dd r}{\dd t}\le -r^2/2+(5/2)m^2.
+\]
+若特征在 $[t_1,t_2]$ 全程留在 $\Omega$ 中，则
+\begin{equation}
+ r(t_2)\le \frac{2}{t_2-t_1}+\frac52\int_{t_1}^{t_2}m^2,\qquad
+ -r(t_1)\le \frac{2}{t_2-t_1}+\frac52\int_{t_1}^{t_2}m^2.\label{short}
+\end{equation}
+第一式用 $2/(t-t_1)+(5/2)\int_{t_1}^t m^2$ 作上解。第二式在同一曲线上将时间反向，未知量换成 $-r$，仍满足同样的微分不等式。
+
+取 $x_*\in J_1\Subset J$。在 $B_T<\infty$ 时，取 $A>B_T$，使 \eqref{average} 在终端时段成立。由第 5 节的 \eqref{small} 取 $n=k$ 得 \eqref{local} 的第一条，且对 $J_1$ 内充分晚的 $\Omega$ 中的点，可向后走 $\log 2$ 的对数时间而不离开 $J$。乘 \eqref{short} 第一式以终点的 $\delta$，由 \eqref{average}，在这些点有 $P,Q\le K$，其中固定 $K>8$ 充分大。取 $K=10+5A^2$ 即可。从此只使用 \eqref{local}，不再要求 $B_T$ 有限。
+
+\subh{抽取极限}
+我们先证明，当 $(x,\tau)\in\Omega$、$x\to x_*$、$\tau\to\infty$ 时，$\max(P,Q,0)\to0$。若失败，可取 $x_j\to x_*$、$\tau_j\to\infty$ 的 $\Omega$ 中的点，在反射空间坐标后不妨设 $P(x_j,\tau_j)\ge c$，其中 $0<c\le 8$ 固定。沿相应负号特征向后有 $P\ge c$。在这些特征上，对于 $a\le b$，只要该段在 $J_1$ 内且充分晚，由 \eqref{pdec} 得
+\begin{equation}
+ v(b)\le(K/c)^2 e^{-3(b-a)}v(a),\qquad
+ |X(b)-X(a)|\le\tfrac13(K/c)^2 v(a).\label{travel}
+\end{equation}
+这里用到了 $\sqrt u\,r=P\sqrt v/\delta^{3/2}$。
+
+取一个固定且足够晚的起始时刻 $a_0$。由 \eqref{local} 可使 \eqref{travel} 的位移上界在 $a\ge a_0$ 时小于 $x_*$ 到 $\partial J_1$ 距离的四分之一。故对充分大的 $j$，从 $(x_j,\tau_j)$ 向后一直到 $a_0$ 都不会离开 $J_1$，也不会改变穿零计数。
+
+将 $a_0$ 时刻的标签取收敛子列。由特征流的连续依赖性得极限曲线 $X$。对每个有限 $a\ge a_0$，它仍在 $\Omega$ 中。事实上，若极限点是下一个零点，横截性将使正值侧的 $r$ 趋于负无穷，与 $P\ge c$ 矛盾。由 \eqref{back} 令 $b=\tau_j\to\infty$，得 $P(X(a),a)\ge8$。由 \eqref{travel} 再令 $j\to\infty$，得 $X(a)\to x_*$。
+
+\newpage
+\head{08\quad 两个沿线恒等式}{反向控制和正向收缩}
+本节中 $[a,b]$ 是对数时间区间，$L=b-a$。所有量均沿同一条负号特征取值。将第 6 节的方程写成
+\[
+ P'=c_1 P-Q^2/2,\qquad c_1=-1-Q/2.
+\]
+定义
+\[
+ F(a,b)=\exp\left(-\int_a^b c_1\,\dd\tau\right)
+ =e^{3L/2}\sqrt{v(b)/v(a)} .
+\]
+由于 $(P-8)'=c_1(P-8)-(Q+4)^2/2$，积分因子给出
+\begin{equation}
+ P(a)\ge8+F(a,b)(P(b)-8).\label{fback}
+\end{equation}
+这个不等式只要求特征段在 $\Omega$ 内，不要求 $P$ 正。
+
+\subh{第一条估计}
+在整段都满足 $8\le P\le K$ 的特征线上，有常数 $C_1,c_2>0$ 只依赖于 $K$，使
+\begin{equation}
+ F(a,b)\le C_1 e^{-c_2 L}.\label{fsmall}
+\end{equation}
+事实上，记 $D=\int_a^b c_1$，则
+\[
+ D=\log\frac{P(b)}{P(a)}+\int_a^b \frac{Q^2}{2P}\,\dd\tau
+ \ge-\log(K/8)+\frac{1}{2K}\int_a^b Q^2\,\dd\tau.
+\]
+又 $\int_a^b Q=-2(L+D)$。当 $L\ge 2\log(K/8)$ 时，$L+D\ge L/2$，故 $D\ge-\log(K/8)+L/(2K)$。对短区间放大常数即得 \eqref{fsmall}。
+
+\subh{第二条估计}
+令 $h(\tau)$ 为特征位置对起始空间标签的导数，$h'=-wh$，$h>0$。由 \eqref{ode}
+\[
+ (\log(h/v))'=1-z,\qquad (\log P)'=z-1-2z^2/P\quad(P>0).
+\]
+若整段满足 $4\le P\le K$，则有仅依赖 $K$ 的常数 $C_2,c_3>0$ 使
+\begin{equation}
+ \frac{h(b)}{v(b)}\le C_2 e^{-c_3 L}\frac{h(a)}{v(a)}.\label{hsmall}
+\end{equation}
+令 $D=\int_a^b(z-1)$。上式中的对数导数给出
+\[
+ D\ge-\log(K/4)+\frac2K\int_a^b z^2\,\dd\tau,
+ \qquad \int_a^b z=L+D .
+\]
+与第一条估计相同，当 $L\ge2\log(K/4)$ 时有 $D\ge-\log(K/4)+L/(2K)$。由此得到 \eqref{hsmall}。两条估计均可取指数 $1/(2K)$。
+
+\newpage
+\head{09\quad 极端标签}{取最靠左的一条负号特征线}
+第 7 节抽取的特征线始终有 $P\ge8$。在其上充分靠后的位置，固定一个对数时间 $a_*$ 作为新的标签时刻。对任意标签 $y$ 用带符号速度 $-v$ 定义流 $X(\tau;y)$，使 $X(a_*;y)=y$。所有有限区间上流都光滑，同族特征不相交。
+
+\subh{一个紧集}
+记 $E$ 为满足以下要求的空间标签 $y$ 的集合。对所有 $\tau\ge a_*$，
+\[
+ (X(\tau;y),\tau)\in\Omega,\qquad X(\tau;y)\in J_1,\qquad
+ P(X(\tau;y),\tau)\ge8,
+\]
+并要求 $X(\tau;y)\to x_*$。由第 7 节，$E$ 非空。对每条这样的特征线，由 \eqref{travel} 有
+\begin{equation}
+ |X(a;y)-x_*|\le \tfrac13(K/8)^2 M(a),\quad
+ M(a)=\sup_{x\in J_1\cap\Omega_a} v(x,a),\quad a\ge a_* .\label{tight}
+\end{equation}
+由于 $M(a)\to0$，起始时刻可选得使所有这些线与 $\partial J_1$ 都有固定正距离。
+
+若 $y_i\in E$ 且 $y_i\to y$，在每个有限时刻，由特征流连续性可取极限。极限点不能是零点。事实上，在 $J$ 内从 $N=k$ 的正值侧趋于下一个零点时，$u_t<0$ 且 $P\to-\infty$，与 $P\ge8$ 矛盾。故计数仍为 $k$，且 $P\ge8$。式 \eqref{tight} 在极限中仍成立，故 $y\in E$。由此 $E$ 非空、闭且有界。
+
+取 $b=\min E$，记 $X_b(\tau)=X(\tau;b)$。只需考察它左侧的标签。以下给出矛盾，所用估计不需要对 $P,Q$ 的负部预设下界。
+
+\subh{参考线上的时间选择}
+沿 $X_b$ 有 $8\le P_b\le K$，其中下标 $b$ 代表沿该线取值。由 \eqref{ode}
+\[
+ P_b'\le -P_b+P_b^2/4-Q_b^2/4,
+ \qquad
+ \int_{a}^{a+l} Q_b^2\,\dd\tau\le 4K+K^2 l.
+\]
+因此任意长度为 $1/2$ 的时间区间内都能选到 $\alpha$ 使 $|Q_b(\alpha)|\le D_0$，其中 $D_0$ 仅依赖 $K$。以下称这样的 $\alpha$ 为选定时刻。另由 $(\log v_b)'=Q_b-1$，对于时间差有给定上界的两个时刻，$v_b$ 的比值与倒数均有统一上界。
+\newpage
+\head{10\quad 交点时间}{临近的负号特征必须离开一段固定的时间范围}
+对每个 $\alpha\ge\alpha_0=a_*+2$，从 $(X_b(\alpha),\alpha)$ 沿正号特征向过去追溯一个单位的对数时间。由第 6 节的局部假设 \eqref{local} 和 \eqref{tight}，可预先将 $a_*$ 取得充分大，使这些特征段都在 $J_1$ 内。它们全在 $\Omega$ 里，因为向过去追溯时计数不变。
+
+\subh{用时间差量度间隔}
+若左侧标签 $y<b$ 的负号特征与上述正号特征段相交，记交点时间为 $\theta(\alpha,y)$。称 $l(\alpha,y)=\alpha-\theta(\alpha,y)$ 为两次相交的时间差。这里正号特征先遇到 $y$ 线，再于 $\alpha$ 遇到 $b$ 线。由横截性，$\theta$ 光滑。令 $h(\tau;y)=\partial_y X(\tau;y)>0$，隐式求导给出
+\begin{equation}
+ \partial_y\theta(\alpha,y)=g(\theta(\alpha,y);y),\qquad
+ g(\tau;y)=\frac{h(\tau;y)}{2v(X(\tau;y),\tau)}.\label{jac}
+\end{equation}
+分母是交点处两条特征的相对速度。又 $\partial_\alpha\theta>0$，因为正号特征向后流动对空间起点的导数为正，起点随 $\alpha$ 变化时相对速度是 $-2v_b(\alpha)<0$。故 $\partial_\alpha l\le1$。全部中间标签也有交点，并且
+\[
+ l(\alpha,y)=\int_y^b g(\theta(\alpha,\xi);\xi)\,\dd\xi .
+\]
+
+\subh{时间差必须达到一}
+对足够接近 $b$ 的 $y<b$，在 $\alpha_0$ 时有 $l<1$，并且所有中间负号特征从 $a_*$ 到第一次考察的交点都在 $J_1$ 中的 $\Omega$ 内。若始终 $l<1$，则上述交点可以延续到所有 $\alpha$。这是因为在有限时刻唯一可能的退出方式是到达所取正号段的下端，同族特征不可能相遇。由 $\theta$ 严格递增且 $\alpha-1\le\theta\le\alpha$，这些交点遍历各条中间负号特征的整个后段。又由 $M\to0$，各线都趋于 $x_*$。
+
+任取 $y\le\xi<b$。因 $\xi\notin E$，在线上某一时刻必有 $P<8$。由 \eqref{ode} 的标量比较，此后 $P_+$ 可积。沿此线有
+\[
+ (\log g)'=1-z=\tfrac12(1-P-(\log v)').
+\]
+故 $g(\tau;\xi)\to\infty$，因为 $v$ 有界。对上面的时间差积分用 Fatou 引理，得到 $l(\alpha,y)\to\infty$，矛盾。因而存在首次达到 $1$ 的时刻 $\alpha_y$，并且 $y\uparrow b$ 时 $\alpha_y\to\infty$，后者来自有限区间上的连续依赖性。
+\newpage
+\head{11\quad 正号特征上的积分}{排除时间差达到一}
+取上一节的 $y\uparrow b$，在 $[\alpha_y-1/2,\alpha_y]$ 内取选定时刻 $\alpha$。因 $\partial_\alpha l\le1$，有 $1/2\le l(\alpha,y)\le1$。以下证明其上界严格小于 $1/2$。
+
+\subh{选定时刻的两个界}
+对任意选定时刻 $\lambda\in[\alpha_0,\alpha_y]$，在对应的正号特征段上有
+\[
+ Q'=-Q-P(P+Q)/2.
+\]
+当 $Q<0$ 时 $Q'\le(1+K/2)(-Q)$，故由终点 $|Q_b(\lambda)|\le D_0$ 和 $Q\le K$ 得全段 $|Q|\le C$。特别地，$Q'\le |Q|+Q^2/4-P^2/4$，于是
+\begin{equation}
+ \int_{\lambda-1}^\lambda P^2\,\dd\tau\le C_0,\qquad
+ C_0^{-1}\le v/v_b(\lambda)\le C_0.\label{section}
+\end{equation}
+第二式由沿正号线 $(\log v)'=P-1$ 积分而得。常数只依赖于 $K$。
+
+\subh{按终点值分开积分}
+沿 $\alpha$ 对应的正号段，用 \eqref{jac} 换元。取固定的 $D>0$ 使 $C_0/D^2<1/4$，则 $P(\theta(\alpha,\xi);\xi)<-D$ 的标签对 $l(\alpha,y)$ 的贡献小于 $1/4$。这里把 $P(X(\tau;\xi),\tau)$ 简写为 $P(\tau;\xi)$。只需估算其余标签。
+
+固定充分大的 $H>2$，在 $[\alpha-H-1,\alpha-H]$ 选另一选定时刻 $\beta$。对其余标签记 $d=\theta(\alpha,\xi)$，$a=\theta(\beta,\xi)$，则 $H-1\le d-a\le H+2$。由 \eqref{section} 及第 8 节 $F$ 的端点公式，
+\[
+ F(a,d)\le e^{3/2} C_0 F_b(\beta,\alpha)
+ \le e^{3/2} C_0 C_1 e^{-c_2 H}.
+\]
+取 $H$ 使右端乘 $D+8$ 不超过 $4$。由 $P(d;\xi)\ge-D$ 与 \eqref{fback} 得 $P(a;\xi)\ge4$。此标签自 $a_*$ 至 $a$ 都在 $\Omega$ 内，故 \eqref{back}、\eqref{hsmall} 给出
+\[
+ g(a;\xi)\le C_2 e^{-c_3(a-a_*)}g(a_*;\xi).
+\]
+在 $[a,d]$ 上，由 $Q\le K$ 及 \eqref{fback} 有 $P\ge8-(D+8)e^{(1+K/2)(H+2)}$。由 \eqref{section} 和第 9 节的参考值比界，$v(a)/v(d)$ 有界。积分第 10 节的 $\log g$ 恒等式得 $g(d;\xi)\le C_H g(a;\xi)$。初始 $g(a_*;\xi)$ 在 $b$ 附近有界。故其余标签的总贡献随 $\alpha\to\infty$ 趋于零。矛盾。\cmark
+\newpage
+\head{12\quad 回到物理时间}{对数导数正部有界与高阶延拓}
+第 11 节的矛盾证明了第 7 节所述的联合极限。因此可在 $x_*$ 的某个固定邻域内，对充分晚的 $\Omega$ 中的点保证 $P_+,Q_+\le 1/2$。先沿 $\Omega$ 中的竖线积分
+\[
+ u_t/u\le 1/(2\delta)
+\]
+得到 $u\le C\delta^{-1/2}$。因此在此正值区域内，空间特征速度的上界对物理时间可积。取以 $x_*$ 为中心、半宽 $d+\int_t^T C(T-y)^{-1/2}\,\dd y$ 的收缩区间，其中 $d>0$ 小且底边时刻 $t_1$ 充分晚，使其留在该邻域内。从区间内 $\Omega$ 上的任一点反向追溯时，两族特征及其任意交替拼接都留在该收缩区域的正值部分，直到 $t_1$。
+
+在底边上 $r_+,s_+$ 已有一致界。由物理时间下 $D_-r\le r^2/8$，若终点 $r(t)>0$，则
+\[
+ \frac1{r(t)}\ge\frac1{r(t_1)}-\frac{t-t_1}{8}
+ \ge\left(2-\tfrac18\right)(T-t_1).
+\]
+这里 $D_\pm=\partial_t\pm u\partial_x$，且由 $P(t_1)\le 1/2$ 得第二个不等式。对 $s$ 亦然。故在整个收缩区域的 $\Omega$ 部分，$r_+,s_+$ 一致有界。以下恢复物理变量 $w=u_x$、$z=u_t/u$。
+
+\subh{一阶闭合}
+记 $W_j=\partial_x^j u$，$A_j=D_+W_j$，$B_j=D_-W_j$。直接微分得
+\begin{align*}
+ D_-A_j&=\tfrac12(z+(2j-1)w)(A_j-B_j)+L_j,\\
+ D_+B_j&=\tfrac12(z-(2j-1)w)(B_j-A_j)+L_j,\\
+ L_j&=\sum_{i=2}^j\binom ji\partial_x^i(u^2)\partial_x^{j-i+2}u.
+\end{align*}
+对于 $j=1$，$L_1=0$，两系数恰为 $r/2,s/2$。当 $|A_1|$ 接触 $|A_1|,|B_1|$ 的共同上界时，$\sgn(A_1)(A_1-B_1)\ge0$，负系数无害。用正部上界作比较得到 $A_1,B_1$ 一致有界。严格地，可对任一终点取截止于该点的闭反向特征区域，它由计数单调性完全落在正值域，故比较时无需在零曲线上规定边界值。再沿竖线积分 $w_t=(A_1+B_1)/2$ 得 $w$ 有界。
+
+\subh{高阶归纳}
+沿竖线由 $z_+$ 可积得 $u$ 有界。由 $u u_{xx}=(A_1-B_1)/2$ 和方程得 $u_{tt},u_t$ 有界。对 $j\ge2$，在低阶估计下 $|L_j|\le C_j(1+|W_j|)$。特别地，$j=2$ 时其中的 $uW_2^2$ 可用 $uW_2$ 有界处理。把 $(W_j)_t=(A_j+B_j)/2$ 同时纳入比较估计，逐阶得全部空间导数和一阶时间混合导数的界。其余由方程给出。
+
+在 $x_*$ 处 $u,u_t$ 有终端值。若 $u$ 的终端值不为零，由一阶界和连续性得到整块严格双曲邻域，标准局部理论给出延拓。若 $u\to0$，由 $u_{tt}=(u u_{xx})u$ 和线性常微分方程唯一性，$u_t$ 的极限严格为负。下一节处理这个横截零点。
+
+\newpage
+\head{13\quad 穿过退化曲线}{把函数值用作局部时间坐标}
+取第 12 节末的点 $(x_*,T)$，仍取穿零前 $U>0$ 的符号。本节的 $v$ 改指函数值 $U(x,t)$，$t=\phi(x,v)$ 是其局部逆函数。由链式法则，
+\begin{equation}
+ (1-v^2\phi_x^2)\phi_{vv}=v^2(\phi_v^2\phi_{xx}-2\phi_x\phi_v\phi_{xv}).\label{inv}
+\end{equation}
+取充分小 $\delta>0$。$v=\delta$ 在 $|x-x_*|\le c_0\delta$ 上有光滑的逆图，位于 $T$ 之前。事实上在尚未穿零的一侧，$U_t$ 一致为负且远离零。这可从 $x_*$ 处略早的时刻出发，使用第 12 节的 $U_{tt},U_{xt}$ 界得到。先在 $x_*$ 取 $U=2\delta,\delta/2$ 的两个时刻，再把 $c_0$ 取小就能在整个小区间夹住所需图像。所有阶逆函数导数由正值侧估计一致控制。
+
+以下用局部缩放变量 $x=x_*+\delta\xi$，$v=\delta y$，$t=T+\delta\tau$，置 $p=\tau_y$、$q=\delta y\tau_\xi$。方程成为
+\begin{equation}
+ p_y=\delta y\frac{p^2q_\xi-2pq p_\xi}{1-q^2},\qquad
+ q_y=q/y+\delta y p_\xi .\label{sing}
+\end{equation}
+在 $y=1$ 的数据各阶一致有界，$p$ 一致负且远离零。截取固定的较小 $\xi$ 区间，向外光滑周期化 $\tau,p$，保持 $p$ 的界。系统特征速度为 $O(\delta |y|)$，故可在更小的中央区间消除延拓数据的影响。
+
+\subh{向 $y=0$ 演化}
+对称化矩阵为 $\operatorname{diag}(1,p^2/(1-q^2))$。向零演化时 $q/y$ 的能量贡献非正。约束 $q=\delta y\tau_\xi$ 保持，故在 $H^3$ 有界的自举区间内 $q=O(\delta |y|)$ 于 $C^1$，$p_y=O(\delta |y|)$ 于 $C^0$，对称化矩阵的 $y$ 导数为 $O(\delta)$。对 $\xi$ 微分并分部积分，得 $-E_j'\le C_j\delta(1+E_j)$，$E_j$ 为相应 $H^j$ 能量，$j\ge3$。先取 $j=3$ 并取 $\delta$ 足够小，再逐阶估计。由 \eqref{inv} 和约束可得一直到零的光滑性。
+
+\subh{从 $y=0$ 向另一侧演化}
+反射 $y$ 后仍解同类方程。写 $s=|y|$，$p=\tau_s$，$q=\delta s\tau_\xi$。零面数据记为 $\tau_0,p_0$。以 $p_0,\delta s(\tau_0)_\xi$ 为近似解，在 $s=\eta>0$ 用这组数据起步。残差的各阶空间范数为 $O(\delta s)$。差的对称化能量平方根 $e_j$ 满足
+\[
+ e_j'\le (1/s+C_j)e_j+C_j\delta s,\qquad
+ e_j(\eta)=0,\qquad e_j(s)\le C_j'\delta s^2.
+\]
+奇异项为对角项，系数恰为 $1/s$。用 $q/(\delta s)=(\tau_0)_\xi+\int_\eta^s p_\xi\,\dd s$ 保证对称化矩阵导数有界。取极限与唯一性的细节见第 14 节。由此可穿过零面，且 $\tau_y$ 仍远离零。
+
+\newpage
+\head{14\quad 局部延拓与拼接}{极限、穿零唯一性与局部拼接}
+\subh{奇异初始面的极限}
+在 $s=\eta$ 令 $\tau=\tau_0$。第 13 节的差估计可先在 $s\in[\eta,s_0]$ 和 $j=3$ 下作自举，要求 $|p|$ 有正下界、$|q|<1/2$ 且 $H^3$ 范数受控。系数矩阵光滑，$q/s$ 有界，故能量中除显式对角项外的常数与 $\eta$ 无关。固定充分小的 $s_0>0$ 即可闭合。对更高阶，乘积估计中最高阶因子至多出现一次，先前界给出相同形式的线性不等式，存在区间无需再缩短。
+
+在每个正的紧子区间上取光滑收敛子列，对角取极限。差估计给出到 $s=0$ 的各阶空间范数连续性，约束 $q=\delta s\tau_\xi$ 在极限中成立。代回二阶方程
+\[
+ (1-\delta^2s^2\tau_\xi^2)\tau_{ss}
+ =\delta^2s^2(\tau_s^2\tau_{\xi\xi}-2\tau_\xi\tau_s\tau_{s\xi}).
+\]
+递推得各阶混合导数连续到 $s=0$。还原反射前的坐标，因两侧给出的 $\tau,\tau_y$ 相同，各阶导数也都相同。对两光滑解之差，能量平方根满足 $e'\le(1/s+C)e$ 且 $e(\eta)=O(\eta^2)$。积分后令 $\eta\downarrow0$，得到唯一性。收缩空间区间上的同一估计说明结论是局部的。
+
+\subh{与原解在交叠区域相同}
+这里补充说明用逆图得到的解为何延拓了原解。记新解为 $v$。从初始图 $U=\delta$ 到零曲线 $t=\gamma(x)$ 之前，严格双曲区中的局部唯一性保证二者相等。图的斜率一致有界，速度 $|v|=O(\delta)$，而时间长度为 $O(\delta)$，故横向影响宽度为 $O(\delta^2)$，小于初始图的可用宽度 $c_0\delta$。在 $t<T$ 的部分向后追溯始终留在原解的时间范围内。
+
+对穿零后的重叠区也可直接在物理坐标中比较。差 $W=U-v$ 满足
+$W_{tt}-v^2W_{xx}=bW$，$b=(U+v)U_{xx}$。取 $s=t-\gamma(x)$，$y=x$，则
+\[
+ (1-v^2\gamma'^2)W_{ss}+2v^2\gamma'W_{sy}
+ -v^2W_{yy}+v^2\gamma''W_s=bW .
+\]
+在 $s=0$ 附近 $v=s c(y,s)$，$c$ 光滑且远离零。乘以 $W_s$ 并分部积分，加上 $W^2$ 的控制，在以足够大常速收缩的短区间上得到
+\[
+ E'\le C(1+1/s)E,\qquad E=\int\big((1-v^2\gamma'^2)W_s^2+v^2W_y^2+W^2\big)\,\dd y .
+\]
+这里 $\partial_s(v^2)/v^2=2/s+O(1)$，其余系数均由光滑性控制。收缩速度可取 $O(\delta)$，使向后传播时物理时间严格减少。在每个截止于 $t<T$ 的紧截段上，$W$ 在 $s=0$ 处各阶消失，故从 $s=\eta$ 起估计再令 $\eta\downarrow0$ 得 $E=0$。
+
+同样的局部唯一性使各邻域的延拓相容。紧支集给出有限覆盖，缩短共同延拓时间即可拼接。固定零点见第 2 节，普通点用严格双曲唯一性。由此得式 \eqref{main}，再结合第 3 节得 $B_T\ge\kt$。\cmark
+
+\newpage
+\head{15\quad 不要求穿零次数有限的补充估计}{一个随对数时间衰减的能量}
+设在 $T$ 之前充分近的时段上
+\[
+ (T-t)\,m(t)\le\sqrt{35}.
+\]
+这节不对穿零次数作任何假设。仍用第 4 节的 $v,\tau$，置 $p=v_\tau$、$w=v_x$。于是 $p_\tau=-3p-2v+v^2w_x$。定义
+\[
+ \mathcal E(\tau)=\int_{\R}\left(p^2+3vp+\tfrac{21}2 v^2+v^2w^2\right)\dd x.
+\]
+前三项是 $(p+3v/2)^2+33v^2/4$。用紧支集作分部积分得到
+\begin{align*}
+ \frac{\dd}{\dd\tau}\int (p^2+2v^2+v^2w^2)\,\dd x
+ &=-\int(6p^2+2vpw^2)\,\dd x,\\
+ \frac{\dd}{\dd\tau}\int (3vp+\tfrac{17}2 v^2)\,\dd x
+ &=\int(3p^2+8vp-6v^2-9v^2w^2)\,\dd x .
+\end{align*}
+因此
+\[
+ -\mathcal E'=\int\left(3p^2+2(w^2-4)vp+(6+9w^2)v^2\right)\dd x .
+\]
+令 $b=w^2$，此二次型矩阵的行列式为
+\[
+ 3(6+9b)-(b-4)^2=2+35b-b^2\ge2\qquad(0\le b\le35).
+\]
+所以存在绝对常数 $c>0$ 使 $-\mathcal E'\ge c\mathcal E$。从而能量随对数时间指数衰减。由于 $\|v_x\|_\infty\le\sqrt{35}$，积分 $(v^3)_x$ 得 $\|v\|_\infty^3\le 3\sqrt{35}\int v^2$，故
+\[
+ \int_0^T \|U(\cdot,t)\|_\infty\,\dd t
+ =\int_0^\infty\|v(\cdot,\tau)\|_\infty\,\dd\tau<\infty .
+\]
+这给出多次穿零时特征线总行程的一个充分条件。该能量含有 $v^2 w^2$，在 $v$ 接近零时不能直接控制 $w$。
+
+\subh{局部推论与剩余情形}
+若 $B_T<\infty$，则第 5 节给出 \eqref{small}，第 6 至 14 节对任一 $N_T(x_*)<\infty$ 的点都给出局部延拓，无需假设其邻近点穿零次数有限。反过来，无限次穿零的非初始零点不能光滑延拓，否则时间零点既有聚点又均为单零点，矛盾。由此，只要 $B_T<\infty$，奇点集就恰好是发生无限次穿零的点集。
+
+从任意初值排除 $B_T=\infty$ 或有限时间内无限次穿零，还需要新的估计。本文也没有给出能实现这两种现象的初值。
+\newpage
+\head{16\quad 首次穿零之前}{必须发生比一阶极点更快的正部增长}
+设 $T=T_{\max}<\infty$ 且 $U(x,t)\ne0$ 对所有 $x\notin Z,0\le t<T$ 成立。定义
+\[
+ H(t)=\sup_{x\notin Z}\left(\frac{U_t(x,t)}{U(x,t)}+|U_x(x,t)|\right)_+ .
+\]
+第 2 节的因子分解保证 $H(t)$ 在每个早于 $T$ 的紧时间段上有界。先证明
+\[
+ \boxed{\quad\limsup_{t\uparrow T}(T-t)H(t)=\infty .\quad}
+\]
+这里的正部很重要。在一个通常的光滑横截零点之前，$U_t/U$ 可以趋于负无穷。这种现象本身不会使本式左端无穷大。
+
+\subh{振幅界独立于梯度估计}
+在每个初始非零分支内固定符号使 $u>0$。如第 6 节，取 $r=u_t/u+u_x$、$s=u_t/u-u_x$。在物理时间下有
+\[
+ (\partial_t-u\partial_x)(\sqrt u\,r)=-\sqrt u\,s^2/2,\qquad
+ (\partial_t+u\partial_x)(\sqrt u\,s)=-\sqrt u\,r^2/2.
+\]
+分支端点是静止特征，故两者都能沿相应特征向后追溯至初始线。令 $C=\|\sqrt{|f|}\, f'\|_\infty$。零初速度给出
+\[
+ \sqrt u\,r\le C,\qquad \sqrt u\,s\le C,\qquad
+ \partial_t\sqrt u=\tfrac14\sqrt u(r+s)\le C/2.
+\]
+于是 $\|U(\cdot,t)\|_\infty\le(\sqrt{\|f\|_\infty}+Ct/2)^2$。特别地，$\delta\|U(\cdot,t)\|_\infty\to0$，这里完全没有假定 $B_T$ 有限。
+
+\subh{应用局部结论}
+若反而 $\limsup_{t\uparrow T}\delta H(t)<\infty$，则在每一分支上 $P=\delta r$ 与 $Q=\delta s$ 同时有一致上界。本页已验证第 6 节的另一个条件。故每个非初始零点都能应用第 7 至 14 节的局部证明，初始零点使用第 2 节，得出解能继续延拓的矛盾。
+
+\subh{仍需解决的问题}
+对于任意初值的整体光滑存在性，仍须处理梯度在更小的时空尺度上聚集，以及固定空间点在有限时间内无限次变号的可能性。本文给出的是对任何反例的限制，没有证明这样的反例存在，也没有排除全部反例。
+
+\newpage
+\head{17\quad 定量加强}{放宽正部的增长限制}
+本节至第 19 节给出第 16 节结论的对数加强。仍假设有限最大时间 $T$ 前没有新增零点，记 $\tau=\log(T/\delta)$。则
+\begin{equation}
+ \boxed{\quad
+ \limsup_{t\uparrow T}\frac{\delta H(t)}{(1+\tau)^{1/4}}>0,\qquad
+ \limsup_{t\uparrow T}\frac{\delta m(t)}{(1+\tau)^{1/4}}>0 .
+ \quad}\label{logfinal}
+\end{equation}
+两个上极限都允许为正无穷。证明只需排除第一个比值趋于零。
+
+\subh{允许上界随时间改变}
+假设第一个比值趋于零。给定任意小的常数 $\eta>0$，对所有充分晚的 $\tau$，有
+\[
+ P,Q\le k(\tau):=\eta(1+\tau)^{1/4},\qquad k(\tau)\ge 10 .
+\]
+本节的 $k(\tau)$ 只表示上界，穿零次数在此恒为零。前述第 7 至 10 节的抽取与时间差论证作如下调整。第 16 节已证明 $M(a)=O(e^{-a})$，所以 $k(a)^2M(a)\to0$。式 \eqref{travel}、\eqref{tight} 在起点 $a$ 使用 $K=k(a)$ 仍成立，因它们只用到起点的 $P$ 上界。于是若第 7 节中的联合极限不成立，依然可以抽取参考线，并取其最小标签 $b$。若联合极限在每一点都成立，则第 12 至 14 节已经给出延拓。
+
+对 $y\uparrow b$，第 10 节已说明时间差达到 $1$。现在取 $l(\alpha,y)$ 首次达到 $1/k(\alpha)$ 的时刻 $A$，故 $A\to\infty$。在本节余下部分及随后两节，令 $K=k(A)$ 固定，所有估计仅在时刻 $A$ 以前作。因此 $P,Q\le K$。在 $A/2\le\lambda\le A$ 内有
+\begin{equation}
+ 0\le l(\lambda,\xi)\le 2/K,\qquad y\le\xi\le b.
+ \label{lagshort}
+\end{equation}
+
+\subh{第 8 节常数的取法}
+由第 8 节的证明，在长度为 $L$、正部上界为 $K$ 的区间上有
+\[
+ F_b(a,a+L)\le C K e^{-L/(2K)},\qquad
+ \frac{g(a+L;\xi)}{g(a;\xi)}\le C K e^{-L/(2K)}\quad\text{若全段 }P\ge4.
+\]
+例如当 $L<2\log(K/4)$ 时，两式直接用对数积分的粗下界 $-\log(K/4)$，加大绝对常数即可。以下 $C$ 可逐行不同，均与 $A,K,\eta$ 无关。固定标签起始时刻 $a_*$ 和初始 $g$ 的界可以依赖 $\eta$，最后取极限时另行处理。
+\newpage
+\head{18\quad 短特征段}{在缩短的时间间隔上选择截面}
+沿参考线有 $\int_I Q_b^2\,\dd\tau\le 4K+K^2|I|$。在 $[A/2,A]$ 内任一长度为 $1/(2K)$ 的区间上，都能选出满足 $|Q_b(\lambda)|\le4K$ 的时刻。尤其可在 $[A-1/(2K),A]$ 内选取一个这样的 $\alpha$。因 $\partial_\alpha l\le1$，有
+\begin{equation}
+ l(\alpha,y)\ge1/(2K).\label{laglower}
+\end{equation}
+
+\subh{控制负值很大的标签}
+从选定时刻 $\lambda$ 沿正号特征向后走 $2/K$。由第 11 节的比较，$Q$ 的负部至多为 $4Ke^{1+2/K}$，正部至多为 $K$。故全段上 $|Q|\le CK$。积分 $Q'\le |Q|+Q^2/4-P^2/4$ 给出
+\begin{equation}
+ \int_{\lambda-2/K}^\lambda P^2\,\dd\tau\le C_4 K,\qquad
+ C_4^{-1}\le v/v_b(\lambda)\le C_4.\label{shrinking}
+\end{equation}
+第二个界来自 $\int |P|\le\sqrt{(2/K)\int P^2}$，此处 $C_4$ 是绝对常数。
+
+固定绝对常数 $D$ 使 $C_4/D^2<1/4$。以 $d=\theta(\alpha,\xi)$ 记终点，$P(d;\xi)<-DK$ 的标签由换元式 \eqref{jac} 和 \eqref{shrinking} 对 $l(\alpha,y)$ 的贡献小于 $1/(4K)$。以下只看其余标签。
+
+\subh{较早的特征段上有收缩}
+取 $L_0=C_5K\log K$，在 $[\alpha-L_0-1/(2K),\alpha-L_0]$ 内选时刻 $\beta$。当 $A$ 充分大时，这个区间位于 $[A/2,A]$。记 $a=\theta(\beta,\xi)$。由 \eqref{shrinking} 与第 17 节，
+\[
+ F(a,d)\le C F_b(\beta,\alpha)\le CK e^{-L_0/(2K)} .
+\]
+取 $C_5$ 充分大，右端乘 $DK+8$ 不超过 $4$。于是 $P(a;\xi)\ge4$，对整个 $[a_*,a]$ 可运用收缩估计。因 $a-a_*\ge A/2$ 对充分大的 $A$ 成立，
+\begin{equation}
+ g(a;\xi)\le CK \exp(-A/(4K))g(a_*;\xi).\label{longgain}
+\end{equation}
+下面须估计余下的 $[a,d]$，其长度也在增长。直接使用第 11 节末只对固定 $K$ 有效的常数不足以得到 \eqref{logfinal}。
+\newpage
+\head{19\quad 末段的增长}{比较两个指数，得到四分之一次幂}
+在 $a\le s\le d$ 上写 $s=\theta(\lambda,\xi)$，$\beta\le\lambda\le\alpha$。由 \eqref{lagshort}，$0\le\lambda-s\le2/K$。沿连接 $s$ 到 $\lambda$ 的正号段，$(\log v)'=P-1\le K$，故 $v(s;\xi)\ge e^{-2}v_b(\lambda)$。这里无需 $\lambda$ 是选定时刻。由 \eqref{shrinking} 在终点的界得到
+\[
+ F(s,d)\le C F_b(\lambda,\alpha)\le CK e^{-(\alpha-\lambda)/(2K)}
+ \le CK e^{-(d-s)/(2K)} .
+\]
+式 \eqref{fback} 及 $P(d;\xi)\ge-DK$ 因而给出
+\begin{equation}
+ \int_a^d P_-(s;\xi)\,\dd s
+ \le (DK+8)\int_a^d F(s,d)\,\dd s\le CK^3,
+ \qquad P_-=\max(-P,0).
+\end{equation}
+另外，$\log(v(a;\xi)/v(d;\xi))$ 的绝对值由 \eqref{shrinking} 和 $\int_\beta^\alpha (1+|Q_b|)$ 控制。由第 18 节的平方积分界，此量至多 $C K^2\log K$。故由第 10 节的 $\log g$ 恒等式，
+\[
+ g(d;\xi)\le e^{C_6 K^3} g(a;\xi)
+ \le CK\exp\left(C_6K^3-\frac{A}{4K}\right)g(a_*;\xi).
+\]
+取 $\eta$ 足够小使 $C_6\eta^4<1/16$。由于 $K^4=\eta^4(1+A)$，对充分大的 $A$，上式指数至多为 $-A/(8K)$。在此固定的 $\eta$ 下，初始标签 $b$ 附近 $g(a_*;\cdot)$ 有界。这批标签的总贡献为 $o(1/K)$，加上先前排除的 $1/(4K)$，与 \eqref{laglower} 矛盾。由此证明 \eqref{logfinal} 第一式。
+
+\subh{由正部推回空间梯度}
+若 \eqref{logfinal} 第二个比值趋于零，则在 $[\tau-1,\tau]$ 上 $W$ 的上确界 $M_1=o((1+\tau)^{1/4})$。沿负号特征，在 $P\ge6M_1$ 时，
+\[
+ P'=-P-P^2+3wP-2w^2\le-P^2/2 .
+\]
+若终点 $P>6M_1$，此前整个单位区间也有 $P>6M_1$，积分即得终点 $P\le2$。正号特征上的 $Q$ 同理。故 $\delta H\le\max(2,6M_1)$，与第一式矛盾。由第 7 节短段估计还得到
+\[
+ \limsup_{t\uparrow T}\frac{(T-t)\int_0^t m(s)^2\,\dd s}{(1+\tau)^{1/4}}>0.
+\]
+本页先处理首次穿零前的奇性，下一节将两项梯度估计推广到有限次穿零。\cmark
+
+\newpage
+\head{20\quad 任意有限次穿零}{对数加强的局部形式与结论}
+假设以下两项之中至少有一项成立：
+\begin{equation}
+ \delta m(t)=o((1+\tau)^{1/4})
+ \qquad\text{或}\qquad
+ D(t)=o((1+\tau)^{1/4}).\label{alternatives}
+\end{equation}
+证明在每个 $x_*\notin Z$ 且 $N_T(x_*)<\infty$ 的点附近，解能光滑延拓。这样若所有点的穿零次数都有限，便可由紧性延拓整体解。下一节将进一步放宽这两个条件。
+
+\subh{验证振幅界}
+第一种条件给出 $D(t)=O((1+\tau)^{1/2})$。事实上，$s\le t$ 时 $\tau(s)\le\tau(t)$，故只需用 $m(s)^2\le C(1+\tau(t))^{1/2}(T-s)^{-2}$ 积分。第二种条件下则直接有 $D(t)=O((1+\tau)^{1/4})$。两种条件均可用第 5 节的 \eqref{small}。
+
+固定 $n=N_T(x_*)$，取第 6 节的 $J,\Omega$。在 $\Omega$ 内，$0<v\le C_n\exp(-4^{-n}\tau)$。特别地，对 $x_*\in J_1\Subset J$，终点在 $J_1$ 的充分靠后的特征可以向过去追溯一个单位对数时间，始终在 $\Omega$ 内。因为在离开 $J$ 前穿零计数不变，且这段时间内的行程上界趋于零。
+
+\subh{验证对数导数正部界}
+在 \eqref{alternatives} 的第一种情形，使用第 19 节末的单位时间比较，得 $P_+,Q_+\le\max(2,6\sup_{[\tau-1,\tau]} W)=o((1+\tau)^{1/4})$。在第二种情形，使用第 7 节长度为 $\log 2$ 的短段估计，
+\[
+ P_+,Q_+\le 2+\tfrac52 D(t)=o((1+\tau)^{1/4}).
+\]
+至此，第 17 至 19 节的局部论证所需条件都已成立。具体地，$k(a)^2 M(a)\to0$ 来自本页的指数界，且正部上界对所有充分晚的 $J_1\cap\Omega_\tau$ 成立。第 10 节用到的每一条反向正号段都在这一层内。第 17 至 19 节反证了正部联合极限失败的可能，再由第 12 至 14 节光滑延拓。\cmark
+
+\subh{结论}
+在 \eqref{alternatives} 下，终端奇点集恰是非初始零点中发生无限次穿零的点集。下两节还会用到沿特征线的平方积分，得到更强的式 \eqref{strong}。第 23 节则给出只依赖正部的局部结论。
+
+
+\newpage
+\head{21\quad 沿特征线的平方积分}{用梯度的积分改进收缩指数}
+取第 1 节的 $\Lambda(\tau)=((1+\tau)/\log(e+\tau))^{1/3}$。本节和下一节证明，若
+\begin{equation}
+ D(t)=o(\Lambda(\tau)^2),\label{Dnew}
+\end{equation}
+则解在每一个 $x_*\notin Z$ 且 $N_T(x_*)<\infty$ 的点附近光滑延拓。
+
+\subh{局部条件与上界的选取}
+由于 $D=O(1+\tau)$，第 5、6、20 节给出如下局部估计，其中 $n=N_T(x_*)$，
+\[
+ 0<v\le C_n e^{-4^{-n}\tau},\qquad P,Q\le 2+\tfrac52D(t)
+ \quad \text{在充分晚的 }J_1\cap\Omega_\tau\text{ 上}.
+\]
+取任意充分小的 $\eta>0$。记 $k(\tau)=\eta^2\Lambda(\tau)^2$。它单调递增且趋于无穷。将标签起始时刻 $a_*$ 取充分大，可使 $k\ge 10$，$D\le k/5$，$P,Q\le k$。仍有 $k(a)^2M(a)\to0$，故第 17 节的抽取论证仍然适用。若正部联合极限失败，就取参考线 $X_b$ 及首个时间差达到 $1/k(A)$ 的时刻 $A$，置
+\[
+ K=k(A),\qquad H=\sqrt K=\eta\Lambda(A).
+\]
+仍有 $A\to\infty$，且 $k(\lambda)\ge K/2$ 于 $[A/2,A]$，因而 \eqref{lagshort} 成立。第 18 节中两项短段估计 \eqref{laglower}、\eqref{shrinking} 和坏标签对时间差的贡献小于 $1/(4K)$ 的结论不变。以下所有 $C,c$ 为绝对正常数，数值可逐行改变。
+
+\subh{使收缩速率由 $1/K$ 提高至常数乘 $1/H$}
+任取 $a_*\le a<d\le A$，记 $L=d-a$。由第 5 节的单位区间估计及 $D\le K$，分段得
+\[
+ \int_a^d W^2\,\dd\tau\le C K(1+L).
+\]
+沿任意在上述局部区域中的负号特征，$P'\le-P-P^2/2+5W^2/2$。若全段 $4\le P\le K$，便有
+\[
+ \int_a^d P^2\,\dd\tau\le 2K+5\int_a^d W^2\,\dd\tau
+ \le CK(1+L),\qquad \int_a^d P\,\dd\tau\le C H(1+L).
+\]
+将第 8 节两处 Cauchy 不等式改为带权形式
+\[
+ \int_a^d \frac{Q^2}{2P}\,\dd\tau\ge
+ \frac{(\int_a^d Q\,\dd\tau)^2}{2\int_a^d P\,\dd\tau},\qquad
+ \int_a^d\frac{2z^2}{P}\,\dd\tau\ge
+ \frac{2(\int_a^d z\,\dd\tau)^2}{\int_a^d P\,\dd\tau}.
+\]
+若 $L\ge 2\log(K/4)$，按第 8 节的记号有 $L+D\ge L/2$，两式右端分别至少为 $cL/H$。这里第 8 节的 $D$ 是沿线积分，与 \eqref{Dnew} 的 $D(t)$ 无关。短区间可用 $\log K/H\le C$ 吸收常数。遂得
+\begin{equation}
+ F_b(a,d)\le CK e^{-cL/H},\qquad
+ g(d;\xi)\le CK e^{-cL/H}g(a;\xi)\quad(\text{全段 }P\ge4).
+ \label{impr}
+\end{equation}
+\newpage
+\head{22\quad 定量结论}{用空间梯度直接控制末段的增长}
+沿用第 18 节的 $\alpha$ 和好标签 $\xi$，令 $d=\theta(\alpha,\xi)$，故 $P(d;\xi)\ge-D_0 K$，这里 $D_0$ 表示第 18 节用于区分标签的绝对常数。改取
+\[
+ L_0=C_7H\log K,\quad
+ \beta\in[\alpha-L_0-1/(2K),\alpha-L_0],\quad a=\theta(\beta,\xi),
+\]
+其中 $\beta$ 仍按第 18 节选取。由 \eqref{shrinking}、\eqref{impr} 得
+$F(a,d)\le CK e^{-c L_0/H}$。取绝对常数 $C_7$ 充分大，由 \eqref{fback} 得 $P(a;\xi)\ge4$。因 $L_0=o(A)$，对充分大的 $A$ 有 $a-a_*\ge A/2$。由 \eqref{back} 及 \eqref{impr}，
+\begin{equation}
+ g(a;\xi)\le CK\exp(-c A/H)g(a_*;\xi).
+\end{equation}
+
+\subh{末段只需控制空间梯度}
+由 $g=h/(2v)$、$(\log h)'=-w$，得
+\[
+ \log\frac{g(d;\xi)}{g(a;\xi)}
+ =\log\frac{v(a;\xi)}{v(d;\xi)}-\int_a^d w(s;\xi)\,\dd s .
+\]
+第一个对数由 \eqref{shrinking} 控制在 $C+\log(v_b(\beta)/v_b(\alpha))$ 以下。参考线上 $P_b\ge8$，所以
+\[
+ \log\frac{v_b(\beta)}{v_b(\alpha)}
+ =\int_\beta^\alpha(1-P_b+2w_b)\,\dd s
+ \le 2\int_\beta^\alpha W\,\dd s.
+\]
+在任意长度至多 $L_0+2$ 的所用区间内，第 21 节的平方积分界给出 $\int W\le CH(1+L_0)$。故好标签全都满足
+\[
+ g(d;\xi)\le CK\exp\big(CH^2\log K-c A/H\big)g(a_*;\xi).
+\]
+由 $H^3=\eta^3(1+A)/\log(e+A)$ 及 $\log K\le\log(e+A)$，先取 $\eta$ 充分小，再令 $A\to\infty$，上式的指数至多 $-c A/(2H)$。如第 19 节，好标签的贡献为 $o(1/K)$，与 \eqref{laglower} 矛盾。正部联合极限得证。第 12 至 14 节给出局部延拓。
+
+\subh{推出两个下界}
+若 $\delta m(t)=o(\Lambda(\tau))$，则任取 $\varepsilon>0$，在充分晚的 $s\le t$ 上有 $m(s)\le\varepsilon\Lambda(\tau(t))/(T-s)$。分开早期和晚期积分得 $D(t)\le O_\varepsilon(\delta)+\varepsilon^2\Lambda(\tau(t))^2$，即 \eqref{Dnew}。因此两个条件中任一个成立，都能在每个穿零次数有限的点附近延拓。若所有固定点的穿零次数有限，有限覆盖就给出整体延拓，逆否命题即为 \eqref{strong}。若只要求 \eqref{Dnew}，终端奇点集仍恰是非初始零点中发生无限次穿零的点集。\cmark
+\newpage
+\head{23\quad 不预设任何梯度上界}{穿零次数最少的奇点附近}
+称 $x$ 为终端奇点，若不存在 $(x,T)$ 的开邻域以及在其上与原解相容的光滑延拓。设 $T$ 为有限最大时间，且至少有一个穿零次数有限的终端奇点。取
+\[
+ k=\min\{N_T(x): x\notin Z,\ x\text{ 是终端奇点},\ N_T(x)<\infty\}.
+\]
+第 2 节已排除 $Z$ 中的奇点。以下 $x_*$ 是达到此最小值的任意一个终端奇点。
+
+\subh{较早各次穿零的速度一致有界}
+当 $k\ge1$ 时，在 $N(x,t)\le k-1$ 的区域内，原解的各阶导数分别一致有界。否则可取某阶导数无界的点列，紧支集及局部光滑性允许取子列使 $t_j\uparrow T$、$x_j\to y$。由第 2 节，$y\notin Z$。若 $N_T(y)\ge k$，则可取 $t'<T$，使 $U(y,t')\ne0$ 且 $N(y,t')\ge k$。这个不等式在 $y$ 附近保持，与 $N(x_j,t_j)\le k-1$ 矛盾。故 $N_T(y)<k$，依最小性 $y$ 附近有光滑延拓，同样矛盾。
+
+因此对前 $k$ 次穿零，从穿零之前取极限就说明 $|U_t|$ 一致有界。由 \eqref{jump} 立即得到
+\[
+ \sup_{N(x,t)\le k}|U(x,t)|<\infty .
+\]
+当 $k=0$ 时也由 \eqref{jump} 直接成立。这里没有使用 $D(t)$ 或 $m(t)$ 的假设。
+
+\subh{局部正部必须增长}
+按第 6 节取 $t_b,J,\Omega$，任取 $x_*\in J_1\Subset J$。令
+\[
+ H_{*,J_1}(t)=
+ \sup_{x\in J_1\cap\Omega_\tau}
+ \left(\frac{U_t(x,t)}{U(x,t)}+|U_x(x,t)|\right)_+ .
+\]
+则必有
+\begin{equation}
+ \boxed{\displaystyle
+ \limsup_{t\uparrow T}
+ \frac{(T-t)H_{*,J_1}(t)}{(1+\tau)^{1/4}}>0.}
+\end{equation}
+事实上，若该比值趋于零，则 $P_+,Q_+=o((1+\tau)^{1/4})$ 在相应区域上一致成立。上面的振幅界给出 $M(a)=O(e^{-a})$。这正是第 17 至 19 节局部收缩所用的两个条件。因此正部联合极限成立，继而由第 12 至 14 节得到局部延拓，矛盾。\cmark
+
+只在这一个计数为 $k$ 的区域取上确界，便避开了普通横截穿零后 $U_t/U$ 自身的正极点。至此仍须判定，任意光滑紧支初值能否导致上述增长，或在某个固定空间点产生有限时间内无限次穿零。
+\end{document}

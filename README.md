@@ -44,3 +44,11 @@ $$
 对任意 $n\ge 1$，报告分类满足 $X(g)=X(f)$ 的全部整函数。若共同零集非空、真且不可约，则 $g=e^Lf$，其中 $L$ 为唯一的复线性泛函。第 13 节证明缺陷的分支重数至多为二并给出达到上界的例子。第 14 节给出从代数超曲面方程判定可实现性并恢复全部代表的方法。
 
 [研究报告](entire-functions/20261007q1/entire-defect.pdf) · [正文](entire-functions/20261007q1/20261007q1.tex) · [XeLaTeX 编译入口](entire-functions/20261007q1/entire-defect.tex) · [恢复程序](entire-functions/20261007q1/recover.py) · [精确核验](entire-functions/20261007q1/verify.py)
+
+## 偏微分方程
+
+### [20261217q1　零初速度退化波方程的整体光滑解](partial-differential-equations/20261217q1/)
+
+对 $U_{tt}=U^2\Delta U$，初始位移光滑紧支、初速度恒为零。每个 $n\ge 2$ 都有不能整体保持 $C^2$ 的非负初值。一维研究将问题归结为有限时间内的无限次穿零，已构造任意有限次等比加速穿零，一般情形仍未判定。
+
+[两页总览](partial-differential-equations/20261217q1/wave.pdf) · [合编篇稿](partial-differential-equations/20261217q1/20261217q1.tex) · [高维反例](partial-differential-equations/20261217q1/wave_counterexample.pdf) · [一维延拓](partial-differential-equations/20261217q1/wave_1d_finite_crossings.pdf) · [反例搜索](partial-differential-equations/20261217q1/wave_1d_geometric.pdf)

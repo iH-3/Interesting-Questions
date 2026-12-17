@@ -1,0 +1,833 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}首次穿零的稳定性与四分之一阶导数损失}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.23}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Res}{\mathcal{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dmin}{D_{-}}\newcommand{\dplus}{D_{+}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ssm}{\mathcal S}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\pstar}{q_{*}}
+\newcommand{\bdry}{\partial}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cmark}{\hfill\(\square\)}
+\allowdisplaybreaks[1]
+\newcommand{\mn}{\mathcal M}
+\newcommand{\pos}{\mathcal P}
+\newcommand{\osc}{\mathcal E}
+\newcommand{\tm}{T_{\max}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\head{01\quad 原问题与主要结果}{一维退化波方程首次穿零时的四分之一阶损失}
+设 $U^F$ 是下列实值初值问题的最大光滑解
+\begin{equation}
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=F(x)\in C^\infty_c(\R),\qquad U_t(x,0)=0.
+ \tag{P}
+\end{equation}
+只给 $F(x)\ne0$ 的竖线上的时间零点编号。设 $t_j(F)$ 是全空间中第 $j$ 次穿零首次发生的时刻，未出现时取 $+\infty$。对任意非零初值 $f$，第 4 节和附录证明
+\[
+ \boxed{\qquad T_{\max}(f)>t_1(f)>\frac{19}{18\|f'\|_\infty}.\qquad}
+\]
+固定 $f$，令 $T=t_1(f)$，取一个首次穿零点 $(x_*,T)$。在包含 $x_*$ 的小闭区间 $I$ 上写第一次穿零图为 $t=\gamma_F(x)$。以下固定一个符号，使 $u^F=\pm U^F$ 在这个分支起初为正，记
+\[
+ \cZ(F)(x)=u^F_{xx}(x,\gamma_F(x)),\qquad
+ v_F(x)=-u^F_t(x,\gamma_F(x)).
+\]
+
+\subh{定理 A\quad 低阶量和时间间隔的稳定性}
+可取 $I$、初始非零分支内的紧区间 $D$ 及 $\eta>0$，使任意 $\supp(F-f)\subset D$、$\|F-f\|_{C^2}$ 充分小的光滑初值均满足
+\[
+ T_{\max}(F)>T+\eta,\qquad t_1(F)\to T,\qquad
+ t_2(F)>T+\eta .
+\]
+这里极限指 $F\to f$。在 $I$ 上 $\gamma_F,v_F$ 均在 $C^1$ 中趋于 $\gamma_f,v_f$，且 $v_F$ 一致远离零。
+
+\subh{定理 B\quad 穿零图的二阶导数}
+在定理 A 的条件下，若 $1/4<\alpha\le1$ 且 $F\to f$ 于 $C^{2,\alpha}$，则 $\cZ(F)\to\cZ(f)$ 和 $\gamma_F''\to\gamma_f''$ 在 $I$ 上一致成立。反之，有同样支集限制下的 $F_m\in C^\infty_c$，满足
+\begin{equation}
+ \boxed{\quad\|F_m-f\|_{C^{2,1/4}}\to0,\qquad
+ |\cZ(F_m)(x_*)|\to\infty,\qquad |\gamma_{F_m}''(x_*)|\to\infty .\quad}
+ \label{main}
+\end{equation}
+还可使两项在测度有一致正下界的集合上同时任意大。第 15 至 17 节给出定量版本。这里的 $C^{2,\alpha}$ 使用通常 Hölder 范数，$\alpha=1$ 表示二阶导数 Lipschitz。
+
+\subh{定理 C\quad 最早穿零点}
+第 18 至 21 节另构造一列在 $C^{2,1/4}$ 中趋于 $f$ 的光滑初值，使每一个全空间最早穿零点上的 $\gamma''$ 都趋于正无穷，同时第一次与第二次穿零的时间间隔始终有统一正下界。
+\newpage
+\head{02\quad 与整体存在的关系}{检验前稿的穿零次数判据}
+在任一新增零点定义
+\[
+ \cK(U)=\max\left\{|U_{xt}|^{1/2},\
+       |U_t U_{xx}-U_xU_{xt}|^{1/3}\right\}.
+\]
+前稿用第 $j$ 次穿零上、截至 $t_{j+1}$ 的 $\cK$ 的最大值 $K_j$，得到
+\[
+ (t_{j+1}-t_j)K_j>4/5 .
+\]
+这里以及下文，若只在一条曲线上取最大值，均以相应的空间投影为参数。若 $T_{\max}<\infty$，则 $\sum_j K_j^{-1}<\infty$。研究 $K_j$ 的增长之前，有必要弄清楚它记录的是哪些变化。
+
+\subh{推论}
+定理 B 的序列满足
+\begin{equation}
+ \liminf_m(t_2(F_m)-t_1(F_m))>0,\qquad
+ \inf_{x\in E_m}\cK(U^{F_m})(x,\gamma_{F_m}(x))\to\infty,
+ \quad |E_m|\ge c>0 .
+ \label{obstruction}
+\end{equation}
+$E_m\subset I$。在 $I$ 上的第一次穿零早于 $t_2(F_m)$。因此，哪怕把这段曲线上的上确界换成任一固定的 $L^p(\dd x)$ 范数，$1\le p<\infty$，也不能由 $C^{2,1/4}$ 邻域给出统一上界。上一稿的另一个量 $L_1$ 在这段曲线上只用 $U_x$ 和 $U_{xt}$，两者在此序列上一致有界。
+
+\subh{本文使用的两个前置结论}
+第一，前稿《一维退化波方程的有限次穿零与光滑延拓》式 (1) 及第 20 节证明，$0<t_1(f)<T_{\max}(f)$，若 $T_{\max}$ 有限则某一初始非零点在此前无限次穿零。因此只要排除第二次穿零，光滑存在区间就不会在此期间终止。
+
+第二，前稿《一维退化波方程的零点曲线与穿零间隔》第 7 节及第 14 节给出
+\begin{equation}
+ (t_2-t_1)\sup_{\substack{\text{第一次穿零}\\t\le t_2}}
+ \max\{|U_x|,\sqrt{|U_{xt}|}\}>5\cdot10^{-8}
+ \quad (t_2<\infty).
+ \label{old}
+\end{equation}
+这条结论可直接由该稿第 7 节末的两项不等式推出。本文只在稳定性和存在时间估计中引用它。
+\newpage
+\head{03\quad 比较工具}{两族特征方程中的有利符号}
+在首次穿零以前取定符号使 $u>0$，写 $w=u_x,\ z=u_t/u$，$D_\pm=\partial_t\pm u\partial_x$。若
+\[
+ Y_{tt}-u^2 Y_{xx}-k u w Y_x=G,\qquad Y_\pm=D_\pm Y,
+\]
+直接计算得到
+\begin{align}
+ D_-Y_+&=\tfrac12\{z+(k-1)w\}(Y_+-Y_-)+G,\nonumber\\
+ D_+Y_-&=\tfrac12\{z-(k-1)w\}(Y_--Y_+)+G .
+ \label{maxpair}
+\end{align}
+在反向特征区域内若 $\max_\pm(z\pm(k-1)w)\le a(t)$ 且 $a\ge0$，则 $B(t)=\sup\max(|Y_+|,|Y_-|)$ 满足
+\begin{equation}
+ B(t)\le \exp\left(\int_{s}^t a(r)\,\dd r\right)
+ \left(B(s)+\int_s^t\sup |G(\cdot,r)|\,\dd r\right).
+ \label{mprinciple}
+\end{equation}
+原因是在 $|Y_+|$ 首先接触共同正上界 $M$ 时，$\sgn(Y_+)(Y_+-Y_-)$ 在 $[0,2M]$ 内。负系数不会增加上界，另一族同理。可用斜率严格较大的标量上界再取极限。两侧特征反推仍在区域中，故边界接触也适用。
+
+\subh{两个有用的形式}
+若 $|G|\le c |Y|+g$，其中 $c$ 及 $a$ 有界，则同时用
+\[
+ \sup|Y(\cdot,t)|\le\sup|Y(\cdot,s)|+\int_s^t B(r)\,\dd r
+\]
+即可在任意有界时段得到常数倍的初值与源项积分估计。在后文的反向区域里，任意点向过去的竖线都在该区域内。
+
+当顶点是零点时，先截到顶点以前。所有估计只含 $z$ 的正部，故容许 $z$ 在顶点前趋于负无穷。若常数一致，取极限即得顶点处对 $Y$ 及 $Y_t$ 的估计。第 9 至 14 节将比较应用于 $Y=u_{xx}$ 或它与近似解之差，此时 $k=4$。
+\newpage
+\head{04\quad 一个直接的初值估计}{首次穿零时间与最大存在时间的下界}
+记 $M=\|f'\|_\infty>0$，$B=\|ff''\|_\infty$。只要某点在本竖线首次穿零以前，它的反向特征区域也未穿零。确实在任一横截零点图 $t=\gamma(x)$ 附近，$|X'|\le |U|$ 蕴含 $(t-\gamma(X(t)))'\ge1/2$，计数向未来不减。这个论证对顶点为第一次穿零的情形取极限适用。
+
+令 $r=z+w,\ s=z-w$。由方程
+\[
+ D_-r=-s(r+s)/2=r^2/8-(s+r/2)^2/2,\qquad
+ D_+s=s^2/8-(r+s/2)^2/2 .
+\]
+初始 $|r|,|s|\le M$，所以在各自首次穿零以前，$t<8/M$ 时两者均不超过 $M/(1-Mt/8)$。对 $Y=w$ 用 \eqref{maxpair}，此时 $k=2,\ G=0$，初始 $|Y_\pm|\le B$，从而
+\begin{equation}
+ |U_{xt}|\le B(1-Mt/8)^{-8},\qquad
+ |U_x|\le M+tB(1-Mt/8)^{-8}.
+ \label{firstbound}
+\end{equation}
+在真正的第一次零点也取到这些界，不需要该点是全空间最早穿零处。
+
+\subh{对任意非零初值的推论}
+对 $|r|,|s|$ 用 $m'=m^2$ 比较，在 $t<1/M$ 得上界 $M/(1-Mt)$。沿竖线积分 $z$ 得 $|U(x,t)|\ge |f(x)|(1-Mt)$ 直到首次穿零，所以 $t_1\ge1/M$。附录利用初始条件 $r+s=0$ 改进这一比较，得到
+\begin{equation}
+ \boxed{\qquad t_1(f)>\frac{19}{18M} .\qquad}\label{improvedtime}
+\end{equation}
+再置
+\[
+ L=\max\{M+20B/M,\sqrt{10B}\}.
+\]
+若 $t_2\le 2/M$，则 $(1-Mt/8)^{-8}\le(4/3)^8<10$。由 \eqref{firstbound}、\eqref{old} 得 $t_2>t_1+5\cdot10^{-8}/L$。若 $t_2>2/M$，利用 $L\ge M$ 即可。由于任何有限最大时间以前都要出现第二次穿零，
+\begin{equation}
+ \boxed{\qquad T_{\max}(f)>\frac{19}{18M}+\frac{5\cdot10^{-8}}{L}.\qquad}
+ \label{timebound}
+\end{equation}
+这条下界不需要高阶导数。其附加项的常数来自前稿保守的积分估计。本文不主张这些常数最优。
+\newpage
+\head{05\quad 统一的首次穿零区间}{低阶稳定性与终端时间的分离}
+取 $T_0>T$ 充分接近 $T$，使背景解 $U^f$ 光滑到 $T_0$ 之后，且此前没有任何第二次穿零。这由首次零点的横截性、紧性及初始零点附近的固定性得到。固定任意紧区间 $D$ 在包含 $x_*$ 的初始非零分支内。沿该分支取同一符号，以下写 $u=u^F,\ \bar u=u^f$。
+
+与扰动无关的初始零点邻域可以先略去。事实上在 $Z=\{f=0\}$ 附近，$\bar u=f$ 乘以一个光滑且绝对值远离零的因子。此结论由 $\bar u_{tt}=(\bar u\bar u_{xx})\bar u$ 的参数常微分方程和零初速度得到。故 $|\bar u|\le C\operatorname{dist}(x,Z)$，$|\bar u_t|\le C|\bar u|$。差 $d=u-\bar u$ 满足
+\[
+ d_{tt}-\bar u^2 d_{xx}=(u+\bar u)u_{xx}\,d .
+\]
+对每个 $x_0\in Z$，在 $|x-x_0|<\delta\e^{-Ct}$ 内积分 $d_t^2+\bar u^2 d_x^2+d^2$。取 $\delta$ 小使初值相同，取 $C$ 足够大使边界通量非正。右端系数在任一紧光滑截段上有界，所以该能量为零。可统一选取 $\delta,C$。另一分支的初值未变，按唯一性在那里解也相同。
+
+\subh{首次穿零以前的比较}
+只需比较余下紧集上 $t\le T_0$ 且 $u$ 尚未首次穿零的部分。令 $d=u-\bar u,\ e=d_x$，有
+\begin{align}
+ d_{tt}-u^2d_{xx}&=(u+\bar u)\bar u_{xx}d,\nonumber\\
+ e_{tt}-u^2e_{xx}-2u u_xe_x
+ &=(u^2-\bar u^2)\bar u_{xxx}
+       +2(u u_x-\bar u\bar u_x)\bar u_{xx}.
+ \label{diff}
+\end{align}
+先假设 $|d|,|d_t|,|e|$ 足够小。此时 $z_+$ 和 $|u_x|$ 一致有界。原因是背景解在紧集上接近零时 $\bar u_t$ 严格为负且远离零，其余位置 $u$ 有正下界或已经不在所考察区域内。令 $\delta_j=\|F-f\|_{C^j}$，则 \eqref{mprinciple} 依次应用于两式给出
+\begin{equation}
+ |d|+|d_t|+|u d_x|\le C\delta_1,\qquad
+ |e|+|e_t|+|u e_x|\le C\delta_2 .
+ \label{stable}
+\end{equation}
+取 $\delta_2$ 充分小即严格改进了假设。反向区域都留在未穿零部分，故可连续推进至该部分的所有点，零点取极限。
+\newpage
+\head{06\quad 定理 A 的完成}{首次零点曲线及到达它的两族特征}
+式 \eqref{stable} 在每个扰动解的存在时段内成立，在 $T_0$ 前的第一次零点上给出 $|u_x|, |u_{xt}|\le C$。扰动的首次穿零不会早于 $T-C\delta_1$。这是因为初始零点邻域没有改变，而其余紧集上的背景解只在首次图附近接近零，且在那里 $\bar u_t$ 严格为负。若存在时间足够长，则在 $x_*$ 上至多到 $T+C\delta_1$ 就会穿零，否则在这个时刻由 \eqref{stable} 已知 $u<0$，矛盾。
+
+将 \eqref{old} 应用于 $T_0$ 前可能发生的第二次穿零，得到与 $F$ 无关的正时间间隔。于是可固定 $\eta>0$，使 $T+2\eta<T_0$，在缩小初值邻域后，第二次穿零不可能早于或等于 $T+2\eta$。有限次穿零延拓定理遂排除 $T_{\max}(F)\le T+2\eta$。这也证明 $t_1(F)\to T$。
+
+取包含 $x_*$ 的小闭区间 $I$，使 $\gamma_F(x)\le T+\eta/2$，且 $c\le v_F(x)\le C$。由 \eqref{stable} 及横截性有 $\|\gamma_F-\gamma_f\|_\infty\le C\delta_1$。在首次零点上
+\begin{equation}
+ \gamma_F'=u_x/v_F,\qquad v_F'=-u_{xt},\qquad
+ \gamma_F''=(u_{xx}+2u_{xt}\gamma_F')/v_F .
+ \label{graph}
+\end{equation}
+这些公式用到 $u_{tt}=0$。前两式证明定理 A 剩余的 $C^1$ 收敛。最后一式把定理 B 归结为对 $u_{xx}$ 的研究。
+
+\subh{初始标签}
+用 $\phi_\pm(x,t)$ 表示通过 $(x,t)$ 的特征 $X'=\pm u$ 在初始时刻的空间坐标。于首次零点以前这与用绝对值取速度相同。两标签都在正初值分支内部，且
+\[
+ D_\pm\phi_\pm=0,\qquad
+ (\phi_\pm)_x=\exp\left(\mp\int_0^t u_x(X(r),r)\,\dd r\right).
+\]
+在 $x_*$ 的首次零点处，两标签严格分离。可先对背景取 $D$ 含两标签于内部，再按第 5 节固定支集限制。由 \eqref{stable} 和特征常微分方程的连续依赖性，缩小 $I$ 及初值邻域，可使两族在 $I$ 上首次穿零的标签始终落在 $D$ 内两个互不相交的固定小区间内。
+\newpage
+\head{07\quad 首次零点的反向区域}{不含未加权二阶空间导数的统一估计}
+对 $x\in I$ 记顶点为 $(x,b)$，$b=\gamma_F(x)$。记 $\cT$ 为从它向过去到初始直线的闭反向特征区域，$r=b-t$。每个早于顶点的点均尚未首次穿零。两侧标签与中间各点的初始标签都在固定的初始非零分支的紧子区间内。这也可从固定零点附近速度至多是距离的常数倍直接看出。
+
+由 \eqref{stable} 及背景解的光滑性，在整个区域内一致有
+\begin{align}
+ |u|+|u_t|+|u_x|+|u_{xt}|+|u u_{xx}|&\le C,\qquad z_+\le C,\nonumber\\
+ c r\le u&\le C r\qquad(t<b).
+ \label{cone}
+\end{align}
+对最后两个界，在顶点附近沿允许曲线使用 $u_t\le-c_0<0$、$|\dot X|\le u$、$|u_x|\le C$ 即可。对更早的截段，背景解在相应的闭反向区域中为正，紧性及特征连续依赖性给出统一正下界。具体地，先在背景图的紧邻域内选取统一的一小段时间，再将各顶点和反向特征与背景图的相应对象比较。两者在该小段以前一致靠近，且背景的反向区域在该段以前与零集分离。
+
+\subh{靠近顶点的两个几何估计}
+反向区域距顶点时间为 $r$ 的截面包含于 $|X-x|\le C r^2$。在该截面上
+\begin{equation}
+ u(X,b-r)=v_F(x)r+O(r^2),\qquad
+ u_t(X,b-r)=-v_F(x)+O(r).
+ \label{taylor}
+\end{equation}
+因为 $|u_{tt}|=|u|\,|u u_{xx}|\le C r$，在竖线上可以先积分，再用 $|u_x|, |u_{xt}|$ 有界作水平比较。各式常数只取决于已固定的背景和邻域。
+
+\subh{高频估计所需的标签正则性}
+$|(\phi_\pm)_x|$ 一致有上下正界。再对输运方程微分，得到
+\[
+ D_\pm(\phi_\pm)_{xx}=\mp2u_x(\phi_\pm)_{xx}\mp u_{xx}(\phi_\pm)_x .
+\]
+故 $|(\phi_\pm)_{xx}|\le C(1+|\log r|)$，因为 $|u_{xx}|\le C/r$。这里仅用已知的加权二阶导数界。由标签方程，$|(\phi_\pm)_{xt}|\le C$ 也成立。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small,text=ink}]
+ \fill[teal!8] (-4,0) .. controls (-1.333,1.2) and (0,2.4) .. (0,3.6)
+                  .. controls (0,2.4) and (1.333,1.2) .. (4,0) -- cycle;
+ \draw[->,muted] (-5.1,0) -- (5.25,0) node[right] {$X$};
+ \draw[->,muted] (-4.9,-0.08) -- (-4.9,3.95) node[above] {$t$};
+ \draw[teal,very thick] (-4,0) .. controls (-1.333,1.2) and (0,2.4) .. (0,3.6)
+                   .. controls (0,2.4) and (1.333,1.2) .. (4,0);
+ \draw[muted,densely dashed] (0,0) node[below] {$x$} -- (0,3.6);
+ \draw[muted,densely dashed] (-4.9,2.16) node[left] {$b-r$} -- (-0.64,2.16);
+ \draw[ink,<->,thick] (-0.64,2.16) -- (0.64,2.16);
+ \draw[muted] (0.64,2.16) -- (1.8,2.5) node[right] {截面宽度 $O(r^2)$};
+ \node[above] at (0,3.68) {首次穿零点 $(x,b)$};
+ \node[left] at (-1.92,1.26) {$\dot X=+u$};
+ \node[right] at (1.92,1.26) {$\dot X=-u$};
+ \foreach \x in {-4,4} \fill[teal] (\x,0) circle (2pt);
+ \fill[ink] (0,3.6) circle (2pt);
+ \node[below] at (-4,-0.05) {$\phi_+(x,b)$};
+ \node[below] at (4,-0.05) {$\phi_-(x,b)$};
+ \node at (0,0.80) {$\mathcal T$};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}反向特征区域示意。两侧特征在顶点都有竖直切线，初始标签彼此分离。}
+\end{center}
+\newpage
+\head{08\quad 两次微分与波的分解}{一个适用于实际非线性解的恒等式}
+原方程的空间导数 $w=u_x$ 及 $Z=u_{xx}$ 分别满足
+\[
+ w_{tt}=(u^2 w_x)_x,\qquad Z_{tt}=(u^2 Z)_{xx}.
+\]
+以下把已经得到的光滑函数 $u$ 当作系数，定义两个线性算子
+\[
+ \cL_1 W=W_{tt}-(u^2W_x)_x,\qquad
+ \cL_2 Y=Y_{tt}-(u^2Y)_{xx}.
+\]
+有 $\cL_2\partial_x=\partial_x\cL_1$。展开 $\cL_2$ 后，第 3 节的 $k=4$，零阶项的系数 $2(u_x^2+u u_{xx})$ 由 \eqref{cone} 一致控制。
+
+\subh{携带初始函数的两列波}
+令 $h(x)$ 为任意光滑函数，$g(x)=u(x,0)>0$，$H=\sqrt g\,h$，只需在用到的标签区间内定义。置
+\begin{equation}
+ W^a(X,t)=\frac{H(\phi_+(X,t))+H(\phi_-(X,t))}{2\sqrt{u(X,t)}},
+ \qquad Y^a=W^a_x .
+ \label{trial}
+\end{equation}
+由 $u_t(\cdot,0)=0$ 及两族初始速度相反，$W^a|_{t=0}=h$，$W^a_t|_{t=0}=0$。有精确的余项公式
+\begin{equation}
+ \boxed{\qquad
+ \cL_1 W^a=\frac{3z^2+w^2}{4}W^a,\qquad
+ \cL_2 Y^a=\partial_x\left(\frac{3z^2+w^2}{4}W^a\right).
+ \qquad}
+ \label{identity}
+\end{equation}
+验证时，对每个 $H(\phi_\pm)$，二阶导数项由 $(\phi_\pm)_t^2=u^2(\phi_\pm)_x^2$ 抵消。一阶项的系数为
+\[
+ u^{-1/2}\cL_1\phi_\pm+
+ 2\{(u^{-1/2})_t(\phi_\pm)_t-u^2(u^{-1/2})_x(\phi_\pm)_x\}=0 .
+\]
+余下只需计算 $\cL_1(u^{-1/2})$，其中 $u_{tt}=u^2u_{xx}$ 抵消了二阶导数，得到 \eqref{identity}。整个恒等式的系数是当前解本身，这对于处理高频扰动的误差至关重要。
+\newpage
+\head{09\quad 单个频率尺度的误差}{从初始直线走到距穿零点很近的截面}
+取 $N\ge1$，假设
+\begin{equation}
+ \|h\|_\infty\le B/N,\qquad
+ \|h'\|_\infty\le B,\qquad
+ \|h''\|_\infty\le BN .
+ \label{block}
+\end{equation}
+这些条件不要求 $h$ 的傅里叶变换具有紧支集。$H=\sqrt g\,h$ 也满足常数倍的相同估计。在反向区域上设 $\cL_2 Y=G$，$Y|_0=h'$、$Y_t|_0=0$，$|G|\le B_1$。记 $E=Y-Y^a$。对每个 $t<b$，所用的线性问题只在严格双曲的紧截段求解，可以在截段外光滑延伸正系数后用通常的局部理论。
+
+由 \eqref{cone} 和 $z_x=u_{xt}/u-z w/u$，得
+\begin{align*}
+ |z|&\le C/r,\qquad |z_x|\le C/r^2,\qquad |w_x|\le C/r,\\
+ |W^a|&\le CB N^{-1}r^{-1/2},\qquad
+ |W^a_x|\le CB(r^{-1/2}+N^{-1}r^{-3/2}).
+\end{align*}
+于是 \eqref{identity} 给出
+\[
+ |\cL_2E|\le B_1+CB\left(r^{-5/2}+N^{-1}r^{-7/2}\right).
+\]
+$E$ 的两项初值均为零。用第 3 节的特征比较，第一步对 $D_\pm E$ 和 $E$ 一起估计，吸收有界的零阶项，第二步对 $E_t$ 单独沿竖线积分一次，得到
+\begin{align}
+ |E_t|+|u E_x|&\le C B_1+CB(r^{-3/2}+N^{-1}r^{-5/2}),\label{outer1}\\
+ |E|&\le C B_1+CB(r^{-1/2}+N^{-1}r^{-3/2}).\label{outer2}
+\end{align}
+以上 $C$ 与 $N$、$h$ 及所选顶点无关。这里要分清 $E$ 与它的导数的不同幂次。到达 $r=L/\sqrt N$ 时，第一式右边的主要量级为 $BN^{3/4}L^{-3/2}$，第二式为 $BN^{1/4}L^{-1/2}$，其中 $L\ge1$。这个区别使得后面取 $L$ 大时能够识别高频项的非零系数。
+\newpage
+\head{10\quad 四分之一阶上界}{最后一段与频率分解}
+先设 $B_1=0$。在 $r=N^{-1/2}$ 的截面上，由 \eqref{trial} 和第 7 节的标签导数估计，
+\begin{equation}
+ |Y^a|\le CBN^{1/4},\qquad |Y^a_t|+|uY^a_x|\le CBN^{3/4}.
+ \label{sizeapp}
+\end{equation}
+事实上对 $W^a$ 的空间导数再用 $\partial_t$ 或 $u\partial_x$，得到的项之和至多为
+\[
+ CB\{N r^{1/2}+r^{-3/2}+N^{-1}r^{-5/2}
+       +(1+|\log r|)r^{-1/2}\}.
+\]
+这由 $|(\phi_\pm)_t|\le Cr$、$|(\phi_\pm)_{xt}|\le C$、$|u_{xt}|\le C$ 和 $|u u_{xx}|\le C$ 逐项得到。结合 \eqref{outer1}、\eqref{outer2} 即有 $Y$ 的同样估计。
+
+在最后的 $N^{-1/2}$ 时间里，直接对 $Y$ 使用第 3 节的比较。$D_\pm Y$ 的界为 $CBN^{3/4}$，再对 $Y_t$ 积分仅增加 $CBN^{1/4}$。在较早的时间由 \eqref{outer2} 也有 $|Y|\le CBN^{1/4}$。若 $N^{-1/2}\ge b$，直接由初值作比较，因为 $b$ 有统一正下界，此时 $N$ 在固定有界区间内。对非零 $B_1$ 可叠加零初值的有界源项解，故
+\begin{equation}
+ \boxed{\qquad\sup_{\cT,\,t<b}|Y|\le C\big(BN^{1/4}+B_1\big).\qquad}
+ \label{oneblock}
+\end{equation}
+
+\subh{从一个尺度到所有尺度}
+若 $h\in C^{1,\alpha}$，用光滑偶核在尺度 $2^{-j}$ 上卷积，将 $h$ 写成最低频部分与相邻两次卷积之差的和。对 $N=2^j$ 的差分，\eqref{block} 成立，$B\le C\|h\|_{C^{1,\alpha}} N^{-\alpha}$。第一项估计用偶核的一阶矩为零及一次 Taylor 余项，第二项用 $h'$ 的 Hölder 界，第三项用核的导数积分为零。最低频部分取 $N=1$。
+
+因此当 $\alpha>1/4$ 时可对 \eqref{oneblock} 求和。对光滑 $h$，在每个 $t<b$ 的紧截段上分解与线性解算子相容，估计与截段无关。只在所考察的总解本身连续延至顶点时，才需把总和的界带到顶点。
+\newpage
+\head{11\quad 处理系数的变化}{在两个真实解之间比较}
+设 $F$ 是已固定的光滑背景，$F+\sigma p$ 是另一个初值，其中 $\sigma\in\{\pm1\}$ 是选取 $u^F=\sigma U^F$ 的符号，这样带符号解的初始差为 $p$。记 $\bar u=u^F,\ u=u^{F+\sigma p}$，在新解的首次零点反向区域中令
+\[
+ Y=u_{xx}-\bar u_{xx}.
+\]
+在上一节的算子中始终使用 $u$。则
+\begin{equation}
+ \cL_2Y=\partial_x^2\big((u^2-\bar u^2)\bar u_{xx}\big),\qquad
+ Y|_0=p'',\quad Y_t|_0=0 .
+ \label{forced}
+\end{equation}
+由于背景光滑，式 \eqref{stable} 给出
+\begin{equation}
+ \|\cL_2 Y\|_\infty\le C_F\|p\|_{C^2}.
+ \label{source}
+\end{equation}
+特别要注意，差 $u_{xx}-\bar u_{xx}$ 只以乘上 $u$ 的形式出现在源项中，因为
+\[
+ (u^2-\bar u^2)_{xx}=
+ 2(u_x^2-\bar u_x^2)+2u(u_{xx}-\bar u_{xx})+2(u-\bar u)\bar u_{xx}.
+\]
+式 \eqref{source} 的常数可以依赖于固定背景的更高阶导数，不要求它们在所有扰动间一致。若背景取第 5 节邻域内另一个固定初值，\eqref{stable} 仍可直接用于二者的差。新解作为系数时所需的上界已经一致成立，而所选背景解在 $T+\eta$ 以前光滑。
+
+\subh{定理 B 的连续性部分}
+对 \eqref{forced} 取 $h=p'$，由第 10 节的求和得
+\[
+ \sup_{\cT}|Y|\le C_{F,\alpha}\|p\|_{C^{2,\alpha}}\qquad(\alpha>1/4).
+\]
+比较同一空间点两条零点图时还须移动背景值的时间参数。由 $\|\gamma_{F+\sigma p}-\gamma_F\|_\infty\le C_F\|p\|_{C^1}$，该误差也满足同样的上界。结合 \eqref{graph} 即得所述一致收敛。
+
+同一证明也适用于 $\|p\|_{C^2}+\int_0^1\omega_{p''}(r)r^{-5/4}\,\dd r$ 趋零的情形，其中 $\omega_{p''}$ 是通常的连续模。此时各尺度的求和用 $\sum_j 2^{j/4}\omega_{p''}(2^{-j})$，由连续模的单调性可用上述范数控制。
+\newpage
+\head{12\quad 一个高频扰动}{选取单侧入射并写出主项}
+在第 6 节的 $D$ 内，选 $\chi\in C_c^\infty(\operatorname{int} D)$，在所有正号标签的小邻域中为一，在所有负号标签的小邻域中为零。保持 $F$ 固定，令 $a>0$ 为固定常数，取
+\begin{equation}
+ p_N(X)=-a N^{-9/4}\chi(X)\cos(NX+\theta),\qquad
+ F_N=F+\sigma p_N .
+ \label{packet}
+\end{equation}
+在背景图上定义
+\[
+ \ell_F(x)=\phi_+^F(x,\gamma_F(x)),\qquad
+ k_F(x)=(\phi_+^F)_x(x,\gamma_F(x)).
+\]
+由于特征在零点的速度为零，有 $\ell_F'=k_F$。它有统一的上下正界。记 $g_F=\sigma F$，并写
+\[
+ c_F(x)=\frac{k_F(x)\sqrt{g_F(\ell_F(x))}}{2\sqrt{v_F(x)}},
+ \qquad \omega_F(x)=v_F(x)k_F(x).
+\]
+这两个量在 $I$ 上均有统一的上下正界。
+
+\subh{单个扰动的渐近公式}
+对 $\omega>0$，取复值解 $B_\omega$，满足
+\begin{equation}
+ B_\omega''+\omega^2 s^2 B_\omega=0,\qquad
+ B_\omega(s)\sim s^{-1/2}\exp(i\omega s^2/2)\quad(s\to+\infty).
+ \label{model}
+\end{equation}
+下一节证明其存在及 $B_\omega(0)=\omega^{1/4}B_1(0)\ne0$。以下要证明
+\begin{equation}
+ \boxed{\quad
+ \cZ(F_N)-\cZ(F)
+ =a\,c_F\,\operatorname{Re}\left(\e^{i(N\ell_F+\theta)}B_{\omega_F}(0)\right)
+ +o_F(a).\quad}
+ \label{response}
+\end{equation}
+这里 $a$ 固定，误差除以 $a$ 后随 $N\to\infty$ 在 $I$ 上一致趋零，对 $\theta$ 也一致。此式针对非线性问题的实际零点图。
+
+由 \eqref{packet} 可知
+\[
+ \|p_N\|_{C^1}=O(aN^{-5/4}),\qquad \|p_N\|_{C^2}=O(aN^{-1/4}).
+\]
+第 9 节可取 $h=p_N'$、$B=C a N^{-1/4}$ 和 $B_1=C_F a N^{-1/4}$。特别地 $N\|p_N\|_{C^1}\to0$，这保证使用实际特征标签时相位误差也趋于零。
+\newpage
+\head{13\quad 穿零附近的模型}{主项在零点处不消失}
+先取 $\omega=1$。在 $s>0$ 令 $\rho=s^2/2$，$B_1(s)=s^{-1/2}H(\rho)$。式 \eqref{model} 化成
+\[
+ H''+H+\frac{3}{16\rho^2}H=0 .
+\]
+在 $\rho\ge1$ 上解积分方程
+\[
+ H(\rho)=\e^{i\rho}
+  -\int_\rho^\infty \sin(y-\rho)\frac{3H(y)}{16y^2}\,\dd y .
+\]
+积分算子在有界连续函数的一致范数下的范数至多为 $3/16$，故有唯一有界解。再对积分求导可知
+\[
+ H(\rho)=\e^{i\rho}+O(1/\rho),\qquad
+ H'(\rho)=i\e^{i\rho}+O(1/\rho).
+\]
+将 $B_1$ 按常微分方程延拓至 $s=0$，并置 $B_\omega(s)=\omega^{1/4}B_1(\sqrt\omega\,s)$。这就给出所需解，且在任意固定的 $\omega$ 正紧区间上一致有
+\begin{align}
+ B_\omega(L)&=L^{-1/2}\e^{i\omega L^2/2}+O(L^{-5/2}),\nonumber\\
+ B_\omega'(L)&=i\omega L^{1/2}\e^{i\omega L^2/2}+O(L^{-3/2}).
+ \label{basy}
+\end{align}
+
+\subh{非消失及相位}
+因为微分方程的系数是实数，$\operatorname{Im}(\overline{B_\omega} B_\omega')$ 为常数。由无穷远处的渐近式计算它的值，得到
+\begin{equation}
+ \operatorname{Im}\big(\overline{B_\omega(0)} B_\omega'(0)\big)=\omega>0.
+ \label{wr}
+\end{equation}
+因此 $B_\omega(0)\ne0$。其相位 $\theta_*=\arg B_1(0)$ 与 $\omega$ 无关。式 \eqref{response} 的实值主项可写为
+\[
+ a\,A_F(x)\cos(N\ell_F(x)+\theta+\theta_*),\qquad
+ A_F=c_F\,\omega_F^{1/4}|B_1(0)|.
+\]
+由第 12 节的界，存在 $0<c_0<C_0$ 使 $c_0\le A_F\le C_0$，与所选邻域内的光滑背景无关。后面的逐次构造只使用这个一致性，允许取 $N$ 的起点依赖背景。
+\newpage
+\head{14\quad 两个尺度的衔接}{真实特征与模型相位的匹配}
+固定 $x\in I$，取新解 $u=u^{F_N}$，顶点时间 $b=\gamma_{F_N}(x)$。写 $k=k_F(x), v=v_F(x),\ \omega=kv,\ c=c_F(x)$。使用放大坐标
+\[
+ s=\sqrt N(b-t),\qquad \xi=N(X-x),\qquad
+ \Phi=N\ell_F(x)+\theta+k\xi+\omega s^2/2.
+\]
+固定 $L\ge1$，在 $0\le s\le L$ 的反向区域中有 $|\xi|\le C L^2$。由 \eqref{taylor}、\eqref{stable} 有
+\begin{equation}
+ \sqrt N\,u(X,t)=v s+o_{F,L}(1),\qquad
+ N(\phi_+^{F_N}(X,t)-\ell_F(x))=k\xi+\omega s^2/2+o_{F,L}(1).
+ \label{phmatch}
+\end{equation}
+先比较两个顶点的标签。由 \eqref{stable} 和反向特征方程，标签之差为 $O_F(\|p_N\|_{C^1})$，包括因顶点时间改变出现的误差。乘 $N$ 后仍趋零。标签的空间一阶导数由积分公式及 \eqref{stable} 在放大区域内一致趋于 $k$。先沿顶点竖线向过去积分，再沿截面水平线积分至 $X$，两段均留在反向区域内。竖线上 $(\phi_+)_t=-u(\phi_+)_x$，故两段的相位增量分别为 $\omega s^2/2+o(1)$ 和 $k\xi+o(1)$。
+
+\subh{在截面上计算近似解}
+在 $s=L$，正号标签落在 $\chi=1$ 的区间，负号标签落在 $\chi=0$ 的区间。将 $h=p_N'$ 代入式 \eqref{trial}，在此截面一致得到
+\begin{align}
+ Y^a/a&=c L^{-1/2}\cos\Phi+o_{F,L}(1),\nonumber\\
+ \partial_\xi Y^a/a&=-kc L^{-1/2}\sin\Phi+o_{F,L}(1),\label{match}\\
+ \partial_s Y^a/a&=-\omega c L^{1/2}\sin\Phi+O(L^{-3/2})+o_{F,L}(1).\nonumber
+\end{align}
+主项来自 $h'(\phi_+)(\phi_+)_x\sqrt{g_{F_N}(\phi_+)}/(2\sqrt u)$。在 $\partial_s$ 中，微分 $u^{-1/2}$ 的项为 $O(L^{-3/2})$。其余各项的界见下节。
+\newpage
+\head{15\quad 通过最后一段}{主项的非线性误差趋于零}
+在 $s=L$，令 $\phi=\phi_+^{F_N}$、$H=\sqrt{g_{F_N}}\,p_N'$。式 \eqref{trial} 给出
+\[
+ Y^a=\frac{H'(\phi)\phi_x}{2\sqrt u}
+        -\frac{H(\phi)u_x}{4u^{3/2}}.
+\]
+此处 $H,H',H''$ 分别为 $O(aN^{-5/4}),O(aN^{-1/4}),O(aN^{3/4})$。由第 7 节，$u\asymp L/\sqrt N$，$u_x,u_t,u_{xt},\phi_{xt}$ 有界，$u_{xx}=O(1/u)$，$\phi_{xx}=O(1+\log N)$。故第二项及其 $\partial_\xi=N^{-1}\partial_X$、$\partial_s=-N^{-1/2}\partial_t$ 导数均为 $o_{F,L}(a)$。对第一项，微分 $\phi_x$ 产生的误差也为 $o_{F,L}(a)$。微分 $H'$ 用 $\phi_t=-u\phi_x$ 得到式 \eqref{match} 所列的项。系数 $g_{F_N}$ 的前两阶导数一致有界，故对它求导不会改变主项。
+
+\subh{用实际方程比较}
+记 $Y=u_{xx}-u^F_{xx}$，构造
+\[
+ Y^m(X,t)=a c\,\operatorname{Re}\left\{
+ \e^{i(N\ell_F(x)+\theta+k\xi)}B_\omega(s)\right\}.
+\]
+这里 $x$ 是固定顶点的空间坐标。由 \eqref{outer1}、\eqref{outer2}、\eqref{basy}、\eqref{match}，在 $s=L$ 上，$R=Y-Y^m$ 满足
+\begin{align}
+ \sup|R|/a&\le C_F L^{-1/2}+o_{F,L}(1),\nonumber\\
+ \sup(|R_t|+|uR_X|)/(a\sqrt N)&\le C_F L^{-3/2}+o_{F,L}(1).\label{cut}
+\end{align}
+这里的 $C_F$ 与 $L$ 无关。在 $0<s\le L$ 内，
+\[
+ N^{-1}\cL_2=\partial_s^2-Nu^2\partial_\xi^2
+ -4u u_X\partial_\xi-2(u_X^2+u u_{XX})/N.
+\]
+由 \eqref{phmatch}、\eqref{cone}、\eqref{model} 及 \eqref{source}，$\sup|\cL_2R|/(aN)=o_{F,L}(1)$。对 $R$ 用第 3 节的比较，再将 $R_t$ 积分 $L/\sqrt N$，得到
+\[
+ |R(x,b)|/a\le C_F L^{-1/2}+o_{F,L}(1).
+\]
+确切地说，有界零阶项对 $\sup |R|$ 的贡献至多为 $C L^2\sup|R|/N$，固定 $L$ 后可以吸收。先令 $N\to\infty$ 再令 $L\to\infty$，并用第 11 节的背景时间平移估计，得到 \eqref{response}。\cmark
+\newpage
+\head{16\quad 叠加不同频率}{在一个固定空间点上获得任意大的响应}
+由第 13 节，令
+\[
+ b_F^N(x)= A_F(x)\cos(N\ell_F(x)+\theta+\theta_*) .
+\]
+以下每次都加入第 12 节的一个扰动，并在新的光滑背景上重新选取下一频率。先固定整数 $m$ 和 $a>0$，令 $F^{(0)}=f$，
+\[
+ F^{(j)}=F^{(j-1)}+\sigma p_{N_j},\qquad N_{j+1}\ge 2N_j,\qquad 1\le j\le m.
+\]
+对第 $j$ 步，在 $F=F^{(j-1)}$ 上取 $\theta=-N_j\ell_F(x_*)-\theta_*$。由 \eqref{response}，可把 $N_j$ 取到使
+\begin{equation}
+ \left\|\cZ(F^{(j)})-\cZ(F^{(j-1)})-a b_j\right\|_{L^\infty(I)}
+ \le 2^{-j}a,\qquad b_j=b_F^{N_j}.
+ \label{step}
+\end{equation}
+特别地 $b_j(x_*)\ge c_0$。每一步的误差按真实的相邻两个解计算，之前各次的图像已包含在背景中。没有要求频率渐近式对所有高阶导数快速增长的背景一致。
+
+\subh{初值的临界范数}
+对所有中间步骤和最终初值都有
+\begin{equation}
+ \|F^{(j)}-f\|_{C^{2,1/4}}\le C_\chi a .
+ \label{norm}
+\end{equation}
+前两阶导数的一致范数用等比级数即可。令 $d=|X-X'|$。二阶导数差有上界
+\[
+ C_\chi a\sum_{i\le j}\min\{N_i^{-1/4},\,dN_i^{3/4}\}
+ \le C'_\chi a\,d^{1/4}.
+\]
+最后一步在 $N_i=1/d$ 处分成两段，各自用等比级数。故取 $a$ 充分小便保证每一步都在定理 A 的同一邻域中。
+
+将 \eqref{step} 相加给出
+\[
+ \cZ(F^{(m)})(x_*)-\cZ(f)(x_*)\ge a(mc_0-1).
+\]
+取 $a=m^{-1/4}$ 并从充分大的 $m$ 开始，则初值在临界范数内趋于 $f$，而该固定点上的响应至少以 $m^{3/4}$ 的量级增长。下一节在选取频率时同时加上有限个积分条件。
+\newpage
+\head{17\quad 正测度集合上的增长}{空间平均也能同时变大}
+沿用第 16 节的相位选取。以 $I$ 上的归一化 Lebesgue 积分为 $\langle\cdot\rangle$，置 $S_j=b_1+\cdots+b_j$，$S_0=0$。在第 $j$ 步固定背景后，$\ell_F$ 的导数有上下正界，故对任意固定的连续函数 $P$，
+\[
+ \left\langle P(x)\e^{ikN(\ell_F(x)-\ell_F(x_*))}\right\rangle\longrightarrow0
+ \quad (k\in\mathbb Z\setminus\{0\}).
+\]
+只需以 $\ell_F$ 换元，先对阶梯函数积分再作一致逼近。因 $A_F$ 有上下正界，$b_j$ 的平方平均趋于 $\langle A_F^2\rangle/2$，它与 $S_{j-1}$ 的奇次交叉项可任意小。故可在满足 \eqref{step} 的同时使
+\begin{align*}
+ &\langle b_j^2\rangle\ge c_0^2/3,\qquad
+ |\langle S_{j-1} b_j\rangle|\le c_0^2/24,\\
+ &|\langle S_{j-1}^3 b_j\rangle|+|\langle S_{j-1} b_j^3\rangle|\le1 .
+\end{align*}
+由展开平方得到 $c_1 j\le\langle S_j^2\rangle\le C_1 j$，其中 $c_1=c_0^2/4$。再展开四次方，得
+\[
+ \langle S_j^4\rangle\le\langle S_{j-1}^4\rangle+
+ 4+6 C_0^2\langle S_{j-1}^2\rangle+C_0^4 ,
+ \qquad \langle S_m^4\rangle\le C_2 m^2 .
+\]
+令 $E_m=\{x\in I:S_m(x)^2\ge c_1m/2\}$。由 Cauchy 不等式
+\[
+ c_1m/2\le\left\langle S_m^2\mathbf1_{E_m}\right\rangle
+ \le C_2^{1/2}m\left(|E_m|/|I|\right)^{1/2}.
+\]
+因此 $|E_m|\ge |I|c_1^2/(4C_2)$。将 $a=m^{-1/4}$ 代入 \eqref{step}，记 $F_m=F^{(m)}$，则
+\[
+ \inf_{E_m}|\cZ(F_m)|\ge c m^{1/4},\qquad
+ \inf_{E_m}|\gamma_{F_m}''|\ge c' m^{1/4}
+\]
+对充分大的 $m$ 成立。第二个界使用 \eqref{graph} 及定理 A。由 $v_{F_m}$ 一致远离零，$\inf_{E_m}\cK(U^{F_m})\ge c''m^{1/12}$。至此证明了定理 B 和 \eqref{obstruction}。\cmark
+\newpage
+\head{18\quad 实际最早的穿零点}{同时追踪穿零时间和零点图的二阶导数}
+\subh{定理 C}
+对任意非零 $f$，另有 $F_m\to f$ 于 $C^{2,1/4}$，仍满足定理 A 的结论，使每一个全空间最早穿零点的 $\gamma_{F_m}''$ 都趋于正无穷，且趋于无穷的下界与这个点的选择无关。这里可以选择实现 $T=t_1(f)$ 的一个初始分支，并取该分支上最靠左的最早穿零点为 $x_*$。这组构造不要求扰动后最小点仍在 $x_*$。
+
+\subh{允许截止函数在入射标签上变动}
+现在取第 12 节中 $0\le\chi\le1$，只要求它在负号标签附近为零。保留 $\chi(\ell_F)$ 后，式 \eqref{response} 的主项乘以该因子。确实，式 \eqref{match} 中落在 $\chi$ 上的导数均少一个 $N$，且实际标签一致趋于 $\ell_F$。记
+\[
+ B_F^0=\frac{\chi(\ell_F)A_F}{v_F k_F^2},\qquad \Theta=N\ell_F+\theta+\theta_* .
+\]
+以下两个公式在 $I$ 上一致成立，每次仍固定 $F$ 和 $a$，允许 $\theta$ 任意。
+\begin{align}
+ \gamma_{F_N}-\gamma_F&=-aN^{-2} B_F^0 \cos\Theta +o_F(aN^{-2}),\label{displ}\\
+ \gamma_{F_N}''-\gamma_F''&=a k_F^2 B_F^0\cos\Theta+o_F(a).
+ \label{bending}
+\end{align}
+第二式由 \eqref{graph}、\eqref{response} 和低阶连续性得到。证明第一式需对位移本身再作一次比较。不能仅凭二阶导数的渐近式判断两个积分常数。
+
+\subh{位移的比较方程}
+令 $d=u^{F_N}-u^F$，记 $u=u^{F_N}$ 以及 $\bar u=u^F$。则
+\[
+ (\partial_t^2-u^2\partial_X^2)d=V d,\qquad
+ V=(u+\bar u)\bar u_{XX},\qquad d|_0=p_N,\quad d_t|_0=0 .
+\]
+这里 $V$ 一致有界。设 $P=\partial_t^2-u^2\partial_X^2$，以下仍用新解的两族标签。位移方程的空间项没有散度形式，入射波的振幅因此多出一个标签导数的倒数。
+\newpage
+\head{19\quad 位移公式的证明}{避免估计标签的三阶导数}
+对 $j=1,-1$，写 $\phi=\phi_j$，$g=u(\cdot,0)$，置
+\[
+ A_j(X,t)=\frac{\sqrt{g(\phi)}\,\chi(\phi)}{2\sqrt u\,\phi_X},\qquad
+ d^a=-aN^{-9/4}\sum_{j=\pm1} A_j\cos(N\phi_j+\theta).
+\]
+初始时 $A_j=\chi/2$，两项的时间导数相消。由 $D_j\phi_X=-j w\phi_X$ 得 $D_j A_j=(j w-z)A_j/2$，所以
+\[
+ P\big(A_j\cos(N\phi_j+\theta)\big)=(P A_j)\cos(N\phi_j+\theta).
+\]
+第 7 节给出 $|A_j|\le C r^{-1/2}$、$|(A_j)_X|+|(A_j)_t|\le C r^{-3/2}$。又有
+\[
+ P A_j=D_{-j}D_j A_j-(j u_t-u w)(A_j)_X,\qquad
+ |D_{-j}w|\le C,\quad |D_{-j}z|\le C r^{-2}.
+\]
+从而 $|P A_j|\le C r^{-5/2}$，无需控制 $\phi_{XXX}$。与第 9 节相同的两次积分得到
+\begin{align*}
+ |d-d^a|&\le C_F aN^{-9/4} r^{-1/2},\\
+ |(d-d^a)_t|+|u(d-d^a)_X|&\le C_F aN^{-9/4} r^{-3/2}.
+\end{align*}
+
+\subh{进入最后一段}
+在 $r=L/\sqrt N$ 上，将 $d$ 除以 $aN^{-2}$，与模型
+\[
+ -\frac{c_F(x)\chi(\ell_F(x))}{k_F(x)^2}
+ \operatorname{Re}\big(\e^{i(N\ell_F(x)+\theta+k\xi)}B_\omega(s)\big)
+\]
+比较。由 \eqref{phmatch}、\eqref{basy} 及 $A_j$ 的公式，函数值误差为 $O_F(L^{-1/2})+o_{F,L}(1)$，经 $\partial_s$ 或 $\sqrt N\,u\,\partial_\xi$ 求导后的误差为 $O_F(L^{-3/2})+o_{F,L}(1)$。其中微分振幅产生的时间误差用上面的 $r^{-3/2}$ 界，空间误差还多一个 $u$。
+
+与第 15 节相同，放大后系数 $Nu^2\to v^2s^2$，零阶项 $V/N\to0$。依次令 $N\to\infty$ 和 $L\to\infty$ 即得顶点的 $d$。由 $d(x,b)=-\bar u(x,b)=v_F(x)(b-\gamma_F(x))+O_F((b-\gamma_F(x))^2)$，且 $|b-\gamma_F|=O_F(aN^{-5/4})$，得到式 \eqref{displ}。\cmark
+\newpage
+\head{20\quad 最小点的定位}{使新的最早穿零只发生在所选区间}
+缩小 $I=[x_L,x_R]$ 使 $x_*$ 位于内部。取 $\chi$ 在 $\ell_f(x_*)$ 附近为一，支集在 $\ell_f(\operatorname{int} I)$ 内，并与负号标签分开。对于第 6 节的同一个小邻域内所有光滑 $F$，有
+\[
+ \ell_F(x_R)>\sup\supp\chi .
+\]
+这里用到了 $\ell_f'>0$ 和标签对低阶扰动的一致连续性。由于 $x_*$ 是所在分支最靠左的最早穿零点，该分支 $x\le x_L$ 的点对背景 $f$ 在 $T$ 以前及 $T$ 后一小段时间都没有第一次穿零。初始零点附近使用第 5 节的固定邻域，其余部分使用紧性。由 \eqref{stable} 这个性质在一个更小初值邻域中保持，至少保持到 $T$。
+
+\subh{排除右侧及其他分支}
+若一次扰动使全空间最早穿零时间严格提前，且新时间 $b'$ 小于 $T$，则所有新的最早穿零点都在 $I$ 内。左侧已经排除，其他初始分支不受影响。若在同一分支内 $X\ge x_R$ 处出现更早零点，则新解在该点的正号标签不小于新解在 $(x_R,b')$ 处的正号标签。因为 $b'\le\gamma_{F_N}(x_R)$，该标签又不小于 $\ell_{F_N}(x_R)$。这是由同族保序和 $\partial_t\phi_+=-u\partial_X\phi_+\le0$ 得到的。
+
+所以从 $(X,b')$ 反推的新解的初始区间完全落在扰动支集右侧。该反向区域内两个解的差初值为零。截到顶点前，在严格双曲区域内对第 18 节的位移方程用唯一性，再取连续极限，得到旧解在该点也为零，矛盾。
+
+\subh{可以追踪的量}
+对目前的背景 $F$ 记
+\[
+ M_F=\{x\in I:\gamma_F(x)=t_1(F)\},\qquad
+ b_F=\max_{M_F}B_F^0,\qquad d_F=\min_{M_F}\gamma_F'' .
+\]
+初始 $b_f>0,\ d_f\ge0$。即使最小点有多个或存在一整段水平的最小值，定义也成立。对每个新的背景，$B_F^0$ 由第 6、12、13 节的公式可知随小的 $C^2$ 扰动一致连续变化。
+\newpage
+\head{21\quad 定理 C 的完成}{把最早穿零点的二阶导数逐步提高}
+置 $b_*=b_f$，在固定邻域内取 $k_F\ge k_*>0$。设第 $j$ 步前 $b_F\ge b_*/2$。在 $M_F$ 上选择 $B_F^0$ 取最大值的一点，并使该点的 $\cos\Theta=1$。令 $\varepsilon_j=2^{-j-5}b_*$。增大 $N$，使 \eqref{displ} 中的误差至多为 $a N^{-2}\varepsilon_j$，且 $\|B_{F_N}^0-B_F^0\|_\infty\le\varepsilon_j$。则
+\[
+ t_1(F_N)\le t_1(F)-aN^{-2}(b_F-\varepsilon_j)<t_1(F).
+\]
+第 20 节保证任一新最小点 $x'$ 均在 $I$ 内。由 $\gamma_F(x')\ge t_1(F)$ 和 \eqref{displ} 再次比较，
+\begin{equation}
+ B_F^0(x')\cos\Theta(x')\ge b_F-2\varepsilon_j,\qquad
+ b_{F_N}\ge b_F-3\varepsilon_j .
+ \label{preserve}
+\end{equation}
+因为 $\sum_{j\ge1}3\varepsilon_j<b_*/2$，该步骤可一直进行。
+
+\subh{控制最小点位置变化带来的误差}
+固定当前 $F$ 和 $a$，当 $N$ 充分大时，新最小点都落在 $M_F$ 的任意预先指定的小邻域内。否则在紧区间 $I$ 上取极限，用 $\gamma_{F_N}\to\gamma_F$ 一致收敛就得到矛盾。故可取 $N$ 使所有新最小点上
+\[
+ \gamma_F''(x')\ge d_F-a k_*^2 b_*/16.
+\]
+同时取 \eqref{bending} 的余项绝对值不超过 $a k_*^2 b_*/16$。由 \eqref{preserve} 及 $b_F\ge b_*/2$ 得
+\[
+ d_{F_N}\ge d_F+a k_*^2 b_*/4 .
+\]
+如第 16 节，令 $a=m^{-1/4}$，完成 $m$ 次倍增或更快的频率选择。由 \eqref{norm}，最终初值在 $C^{2,1/4}$ 中趋于 $f$，而全部最早穿零点上 $\gamma''\ge c m^{3/4}$。在这些点 $\gamma'=0$，故 $u_x=0$、$u_{xx}=v\gamma''$。因此这些点的 $\cK$ 均至少为 $c' m^{1/4}$。定理 C 得证。\cmark
+
+这里每个 $m$ 对应一个光滑紧支初值。增大的量来自不同初值之间的比较。
+\newpage
+\head{22\quad 对整体存在问题的含义}{哪些估计仍可能控制多次穿零}
+对构造的 $F_m$，由第 6 节 $t_1(F_m)\to T$ 且 $t_2(F_m)>T+\eta$。在同一时段内，第一次穿零曲线上的 $|U_x|$、$|U_{xt}|$、$|U_t|$ 有统一上界，$|U_t|$ 在所选区间上有统一正下界。尽管如此，零点图上的二阶空间导数依然可以很大。定理 C 还保证这种现象可以出现在实际最早穿零的全部位置。
+
+\subh{对上一稿两个判据的区分}
+前稿的 $\cK$ 包括二阶空间导数，因而没有由 $C^{2,1/4}$ 邻域统一控制第一轮 $\cK$ 的估计。若把增长目标写成
+\[
+ K_j\le C\,j\log(j+1),
+\]
+并要求从第一轮开始、$C$ 在上述邻域中局部有界，这样的目标已经被第一轮排除。有限多个较大的 $K_j$ 本身不影响倒数级数的敛散性。本文没有排除允许 $C$ 依赖整个光滑初值，或者只从某一编号以后成立的增长界。
+
+以第 2 节的 $L_j$ 为例，若第 $j$ 次穿零点上可以控制
+\[
+ \max\big\{|U_x|,\ |U_{xt}|^{1/2}\big\},
+\]
+就可以在估计中避开 $|U_{xx}|$ 的增长。第 4 节已给出首次穿零在指定时间范围内的显式控制。要对所有轮次应用同一路线，仍需处理从一条零点曲线出发时，$u_t/u$ 具有正的一阶极点所引起的增长。第 3 节的单向比较在这一侧不能直接起步。
+
+\subh{原问题的状态}
+$f=0$ 时解恒为零。对任意非零初值，本稿给出存在时间下界 \eqref{timebound}，并证明首次穿零附近的稳定性和精确的 Hölder 阈值。这里每个 $F_m$ 的解在所考察时间内均光滑。本文没有构造单个初值导致有限时间奇性，也没有排除有限时间内的无限次穿零。
+
+\subh{引用的前稿}
+{\small
+\texttt{wave\_1d\_finite\_crossings.pdf}\quad 第 1、20 节。\\
+\texttt{wave\_1d\_trace.pdf}\quad 第 1、7、14、15 节。}
+\newpage
+\head{附录 A\quad 首次穿零下界}{从两族初值的互补关系获得严格改进}
+本附录证明 \eqref{improvedtime}，独立于第 5 至 22 节。取 $\wt U(x,t)=M^{-1}U(x,t/M)$，便可假定 $M=1$。在每个初始非零分支固定符号取 $u>0$。沿用第 4 节的 $r=z+w,\ s=z-w$，只研究 $0\le t\le 1/2$。该段上没有穿零，且
+\[
+ -\frac1{1-t}\le r,s\le\frac1{1-t/8}.
+\]
+设
+\[
+ P=1+(1-t)r,\qquad Q=1+(1-t)s,\qquad
+ q=1+\frac{1-t}{1-t/8}.
+\]
+则 $0\le P,Q\le q\le2$。零初速度给出同一初始点上 $P_0+Q_0=2$。第 4 节的两个输运方程化为
+\begin{align}
+ 2(1-t)D_-P&=Q(3-Q)-(1+Q)P,\nonumber\\
+ 2(1-t)D_+Q&=P(3-P)-(1+P)Q . \label{appsys}
+\end{align}
+目标是在 $t=1/2$ 同时证明 $P,Q>1/10$，且有统一余量。
+
+\subh{先沿一族特征作估计}
+置 $H(t)=(1-t)(1-t/8)^4$。由 $-H'/H=(1+q)/(2(1-t))$ 有
+\[
+ D_-(P/H)\ge\mu(t)Q/H,\qquad
+ D_+(Q/H)\ge\mu(t)P/H,\qquad
+ \mu(t)=\frac{3-q}{2(1-t)}=\frac{1+3t/4}{2(1-t)(1-t/8)}.
+\]
+特别地，$P/H$ 和 $Q/H$ 沿相应的特征不减。取
+\[
+ \nu(t)=\min\{1/2+7t/8,\ 1-t\}\le\mu(t).
+\]
+记 $g=u(\cdot,0)$，取初始坐标 $y$ 使 $y'(X)=1/g(X)$。用 $A=y(\phi_+)$、$B=y(\phi_-)$ 表示两条初始标签，$\phi_\pm$ 为 $D_\pm\phi_\pm=0$、$\phi_\pm(X,0)=X$ 的解。以下 $P_0,Q_0$ 的自变量均取 $y$。给定一点 $(X,t)$，沿它的正号特征 $X_+(\sigma)$ 积分，得到
+\begin{equation}
+ Q(X,t)\ge H(t)(a+j),\quad a=Q_0(A(X,t)),\quad
+ j=\int_0^t \nu(\sigma)P_0(B(X_+(\sigma),\sigma))\,\dd\sigma .
+ \label{appinner}
+\end{equation}
+这里 $0\le a\le2$ 且 $0\le j\le t+7t^2/8$。下一步要保留 $j$ 在另一族特征上的贡献。
+\newpage
+\head{附录 B\quad 再沿另一族特征积分}{初始标签的伸缩与积分权重}
+在 \eqref{appinner} 的记号下，有
+\begin{equation}
+ Q(3-Q)\ \ge\ H\big((3-q)a+2j\big).
+ \label{applower}
+\end{equation}
+事实上，$q\ge2-t$ 且 $H\le(1-t)/(1+t/2)$，后者由 $(1-t/8)^{-4}\ge1+t/2$ 得到。由于
+\[
+ (1-t)\left(\frac2{2-t}+t+\frac78t^2\right)\le 1-t/2+t,
+\]
+可知 $H(2/q+j)\le1$。只需在凹函数 $Q(3-Q)$ 自变量的两端 $H(a+j),q$ 验证。左端用 Cauchy 不等式
+\[
+ H(a+j)^2\le H(a/q+j)(qa+j)\le qa+j .
+\]
+右端用 $q(3-q)\ge2$，得 $H(a/q+2j/[q(3-q)])\le1$。这就证明了 \eqref{applower}。
+
+\subh{沿任意负号特征 $X_-(t)$}
+在这条特征上记 $V=P/\sqrt{1-t}$，以 $a(t),j(t)$ 表示 \eqref{appinner} 在点 $(X_-(t),t)$ 的两项。由 \eqref{appsys}，
+\[
+ V'=\frac{Q(3-Q)-PQ}{2(1-t)^{3/2}}
+ \ \ge\ (1-V)\frac{Q(3-Q)}{2(1-t)^{3/2}} .
+\]
+最后一步用 $P=\sqrt{1-t}\,V$ 及 $3-Q\ge1$。从 $V(0)\ge0$ 积分，再用 \eqref{applower} 及 $(1-t/8)^4\ge 1-t/2\ge\sqrt{1-t}$ 得
+\begin{equation}
+ V(1/2)\ge 1-\exp(-\mathcal I),\qquad
+ \mathcal I=\int_0^{1/2}\left(K(t)a(t)+j(t)\right)\dd t,\qquad
+ K(t)=\frac{(1+3t/4)(1-t/8)^3}{2\sqrt{1-t}} .
+ \label{appI}
+\end{equation}
+
+\subh{标签的速度}
+有 $D_+\log(u A_X)=D_-\log(u B_X)=z$，且 $u A_X,u B_X$ 的初值均为一。对 $z$ 积分即得
+\begin{equation}
+ 2(1-t)\le -D_- A,\ D_+ B\le 2(1-t/8)^{-8}.
+ \label{appspeed}
+\end{equation}
+式中 $-D_-A=2u A_X,\ D_+B=2u B_X$。这一步使所有估计都与分支内 $g$ 的最小值无关。
+\newpage
+\head{附录 C\quad 合并两次积分}{从初始标签上的互补性得到统一余量}
+记 $A(t)=A(X_-(t),t)$，$b=B(X_-(t),t)$ 为常数。由 \eqref{appspeed} 换元，
+\[
+ \int_0^{1/2} K(t)a(t)\,\dd t\ge
+ \frac7{32}\int_{A(1/2)}^b Q_0(y)\,\dd y .
+\]
+所用的权重界为 $K(t)(1-t/8)^8/2\ge 7/32$。令 $h(t)= (1+3t/4)(1-t/8)^{11}/\sqrt{1-t}$，则
+\[
+ (\log h)' +\tfrac14
+ =\frac{3t^3+115t^2-36t+16}{4(8-t)(1-t)(3t+4)}>0 .
+\]
+因而 $h(t)\ge\e^{-t/4}\ge 7/8$，即得所需的界。
+
+在 $j(t)$ 的积分中写 $P_0=2-Q_0$。从 $(X_-(t),t)$ 反推的正号特征上，$B$ 随 $\sigma$ 从 $A(t)$ 增至 $b$。由 \eqref{appspeed} 和 $\nu(\sigma)/(1-\sigma)$ 不减，
+\[
+ j(t)\ge 2\int_0^t\nu(\sigma)\,\dd\sigma
+ -\frac{\nu(t)}{2(1-t)}\int_{A(1/2)}^b Q_0(y)\,\dd y .
+\]
+在 $[0,4/15]$ 上，$\nu/(1-t)$ 为凸函数，两端取值 $1/2,1$，故可用端点连线作上界。在余下区间该函数恒为一。因此
+\[
+ \int_0^{1/2}\frac{\nu(t)}{2(1-t)}\,\dd t
+ \le\tfrac12\big(\tfrac34\cdot\tfrac4{15}+\tfrac12-\tfrac4{15}\big)
+ =\tfrac{13}{60}<\tfrac7{32}.
+\]
+两式相加，$Q_0$ 积分的系数非负。由 \eqref{appI} 得
+\[
+ \mathcal I\ge 2\int_0^{1/2}(1/2-t)\nu(t)\,\dd t
+ =\frac{829}{5400}=:d,\qquad
+ P(1/2)\ge \frac{1-\e^{-d}}{\sqrt2}
+ \ge\frac{d-d^2/2}{\sqrt2}>\frac1{10}.
+\]
+空间反射交换 $P,Q$，所以同样的下界对 $Q$ 成立。结合第 4 节的正向上界，得到 $t=1/2$ 时 $|r|,|s|\le m_0<9/5$，其中 $m_0$ 是统一常数。从这里重新用 $m'=m^2$ 比较并沿竖线积分 $z$，首次穿零只能发生在 $1/2+1/m_0$ 或更晚。因此 $t_1>1/2+5/9=19/18$。恢复尺度即得 \eqref{improvedtime}。\cmark
+\end{document}

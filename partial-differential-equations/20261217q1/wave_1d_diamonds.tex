@@ -1,0 +1,812 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}相邻穿零之间的梯度估计}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.23}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Res}{\mathcal{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dmin}{D_{-}}\newcommand{\dplus}{D_{+}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ssm}{\mathcal S}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\pstar}{q_{*}}
+\newcommand{\bdry}{\partial}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cmark}{\hfill\(\square\)}
+\allowdisplaybreaks[1]
+\newcommand{\mn}{\mathcal M}
+\newcommand{\pos}{\mathcal P}
+\newcommand{\osc}{\mathcal E}
+\newcommand{\tm}{T_{\max}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\newcommand{\kt}{\kappa}
+\newcommand{\Bt}{B_T}
+\newcommand{\Diam}{\mathcal D}
+\newcommand{\posM}{\mathcal M}
+\head{01\quad 问题与新结论}{一维退化波方程相邻穿零之间的梯度估计}
+考虑光滑实值解
+\begin{equation}
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x)\in C_c^\infty(\R),\qquad U_t(x,0)=0.\tag{P}
+\end{equation}
+取 $f(x_0)\ne0$。设 $t_1<t_2$ 是 $U(x_0,\cdot)$ 的两个相邻零点，均在光滑存在区间内。以 $(x_0,t_1)$ 为下顶点、$(x_0,t_2)$ 为上顶点，用速度 $\pm|U|$ 的四条特征围出闭区域 $\Diam$。其左右侧顶点记为 $C_l,C_r$，见第 2 节。置
+\[
+ M=\max_{\Diam}|U|,\quad L=U(C_l)^2+U(C_r)^2,\qquad w=U_x .
+\]
+
+\subh{定理 A\quad 每次振荡的积分下界}
+有以下恒等式与严格不等式
+\begin{equation}
+ \boxed{\quad L=2\iint_{\Diam}|U|w^2\,\dd x\,\dd t,\qquad M^2<36L.\quad}\label{main}
+\end{equation}
+特别地，
+\begin{equation}
+ \iint_{\Diam}w^2\,\dd x\,\dd t>\frac{M}{72},\qquad
+ \iint_{\Diam}\frac{w^2}{|U|}\,\dd x\,\dd t>\frac1{72}.\label{cost}
+\end{equation}
+核心是式 \eqref{main} 的第二项。两个侧顶点中至少有一个的振幅超过四边形内最大振幅的 $1/(6\sqrt2)$。即使两个零点非常接近，常数也不变。
+
+\subh{定理 B\quad 穿零次数与空间平均}
+定义经过给定点的区间上的最大平均
+\[
+ \posM(x,t)=\sup_{I\ni x}\ \frac1{|I|}\int_I |U_x(y,t)|^2\,\dd y ,
+\]
+其中 $I$ 遍历有限正长度区间。若 $N_T(x_0)$ 是 $(0,T)$ 内穿零次数，则
+\begin{equation}
+ \boxed{\quad N_T(x_0)\le 1+144\int_0^T(T-t)\posM(x_0,t)\,\dd t .\quad}\label{count}
+\end{equation}
+还可在每次振荡内选出一个时刻，使上顶点的反向特征区间上梯度均方根严格大于 $11/[50(t_2-t)]$。第 7 至 10 节给出精确的局部形式与证明。
+
+\subh{允许梯度时间积分在空间中无界}
+令 $e(x)=\int_0^T|U_x(x,t)|^2\,\dd t$。第 15 至 21 节证明，如果 $\|e\|_{L^p}\le Cp\log(\mathrm e+p)$ 对所有充分大的 $p$ 成立，则解能光滑延拓。第 20 节给出边界奇点附近的局部必要条件。附录用分离变量解核对式 \eqref{main} 的积分恒等式。本文仍未判定任意初值的整体存在性。
+\newpage
+\head{02\quad 相邻的两个零点}{特征四边形内部保持同号}
+设 $Z=\{x:f(x)=0\}$。固定 $x$ 后，$U$ 满足 $U_{tt}=(U U_{xx})U$。把 $UU_{xx}$ 看作已知光滑系数，由线性常微分方程的唯一性知，$Z$ 内各点始终为零，$Z$ 外的任何时间零点都满足 $U_t\ne0$。因此在每个紧的光滑时间段内，同一条非初始零点的竖线上仅有有限次穿零。
+
+\subh{特征线与穿零计数}
+取包含 $x_0$ 的初始非零分支。两端都是静止特征，其他特征留在该分支内。解 $X'=\pm |U(X,t)|$ 在所考虑的时间段上唯一，同族特征保序。令 $N(x,t)$ 为 $(0,t]$ 内的穿零次数。在 $U\ne0$ 处计数局部不变。在每个零点附近，零点集写成 $t=\gamma(x)$，向上穿过此图时计数增加一。
+
+沿任意满足 $|X'|\le|U(X,t)|$ 的绝对连续曲线，$t-\gamma(X(t))$ 在穿零点附近严格递增，因为可以使 $|\gamma'|\,|U|<1/2$。由此计数沿曲线向未来不减，每次遇到新零点恰增加一。这个论证也适用于分段连接的特征线和竖线。
+
+\subh{区域的构造}
+从下顶点向未来解两条特征，它们之间的区间向外扩张。从上顶点向过去解两条特征，它们之间的区间向未来收缩。取这两个闭区域在 $[t_1,t_2]$ 内的交集为 $\Diam$。任一中间时刻的截面均包含 $x_0$，并在其左右各有正长度。事实上，$U(x_0,t)\ne0$ 于 $(t_1,t_2)$，所以从每一顶点出发的两线均严格离开竖线。
+
+在 $\Diam$ 中任意一点都可以经上述允许的曲线从下顶点到达，并继续走到上顶点。例如从下顶点先沿相应一侧特征到达该点的空间位置，再沿竖线到达该点。上半段倒过来构造即可。上下顶点的计数恰相差一，且在上顶点已增加一次，故两顶点之间不可能再有零点，包括侧边上的点。
+
+由此取固定符号 $u=\pm U$，使 $u>0$ 于 $\Diam$ 去掉两顶点的部分。左下与左上两线速度相反，恰有一个交点 $C_l$，右侧同样有 $C_r$。两个侧顶点的时刻不要求相同。以下各式中 $u_x^2=w^2$。
+
+\subh{两端的收缩速度}
+在任一顶点附近，设到该顶点的时间距离为 $h$。由光滑性有 $|U(x,t)|\le C(h+|x-x_0|)$。沿特征积分得截面半宽为 $O(h^2)$，再由 $U_t$ 在顶点非零可知截面上一致有
+\[
+ u(x,t)=|U_t(x_0,t_j)|h+O(h^2)\quad (j=1\text{ 或 }2).
+\]
+因此式 \eqref{cost} 中的第二个积分在两个顶点处收敛。
+\newpage
+\head{03\quad 特征坐标}{把四条侧边变成正方形的四条边}
+以 $a\in[0,1]$ 参数化从下顶点到 $C_l$ 的左下边，用 $b\in[0,1]$ 参数化从下顶点到 $C_r$ 的右下边。两者均可取相应时间段上的线性参数。从 $a$ 所标点沿正号特征、从 $b$ 所标点沿负号特征向未来走，记交点为
+\[
+ (x,t)=(x_0+X(a,b),t(a,b)).
+\]
+这是单位正方形到 $\Diam$ 的连续一一对应。确实，两族各自保序，交点处两速度严格异号（上下顶点除外）。对于内部两条线，在较晚一条出发时，正号线仍在负号线左侧，因为右下边本身是正号线，左下边本身是负号线。任一线到达对侧上边时二者顺序已颠倒。反向追溯也说明每个内点有唯一标签对。连续性可由特征流连续性和交点唯一性得到。
+
+记 $F=u^2$，函数均在交点处取值。四个角 $(0,0),(1,0),(0,1),(1,1)$ 分别对应下顶点、$C_l,C_r$ 和上顶点。在开正方形中坐标变换光滑，且
+\[
+ m=t_a>0,\quad n=t_b>0,\qquad X_a=-u m=-P,\qquad X_b=u n=Q .
+\]
+正性可由两条下边的横截性和各自特征流的空间导数严格为正得到。于是面积元为 $\dd x\,\dd t=2u m n\,\dd a\,\dd b$。特别地，
+\begin{equation}
+ X(a,0)\le0,\qquad X(a,1)\ge0.\label{orientation}
+\end{equation}
+
+\subh{三个微分恒等式}
+写 $z=u_t/u$、$r=z+u_x$、$s=z-u_x$，则
+\[
+ F_a=2Fsm,\quad F_b=2Frn,\quad t_{ab}=-zmn,\quad X_{ab}=-u u_x mn.
+\]
+后两式来自 $X_{ab}=X_{ba}$。由 $(\partial_t+u\partial_x)s=-rz$ 得
+\begin{align}
+ F_{ab}&=2Fmn(2rs-rz-sz)=-4F u_x^2 mn,\nonumber\\
+ D:=-F_{ab}&=\frac{4F X_{ab}^2}{P Q}\ge0,\qquad
+ QF_a-PF_b=4F X_{ab}.\label{core}
+\end{align}
+因此 $D\,\dd a\,\dd b=2u w^2\,\dd x\,\dd t$。对截短的内矩形积分并令边界趋于整个正方形，由连续性和单调收敛，
+\[
+ \int_0^1\!\!\int_0^1 D\,\dd a\,\dd b
+ =F(1,0)+F(0,1)=L.
+\]
+这证明了式 \eqref{main} 的第一部分。
+\newpage
+\head{04\quad 空间坐标的一次矩和二次矩}{选出一条振幅有下界的带状区域}
+定义 $F$ 在两条下边上的最大值
+\[
+ H=\max\left\{\max_{a\in[0,1]}F(a,0),\;\max_{b\in[0,1]}F(0,b)\right\}>0.
+\]
+令 $B=F/H$、$D_0=D/H$、$\lambda=L/H$，并置 $p(a)=B(a,0)$、$q(b)=B(0,b)$。对 \eqref{core} 在以原点为一角的矩形上积分，
+\begin{equation}
+ B(a,b)=p(a)+q(b)-\int_0^a\int_0^b D_0(\alpha,\beta)\,\dd\beta\,\dd\alpha .\label{repr}
+\end{equation}
+特别地 $0\le B\le2$、$M^2\le2H$，且 $\lambda=p(1)+q(1)=\iint D_0$。
+以下只需证明 $\lambda>1/18$。反设 $\lambda\le1/18$。必要时反射空间坐标并交换两族特征，使 $\max p=1$。
+
+\subh{截取带状区域}
+令 $\kappa=3/20$，取 $p(a_1)=1$，并令 $a_0$ 是 $a_1$ 之前最后一个满足 $p(a_0)=\kappa$ 的点。因 $p(0)=0$、$p(1)\le\lambda$，有 $0<a_0<a_1<1$。在
+$\mathcal S=[a_0,a_1]\times[0,1]$ 上，由 \eqref{repr} 得
+\begin{equation}
+ B\ge\kappa-\lambda>0,\qquad
+ p(a)-\lambda\le B(a,1)\le p(a)+\lambda.\label{strip}
+\end{equation}
+记 $l(a)=X(a,1)-X(a,0)$，$l_*=\max_{[a_0,a_1]}l(a)>0$。由 \eqref{orientation} 及 $X_b>0$，整条带上的 $|X|\le l_*$。这一点用到了上下顶点位于同一条竖线上。
+
+\subh{矩恒等式}
+在带内直接用乘积法则和 \eqref{core}，得
+\begin{align}
+ [X(B-\nu)]_{ab}&=-X D_0+(5B-\nu)X_{ab},\label{moment1}\\
+ (X^2B)_{ab}&=-X^2D_0+10 XB X_{ab}-2BPQ.\label{moment2}
+\end{align}
+这里 $\nu$ 是任意常数。混合项的系数来自 $X_aB_b+X_bB_a=4B X_{ab}$。
+
+先在 $[a_0,a_1]\times[\varepsilon,1-\varepsilon]$ 积分，再令 $\varepsilon\downarrow0$。这是因为
+\[
+ PQ\,\dd a\,\dd b=(u/2)\,\dd x\,\dd t,\qquad
+ |X_{ab}|\,\dd a\,\dd b=(|u_x|/2)\,\dd x\,\dd t .
+\]
+右端均可积。无需在上下顶点处假设坐标变换可微。
+\newpage
+\head{05\quad 控制带内积分}{二次矩控制空间位移的变化}
+记
+\[
+ J=\iint_{\mathcal S} B P Q\,\dd a\,\dd b,\qquad
+ W=\iint_{\mathcal S} B|X_{ab}|\,\dd a\,\dd b .
+\]
+由 $4B X_{ab}^2=D_0 P Q$ 和 Cauchy 不等式，
+\begin{equation}
+ W=\tfrac12\iint_{\mathcal S}\sqrt{D_0 B P Q}\,\dd a\,\dd b
+ \le\tfrac12\sqrt{\lambda J}.\label{cauchy}
+\end{equation}
+以下不带面积元的二重积分均按 $\dd a\,\dd b$ 计算。
+\subh{对二次矩积分}
+写
+\[
+ A(a)=X(a,1)^2 B(a,1)-X(a,0)^2 B(a,0).
+\]
+由 \eqref{strip} 得 $A(a_0)\le(\kappa+\lambda)l_*^2$，$A(a_1)\ge-l_*^2$。积分 \eqref{moment2} 可得
+\begin{align*}
+ 2J&=A(a_0)-A(a_1)-\iint_{\mathcal S}X^2D_0+10\iint_{\mathcal S} XB X_{ab}\\
+ &\le(1+\kappa+\lambda)l_*^2+5l_*\sqrt{\lambda J}.
+\end{align*}
+因此令 $j=\sqrt J/l_*$，则
+\begin{equation}
+ j^2\le\frac{1+\kappa+\lambda}2+\frac52 j\sqrt\lambda,\qquad j<\frac87.\label{jbound}
+\end{equation}
+最后一个不等式可用 $\lambda\le1/18$ 和 $\sqrt\lambda<17/72$ 验证。在 $j=8/7$ 时左端已严格较大，差在其后递增。
+
+\subh{最大位移与终点位移}
+若 $l$ 在 $a_m$ 处取得 $l_*$，由 $l(a_1)-l(a_m)=\int_{a_m}^{a_1}\int_0^1 X_{ab}$ 得
+\begin{equation}
+ l_*-l(a_1)\le\iint_{\mathcal S}(X_{ab})_-,\qquad
+ y_-=\max\{-y,0\}.\label{shift}
+\end{equation}
+这里保留负部很有用。下一节将其与一次矩中的有符号项合并，避免另行用一个较大的常数估计带的宽度变化。
+\newpage
+\head{06\quad 控制内部峰值}{用一次矩得到矛盾}
+令 $\nu=\kappa+\lambda$、$c=1-\kappa-2\lambda>0$。定义
+\[
+ A_1(a)=X(a,1)(B(a,1)-\nu)-X(a,0)(B(a,0)-\nu).
+\]
+由 \eqref{orientation}、\eqref{strip} 和 $p(a_0)=\kappa$、$p(a_1)=1$ 得
+\[
+ A_1(a_0)\le0,\qquad A_1(a_1)\ge c\, l(a_1).
+\]
+积分 \eqref{moment1} 并结合 \eqref{shift}，
+\begin{align*}
+ c\, l_*&\le A_1(a_1)-A_1(a_0)+c\iint_{\mathcal S}(X_{ab})_-\\
+ &\le l_*\lambda+\iint_{\mathcal S}\big((5B-\nu)X_{ab}+c(X_{ab})_-\big).
+\end{align*}
+当 $X_{ab}\ge0$ 时，括号内至多为 $5B|X_{ab}|$。当 $X_{ab}<0$ 时，括号内为 $(1-\lambda-5B)|X_{ab}|$。注意
+\[
+ 10B\ge10(\kappa-\lambda)\ge1-\lambda,
+\]
+其中第二步正好使用 $\lambda\le1/18$。所以在两种符号下都可用同一个上界 $5B|X_{ab}|$。
+
+\subh{常数比较}
+由 \eqref{cauchy}、\eqref{jbound}，除以 $l_*$ 后得到
+\[
+ 1-\kappa-3\lambda\le\frac52 j\sqrt\lambda .
+\]
+但
+\[
+ 1-\kappa-3\lambda\ge\frac{41}{60}
+ \quad>\quad \frac{85}{126}
+ =\frac52\cdot\frac87\cdot\frac{17}{72}>\frac52 j\sqrt\lambda.
+\]
+故 $L/H=\lambda>1/18$，由 $M^2\le2H$ 得 $M^2<36L$。
+
+由第 3 节的恒等式，
+\[
+ \frac{M^2}{36}<L=2\iint_{\Diam}u w^2\,\dd x\,\dd t
+ \le 2M\iint_{\Diam}w^2\,\dd x\,\dd t .
+\]
+并且 $u w^2\le M^2 w^2/u$ 于区域内部。两式给出定理 A 的全部结论。\cmark
+
+整个证明只用到了这一次振荡区域内的光滑性、同号性和方程。常数与振幅大小、时间间隔、两条侧边是否对称均无关。
+\newpage
+\head{07\quad 每个时间间隔的下界}{用空间平方平均估计穿零次数}
+记 $h(t)=\min(t-t_1,t_2-t)$，$I(t)=\{x:(x,t)\in\Diam\}$。由于各条边的速度绝对值不超过 $M$，且截面包含 $x_0$，
+\[
+ I(t)\subset [x_0-Mh(t),x_0+Mh(t)],\qquad |I(t)|\le 2Mh(t).
+\]
+写 $A_I(t)=|I(t)|^{-1}\int_{I(t)}|U_x|^2\,\dd x$。由 \eqref{cost}，
+\begin{equation}
+ \boxed{\quad
+ \int_{t_1}^{t_2} h(t) A_I(t)\,\dd t>\frac1{144}.
+ \quad}\label{single}
+\end{equation}
+事实上，$M/72<\int |I(t)|A_I(t)\,\dd t\le2M\int h(t)A_I(t)\,\dd t$。若把 $I(t)$ 换成上面的对称区间，截面积分只会增大，而新区间的长度恰为 $2Mh(t)$，故对称区间的平方平均也满足 \eqref{single}。
+
+\subh{累计穿零次数}
+在 $\posM(x,t)$ 的定义中取区间端点为有理数即可得到相同上确界，因而它可测。对 $x_0$ 的任意前 $n\ge2$ 次穿零，在其间 $n-1$ 个不重叠的时间间隔上分别应用 \eqref{single}。每个间隔上都有 $h(t)\le T-t$，从而
+\begin{equation}
+ \frac{n-1}{144}<\int_0^T(T-t)\posM(x_0,t)\,\dd t .
+\end{equation}
+零次、一次穿零时结论显然成立。令 $n$ 遍历所有可用的次数，就证明了 \eqref{count}。证明中也可把 $\posM$ 始终换为仅在以 $x_0$ 为中心的对称区间上取的最大平均。\cmark
+
+\subh{延拓推论}
+使用前稿《一维退化波方程的有限次穿零与光滑延拓》式 (1)，若对每一个 $x\notin Z$ 都有
+\[
+ \int_0^T(T-t)\posM(x,t)\,\dd t<\infty ,
+\]
+则解可以光滑延拓到 $T$ 之后。这里没有对所有 $x$ 取统一上界。定理 A、B 本身和后面两次穿零之间的估计都不依赖前稿的延拓证明。
+
+还有一个直接推论。若某一条竖线上依次发生振荡，对应最大振幅为 $M_j$，则
+\[
+ \sum_j M_j\le72\int_0^T\!\int_{\R} |U_x|^2\,\dd x\,\dd t .
+\]
+因为各四边形的内部在时间上不重叠。若右端有限而该点无限次穿零，必有 $U(x_0,t)\to0$。
+\newpage
+\head{08\quad 反向特征区域的逐时估计}{任意两个零点之间都要出现大梯度}
+本节至第 10 节只要求 $t_1<t_2$ 是同一竖线上两个非初始零点，允许中间还有其他零点。记 $K(t)=[l(t),r(t)]$ 为从 $(x_0,t_2)$ 以速度 $\pm|U|$ 向过去追溯的完整区间。它包含 $x_0$，且通常比第 7 节的 $I(t)$ 大。置 $d=r-l$、$\delta=t_2-t$，定义
+\[
+ m_2(t)=\left(\frac1{d(t)}\int_{K(t)} |U_x|^2\,\dd x\right)^{1/2},\qquad
+ m_\infty(t)=\max_{K(t)}|U_x|.
+\]
+\subh{定理 C}
+有
+\begin{equation}
+ \boxed{\quad
+ \max_{t_1\le t<t_2}\delta m_2(t)>\frac{11}{50},\qquad
+ \max_{t_1\le t<t_2}\delta m_\infty(t)>\frac{19}{80}.
+ \quad}\label{rms}
+\end{equation}
+由时间反射，在下顶点的正向特征区间上，将 $\delta$ 换成 $t-t_1$ 也成立。两个最大值不必在同一时刻取得。这里 $t_2$ 早于最大存在时间，上式在一次普通振荡上也适用。
+
+\subh{带符号的积分}
+以下写 $U_l=U(l(t),t), U_r=U(r(t),t)$，有 $d'=-V$，$V=|U_l|+|U_r|$。保持 $U$ 的符号，置
+\[
+ J=\int_{K(t)}U\,\dd x,\qquad
+ G=\int_{K(t)}U_t\,\dd x+\tfrac12(U_l|U_l|+U_r|U_r|).
+\]
+移动区间求导并用原方程分部积分，得
+\begin{equation}
+ G'=-2\int_{K(t)} U U_x^2\,\dd x,\qquad
+ J'=G-\tfrac32(U_l|U_l|+U_r|U_r|).\label{G}
+\end{equation}
+这里撇号表示对物理时间求导。端点在零处的抵消用到 $(s|s|)'=2|s|$，故两式对变号截面也成立。
+
+\subh{上顶点处的极限}
+令 $v=|U_t(x_0,t_2)|>0$。由第 2 节末的估计，$K(t)$ 上一致有 $|U|=v\delta+O(\delta^2)$，且充分晚时同号。于是
+\[
+ V=2v\delta+O(\delta^2),\quad d=v\delta^2+O(\delta^3),\quad
+ G\longrightarrow0,\qquad \frac{\delta |J|}{d^2}\longrightarrow1 .
+\]
+这一步利用的是实际取得的光滑零点。无须假定未来奇点处存在任何终端导数。
+\newpage
+\head{09\quad 所选的平均值截面}{从下端的零值过渡到上端的极限}
+令 $\tau=\log((t_2-t_1)/\delta)$，点号表示 $\dd/\dd\tau$。记
+\[
+ a=\frac{\delta |J|}{d^2},\qquad k=\frac{\delta V}d,\qquad c=\frac{29}{40}.
+\]
+分别反设 $\delta m_2\le A=11/50$ 或 $\delta m_\infty\le A=19/80$ 在全段成立。两种情形都给出 $\int_{K(t)} U_x^2\le d A^2/\delta^2$。
+
+\subh{区间积分的误差}
+对区间 $[l,r]$ 上的绝对连续函数 $F$ 有
+\[
+ \int_l^r F\,\dd x-\tfrac d2(F(l)+F(r))
+ =-\int_l^r \left(x-\tfrac{l+r}2\right)F'(x)\,\dd x.
+\]
+取 $F=|U|$。用 Cauchy 不等式或直接用导数上界，分别得
+\begin{equation}
+ a\le k/2+A/\sqrt{12}\quad (m_2),\qquad
+ a\le k/2+A/4\quad(m_\infty).\label{trap}
+\end{equation}
+若某截面含零点，则 $\sup_{K(t)}|U|\le\int_{K(t)}|U_x|\le Ad/\delta$，所以 $a\le A<c$。特别地 $a(0)<c$。第 8 节又给出 $a(\infty)=1$。
+
+\subh{最后一次达到 $c$}
+取 $a=c$ 的最后时刻 $\tau_c$，记物理时间为 $t_c$，并记 $d_c=d(t_c)$、$\delta_c=t_2-t_c$。此时 $\dot a\ge0$，且从该时刻到上顶点前各截面均无零点。由 \eqref{trap}，在 $t\ge t_c$ 有
+\[
+ k\ge k_0,\qquad
+ k_0=\begin{cases}
+ 33/25 & (m_2),\\
+ 213/160 & (m_\infty).
+ \end{cases}
+\]
+这里用 $2c-(11/50)/\sqrt3>33/25$ 与 $2c-(19/80)/2=213/160$。两者都大于 $1$ 及 $4c/3$。由 $\dot d=-kd$，
+\begin{equation}
+ d(t)\le d_c(\delta/\delta_c)^{k_0}\qquad (t_c\le t<t_2).\label{dec}
+\end{equation}
+后文据此只需积分最后这一段。即使在 $t_1,t_2$ 之间还有零点，它们也不影响最后这段上的符号判断。
+\newpage
+\head{10\quad 比较两个界}{均方根与最大值两种估计}
+对 $m_2$ 情形，任一点到两端的函数值之差的绝对值之和至多为 $\int_{K(t)}|U_x|$，故 $\max_{K(t)}|U|\le V/2+Ad/(2\delta)$。对 $m_\infty$ 情形，直接用第 9 节的积分误差估计 $\int_{K(t)}|U|$。于是由 \eqref{G}、$G(t_2-)=0$，
+\begin{align*}
+ |G(t_c)|&\le A^2\int_{t_c}^{t_2}\left(\frac{d V}{\delta^2}+\theta A\frac{d^2}{\delta^3}\right)\dd t,
+ &\theta&=\begin{cases}1 &(m_2),\\1/2 &(m_\infty).\end{cases}
+\end{align*}
+写 $d V=-(d^2)'/2$，分部积分并用 \eqref{dec}，得到
+\begin{equation}
+ \frac{\delta_c^2|G(t_c)|}{d_c^2}
+ \le A^2\left(\frac12+\frac{1+\theta A}{2k_0-2}\right).\label{Gupper}
+\end{equation}
+
+\subh{从导数符号得到下界}
+在 $t_c$ 处 $J\ne0$ 且截面上同号。直接对 $a=\delta|J|/d^2$ 求导，用 \eqref{G} 和 $U_l^2+U_r^2\ge V^2/2$ 得
+\[
+ 0\le\dot a(\tau_c)\le (2k-1)c+\frac{\delta_c^2|G(t_c)|}{d_c^2}-\frac34 k^2 .
+\]
+因 $k\ge k_0>4c/3$，有
+\begin{equation}
+ \frac{\delta_c^2|G(t_c)|}{d_c^2}\ge c-2k_0c+\frac34 k_0^2.\label{Glower}
+\end{equation}
+两组参数分别代入，\eqref{Glower} 右端减去 \eqref{Gupper} 右端的值如下。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+假设所用范数 & $A$ & $k_0$ & $\theta$ & 两界之差 \\
+\midrule
+$m_2$ & $11/50$ & $33/25$ & $1$ & $107/80000$ \\
+$m_\infty$ & $19/80$ & $213/160$ & $1/2$ & $2183/5427200$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+两差均严格为正，矛盾。故 \eqref{rms} 成立。\cmark
+
+这里的比较都有正余量，略增 $A$ 并相应调整 $k_0$ 后仍成立。若 $x_0$ 是无限次穿零的点，逐次应用此结论，并用 $T-t\ge t_2-t$，得到
+\[
+ \limsup_{t\uparrow T}(T-t)\sqrt{\posM(x_0,t)}>11/50 .
+\]
+式 \eqref{rms} 中的第二个常数与前稿相同。这里它适用于任意两个零点之间的时间段。
+\newpage
+\head{11\quad 固定空间区间的积分检验}{无限次穿零所需的空间集中}
+设 $a_j<b_j$ 是同一竖线上连续的相邻零点对，$b_j=a_{j+1}\uparrow T$。记 $H_j=b_j-a_j$，$M_j$ 为对应四边形 $\Diam_j$ 上的最大振幅。取
+\[
+ R_j=\max_{(x,t)\in\Diam_j}|x-x_0|\le M_j H_j/2.
+\]
+定理 A 给出
+\begin{equation}
+ \frac{1}{2R_j}\int_{x_0-R_j}^{x_0+R_j}\int_{a_j}^{b_j}|U_x(x,t)|^2\,\dd t\,\dd x
+ >\frac1{72 H_j}.\label{fixedbox}
+\end{equation}
+每个时间段只用一个固定的空间区间。它比先对每一时刻取最大空间平均再对时间积分更直接地限制了梯度的空间分布。
+
+\subh{有限总积分的情形}
+若 $E=\int_0^T\int_{\R}|U_x|^2\,\dd x\,\dd t<\infty$，第 7 节给出 $\sum M_j<\infty$。故 $R_j\to0$。置 $e(x)=\int_0^T |U_x(x,t)|^2\,\dd t$。由 \eqref{fixedbox}，有
+\begin{equation}
+ \limsup_{r\downarrow0}\frac1{2r}\int_{x_0-r}^{x_0+r}e(x)\,\dd x=\infty.
+\end{equation}
+但 $e\in L^1(\R)$，由 Lebesgue 微分定理，该条件只能在零测集上发生。故若 $E$ 有限，前稿中刻画的终端奇点集为零测集。更直接地，若 $e$ 在每一点的局部平均上极限都有限，就不可能有终端奇点。这里局部平均条件本身也蕴含 $E$ 有限，因为 $e$ 支集包含于固定紧集，每点周围均有可积邻域。
+
+\subh{一个延拓条件}
+尤其有
+\begin{equation}
+ \boxed{\quad
+ \operatorname*{ess\,sup}_{x\in\R}\int_0^T |U_x(x,t)|^2\,\dd t<\infty
+ \quad\Longrightarrow\quad \text{解可以光滑延拓到 }T\text{ 之后}.\quad}\label{mixed}
+\end{equation}
+若上式左边的量为 $E_*$，则每两个相邻零点之间的间隔都严格大于 $1/(72E_*)$，这里假设 $E_*>0$。这是把空间上确界放在时间积分外面的条件，允许空间最大梯度随时间移动。延拓一步仍使用前稿的有限次穿零定理。
+\newpage
+\head{12\quad 梯度积分受控时的附加结论}{相邻零点间隔与穿零速度}
+沿用第 11 节的记号。以下专门假设有一个固定点 $x_0\notin Z$ 在 $T<\infty$ 前无限次穿零。记
+\[
+ \delta=T-t,\quad \delta_j=T-a_j,\quad \tau=\log(T/\delta),\quad
+ m(t)=\|U_x(\cdot,t)\|_\infty,\quad W(\tau)=\delta m(t).
+\]
+给定常数 $B>0$，假设对所有充分晚的时刻有
+\begin{equation}
+ D_*(\tau):=\delta\int_0^t m(s)^2\,\dd s\le B^2 .\label{D}
+\end{equation}
+以下常数可以依赖初值、$T,x_0,B$ 和选定的辅助参数，但不依赖振荡编号 $j$。
+
+\subh{间隔的下界}
+由式 \eqref{cost} 和 $|I(t)|\le M_jH_j$ 得
+\[
+ \frac1{72}< H_j\int_{a_j}^{b_j}m(t)^2\,\dd t
+ \le B^2 H_j/\delta_{j+1}.
+\]
+用 $H_j=\delta_j-\delta_{j+1}$ 可知
+\begin{equation}
+ H_j>\frac{\delta_j}{1+72B^2},\qquad
+ \delta_{j+1}<\frac{72B^2}{1+72B^2}\delta_j .\label{gap}
+\end{equation}
+即每次振荡都要占去开始时剩余时间的一个固定比例。它本身仍允许无穷多个间隔累积在 $T$。
+
+\subh{带符号的特征系统}
+取通过 $(x_0,a_j)$ 的负号特征 $X'=-U$，定义
+\[
+ R=U_t+UU_x,\qquad w_0=\delta U_x(X(t),t),\qquad
+ Z_b=\frac{\delta R}{\sqrt 2 b},\qquad b>0 .
+\]
+这里 $b$ 是常数，与时刻 $b_j$ 无关。以下点号表示沿线以 $\tau$ 求导。由 $(\partial_t-U\partial_x)R=U_x(U_t-UU_x)$，
+\[
+ \dot U=-2w_0U+\sqrt2 b Z_b,\qquad
+ \dot Z_b=-\sqrt2\, w_0^2 U/b+(w_0-1) Z_b.
+\]
+此系统在穿零时仍然适用。直接配方得
+\begin{align}
+ \frac12\frac{\dd}{\dd\tau}(U^2+Z_b^2)
+ &=-\left(b+\frac{w_0^2}{b}\right)U^2
+ -\left(1+\frac b2+\frac{w_0^2}{2b}\right)Z_b^2\nonumber\\
+ &\quad +\frac1b\left((w_0-b)U-\frac{w_0+b}{\sqrt2}Z_b\right)^2 .\label{square}
+\end{align}
+这给出了沿特征向未来传播的下界。
+\newpage
+\head{13\quad 传播下界}{速度和振幅不能任意小}
+记 $\mathcal A_b=\sqrt{U^2+Z_b^2}$。初始标签 $X(0)$ 落在同一初始非零分支内，且远离其两个端点，距离下界与 $j$ 无关。事实上，按前稿第 2 节，任一固定初始零点 $y$ 附近有 $|U(x,t)|\le C|x-y|$，在 $t<T$ 一致成立。因此从充分靠近分支端点的位置出发，特征在时间 $T$ 内不能到达固定的内部点 $x_0$。这给出 $\mathcal A_b(0)\ge|f(X(0))|\ge c_b>0$。
+
+\subh{两种假设下可用的指数}
+在 \eqref{D} 下有 $\dot D_*=W^2-D_*$，故 $\int_0^\tau W^2\,\dd s\le C+B^2\tau$。由 \eqref{square}，忽略非负平方项并积分，得
+\begin{equation}
+ \mathcal A_b(\tau)\ge c\exp(-\gamma\tau),\qquad
+ \gamma=\max\{b,1+b/2\}+B^2/b .\label{exponent}
+\end{equation}
+可自行选取 $b>0$，例如 $b=2$ 给出 $\gamma=2+B^2/2$。若有更直接的逐时刻界 $W\le A$ 于充分晚的时段，取 $b=A>0$，由 \eqref{square} 两个负系数分别估计，便可改用
+\begin{equation}
+ \gamma=\max\{2A,1+A\}.\label{pointwise}
+\end{equation}
+在逐时刻假设下，\eqref{D} 对任一 $B>A$ 在晚时成立，仍可用 \eqref{gap}。取 $t=a_j$，$U=0$，$R=U_t$，故
+\begin{equation}
+ |U_t(x_0,a_j)|\ge c\delta_j^{\gamma-1}.\label{speed}
+\end{equation}
+
+\subh{从穿零速度到振幅}
+记 $\tau_j=\log(T/\delta_j)$，在 $[\tau_j,\tau_j+h]$ 上以 $U(\tau_j)=0$ 起步，$0<h\le1$。由 \eqref{D}，
+\[
+ \int_{\tau_j}^{\tau_j+h} W^2\,\dd\tau\le e B^2,\qquad
+ \int_{\tau_j}^{\tau_j+h} W\,\dd\tau\le \sqrt{eh}\,B .
+\]
+取 $h$ 小于 \eqref{gap} 所保证的对数时间长度。记 $K=|Z_b(\tau_j)|$。由第 12 节系统和 Grönwall 不等式，$|Z_b|+|U|\le CK$。对第一式使用积分因子得 $|U|\le ChK$，代入第二式得
+\[
+ |Z_b-Z_b(\tau_j)|\le C(\sqrt h+h)K .
+\]
+取与 $j$ 无关的 $h>0$ 充分小，便有 $Z_b$ 保持同号且 $|Z_b|\ge K/2$。再用第一式的积分因子，得沿此特征在 $\tau_j+h$ 处 $|U|\ge c h K$。
+\newpage
+\head{14\quad 混合范数}{每次振荡对空间积分的贡献}
+前一节所选的特征段可能离开 $\Diam_j$，以下将沿线下界传回竖线。记
+$P_j=\max_{a_j\le t\le b_j}|U(x_0,t)|$，并写 $t_h$ 为 $\tau_j+h$ 对应的时刻。在 $[a_j,t_h]$ 上，
+\[
+ |X(t)-x_0|\le\int_{a_j}^t(P_j+m(s)|X(s)-x_0|)\,\dd s
+ \le C h\delta_j P_j ,
+\]
+最后一步由 $\int m\,\dd t=\int W\,\dd\tau\le C\sqrt h$ 及 Grönwall 不等式得到。只在 $t_h$ 比较可能遇到梯度尖峰。因此改在 $[\tau_j+h/2,\tau_j+h]$ 中选 $\tau'$ 满足 $W(\tau')\le C/\sqrt h$，这样的时刻由前一节的平方积分界保证。在此时刻同样有沿线 $|U|\ge c h K$，从而
+\[
+ c h K\le P_j+m(t(\tau'))|X(t(\tau'))-x_0|\le(1+C\sqrt h)P_j .
+\]
+结合 \eqref{exponent} 或 \eqref{pointwise}，固定 $h$ 后得到
+\begin{equation}
+ M_j\ge P_j\ge c\delta_j^\gamma .\label{size}
+\end{equation}
+
+\subh{空间可积性必须失效}
+令 $e_j(x)=\int_{a_j}^{b_j}|U_x(x,t)|^2\,\dd t$。由 \eqref{cost}，在第 11 节长度为 $2R_j\le M_jH_j$ 的区间上用 Hölder 不等式，对任意 $1\le p<\infty$ 有
+\[
+ M_j/72<\int_{x_0-R_j}^{x_0+R_j}e_j(x)\,\dd x
+ \le (M_j H_j)^{1-1/p}\|e_j\|_{L^p_x}.
+\]
+由 \eqref{size}、$H_j\le\delta_j$，
+\begin{equation}
+ \int_{\R}e_j(x)^p\,\dd x\ge 72^{-p} M_j H_j^{1-p}
+ \ge c_p\delta_j^{\gamma+1-p}.\label{norm}
+\end{equation}
+取 $p\ge1+\gamma$，右端对充分大的 $j$ 有统一正下界。因 $e\ge\sum_j e_j$，故 $\int e^p\ge\sum_j\int e_j^p=\infty$。
+
+\subh{延拓推论}
+在 \eqref{D} 或逐时刻假设下，如果
+\[
+ \int_{\R}\left(\int_0^T|U_x(x,t)|^2\,\dd t\right)^{1+\gamma}\dd x<\infty ,
+\]
+则由上述矛盾排除无限次穿零，再由前稿得到光滑延拓。例如 $m(t)\le1/(T-t)$ 时可取 $\gamma=2$，此时 $U_x\in L_x^6 L_t^2$ 足够。这里的顺序表示先对时间取 $L^2$ 范数，再对空间取 $L^6$ 范数。
+\newpage
+\head{15\quad 允许空间平均缓慢发散}{不预设梯度逐时增长率的延拓条件}
+第 11 节的局部平均有界条件还可放宽。以下只用解的局部方程、定理 A 及固定支集。定义
+\[
+ e(x)=\int_0^T |U_x(x,t)|^2\,\dd t,\qquad
+ E_{x_0}(r)=\frac{1}{2r}\int_{x_0-r}^{x_0+r}e(x)\,\dd x .
+\]
+\subh{定理 D}
+设 $e\in L^1(\R)$，$x_0\notin Z$。设存在非减函数 $\omega:[1,\infty)\to[1,\infty)$ 和常数 $C_\omega$，满足
+\begin{equation}
+ \omega(2s)\le C_\omega\omega(s),\qquad
+ \int_1^\infty\frac{\dd s}{\omega(s)}=\infty .\label{osgood}
+\end{equation}
+如果对某个 $r_0>0$ 及一切充分小的 $r>0$，
+\begin{equation}
+ E_{x_0}(r)\le C\omega\left(1+\log\frac{r_0}{r}\right),\label{growth}
+\end{equation}
+则 $N_T(x_0)<\infty$。例如可取
+\[
+ \omega(s)=s,\qquad \omega(s)=s\log(\mathrm e+s),\qquad
+ \omega(s)=s\log(\mathrm e+s)\log\log(\mathrm e^{\mathrm e}+s).
+\]
+这些函数均满足 \eqref{osgood}，可由迭代对数换元直接验证。
+
+若每个 $x_0\notin Z$ 都满足这个条件，则由前稿可将解光滑延拓到 $T$ 之后。常数及函数允许随点变化。这时也不必另外验证 $e\in L^1$，因为每一非初始零点附近均有 $e$ 可积的邻域，而前稿第 2 节给出 $Z$ 附近的光滑控制。结合固定紧支集，取有限覆盖即可。
+
+\subh{论证顺序}
+在空间长度 $r$、时间长度 $h$、振幅 $M$ 满足 $r=Mh$ 的矩形上，原方程在相应缩放下保持不变，梯度平方积分变为原积分除以 $M$。第 16 节证明，若这个积分很小，且缩放后的解有界，则它在内部接近一个只依赖于时间的仿射函数。关键是将时间平均意义下的接近提升为包括每一个时刻的一致接近。
+
+随后沿 $x=x_0$ 选取最后一次达到各个二进振幅的时刻。如果减半所用的时间与 \eqref{growth} 所允许的平均增长相乘足够小，仿射近似就会迫使后续减半时段继续缩短，并且不再变号。式 \eqref{osgood} 保证存在可启动这一步的时段。
+\newpage
+\head{16\quad 局部紧性引理}{小梯度积分推出一致仿射近似}
+设 $v_i$ 在 $[-2,2]\times[0,1]$ 上光滑，满足 $(v_i)_{ss}=v_i^2(v_i)_{yy}$，且 $|v_i|\le C$。若
+\[
+ \epsilon_i=\int_0^1\int_{-2}^2 |(v_i)_y|^2\,\dd y\,\dd s\longrightarrow0 ,
+\]
+则有时间仿射函数 $b_i(s)$，满足
+\begin{equation}
+ \sup_{|y|\le1,\ 0\le s\le1}|v_i(y,s)-b_i(s)|\to0 .\label{aff}
+\end{equation}
+空间区间和时间长度换成任意固定正尺度也成立，只要保留固定的空间内缩距离。
+
+\subh{先对时间取平方平均}
+取非负光滑函数 $\phi$ 紧支于 $(-2,2)$ 且积分为一，记 $m_i=\int\phi v_i\,\dd y$。由方程
+\[
+ m_i''=-\int\phi' v_i^2(v_i)_y\,\dd y-2\int\phi v_i(v_i)_y^2\,\dd y .
+\]
+故 $\|m_i''\|_1\le C'(\sqrt{\epsilon_i}+\epsilon_i)$。取连接 $m_i$ 两端值的直线 $b_i$，则 $\|m_i-b_i\|_\infty\to0$。由空间积分的基本定理，
+\[
+ \rho_i(s)=\sup_{|y|\le2}|v_i(y,s)-b_i(s)|,\qquad \|\rho_i\|_{L^2(0,1)}\to0.
+\]
+
+\subh{再控制单个时刻}
+任取内点区域中的顶点 $(y_*,s_*)$，必要时反射时间使其向过去可走至少 $1/2$。取 $h_0>0$ 充分小，只依赖 $C$，使长度 $2h_0$ 的反向特征区间留在原矩形内。对任意 $h\in[h_0,2h_0]$ 置 $s_0=s_*-h$，用 $F(q)=q|q|$。沿该特征区域用 \eqref{G} 积分，顶点处 $G=F(v_i(y_*,s_*))$，故
+\[
+ hF(v_i(y_*,s_*))=-J(s_0)+\tfrac32\int_{s_0}^{s_*}
+ (F(v_l)+F(v_r))\,\dd s+O(\epsilon_i).
+\]
+若两线局部重合，移动端点求导仍成立，重合时端点值为零。选择 $h$ 使 $\rho_i(s_0)\le h_0^{-1/2}\|\rho_i\|_2$。区间长度是 $\int_{s_0}^{s_*}(|v_l|+|v_r|)\,\dd s$。故右端等于
+\[
+ -2 b_i(s_0)\int_{s_0}^{s_*}|b_i|\,\dd s+3\int_{s_0}^{s_*}F(b_i)\,\dd s+o(1)
+ =hF(b_i(s_*))+o(1).
+\]
+末式可直接对仿射解应用同一公式。误差对顶点一致。$F$ 在有界区间上有一致连续的逆，且 $h\ge h_0$，故 \eqref{aff} 成立。\cmark
+\newpage
+\head{17\quad 从一条竖线到邻近矩形}{防止附近出现更高的尖峰}
+\subh{有限总积分给出振幅上界}
+若 $\int e<\infty$，则 $U$ 在整个时段上一致有界。否则可取 $t_i\uparrow T$ 使
+\[
+ M_i=|U(x_i,t_i)|=\sup_{x,\ 0\le t\le t_i}|U(x,t)|\to\infty .
+\]
+取固定 $r$ 大于支集直径加一，令
+\[
+ v_i(y,s)=M_i^{-1}U(x_i+r y,\ t_i-(r/M_i)s),\qquad |y|\le2,\quad 0\le s\le1 .
+\]
+它满足第 16 节方程，$|v_i|\le1$，且 $\iint |(v_i)_y|^2\le M_i^{-1}\int e\to0$。但 $v_i(1,s)=0$，$|v_i(0,0)|=1$，与 \eqref{aff} 矛盾。
+
+\subh{局部估计}
+固定满足 \eqref{growth} 的 $x_0$。考虑 $M_i\to0$、$h_i\to0$，均为正数。设 $J_i\subset[0,T)$ 是长度至少 $h_i$ 的时间区间，$|U(x_0,t)|\le M_i$ 于 $J_i$，并设
+\begin{equation}
+ h_i\,\omega\left(1+\log\frac{r_0}{M_i h_i}\right)\to0 .\label{tiny}
+\end{equation}
+则对每个固定 $C_0\ge1$，
+\begin{equation}
+ \sup_{|x-x_0|\le C_0M_i h_i,\ t\in J_i}|U(x,t)|\le C_1 M_i .\label{tube}
+\end{equation}
+其中 $C_1$ 与 $i$ 无关。只取充分大的 $i$ 即可。
+
+反设左端 $B_0$ 沿某子列满足 $B_0/M_i\to\infty$。记 $r_k=2^k C_0M_i h_i$，$B_k$ 是相同时间段上半径 $r_k$ 内的上确界，这里暂略指标 $i$。由本页振幅界可取最小的 $k$ 使 $B_{k+1}\le4B_k$。此前每步增加超过四倍，故
+\[
+ B_k\ge4^k B_0,\qquad r_k/B_k=o(h_i),\qquad r_{k+1}\le C M_i h_i/\sqrt{B_0}\to0.
+\]
+在半径 $r_k$ 内取一点使 $|U|\ge B_k/2$。从该时刻向前或向后取长 $r_k/B_k$ 的闭时间段，留在 $J_i$ 内。空间以 $x_0$ 为中心缩放 $r_k$，振幅除以 $B_k$。在第 16 节矩形上新解绝对值至多为四，梯度平方积分至多为
+\[
+ \frac{2r_{k+1}}{B_k} E_{x_0}(r_{k+1})
+ \le C h_i\,\omega\left(1+\log\frac{r_0}{M_i h_i}\right)\to0 .
+\]
+新解在中心竖线上至多为 $M_i/B_k\to0$，在所选点却至少为 $1/2$，与 \eqref{aff} 矛盾。这证明了 \eqref{tube}。\cmark
+\newpage
+\head{18\quad 最后一次达到给定振幅}{当减半时段足够短时解趋于仿射}
+反设 $x_0$ 无限次穿零。由第 7 节和 $\int e<\infty$，函数 $y(t)=U(x_0,t)$ 连续延伸到 $y(T)=0$。对充分大的整数 $j$，令
+\[
+ M_j=2^{-j},\qquad
+ s_j=\max\{t\in[0,T]:|y(t)|=M_j\},\qquad h_j=s_{j+1}-s_j .
+\]
+本节起 $M_j$ 表示规定的振幅等级，$s_j$ 一般不是零点。连续性给出 $h_j>0$，且 $|y(t)|\le M_j$ 于 $[s_j,T]$。有 $s_j\uparrow T$，否则极限时刻之后 $y$ 恒为零，与 $x_0\notin Z$ 矛盾。
+
+\subh{考察任意满足下式的子列}
+\begin{equation}
+ j\to\infty,\qquad h_j\,\omega(j)\to0.\label{subseq}
+\end{equation}
+由 \eqref{osgood} 中的倍增条件，存在 $C,p>0$ 使 $\omega(s)\le C s^p$，且 $\omega(a+b)\le C(\omega(a)+\omega(b))$ 于 $a,b\ge1$。因此
+\[
+ h_j\,\omega\left(1+\log\frac{r_0}{M_j h_j}\right)
+ \le C h_j\big(\omega(j)+(1+|\log h_j|)^p\big)\to0 .
+\]
+对 $J_j=[s_j,T)$ 使用第 17 节。令 $D_j=(T-s_j)/h_j>1$，$\xi_j=\sgn y(s_j)$，作缩放
+\[
+ v_j(x,\sigma)=\xi_j M_j^{-1}
+ U(x_0+M_j h_j x,\ s_j+h_j\sigma),\quad 0\le\sigma<D_j.
+\]
+在 $|x|\le2$ 内新解一致有界，其全段梯度平方积分至多为
+$4 h_j E_{x_0}(2M_j h_j)\to0$。中心函数 $b_j(\sigma)=v_j(0,\sigma)$ 满足
+\[
+ b_j(0)=1,\quad |b_j|\le1,\quad |b_j(1)|=1/2,\quad b_j(D_j)=0 .
+\]
+最后一个值按连续性定义。
+
+\subh{末端时间不能跑到无穷远}
+若有无穷多项 $D_j>5$，由第 16 节在固定时段 $[0,5]$ 上取子列可知 $b_j$ 一致趋于仿射函数 $b$。此处仿射函数的系数因一致有界可取收敛子列。但 $b(0)=1$、$b(1)=\pm1/2$ 均导致 $|b(5)|>1$，矛盾。因此充分晚时 $1<D_j\le5$。
+\newpage
+\head{19\quad 迭代与矛盾}{一次充分短的减半时段会排除后续穿零}
+仍沿第 18 节的任意子列 \eqref{subseq}，再取 $D_j\to D\in[1,5]$。第 16 节的结论对长度在 $[1,5]$ 中的时间区间一致。事实上，连接两端的直线逼近误差只多一个有界的长度因子，取反向特征区域时的 $h_0$ 可统一选取。若末端是开区间，先截短到长度至少 $1/2$ 的闭区间，估计一致，再令截点趋于末端。等价地，可固定在 $\sigma=0,1$ 处插值来选取仿射函数，误差至多增加固定倍数。
+
+于是 $b_j$ 在 $[0,D_j]$ 上一致接近通过 $(0,1)$、$(1,b_j(1))$ 的直线。因 $b_j(D_j)=0$ 且 $D\ge1$，斜率 $-3/2$ 不可能。故沿该子列最终有
+\[
+ b_j(1)=1/2,\qquad D_j\to2,\qquad
+ \sup_{0\le\sigma\le D_j}|b_j(\sigma)-(1-\sigma/2)|\to0 .
+\]
+在 $\sigma_j=(s_{j+2}-s_j)/h_j$ 处有 $|b_j(\sigma_j)|=1/4$，且 $1<\sigma_j<D_j$。其唯一可能的极限为 $3/2$，故 $h_{j+1}/h_j\to1/2$。同时 $[s_j,s_{j+1}]$ 上保持同号。这些结论对原来满足 \eqref{subseq} 的任意子列均成立。
+
+\subh{将子列估计转成可迭代的蕴含}
+由反证取子列可知，存在 $j_0$、$\eta>0$，对每个 $j\ge j_0$ 都有
+\begin{equation}
+ h_j\omega(j)\le\eta\quad\Longrightarrow\quad
+ \begin{cases}
+ h_{j+1}\le3h_j/4,\\
+ y\text{ 在 }[s_j,s_{j+1}]\text{ 上没有零点}.
+ \end{cases}\label{step}
+\end{equation}
+由倍增条件，$\omega(j+n)\le C(1+n)^p\omega(j)$ 于 $j\ge1$、$n\ge0$。令
+$K=\sup_{n\ge0}C(1+n)^p(3/4)^n<\infty$，可令 $K\ge1$。因为 $\sum h_j<\infty$ 而 $\sum 1/\omega(j)=\infty$，存在 $j\ge j_0$ 使 $h_j\omega(j)\le\eta/K$。
+
+从该 $j$ 起归纳。若前 $n$ 步均能应用 \eqref{step}，则
+\[
+ h_{j+n}\omega(j+n)\le (3/4)^n h_j C(1+n)^p\omega(j)\le\eta.
+\]
+故下一步仍可应用。所有 $[s_{j+n},s_{j+n+1}]$ 均无零点，其并覆盖 $[s_j,T)$，与无限次穿零矛盾。定理 D 得证。\cmark
+\newpage
+\head{20\quad 边界奇点的局部结论}{无需假设全空间梯度平方可积}
+设 $S_T$ 为前稿所定义的终端奇点集。若 $x_0\in\partial S_T$，则对任何满足 \eqref{osgood} 的 $\omega$ 都有
+\begin{equation}
+ \boxed{\displaystyle
+ \limsup_{r\downarrow0}\frac{E_{x_0}(r)}
+ {\omega(1+\log(1/r))}=\infty .}\label{bd}
+\end{equation}
+这里不要求 $\int_{\R}e<\infty$。若每个邻域内 $e$ 的积分均无限大，结论显然。下面处理某个邻域内 $e$ 可积的情形。
+
+\subh{由附近的正则点获得局部振幅界}
+取 $x_0$ 的有界开区间邻域 $I$ 使 $\int_I e<\infty$。其中有正则点 $y$，所以 $U(y,\cdot)$ 有界。沿空间积分得到
+\[
+ \int_0^T\sup_{x\in I}|U(x,t)|^2\,\dd t
+ \le 2T\sup_{t<T}|U(y,t)|^2+2|I|\int_I e<\infty .
+\]
+记 $d(x)=\operatorname{dist}(x,\partial I)$。若 $d(x)|U(x,t)|$ 在 $I\times[0,T)$ 上无界，可取 $t_i\uparrow T$ 和 $x_i\in I$，记 $d_i=d(x_i)$，$M_i=|U(x_i,t_i)|$，使 $d_iM_i\to\infty$ 且为截至 $t_i$ 的最大值。置 $r_i=d_i/4$，用空间尺度 $r_i$、振幅尺度 $M_i$ 和反向时间尺度 $r_i/M_i$，以 $(x_i,t_i)$ 为中心点和初始时刻作第 17 节的缩放。
+
+在 $|x-x_i|\le2r_i$ 内 $d(x)\ge d_i/2$，故缩放后的解 $v_i$ 至多为二（按绝对值）。梯度平方积分至多为 $M_i^{-1}\int_I e\to0$。而
+\[
+ \int_0^1 |v_i(0,s)|^2\,\dd s\le
+ \frac1{M_i r_i}\int_0^T \sup_{x\in I}|U(x,t)|^2\,\dd t\to0 .
+\]
+由 \eqref{aff}，相应的仿射函数的 $L^2$ 范数趋于零，因此其上确界也趋于零，与 $|v_i(0,0)|=1$ 矛盾。故 $U$ 在 $x_0$ 的固定小邻域内一致有界。
+
+\subh{将定理 D 的证明局部化}
+$S_T$ 为闭集，由前稿 $x_0$ 无限次穿零。晚时的振荡四边形都留在上述小邻域内，因为两顶点的时间距离趋零且该邻域内速度有界。因此第 7 节的振幅求和仅用 $\int_I e$ 即可，仍有 $U(x_0,t)\to0$。第 17 节按半径倍增时，只需在该固定邻域内操作。若一直未停，到达固定小半径的一半时 $B_k\ge4^k B_0$ 已趋于无穷，违反局部振幅界。故同样能选到所需的 $k$。若 \eqref{bd} 不成立，第 18、19 节的矛盾便照样适用。\cmark
+\newpage
+\head{21\quad 对原问题的推论}{空间集中必须超过的增长率}
+取 $e(x)=\int_0^T |U_x(x,t)|^2\,\dd t$。结合定理 D 与前稿的终端奇点刻画，若 $T$ 是有限最大光滑存在时间，且 $\int_{\R} e<\infty$，则对每个终端奇点 $x_*$ 及每个满足 \eqref{osgood} 的 $\omega$，必有
+\begin{equation}
+ \boxed{\displaystyle
+ \limsup_{r\downarrow0}\frac{\frac1{2r}\int_{x_*-r}^{x_*+r}e(x)\,\dd x}
+ {\omega(1+\log(1/r))}=\infty .}
+\end{equation}
+例如，可取 $\omega(s)=s\log(\mathrm e+s)$。半径的单位改变只使对数增加常数，由倍增条件不影响结论。再由第 11 节，此时奇点集的 Lebesgue 测度为零。
+
+\subh{只用混合范数的延拓条件}
+若对所有充分大的实数 $p$ 都有
+\begin{equation}
+ \|e\|_{L^p(\R)}\le C p\log(\mathrm e+p),\label{Lp}
+\end{equation}
+则解能光滑延拓。事实上紧支集保证 $e\in L^1$，且 Hölder 不等式给出
+\[
+ E_{x_0}(r)\le (2r)^{-1/p}\|e\|_{L^p}.
+\]
+取 $p=\log(1/r)$，充分小时第一因子至多为 $\mathrm e$，故满足定理 D 的条件。这里允许 $e$ 无界。更简单的充分条件是对某个 $c>0$ 有
+\[
+ \int_{\operatorname{supp} f} \exp(c e(x))\,\dd x<\infty ,
+\]
+因为由 Jensen 不等式可直接得到 $E_{x_0}(r)=O(1+\log(1/r))$。
+
+\subh{哪些结论依赖前稿}
+定理 A 至 D 关于两次穿零、穿零计数及排除无限次穿零的部分，均在本文中证明。由有限次穿零推出光滑延拓这一步，引用前稿《一维退化波方程的有限次穿零与光滑延拓》式 (1)。该结果说明终端奇点恰为非初始零点中在 $T$ 前无限次穿零的点。
+ 
+前稿文件为 \texttt{wave\_1d\_finite\_crossings.pdf}。第 13 节另使用前稿第 2 节的固定零点邻域控制。
+
+\subh{尚未判定的部分}
+上面的估计尚未从每个 $f\in C_c^\infty(\R)$ 与零初速度直接推出 \eqref{growth} 或其他足以排除无限振荡的条件，也没有给出有限时间内无限次穿零的初值。因而任意初值的整体光滑存在性仍有待判定。
+\newpage
+\head{附录\quad 可独立验算的例子}{在分离变量解上核对特征四边形公式}
+用参数 $p$ 定义 $x(p)=\int_0^p \exp(-q^2/2)\,\dd q$ 及 $F(x(p))=\exp(-p^2/2)$。于是 $F'=-p$，$FF''=-1$。取 $A''=-A^3$，$A(0)=1$、$A'(0)=0$，则 $U(x,t)=A(t)F(x)$ 满足原方程。取包围一个正半周期的相邻零点 $t_1,t_2$，记
+\[
+ \theta(t)=\int_{t_1}^{t} A(s)\,\dd s,\qquad c=\frac{\pi}{2\sqrt2}.
+\]
+由 $2(A')^2+A^4=1$，$\dd(A^2)/\dd\theta=2A'$，故 $A^2=\sin(\sqrt2\theta)$ 且 $\theta(t_2)=2c$。在 $(p,\theta)$ 平面，特征满足 $\dd p/\dd\theta=\pm1$。取 $x_0=0$，第 3 节可选择参数使 $\theta=c(a+b)$，$p=c(b-a)$。
+\begin{center}
+\begin{tikzpicture}[scale=0.94, font=\small]
+\begin{scope}
+\fill[teal!7] (0,0)--(2,2)--(0,4)--(-2,2)--cycle;
+\draw[muted!65,dashed] (0,-0.08)--(0,4.12);
+\foreach \v in {0.5,1,1.5}{
+  \draw[teal!45] (-\v,\v)--(2-\v,2+\v);
+  \draw[ink!40] (\v,\v)--(-2+\v,2+\v);
+}
+\draw[ink,very thick] (0,0)--(-2,2) (2,2)--(0,4);
+\draw[teal,very thick] (0,0)--(2,2) (-2,2)--(0,4);
+\node[below] at (0,0) {$(0,0)$};
+\node[above] at (0,4) {$(0,2c)$};
+\node[left] at (-2,2) {$C_l$};
+\node[right] at (2,2) {$C_r$};
+\node[below,ink] at (0,-.5) {$(p,\theta)$};
+\end{scope}
+\begin{scope}[xshift=7.5cm]
+\fill[teal!7] (0,.2) rectangle (3.6,3.8);
+\foreach \v in {.9,1.8,2.7}{
+  \draw[teal!45] (\v,.2)--(\v,3.8);
+  \draw[ink!40] (0,\v+.2)--(3.6,\v+.2);
+}
+\draw[ink,very thick] (0,.2)--(3.6,.2) (0,3.8)--(3.6,3.8);
+\draw[teal,very thick] (0,.2)--(0,3.8) (3.6,.2)--(3.6,3.8);
+\draw[muted!65,dashed] (0,.2)--(3.6,3.8);
+\node[below] at (0,.2) {$(0,0)$};
+\node[above] at (3.6,3.8) {$(1,1)$};
+\node[below] at (3.6,.2) {$C_l$};
+\node[above] at (0,3.8) {$C_r$};
+\node[below,ink] at (1.8,-.5) {$(a,b)$};
+\end{scope}
+\end{tikzpicture}
+
+{\small\color{muted}同色线对应同一族特征，虚线表示 $x=0$。两图的竖向坐标分别是 $\theta$ 与 $b$。}
+\end{center}
+有 $M=1$、$L=2\exp(-c^2)$，且 $U_x=-pA$。直接换元积分可得
+\[
+ 2\iint_{\Diam}U U_x^2\,\dd x\,\dd t
+ =4\sqrt2\int_0^c p^2\exp(-p^2)\cos(\sqrt2p)\,\dd p
+ =2\exp(-c^2)=L.
+\]
+最后一步的原函数为
+$\exp(-p^2)\big(-p\cos(\sqrt2p)/2+\sin(\sqrt2p)/(2\sqrt2)\big)$，这里指去掉外部常数后的被积函数。
+
+该例只在 $|x|<\sqrt{\pi/2}$ 内使用，空间函数在端点处没有光滑的零延拓。因此它可检验局部公式，不能充当原问题的紧支光滑反例。
+\end{document}
