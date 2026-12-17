@@ -1,0 +1,873 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=18pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz,type1cm}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1　时间积分与特征区域内的延拓}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 18 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\linespread{1.32}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cmark}{\hfill\(\square\)}
+\newcommand{\tm}{T_{\max}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ts}{t_*}
+\newcommand{\xs}{x_*}
+\newcommand{\vs}{v_*}
+\newcommand{\sg}{\sigma}
+\allowdisplaybreaks[1]
+\begin{document}
+\newcommand{\Norm}{\mathcal N}
+\newcommand{\bc}{\mathcal B}
+\newcommand{\thh}{\vartheta}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\head{01\quad 20261217q1\quad 研究稿 24}{一维退化波方程的时间积分与光滑延拓}
+设 $f\in C_c^\infty(\R)$ 为实值，考虑
+\begin{equation}
+   U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .
+   \tag{P}
+\end{equation}
+原问题问是否总有 $\tm(f)=\infty$。第 23 稿给出位移在空间上一致满足 Osgood 连续模时的延拓判据。本稿允许连续模的系数在时间上无界，还允许不同空间尺度的峰值出现在不同的时段。以下设解在 $[0,T)$ 光滑，$T<\infty$。
+
+\subh{定理 A\quad 时间系数只需属于 $L\log L$}
+设 $0\le b<T$，$\omega$ 在 $[0,r_0]$ 连续非降，$\omega(0)=0$，正尺度上为正，且
+\begin{equation}
+                      \int_{0+}\frac{\dd r}{\omega(r)}=\infty .
+                      \label{osg}
+\end{equation}
+若存在非负可测函数 $K$ 满足
+\begin{equation}
+             \boxed{\ \int_b^T K(s)\log(\ee+K(s))\,\dd s<\infty\ },
+                        \label{entropy}
+\end{equation}
+并且对几乎所有 $s\in[b,T)$ 和所有 $0<|x-y|\le r_0$ 有
+\begin{equation}
+             |U(x,s)-U(y,s)|\le K(s)\omega(|x-y|),
+                      \label{ass}
+\end{equation}
+则解能光滑延拓过 $T$。在每点的一个邻域内分别检验也足够，允许邻域、时间起点、$K$ 和 $\omega$ 均随点改变。
+
+例如记 $L(r)=\log(\ee/r)$，$L_2(r)=\log(\ee L(r))$，在小尺度可取 $\omega(r)=r L(r)L_2(r)$，同时允许 $K$ 属于任意一个 $L^q(b,T)$，$q>1$。本文未把 \eqref{entropy} 放宽到单纯的 $L^1$ 条件。
+\newpage
+\head{02\quad 每个尺度分别积分}{在时间积分外再检验空间尺度}
+给定每个时刻的区间 $I_s$，定义同一时刻的位移振荡及其时间范数
+\[
+  A_s(r)=\sup_{\substack{x,y\in I_s\\ |x-y|\le r}}|U(x,s)-U(y,s)|,\qquad
+  \Omega_q(r)=\left(\int_b^T A_s(r)^q\,\dd s\right)^{1/q}.
+\]
+取 $1<q<\infty$，记 $q'=q/(q-1)$。首先可取全部 $I_s=\R$。
+
+\subh{定理 B\quad 不要求各尺度共用一个时间系数}
+若对某个充分大的整数 $j_0$，
+\begin{equation}
+   \boxed{\quad
+   \sum_{j\ge j_0}\left(
+          \frac{2^j}{1+\ee^{2^j}\Omega_q(\ee^{-2^j})}
+                  \right)^{q'}=\infty ,
+               \quad}\label{series}
+\end{equation}
+则解能光滑延拓过 $T$。局部地在每个点的一个固定邻域内验证也足够。等价的发散条件为
+\begin{equation}
+ \int_{1}^{\infty}
+   \left(\frac{v}{1+\ee^v\Omega_q(\ee^{-v})}\right)^{q'}
+                                      \frac{\dd v}{v}=\infty .
+                          \label{contseries}
+\end{equation}
+若某项分母无限，该项按零计。第 26 节证明两个条件的等价性。
+
+\subh{例如时间平方积分}
+特别地，下式已足够
+\[
+             \Omega_2(r)\le C r L(r)\sqrt{L_2(r)} .
+\]
+代入 \eqref{series} 得调和级数的下界。再乘上
+$\sqrt{\log(\ee L_2(r))}$ 也可以。定理 A 将同一个 $K$ 放在所有尺度的上界中，定理 B 对每个尺度先做时间积分。第 27 节给出只用空间导数的混合范数检验。
+\newpage
+\head{03\quad 反例的局部必要条件}{只看该点的实际反向特征区域}
+令 $O=\{f\ne0\}$，$S_T$ 为终端不能局部光滑延拓的点集。使用第 6 稿定理与第 16 稿第 24 节的结论，$S_T$ 是 $O$ 中的紧集，恰由竖线上在 $T$ 前无限次穿零的点组成。若 $T=\tm(f)<\infty$，则 $S_T$ 非空。$f=0$ 时有零解。
+
+对 $x_*\in O$，从 $(x_*,t)$ 沿速度 $\pm|U|$ 反推到 $s<t$，记两足点间的闭区间为 $I_s^{\,t}$。随 $t$ 增加，区间只扩大。令
+\begin{equation}
+                  I_s=\overline{\bigcup_{s<t<T} I_s^{\,t}} .
+                       \label{past}
+\end{equation}
+它取决于 $x_*$ 与解本身，未规定锥的开口。下文用这一族区间来定义 $A_s,\Omega_q$。
+
+\subh{定理 C\quad 每个奇点都要满足的条件}
+若 $x_*\in S_T$，则对每个 $0\le b<T$，在 \eqref{past} 内有如下结论。
+\begin{itemize}
+ \item 对每个满足 \eqref{osg} 的 $\omega$，令
+ \[
+ K_\omega(s)=\sup_{\substack{x,y\in I_s\\0<|x-y|\le r_0}}
+              \frac{|U(x,s)-U(y,s)|}{\omega(|x-y|)} .
+ \]
+ 则 $\int_b^T K_\omega\log(\ee+K_\omega)\,\dd s=\infty$。
+ \item 对每个 $1<q<\infty$，\eqref{series} 中的级数必须收敛。
+\end{itemize}
+这里既不假定奇点是 $S_T$ 的边界点，也不假定位移有界或等度连续。观察区域随实际波速改变。第 23 稿中任意给定开口的直线锥与这里的区域有所区别，第 28 节说明何时可把后者限制在前者中。
+\newpage
+\head{04\quad 特征区域与计数}{允许侧边恰好是特征线}
+设 $x_*$ 所在的 $O$ 的分支为 $(a_-,a_+)$。沿竖线将 $U U_{xx}$ 视作给定系数，由 $U_{tt}=(U U_{xx})U$ 知，$O$ 上 $U,U_t$ 不同时为零，$O$ 外 $U=0$。两端点是静止特征。由第 6 稿第 2 节的固定零点邻域估计，在两端点附近有 $|U(x,s)|\le C|x-a_\pm|$，常数在 $s<T$ 上一致。因此所有从 $x_*$ 反推的特征与两端点都有固定正距离。这也可由端点距离满足 $|d'|\le Cd$ 直接积分得到。
+
+记 $I_s=[l(s),r(s)]$。在任意紧时间截段上特征流连续依赖初值，故令终点时刻趋于 $T$ 得
+\[
+ l'=|U(l,s)|,\qquad r'=-|U(r,s)|,\qquad l(s)<x_*<r(s).
+\]
+严格不等式用到中心竖线上任意开时段内都有非零值。区间向未来收缩。由标量常微分方程的比较原理，从区间内一点反推的任何允许曲线 $|X'|\le|U(X,s)|$ 都留在此前的区间内。特别地可用竖线、带符号特征以及两者的拼接。区间端点连续，前两节的振荡与上确界均可测。
+
+\subh{奇点迫使斜率的一次时间积分发散}
+写 $m(s)=\max_{I_s}|U_x(\cdot,s)|$，它在 $[0,T)$ 连续。若 $x_*\in S_T$，则
+\begin{equation}
+                         \int_b^T m(s)\,\dd s=\infty .\label{cost}
+\end{equation}
+确实，第 8 稿第 2 至 4 节证明，到第 $n$ 次穿零以前，存在 $n-1$ 个内部互不相交的时间段，每段在该零点的完整反向特征区域内耗费至少 $(\log 2)/2$ 的斜率上确界积分。那些区域均在 \eqref{past} 内。令 $n\to\infty$，再扣除紧时段 $[0,b]$ 的有限积分即可。
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=4cm,font=\small,text=ink]
+ \fill[teal!8] plot[domain=0:.72,samples=36] ({exp(\x-.72)-1},\x)
+                -- plot[domain=.72:0,samples=36] ({exp(.72-\x)-1},\x) -- cycle;
+ \fill[teal!19] plot[domain=0:.4,samples=28] ({exp(\x-.4)-1},\x)
+                -- plot[domain=.4:0,samples=28] ({exp(.4-\x)-1},\x) -- cycle;
+ \draw[->,muted] (-.74,0) node[left] {$s$} --(1.38,0) node[right] {$x$};
+ \draw[->,muted] (0,-.06) --(0,.87) node[above] {$t$};
+ \foreach \h/\i in {.4/1,.72/2}{
+   \draw[teal,thick] plot[domain=0:\h,samples=36] ({exp(\x-\h)-1},\x);
+   \draw[teal,thick] plot[domain=0:\h,samples=36] ({exp(\h-\x)-1},\x);
+   \fill[ink] (0,\h) circle (1.4pt) node[right=4pt,yshift=4pt] {$(x_*,t_\i)$};
+   \draw[muted,dashed] ({exp(-\h)-1},0) -- ++(0,{-.19*\i});
+   \draw[muted,dashed] ({exp(\h)-1},0) -- ++(0,{-.19*\i});
+   \draw[<->,ink] ({exp(-\h)-1},{-.16*\i}) -- ({exp(\h)-1},{-.16*\i})
+        node[midway,fill=white,inner sep=1pt] {$I_s^{\,t_\i}$};
+ }
+\end{tikzpicture}
+
+{\small 局部仿射解 $U=1+x$，$s=0$，$x_*=0$。两足点为 $\ee^{-t_i}-1$ 和 $\ee^{t_i}-1$。}
+\end{center}
+\newpage
+\head{05\quad 时间尺度}{每一步只要求斜率的时间积分小}
+固定小常数 $0<\eps<1$，稍后统一选定，要求 $2\eps<T-b$。在 $s<b$ 令 $m(s)=0$，取 $\ell(s)>0$ 使
+\begin{equation}
+       \int_{s-\ell(s)}^s(1+m(v))\,\dd v=\eps,\qquad
+       \lambda(s)=1/\ell(s),\qquad
+       Y(s)=1+\log(\eps\lambda(s))+2\int_b^s\lambda(v)\,\dd v .
+                   \label{clock}
+\end{equation}
+被积函数至少为一，故 $\ell$ 唯一，$\ell(b)=\eps$，$\ell\le\eps$。由积分原函数及其逆函数，$\ell$ 在每个紧截段上 Lipschitz，且 $s-\ell(s)$ 非降。因此 $\ell'\le1$，$Y'\ge\lambda$ 几乎处处。对 $s'=s-h/\lambda(s)\ge b$，$0<h<1$，
+\begin{equation}
+   \lambda(s')\le\lambda(s)/(1-h),\qquad
+                Y(s)-Y(s')\ge c_h>0 .\label{clockstep}
+\end{equation}
+若 $\lambda(s')<\lambda(s)/2$，对数差至少 $\log 2$。否则 $\ell(v)\le(2+h)/\lambda(s)$ 于 $[s',s]$，积分 $Y'\ge\lambda$ 即可。又
+\[
+   \int_b^s m(v)\,\dd v\le C\eps(1+Y(s)).
+\]
+事实上每次按 $h=1/2$ 反推，完整一步积分至多 $\eps$，余下不足一步也如此。由 \eqref{cost}，在奇点的情形 $Y(s)\uparrow\infty$。
+
+\subh{核心估计}
+记 $[\,\cdot\,]_{\alpha;I}$ 为空间 $\alpha$ 阶 Hölder 半范数。第 6 至 21 节证明在 $x_*\in S_T$ 时
+\begin{equation}
+   [U_x(\cdot,s)]_{1/4;I_s}\le\exp(CY(s)),\qquad
+                  |I_s|\ge\exp(-CY(s)).\label{aim}
+\end{equation}
+常数可依赖于 $f,T,b,x_*$ 和固定早期的光滑界。第 23 稿用斜率的历时最大值限制每一步。本稿的 $\lambda(s)$ 可以远小于当前斜率，因而需要重作穿零估计。
+\newpage
+\head{06\quad 一步归一化}{从两点之间的区间反推一段时间}
+在 $s-b\ge1/\lambda(s)$ 时，固定 $x\in I_s$，记
+\[
+ \lambda=\lambda(s),\qquad N=\Norm(x,s)=|U(x,s)|+|U_t(x,s)|/\lambda>0 .
+\]
+置
+\begin{equation}
+ u(z,\tau)=\frac1N U\left(x+\frac N\lambda z,s+\frac\tau\lambda\right),
+ \quad p=u_\tau=\frac{U_t}{\lambda N},\quad
+ w=u_z=\frac{U_x}{\lambda} .\label{scale}
+\end{equation}
+仍有 $u_{\tau\tau}=u^2u_{zz}$，$|u(0,0)|+|p(0,0)|=1$。比较 $0$ 与另一个满足 $|z'|\le1$、对应物理点在 $I_s$ 内的点，允许两点重合。从二者之间的闭区间反推到 $\tau=-1$，左右侧边分别取速度 $|u|$ 和 $-|u|$ 的特征，所得区域记为 $\cP$。其截面 $\cP_\tau$ 向未来收缩，反向特征不会走出它。
+
+\subh{积分小量}
+令 $\mu(\tau)=\max_{\cP_\tau}|w|$。由 \eqref{clock}，
+\begin{equation}
+                    \int_{-1}^0\mu(\tau)\,\dd\tau\le\eps .
+                        \label{small}
+\end{equation}
+以下局部论证只使用 \eqref{small}，不要求 $\lambda$ 由特定公式产生。记
+\[
+ D_\sigma=\partial_\tau+\sigma u\partial_z,\qquad
+ R_\sigma=p+\sigma u w,\qquad \sigma=\pm1 .
+\]
+则
+\begin{equation}
+   D_{-\sigma}R_\sigma=\sigma wR_{-\sigma},\qquad
+   D_{-\sigma}u=R_{-\sigma}=R_\sigma-2\sigma u w .\label{char}
+\end{equation}
+第一式把 $R_\sigma$ 的变化率控制为 $\mu$ 乘另一分量。若将右端写为 $\sigma w R_\sigma-2u w^2$ 再分别估计，就会遇到 \eqref{small} 无法控制的平方积分。以下同时保留两分量。
+\newpage
+\head{07\quad 只知道积分时的反推}{先给整个反向区域一个带权上界}
+设 $\delta=1+\tau$，$u_c=u(0,0)$、$p_c=p(0,0)$。引入对每个光滑解均有限的量
+\[
+ S=\sup_{\cP}\delta^2\left(|u|+\delta\max_\sigma |R_\sigma|\right).
+\]
+以下 $C$ 为绝对常数，按需要变化。区域宽度至多
+$1+2S\int_\delta^1 v^{-2}\dd v\le1+2S/\delta$。
+
+从 $P=(z,\tau)$ 沿 $D_{-\sigma}$ 反推 $0<h\le\delta/2$，记在该截面的足点为 $P_{\sigma,h}$。由 \eqref{char} 及 \eqref{small}，沿这段线 $R_\sigma$ 与 $R_\sigma(P)$ 相差至多 $C\eps S/\delta^3$。再对第二式积分得
+\begin{equation}
+ \left|u(P_{\sigma,h})-u(P)+hR_\sigma(P)\right|
+                              \le C\eps S/\delta^2 .\label{lin}
+\end{equation}
+由积分平均，取 $h\in[\delta/8,\delta/4]$ 使 $\mu(\tau-h)\le 8\eps/\delta$。两足点相距至多 $C S/\delta$。故将 \eqref{lin} 的两式相减得
+\[
+             |R_+(P)-R_-(P)|\le C\eps S/\delta^3 .
+\]
+在中心两分量因此都等于 $p_c+O(\eps S)$。
+
+\subh{用一条特征作比较}
+从中心沿 $D_-$ 反推，记其位置为 $X(\tau)$。由 \eqref{char} 第一式，
+\[
+  |R_+(X(\tau),\tau)|\le1+C\eps S/\delta^3 .
+\]
+再由第二式，积分 $v^{-3}$ 及 $\mu(v-1)v^{-2}$，得到
+\begin{equation}
+            |u(X(\tau),\tau)|\le C(1+\eps S/\delta^2) .
+                 \label{ref}
+\end{equation}
+所有估计均可先在 $\delta>0$ 时使用。还须从这一条曲线把界传到其他竖线，才能控制 $S$。
+\newpage
+\head{08\quad 两个较早截面}{恢复位移与特征导数的近似常值}
+给定 $P$，在 $[\delta/8,\delta/4]$、$[3\delta/8,\delta/2]$ 中各选一个 $h_i$，使 $\mu(\tau-h_i)\le 8\eps/\delta$。在这两个截面上用宽度界与 \eqref{ref} 比较，得
+\[
+ |u(P_{\sigma,h_i})|
+   \le C(1+\eps S/\delta^2)+C(\eps/\delta)(1+S/\delta)
+   \le C(1+\eps S)/\delta^2 .
+\]
+代入 \eqref{lin}，因 $h_2-h_1\ge\delta/8$，可同时解出
+\[
+       \delta^2|u(P)|+\delta^3|R_\sigma(P)|\le C(1+\eps S).
+\]
+于是 $S\le C(1+\eps S)$。取 $\eps$ 足够小，得到 $S\le C$。
+
+\subh{上半段的改进}
+在 $\delta\ge1/4$ 时，第 7 节的参考线满足
+\[
+         R_+=p_c+O(\eps),\qquad u=u_c+\tau p_c+O(\eps).
+\]
+这是因为 \eqref{char} 中的误差积分都至多 $C\eps$。对 $\delta\ge1/2$ 的任一点，再取上半页的两个截面，在参考线与足点之间作横向比较。截面宽度有常数上界，$\mu(\tau-h_i)\le16\eps$。故
+\[
+ u(P)-h_iR_\sigma(P)=u_c+(\tau-h_i)p_c+O(\eps).
+\]
+相减求解，得到在 $\cP\cap\{\tau\ge-1/2\}$ 上
+\begin{equation}
+  |u-u_c-\tau p_c|+|p-p_c|+|u w|\le C\eps .
+                   \label{flat}
+\end{equation}
+特别地，若 $u$ 很小，只能直接控制乘积 $u w$。以下将用这个乘积和 $\mu$ 的一次积分代替第 23 稿使用的 $|w|\le1$。区域侧边本身为特征时，两个较早截面及其足点仍然都在 $\cP$ 内。
+\newpage
+\head{09\quad 一步传递的目标}{分别控制斜率、带权斜率差与速度差}
+固定 $H=1/8$、$\kappa=1/32$、$h_1=1/128$，进一步减小 $\eps$。使用 $\cP$ 的末段 $-l\le\tau\le0$。若 $|u_c|>\kappa$，取 $l=h_1$，由 \eqref{flat} 有 $|u|\ge\kappa/2$。若 $|u_c|\le\kappa$，取 $l=H$，必要时将解整体变号使 $p_c>0$，则
+\begin{equation}
+ |u|\le1/4,\quad 4/5\le p\le6/5,\quad |uw|\le C\eps,
+               \qquad u|_{\tau=-H}\le-H/2 .\label{zero}
+\end{equation}
+两种底面都有 $|u|\ge c>0$，$|u|+|p|+|w|\le C$。
+
+\subh{局部引理}
+若底面上 $w,p$ 的 $C^{0,1/2}$ 范数之和至多 $D$，$D\ge1$，则在末段的任一截面，对任意两点 $z_1,z_2$，记 $d=|z_1-z_2|$、$\Delta$ 为第一点减第二点，有
+\begin{align}
+ |w|&\le CD,\qquad |\Delta w|\le CD d^{1/4},\nonumber\\
+        \sqrt{|u_1|}\,|\Delta w|+|\Delta p|&\le CD\sqrt d .
+                        \label{transfer}
+\end{align}
+必须保证关于 $D$ 的一次依赖，对充分小的 $\eps$，$C$ 可统一选取。
+
+\subh{严格双曲情形}
+此时 $|w|\le C$。由 \eqref{char}，两分量满足沿特征的常微分方程，右端作为 $u,R_+,R_-$ 的函数在当前范围内有固定 Lipschitz 常数，因为 $w=(R_+-R_-)/(2u)$。同族特征间距伸缩比介于 $\ee^{-\eps}$ 和 $\ee^\eps$。比较特征积分式，若 $G(\tau)$ 为两分量的空间二分之一阶半范数之和，则
+\[
+        G(\tau)\le CD+C\int_{-h_1}^\tau(1+G(v))\,\dd v .
+\]
+由 Gronwall 不等式即得 \eqref{transfer}。以下只处理 \eqref{zero}。
+\newpage
+\head{10\quad 入射侧}{只用乘积上界和沿线积分控制频率分解}
+在尚未穿零的部分同时改变 $u,p,w$ 的符号，暂记 $u>0$、$p\le-4/5$。沿两族特征 $D_\sigma u\le-c$。固定实际系数 $u$，按第 23 稿第 11、12 节将底面上的 $w,p$ 分解为二进项 $W_n^0,P_n^0$，$n=1,2,4,\ldots$。记 $d_n=Dn^{-1/2}$，各项的上确界至多 $C d_n$，一阶导数至多 $C n d_n$。方法是常值延伸后取相邻尺度的光滑卷积之差，最低项取尺度一的卷积。
+
+各项满足 $W_\tau=P_z,\ P_\tau=u^2 W_z$。在严格入射的内部点，整个闭反向区域在入射侧，底边在底面内部，分解按各阶导数收敛，严格双曲线性系统的连续依赖性给出总和为 $w,p$。边缘估计由内部取极限。底面本身直接用已知数据。若顶边退化为一点，可先在较早的截面比较再取极限。
+
+\subh{复核与第 23 稿不同的假设}
+令 $g,p_b$ 为底面位移和速度，$D_\sigma\phi_\sigma=0$，底面 $\phi_\sigma=z$。取
+\begin{align*}
+ W^a&=u^{-1/2}\{K_+(\phi_+)+K_-(\phi_-)\},\\
+ K_++K_-&=\sqrt g\,W_n^0,\qquad
+ K_-'-K_+'=\{(P_n^0)'+p_b W_n^0/(2g)\}/\sqrt g.
+\end{align*}
+底面上 $g\ge c$，$|g'|\le C$。分部积分含 $(P_n^0)'$ 的项，可取 $|K_\sigma|\le C d_n$，$|K_\sigma'|\le C n d_n$。因 $D_\sigma\log(\phi_\sigma)_z=-\sigma w$，\eqref{small} 直接控制标签导数。置 $\cL W=W_{\tau\tau}-(u^2 W_z)_z$，有 $\cL W=0$ 及
+\[
+            \cL W^a=\tfrac14(3p^2/u^2+w^2)W^a .
+\]
+故 $E=W-W^a$ 初值为零，$|\cL E|\le C d_n u^{-5/2}$，这里用 $|uw|\le C\eps$ 已足够。
+\newpage
+\head{11\quad 分段求和}{在根前得到带权二分之一阶估计}
+由
+\[
+ D_{-\sigma}D_\sigma E
+   =\tfrac12(p/u+\sigma w)(D_\sigma E-D_{-\sigma}E)+\cL E
+\]
+及 $p+\sigma u w<0$，两分量的绝对值首次接触共同上界时，第一项乘该分量的符号后非正。用 $C d_n u^{-3/2}$ 比较，再沿竖线积分，得 $|D_\sigma E|\le C d_n u^{-3/2}$，$|E|\le C d_n u^{-1/2}$。记 $\eta=n^{-1/2}$。对 $u\ge\eta$ 微分 $W^a$，对 $u\le\eta$ 从该高度或底面开始对 $W$ 作无源比较，时间长度至多 $C\eta$，得到
+\begin{equation}
+ |W|\le C d_n(u+\eta)^{-1/2},\qquad
+ |D_\sigma W|\le C n d_n(u+\eta)^{1/2} .\label{block}
+\end{equation}
+因 $D_\sigma P=\sigma u D_\sigma W$，沿特征分部积分有 $|P|\le C d_n$。由 $|W|\le CD n^{-1/4}$ 得 $|w|\le CD$。
+
+\subh{同一时刻的比较}
+由 $|(u^2)_z|\le C\eps$，若 $a=|u_1|\ge\sqrt d$，则水平段上 $u\asymp a$。因此 $|\Delta P|\le C d_n\min(1,nd)$，而对 $\eta\le a$，
+$|\Delta W|\le C d_n a^{-1/2}\min(1,nd)$。对 $\eta>a$ 用 $|W_z|\le C n d_n\sqrt\eta/a$。后者贡献之和至多
+\[
+         CD(d/a)\sum_{n<a^{-2}}n^{1/4}
+                \le CD d a^{-3/2}\le CD\sqrt{d/a}.
+\]
+其余用 $\sum_n n^{-1/2}\min(1,nd)\le C\sqrt d$，即得 \eqref{transfer}。
+
+若 $a<\sqrt d$，两点高度均至多 $C\sqrt d$。较大距离用函数值界。对小 $d$，沿相向的特征反推，至多 $C\sqrt d$ 的时间必相交，因反推时 $u$ 至少线性增长且底面高度有正下界。对 $P$ 按总行程 $d$ 积分，对 $W$ 在 $n\le1/d$ 时积分，余下用函数值界。于是
+\[
+ |\Delta p|\le CD\sqrt d,\quad
+ |\Delta w|\le CD\left(\sqrt d\sum_{n\le1/d}n^{1/4}
+                       +\sum_{n>1/d}n^{-1/4}\right)\le CD d^{1/4}.
+\]
+\newpage
+\head{12\quad 零点图}{用平方位移控制根的时差}
+恢复 \eqref{zero} 的符号。每条竖线从负值出发，至多有一个根。令 $E_0$ 为已有根的横坐标集合，根时刻记为 $\gamma(z)$，根处速度和斜率分别记为 $v(z),w_0(z)$。两根中较晚根的竖线在较早时刻仍可用。比较该时刻的 $u^2$，用 $p\ge4/5$ 得
+\begin{equation}
+      |\gamma(z_1)-\gamma(z_2)|\le C\sqrt{\eps d}.
+                                               \label{rootdiff}
+\end{equation}
+这个不含 $D$ 的粗估计代替了一致 Lipschitz 界。无需两根间的每条竖线均已有根。
+
+\subh{对迹的精细估计}
+从根向过去沿任一族特征走时间 $l$。沿线 $|u|\le C l$。对 $n\le l^{-2}$ 用 \eqref{block} 积分，其余用 $CD n^{-1/4}$ 求和，得到 $|w-w_{\rm root}|\le CD\sqrt l$。沿该线利用 $D_\sigma p=\sigma u D_\sigma w$，分部积分 $u\,\dd(w-w_{\rm root})$ 得
+\[
+                    |p-p_{\rm root}|\le CD l^{3/2}.
+\]
+可先停在入射侧再取极限。若根位于侧边，亦可沿内侧特征作比较，或先在根前同一截面取内部极限。这里用的是解本身的光滑性。
+
+对横距 $d$ 足够小的两根，从较晚根向较早根反推到同一时刻，由 \eqref{rootdiff} 只走了 $O(\eps d)$ 的空间距离，未越过较早根。再沿相向特征反推，必在 $C\sqrt d$ 时间内相交。两根离底面的时间都有固定正下界。沿线比较至交点，较大的 $d$ 直接使用函数值上界，得到
+\begin{equation}
+         \|w_0\|_\infty+[w_0]_{1/4;E_0}+[v]_{3/4;E_0}\le CD .
+                  \label{trace}
+\end{equation}
+当两根均在侧边时，所用两条线仍在区域闭包内。集合为空时无需处理出射侧，单点集的半范数取零。
+\newpage
+\head{13\quad 出射侧的平滑}{改用位移的平方决定卷积半径}
+在 $u>0$ 的出射侧，$h=\tau-\gamma(z)$ 与 $u$ 可比。将 $v$ 以同一半范数延伸至实轴，例如用 $\inf_{y\in E_0}(v(y)+[v]_{3/4;E_0}|z-y|^{3/4})$。以光滑紧支、积分为一的核 $\psi$ 定义
+\[
+                V(z,\tau)=\int v(z-u(z,\tau)^2 y)\psi(y)\,\dd y .
+\]
+这样微分时无需估计 $\gamma'$。在固定半径 $\rho$ 上，卷积的空间导数和半径导数的绝对值均至多 $CD\rho^{-1/4}$，因为导数核积分为零。取 $\rho=u^2$，用 $|(u^2)_z|\le C\eps$、$|(u^2)_\tau|\le Cu$ 得
+\[
+   |V-v|\le CD u^{3/2},\quad |V_z|\le CD u^{-1/2},\qquad
+                       |V_\tau|\le CD u^{1/2}.
+\]
+置 $B=(p-V)/u$。对每个光滑解，根处 $p_\tau=0$，故 $B\to0$。直接微分有
+\begin{equation}
+  D_{-\sigma}(w+\sigma B)
+        =(w-\sigma p/u)B+V_z-\sigma V_\tau/u .\label{out}
+\end{equation}
+
+\subh{沿竖线接近根的误差}
+从任一出射点 $P$ 的反向区域追到根图。由于 $D_\sigma u\ge c$，到根所需时间至多 $Cu(P)$，横距至多 $Cu(P)^2$。对两个分量同时减去 $w_0(z_P)$，由 \eqref{trace} 知底边差至多 $CD\sqrt{u(P)}$。在绝对值最大分量上，第一项乘其符号后非正，因为 $p>|uw|$。对其余项使用共同上界 $CD(\sqrt{u(P)}+\sqrt u)$ 作首次接触比较。可先从 $u=\delta$ 开始并令 $\delta\downarrow0$。由此得到
+\begin{equation}
+       |w-w_0|\le CD\sqrt u,\qquad |p-v|\le CD u^{3/2}.
+                     \label{vertical}
+\end{equation}
+\newpage
+\head{14\quad 两条同族特征}{真正需要恢复的半范数}
+对同一截面内两个出射点，记 $a=\min(u_1,u_2)$。取
+\begin{equation}
+       \cA=\sup_{0<d\le a^2}
+            \frac{|\Delta p|+a|\Delta w|}{\sqrt{ad}} .
+                      \label{quot}
+\end{equation}
+上确界遍历整个末段。每个光滑解的此量有限，因为 $\sqrt{d/a}\le\sqrt a$。当 $a\le K_1\sqrt d$ 时，$|(u^2)_z|\le C\eps$ 给出两高度均至多 $C_{K_1}\sqrt d$，故 \eqref{trace}、\eqref{vertical} 给出
+\[
+         |\Delta w|\le C_{K_1}D d^{1/4},\qquad
+         |\Delta p|\le C_{K_1}D d^{3/4}.
+\]
+这涵盖 $d>a^2$，且在 $d\le a^2$ 时给出 \eqref{quot} 所需的界。
+
+\subh{长于 $\sqrt d$ 的部分}
+对其余点对，各沿 $D_{-\sigma}$ 向过去走。第一条线从根 $(y,\gamma(y))$ 出发，令 $r=\tau-\gamma(y)$，末端记为 $R$。因 $D_{-\sigma}u\asymp1$，沿第一线 $u_1\asymp r$，$R\asymp a$。第二条线与它的间距不超过 $\ee^\eps d\le2d$。在
+\[
+                    r_0=K\sqrt d\le r\le R
+\]
+的区段上，两线与中间水平段都在出射侧且 $u\asymp r$，由 $|(u^2)_z|\le C\eps$ 即知。先固定绝对大常数 $K$，使每一截面的线间距不超过当时较小高度的平方，再取 $K_1$ 足够大使 $R>r_0$。两条线均延伸至 $r_0$，因为整个区域对反向特征封闭。
+
+在此条带上 $|z-y|\le C r^2$。由 \eqref{trace}、\eqref{vertical}，记 $w_*=w_0(y)$、$v_*=v(y)$，得到
+\begin{equation}
+ |w-w_*|\le C_0D\sqrt r,\qquad |p-v_*|\le C_0D r^{3/2},
+        \qquad |\Delta u|\le C d/r .\label{strip}
+\end{equation}
+最后一式用平方位移的导数界，不含 $D$。
+\newpage
+\head{15\quad 扣除空间斜率}{让扣除项也有小的时间积分}
+若从头到尾减去 $w_*$，精细误差固然很小，但 $|w_*|$ 可以很大。以下只在实际斜率与它相近时将它扣除。取光滑函数 $\chi:[0,\infty)\to[0,1]$，在 $[0,1/4]$ 上为一，在 $[1/2,\infty)$ 上为零。设
+\[
+ B_*(r)=
+ \begin{cases}
+ w_*\chi(C_0D\sqrt r/|w_*|),&w_*\ne0,\\
+ 0,&w_*=0 .
+ \end{cases}
+\]
+若 $B_*\ne0$，则 $|w_*|\le2|w|$ 于整个水平段上。若 $B_*\ne w_*$，则 $|w_*|\le4C_0D\sqrt r$。由此和 \eqref{strip}，
+\begin{align}
+ |w-B_*|&\le CD\sqrt r,\qquad |B_*'|\le CD/\sqrt r ,\nonumber\\
+ |B_*|+|w-B_*|&\le C\mu(\tau),\qquad |w|\le C/r .
+                       \label{clip}
+\end{align}
+这里及以下 $\Delta$ 沿两条线相减。令 $z_i$ 为位置，定义
+\[
+     A_\sigma=p+\sigma u(w-B_*),\qquad
+     F=\Delta u-B_*\,\Delta z .
+\]
+在同一条比较区段上，两个符号都用这一个 $B_*$。由 \eqref{clip}，沿水平段积分以及代入 \eqref{quot} 得
+\begin{align}
+ |F|&\le C D d\sqrt r,\nonumber\\
+ |\Delta A_{\pm}|&\le C\cA\sqrt{rd}+CDd/\sqrt r,\nonumber\\
+ |\Delta R_{\pm}|&\le C\cA\sqrt{rd}+C d/r^2 .
+                          \label{comp}
+\end{align}
+例如第二式最后一项来自 $|\Delta u|\,|w_2-B_*|$，第三式则用 $|w_2|\le C/r$。底面的 $D$ 可以乘已知误差项，但不能乘需要吸收的 $\cA$。这个区分是引入 $B_*$ 的原因。
+\newpage
+\head{16\quad 两线差分的方程}{先相减，再除以第一条线的平方根}
+沿两条 $D_{-\sigma}$ 特征，撇号表示对 $r$ 求导。由 \eqref{char} 有
+\[
+  u_i'=R_{-\sigma,i},\quad z_i'=-\sigma u_i,\qquad
+  A_{\sigma,i}'=\sigma(w_i-B_*)R_{-\sigma,i}-\sigma u_i B_*' .
+\]
+利用
+\[
+ 2\sigma u_1\Delta w=\Delta A_\sigma-\Delta A_{-\sigma}
+                           -2\sigma(w_2-B_*)\Delta u
+\]
+将两式相减。除以 $\sqrt{u_1}$ 时，含 $\Delta A_\sigma$ 的一项恰好被分母的导数消去，得到
+\begin{equation}
+\begin{aligned}
+ \left(\frac{\Delta A_\sigma}{\sqrt{u_1}}\right)'
+ &= -\frac{R_{-\sigma,1}}{2u_1^{3/2}}\Delta A_{-\sigma}
+      +\frac{\sigma(w_2-B_*)}{\sqrt{u_1}}\Delta R_{-\sigma}\\
+ &\quad-\frac{\sigma R_{-\sigma,1}}{u_1^{3/2}}(w_2-B_*)\Delta u
+                 -\frac{\sigma B_*'}{\sqrt{u_1}}\Delta u .
+\end{aligned}\label{diff}
+\end{equation}
+该式的系数没有任何根上速度的导数。为对第一项分部积分，置
+\[
+ G=\frac{R_{\sigma,1}}{2u_1^{3/2}},\qquad
+        \Delta A_{-\sigma}=F'+B_*'\Delta z .
+\]
+第二式用到了 $\Delta z'=-\sigma\Delta u$。由 \eqref{char}、\eqref{zero} 和 $|w_1|\le C/r$，
+\begin{equation}
+ |G|\le C r^{-3/2},\qquad |G'|\le C r^{-5/2},\qquad
+ \left|G-\frac{R_{-\sigma,1}}{2u_1^{3/2}}\right|
+                         \le C\mu(\tau)/\sqrt r .\label{G}
+\end{equation}
+改用 $R_{\sigma,1}$ 的目的是沿当前特征对它求导时不需要二阶导数。替换所付出的误差只涉及可积的 $\mu$。
+\newpage
+\head{17\quad 线性传递的完成}{每个需要吸收的项都带斜率的一次积分}
+由 \eqref{comp}、\eqref{G}，对 $GF'$ 分部积分，并用 $|B_*'\Delta z|\le CDd/\sqrt r$，
+\[
+  \left|\int_{r_0}^R G\Delta A_{-\sigma}\,\dd r\right|
+       \le CD d\left(\frac1{r_0}+\int_{r_0}^R\frac{\dd r}{r^2}\right)
+       \le CD\sqrt d .
+\]
+第一项更换系数的误差由 $C\mu(\cA\sqrt d+Dd/r)$ 控制。式 \eqref{diff} 中第二项的绝对值由
+\[
+  C\mu\,\cA\sqrt d+CD d/r^2
+\]
+控制，这里对 \eqref{comp} 最后一行的两项分别用 \eqref{clip} 中 $|w_2-B_*|$ 的两个不同上界。第三、四项各至多 $CDd/r^2$。故除已积分的主项外，全部误差积分至多 $C\eps\cA\sqrt d+CD\sqrt d$。
+
+在 $r=r_0$，由 \eqref{strip}、\eqref{clip}，$|A_{\sigma,i}-v_*|\le CD r_0^{3/2}$，起始商至多 $CD\sqrt d$。末端乘回 $\sqrt{u_1}$，再从 $\Delta A_\sigma$ 换成 $\Delta p+\sigma u_1\Delta w$，误差至多 $CDd/\sqrt R\le CD\sqrt{R d}$。对两个符号分别使用，两次的 $R$ 均与末端较小高度 $a$ 可比。故
+\[
+                    \cA\le CD+C\eps\cA .
+\]
+取 $\eps$ 充分小，得到 $\cA\le CD$。
+
+\subh{合并各侧}
+出射侧近根点对已由第 14 节处理。异号点对经同一时刻的中间根比较，得普通的两种半范数，此时 $|u_1|^2\le C d$ 也给出带权估计。根本身用 \eqref{trace} 或极限处理。由 \eqref{vertical} 还有 $|w|\le CD$。这就完成了第 9 节的引理。\cmark
+\newpage
+\head{18\quad 改变尺度时的比较}{让前一截面的时间尺度自由增大}
+固定前述常数。对每个 $s$，按 \eqref{scale} 在任意 $x\in I_s$ 归一化。定义 $D(s)$ 为一与下式上确界的较大者
+\[
+       \frac{\sqrt{|u(0,0)|}\,|w(z,0)-w(0,0)|
+                                  +|p(z,0)-p(0,0)|}{\sqrt{|z|}} ,
+\]
+其中 $0<|z|\le1$，并且另一点也在 $I_s$。在 $[b,b+\eps]$ 上 $D(s)\le C$，因为 $\lambda\ge1$，$N$ 有上界，且 $w_z=N U_{xx}/\lambda^2$、$p_z=U_{tx}/\lambda^2$。对每个紧时段这些量有限。
+
+若 $s>b+\eps$，从第 9 节选择的底面 $s'=s-l/\lambda(s)$ 向上估计。置
+\[
+      A=\frac{\lambda(s')}{\lambda(s)},\qquad
+      B=\frac{\Norm(y,s')}{N}=|u(z_1,-l)|+|p(z_1,-l)|/A ,
+\]
+其中 $y=x+Nz_1/\lambda(s)$ 为任一底面点。由 \eqref{clockstep} 和底面界，
+\[
+       0<A\le2,\qquad B\ge c,\qquad AB\le C.
+\]
+同一底面点对在旧坐标的距离为 $d$，以 $y,s'$ 重新归一化后的距离为 $A d/B$。当 $d$ 小于固定常数时，后一距离至多为一。由 $D(s')$ 的定义，将新单位换回本步单位得
+\[
+ \sqrt{|u_1|}\,|\Delta w|\le A^{3/2} D(s')\sqrt d,\qquad
+ |\Delta p|\le A^{3/2}\sqrt B\, D(s')\sqrt d .
+\]
+两个因子都有固定上界。底面 $|u_1|\ge c$，更大距离用底面函数值。因此第 9 节引理可以用 $CD(s')$ 作输入，得 $D(s)\le C\max_l D(s-l/\lambda(s))$，其中 $l\in\{h_1,H\}$。由 \eqref{clockstep} 归纳，
+\begin{equation}
+                        D(s)\le C\exp(CY(s)).\label{recur}
+\end{equation}
+\newpage
+\head{19\quad 物理坐标下的先验界}{控制归一化因子与三个空间半范数}
+记 $P_\pm=U_t\pm U U_x$。取物理坐标的 \eqref{char}，沿两族特征向过去积分，由 $I_s$ 对反向特征封闭和 Gronwall 不等式，
+\[
+ \max_{x\in I_s,\sigma}|P_\sigma(x,s)|
+ \le C\exp\left(\int_b^s m(v)\,\dd v\right)\le C\ee^{CY(s)} .
+\]
+沿竖线积分即得 $|U|+|U_t|\le C\ee^{CY(s)}$。对于下界，由 \eqref{flat} 在中心竖线上退到第 9 节底面，使用 $\lambda(s')\le2\lambda(s)$ 得
+\[
+   \lambda(s')|U(x,s')|+|U_t(x,s')|
+        \le C\big(\lambda(s)|U(x,s)|+|U_t(x,s)|\big) .
+\]
+逐步反推，步数至多 $C Y(s)$。在固定早期时段上 $|U|+|U_t|$ 在所考察的紧集内有正下界，且 $\lambda(s)\le C\ee^{Y(s)}$。故
+\begin{equation}
+    C^{-1}\ee^{-C Y(s)}\le\Norm(x,s)\le C\ee^{C Y(s)} .\label{phase}
+\end{equation}
+
+\subh{换算三个半范数}
+对每个中心用 \eqref{transfer}、\eqref{recur}。回到物理横距时，普通斜率差的四分之一阶、带权斜率差的二分之一阶、速度差的二分之一阶分别乘以
+\[
+       \lambda^{5/4}N^{-1/4},\qquad
+       \lambda^{3/2},\qquad \lambda^{3/2}\sqrt N .
+\]
+超过 $N/\lambda$ 的距离直接用函数值界，小于等于此距离时使用上式。由此对 $b\le s\le t<T$，存在同一个 $P=C\exp(CY(t))\ge1$ 使
+\begin{equation}
+\begin{gathered}
+ P^{-1}\le|U|+|U_t|\le P,\qquad m(s)\le P,\\
+ [U_x]_{1/4;I_s}+[U_t]_{1/2;I_s}\le P,\qquad
+ \sqrt{|U(x,s)|}\,|\Delta U_x|\le P\sqrt{|x-y|}\quad(x,y\in I_s).
+\end{gathered}\label{physical}
+\end{equation}
+\newpage
+\head{20\quad 首次达到大斜率的时刻}{产生一段长度可控的未来时间}
+先补充第 9 节的一个小量结论。在底面上，若对某常数 $p_*$ 有
+\[
+       \|w\|_{C^{0,1/2}}+\|p-p_*\|_{C^{0,1/2}}\le\delta ,
+\]
+则顶点 $|w|\le C\delta$，允许 $\delta<1$。严格区对 $R_\sigma-p_*$ 积分，用 $|w|\le C\sum_\sigma|R_\sigma-p_*|$ 即可。穿零区对线性系统的数据 $(w,p-p_*)$ 使用第 10、11 节，变号时 $p_*$ 同时变号。解的系数仍用实际 $u$。由 \eqref{block} 求和，根前 $|w|+|p-p_*|\le C\delta$，第 12 节给出 $[v]_{3/4;E_0}\le C\delta$，远根也用此处刚得的函数值界。第 13 节的比较因此给出根后 $|w|\le C\delta$。此结论无需用到第 14 至 17 节。
+
+\subh{首次达到法}
+设 $x_*\in S_T$，取 $b+\eps\le t<T$，以 \eqref{physical} 的 $P$ 置 $\Lambda=K_0P^2$，其中 $K_0$ 是足够大的固定常数。由 \eqref{cost} 可取首次达到 $m(t')=\eps\Lambda$ 的时刻 $t'>t$。令 $\delta_0=\min(h_1,H)/2$。断言
+\[
+                  t'-t>\delta_0/\Lambda .
+\]
+否则在 $t'$ 的最大斜率点用常数 $\Lambda$ 代替 $\lambda$ 作 \eqref{scale}。有足够的过去时间，且 $|w|\le\eps$，故 \eqref{small} 成立。底面早于 $t$，其上 $|u|\ge c$、$|p|+|u|\le C$，所以 $P^{-1}\le C\Lambda N$。底面的归一化横距记为 $d$。由 \eqref{physical}，
+\[
+  |w|\le P/\Lambda,\quad \frac{|\Delta w|}{\sqrt d}\le CP/\Lambda^{3/2},
+  \quad \frac{|\Delta p|}{\sqrt d}
+          \le\frac{P}{\Lambda^{3/2}\sqrt N}\le \frac{CP^{3/2}}{\Lambda}.
+\]
+底面长度有固定上界，取底面任一点的 $p$ 值为 $p_*$。上半页给出顶点 $|w|\le C/K_0<\eps$，矛盾。
+\newpage
+\head{21\quad 反向区间的实际长度}{两条侧边都不能提前贴住中心}
+由第 20 节，$t_1=t+\delta_0/\Lambda<T$，且 $m\le\eps\Lambda$ 直到 $t_1$。在 $(x_*,t_1)$ 用同一常数 $\Lambda$ 归一化，本次的 $N$ 取该中心的值。由 \eqref{flat} 与 \eqref{physical}，在归一化时刻 $-\delta_0$ 有 $P^{-1}\le C\Lambda N$。同时
+\[
+              \int_{-\delta_0}^0|u(0,\tau)|\,\dd\tau\ge c\delta_0^2 .
+\]
+确实，若 $|u_c|\ge1/2$，由 \eqref{flat} 在该段保持正的绝对下界。否则 $|p_c|>1/2$，$p$ 在该段同号且 $|p|\ge1/4$，把相隔半段的点配对即可。换回原坐标得到
+\begin{equation}
+           \int_t^{t_1}|U(x_*,s)|\,\dd s\ge\frac{c}{P\Lambda^2} .
+                    \label{area}
+\end{equation}
+
+\subh{侧边的行程}
+以左端为例，记 $d_l(s)=x_*-l(s)$。由 $d_l'=-|U(l(s),s)|$、$d_l$ 非增及斜率界，
+\[
+ \int_t^{t_1}|U(x_*,s)|\,\dd s
+       \le d_l(t)-d_l(t_1)+\eps\Lambda(t_1-t)d_l(t)
+       \le (1+\eps\delta_0)d_l(t).
+\]
+右端同理。因此
+\begin{equation}
+   \min\{x_*-l(t),r(t)-x_*\}\ge c/(P\Lambda^2)
+                                   \ge c\exp(-CY(t)).\label{width}
+\end{equation}
+在较早的紧时段上两侧距离也有正下界。合并 \eqref{physical} 得 \eqref{aim}。这个证明不要求两条特征在终端时刻趋向同一点，也不要求事先知道波速的上界。\cmark
+\newpage
+\head{22\quad 从斜率读出位移增量}{在当下的截面上选择空间尺度}
+以下反设 $x_*\in S_T$。固定足够大的 $C_1$，令
+\[
+          Z(s)=C_1Y(s),\qquad \rho(s)=\ee^{-Z(s)} .
+\]
+由 \eqref{aim} 可以同时保证 $\rho(s)\le\min\{r_0,|I_s|/2\}$ 和
+$[U_x]_{1/4;I_s}\rho(s)^{1/4}\le1/2$。$Z$ 局部绝对连续、严格递增，并趋于无穷。选出在 $I_s$ 上达到 $m(s)$ 的点。若 $m(s)>1$，从该点可以向一侧走 $\rho(s)$，在此段上斜率同号且绝对值至少为 $m(s)/2$。故不论 $m(s)$ 大小，
+\begin{equation}
+            m(s)\le 1+2\,\frac{A_s(r)}r
+                      \qquad(0<r\le\ee^{-Z(s)}). \label{slope}
+\end{equation}
+此处估计的是当下的斜率。若改为选择过去某一时刻的最大值，时间系数的积分条件就无法直接代入。
+
+\subh{对不规则连续模的处理}
+假设在 \eqref{past} 中成立 \eqref{ass}。对 $v\ge Z(b)$ 定义
+\[
+               \Phi(v)=1+\inf_{\xi\ge v}\ee^\xi\omega(\ee^{-\xi}).
+\]
+这是正的连续非降函数。连续性可从下确界的定义得到，右移下端时可用原下端右侧的近似极小点，左移时新增的短段由连续性控制。由 \eqref{osg}，
+\begin{equation}
+                \int_{Z(b)}^\infty\frac{\dd v}{\Phi(v)}=\infty .
+                      \label{phidiv}
+\end{equation}
+若下确界恒为零，此式显然。否则在尾部 $\ee^\xi\omega(\ee^{-\xi})$ 有正下界，换元 $r=\ee^{-\xi}$ 即得。对 \eqref{slope} 取下确界，
+\[
+                  1+m(s)\le 2(1+K(s))\Phi(Z(s))
+                      \quad\text{几乎处处}.
+\]
+\newpage
+\head{23\quad 时间平均}{直接证明所需的两个极大函数估计}
+将 $k=1+K$ 定义在 $[b,T)$，在 $[b-\eps,b)$ 置一，在其余处置零。对实轴上的非负可积函数 $g$ 写
+\[
+       \cM g(s)=\sup_{h>0}\frac1h\int_{s-h}^s g(v)\,\dd v .
+\]
+在 \eqref{clock} 选出的区间上，因 $\Phi(Z(v))\le\Phi(Z(s))$ 对 $b\le v\le s$ 成立，有
+\begin{equation}
+ \eps\le 2\Phi(Z(s))\int_{s-\ell(s)}^s k(v)\,\dd v,\qquad
+        \frac{\lambda(s)}{\Phi(Z(s))}\le \frac2\eps\cM k(s).
+                      \label{maximal}
+\end{equation}
+下面记录对任意有限测度集 $E$ 所用的估计
+\begin{align}
+ \int_E \cM g&\le |E|+C\int_\R g\log(\ee+g),\label{lone}\\
+ \int_E \cM g&\le C_q |E|^{1/q'}\|g\|_{L^q(\R)}
+                           \qquad(1<q<\infty).\label{lq}
+\end{align}
+
+\subh{证明}
+若 $\cM g(s)>a$，可取平均值严格超过 $a$ 的区间，并略加扩大使 $s$ 位于内部。对水平集的任意紧子集取有限覆盖。按长度从大到小依次保留与此前所选区间互不相交的区间，三倍同心扩大后仍能覆盖。因保留区间总长不超过 $\|g\|_1/a$，得水平集测度至多 $3\|g\|_1/a$。将 $g$ 的不超过 $a/2$ 的部分扣除，进一步得到
+\[
+                |\{\cM g>a\}|\le\frac6a\int_{\{g>a/2\}}g .
+\]
+在 $a>1$ 上积分，交换顺序即得 \eqref{lone}。由 Jensen 不等式 $(\cM g)^q\le\cM(g^q)$，水平集测度亦至多 $3\|g\|_q^q/a^q$。与 $|E|$ 取小，按 $a$ 积分即得 \eqref{lq}。\cmark
+\newpage
+\head{24\quad 极短时间段}{用大值集合的积分控制对数项}
+尚须控制 $Y$ 中的 $\log(\eps\lambda)$。简记
+\[
+       W(s)=\Phi(Z(s))\ge1,\qquad L_0(s)=\log(\eps\lambda(s))\ge0 .
+\]
+令
+\[
+ F(h)=\int_{\{k\ge\ee^h\}} k(v)\,\dd v\quad(h\ge0),\qquad
+ Q(w)=\int_0^\infty {\bf1}_{\{F(h)\ge \eps/(4w)\}}\,\dd h\quad(w\ge1).
+\]
+由 \eqref{entropy} 和 Tonelli 定理，
+\begin{align}
+ \int_0^\infty F(h)\,\dd h&=\int_{\{k\ge1\}} k\log k<\infty,\nonumber\\
+ \int_1^\infty Q(w)\frac{\dd w}{w^2}
+       &=\int_0^\infty\min\{1,4 F(h)/\eps\}\,\dd h<\infty .
+                    \label{tail}
+\end{align}
+$Q$ 有限非降。它衡量的是 $k$ 的大值部分在总积分中所占的量。
+
+\subh{两种情形}
+由 \eqref{maximal}，长度为 $\ell(s)=\eps\ee^{-L_0(s)}$ 的时间段内 $k$ 的积分至少为 $\eps/(2W)$。其中 $k<\exp(L_0/2)$ 的部分贡献至多 $\eps\exp(-L_0/2)$。若这个上界大于 $\eps/(4W)$，则 $L_0\le 2\log(4W)$。否则 $F(L_0/2)\ge\eps/(4W)$，于是 $L_0\le 2Q(W)$。总之
+\begin{equation}
+       0\le L_0(s)\le B(W(s)),\qquad
+       B(w)=2\log(4w)+2Q(w),\qquad
+       \int_1^\infty B(w)\frac{\dd w}{w^2}<\infty .
+                        \label{logbound}
+\end{equation}
+由于 $B$ 非降，$B(w)/w\le 2\int_w^{2w} B(v)v^{-2}\dd v$。特别地，$B(w)/w$ 一致有界且趋于零。这一步允许时间系数不属于任何 $L^q$，$q>1$。
+\newpage
+\head{25\quad 时间系数判据的证明}{两个时间代价分别可积}
+由 \eqref{clock} 及 $Z=C_1Y$，在任一 $b<t<T$ 上
+\begin{equation}
+ \int_{Z(b)}^{Z(t)}\frac{\dd v}{\Phi(v)}
+     =2C_1\int_b^t\frac{\lambda(s)}{W(s)}\,\dd s
+                     +C_1\int_b^t\frac{\dd L_0(s)}{W(s)} .
+               \label{split}
+\end{equation}
+第一项由 \eqref{maximal}、\eqref{lone} 及 \eqref{entropy} 一致有界。第二项中 $L_0$ 允许升降，$W$ 连续非降。在紧时间截段上分部积分，由 $L_0(b)=0$ 和 \eqref{logbound}，
+\begin{align*}
+ \int_b^t\frac{\dd L_0}{W}
+  &=\frac{L_0(t)}{W(t)}+\int_b^t\frac{L_0}{W^2}\,\dd W\\
+  &\le\frac{B(W(t))}{W(t)}+\int_{W(b)}^{W(t)}\frac{B(w)}{w^2}\,\dd w
+   \le C .
+\end{align*}
+即使 $W$ 有常值段，连续单调函数的 Stieltjes 换元仍成立。于是 \eqref{split} 的右端不随 $t$ 发散，左端却由 \eqref{cost}、第 5 节及 \eqref{phidiv} 趋于无穷，矛盾。定理 C 的第一项得证。
+
+\subh{全空间的结论}
+若在全空间有 \eqref{ass}、\eqref{entropy}、\eqref{osg}，则每个 $x_*\in O$ 的实际特征区域都继承这些条件。不存在奇点，故得定理 A 的全空间结论。仅在不同固定邻域内给出不同条件时，不能未经证明就将多个 Osgood 模取最大值。第 28 节通过选取一个边界点完成局部形式。
+
+\subh{一个严格超出幂次可积性的例子}
+令 $\delta=T-s$。在 $\delta$ 充分小时取 $K(s)=1/(\delta L(\delta)^3)$，其余时间取一。则 $K\log(\ee+K)$ 在终端可积，而任何 $q>1$ 都有 $\int_b^T K^q=\infty$。这里只说明时间权的允许范围，并未断言某个解必有这种增长。
+\newpage
+\head{26\quad 先对时间积分}{每次越过一层必须花费多少时间}
+仍设 $x_*\in S_T$。对充分大的 $j$ 记 $Z(t_j)=2^j$，取
+\[
+       r_j=\ee^{-2^j},\qquad F_j=1+\Omega_q(r_j)/r_j .
+\]
+若某个正尺度的 $\Omega_q$ 无限，由区间上分段比较，任意正尺度的 $\Omega_q$ 均无限，收敛结论自动成立。以下设均有限。由 \eqref{slope}，
+\[
+ g_j={\bf1}_{[b-\eps,t_j]}(1+m),\qquad
+ \|g_j\|_{L^q(\R)}\le C F_j .
+\]
+对 $b\le s\le t_j$，$\eps\lambda(s)\le\cM g_j(s)$，而 $\eps\le\ell(s)^{1/q'}\|g_j\|_q$。由 \eqref{lq} 及 \eqref{clock}，
+\begin{equation}
+      2^{j-1}\le C_q\big(1+\log F_j+
+                            (t_j-t_{j-1})^{1/q'}F_j\big).
+                    \label{layers}
+\end{equation}
+若前两项连同常数已占左端的一半，则 $F_j\ge\exp(c_q2^j)$ 对充分大的这些 $j$ 成立。相应的 $(2^j/F_j)^{q'}$ 可求和。其余 $j$ 有
+\[
+              (2^j/F_j)^{q'}\le C_q(t_j-t_{j-1}).
+\]
+因此 \eqref{series} 的级数收敛。定理 C 的第二项和定理 B 的全空间形式得证。
+
+\subh{等价的积分}
+若 $r\ge d>0$，将长度至多 $r$ 的线段分成至多 $\lceil r/d\rceil$ 段，有 $\Omega_q(r)/r\le 2\Omega_q(d)/d$。因此在 $2^{j-1}\le v\le 2^j$ 上
+\[
+     F_{j-1}/2\le1+\ee^v\Omega_q(\ee^{-v})\le2F_j .
+\]
+在该层积分，用两个相邻级数项分别作下、上界，得到 \eqref{contseries} 与 \eqref{series} 的等价性。\cmark
+\newpage
+\head{27\quad 空间导数的时间范数}{允许各个空间指数的峰值相互错开}
+令 $p_j=2^j$。在每一时刻沿线段积分，由 Hölder 不等式，
+\[
+ A_s(r_j)\le r_j^{1-1/p_j}\|U_x(\cdot,s)\|_{L^{p_j}(I_s)}
+      =\ee r_j\|U_x(\cdot,s)\|_{L^{p_j}(I_s)} .
+\]
+因此定义
+\[
+           B_j=\left(\int_b^T \|U_x(\cdot,s)\|_{L^{p_j}(I_s)}^q
+                                                   \,\dd s\right)^{1/q},
+\]
+则 $x_*\in S_T$ 必然要求
+\begin{equation}
+               \sum_{j\gg1}\left(\frac{2^j}{1+B_j}\right)^{q'}<\infty .
+                  \label{mom}
+\end{equation}
+在全空间或每点的固定邻域内，若对所有充分大的 $p=2^j$ 有
+\begin{equation}
+      \left(\int_b^T\|U_x(\cdot,s)\|_{L^p}^q\,\dd s\right)^{1/q}
+        \le C p\{\log(\ee p)\log(\ee\log(\ee p))\}^{1/q'},
+                        \label{momentbound}
+\end{equation}
+则可延拓。因为对应级数项至少为 $c/(j\log j)$。不同指数的空间范数没有被要求同时由某个时间函数控制。
+
+\subh{若各阶共用一个系数}
+在同一区间上，若对几乎所有 $s$ 及充分大的 $p=2^j$ 有
+\[
+          \|U_x(\cdot,s)\|_{L^p}
+              \le K(s)\,p\log(\ee p),\qquad K\text{ 满足 }\eqref{entropy},
+\]
+选 $L(r)\le p<2L(r)$，则 $A_s(r)\le C K(s) r L(r)L_2(r)$，由定理 A 也能延拓。这里的时间积分放在各阶共同系数上。两种假设的量词不同，不能把各阶的时间范数界直接当作共同系数的时间范数界。
+\newpage
+\head{28\quad 从实际特征回到固定邻域}{只需要一个正则参考点}
+设 $x_*\in\partial S_T$，在含 $x_*$ 的开区间 $J$ 内检验定理 A 或 B。取闭区间 $J_0\subset J$ 将 $x_*$ 包在内部，并含有一个正则点 $x_0$。则 $U(x_0,\cdot)$ 在终端有界。以下振荡先在 $J$ 上计算。
+
+定理 A 的条件给出某个正尺度 $r$ 上 $\int_b^T A_s(r)\dd s<\infty$。定理 B 的条件也给出这一点，因为若全部时间范数均无限，级数只会为零。在 $J_0$ 上由有限次分段比较，
+\[
+       B(s)=\sup_{J_0}|U(\cdot,s)|
+           \le |U(x_0,s)|+(1+|J_0|/r)A_s(r),\qquad
+       \int_b^T B(s)\,\dd s<\infty .
+\]
+取 $b_1\in[b,T)$ 使 $\int_{b_1}^T B<\operatorname{dist}(x_*,\partial J_0)$。从任一晚于 $b_1$ 的 $(x_*,t)$ 反推的特征在反推到 $b_1$ 的过程中不能离开 $J_0$，否则第一次到达边界的行程已超过该积分。于是
+\begin{equation}
+ I_s\subset\left[x_*-\int_s^T B(v)\,\dd v,\,
+                 x_*+\int_s^T B(v)\,\dd v\right]\subset J_0
+                      \qquad(b_1\le s<T).\label{contain}
+\end{equation}
+所以定理 C 给出矛盾。若 $S_T$ 非空，紧性保证存在这样的边界点。这就证明了定理 A、B 及第 27 节的局部延拓结论。
+
+\subh{与直线锥的关系}
+若在 $x_*$ 的固定邻域内充分晚时位移族空间等度连续，对每个 $\delta>0$ 选足够近的正则点，函数值相差不超过 $\delta$。由正则点有终端极限，中心值满足 Cauchy 条件，又因无限次穿零而趋于零。先缩小邻域再取足够晚的时间，可使其内 $B(s)\le V$，$V>0$ 任给。\eqref{contain} 给出 $I_s\subset[x_*-V(T-s),x_*+V(T-s)]$。故定理 C 的两种必要条件此时在任意这样的直线锥内也成立。
+\newpage
+\head{29\quad 超过 Osgood 临界幂次}{时间系数和斜率增长的关系}
+设 $x_*\in S_T$。假设在其实际特征区域中，对于充分小的 $r$，
+\[
+ A_s(r)\le K(s)rL(r)^\beta,\qquad \beta>1,\quad
+                       K\in L^q(b,T),\quad 1<q\le\infty.
+\]
+令 $q'=1$ 当 $q=\infty$，其余按第 2 节约定。置
+\[
+       \alpha=\frac{1}{q'(\beta-1)},\qquad
+       W(s)=(1+Z(s))^\beta,\qquad \Phi(v)=(1+v)^\beta .
+\]
+由 \eqref{slope} 仍有 $1+m\le 2kW$。第 23 节的 \eqref{maximal} 及 Hölder 不等式给出
+\[
+ \eps\le 2 W(s)\ell(s)^{1/q'}\|k\|_q,\qquad
+              L_0(s)\le C+q'\log W(s).
+\]
+将 \eqref{split} 从 $t$ 积分到 $\tau<T$ 并令 $\tau\uparrow T$。对数项的终端边界值为零，起点项非正。由分部积分，
+\[
+ \frac{(1+Z(t))^{1-\beta}}{\beta-1}
+  \le C\int_t^T\cM k(s)\,\dd s
+          +C\,\frac{1+\log W(t)}{W(t)} .
+\]
+最后一项相对于左端趋于零，可吸收。令 $\delta=T-t$。对有限 $q$，将 $k$ 在固定高度截断，有界部分的积分至多为常数乘 $\delta$，剩余部分用 \eqref{lq}，其 $L^q$ 范数可任意小。因此右端的积分为 $o(\delta^{1/q'})$。当 $q=\infty$ 时为 $O(\delta)$。故
+\begin{equation}
+ \begin{cases}
+   \delta^\alpha Z(t)\longrightarrow\infty,&1<q<\infty,\\
+   \displaystyle\liminf_{t\uparrow T}\delta^\alpha Z(t)>0,&q=\infty.
+ \end{cases}\label{rateclock}
+\end{equation}
+\newpage
+\head{30\quad 对潜在反例的限制}{把时间尺度下界还原成斜率下界}
+由第 29 节 $L_0(t)\le C+q'\beta\log(1+Z(t))$，代入 $Z=C_1Y$ 后吸收对数项，得到
+\[
+             Z(t)\le C\left(1+\int_b^t\lambda(s)\,\dd s\right),
+       \qquad
+             \eps\lambda(s)\le 1+\max_{b\le v\le s}m(v).
+\]
+若 $m(s)=O((T-s)^{-1-\alpha})$，取历时最大值后仍有同一估计，积分给出 $Z(t)=O((T-t)^{-\alpha})$。若原来为小 $o$，则后一式也为小 $o$，只须将积分从足够晚的时刻截开。因此 \eqref{rateclock} 强迫
+\begin{equation}
+ \boxed{\quad
+ \begin{aligned}
+   \limsup_{s\uparrow T}(T-s)^{1+\alpha}m(s)&=\infty
+                         &&(1<q<\infty),\\
+   \limsup_{s\uparrow T}(T-s)^{1+\alpha}m(s)&>0
+                         &&(q=\infty).
+ \end{aligned}\quad}\label{rate}
+\end{equation}
+例如 $\beta=2$、$q=2$ 时，仅有 $L^2$ 时间系数也能排除斜率为 $O((T-s)^{-3/2})$ 的候选反例。若时间系数有界，恢复第 23 稿的二次增长门槛。这两个假设对时间系数的要求不同。
+
+\subh{回到一维原问题}
+第 16 稿把原问题化为同一份初值的逐次穿零时刻能否有限累积。这里对每个可能的累积点，直接在其全部反向特征所扫过的区域内给出了时间积分的必要条件。不需要先断言该区域缩成一个点。
+
+本文仍未从一般初值推出定理 A 或 B 的假设，也没有构造一份实现有限累积的初值。仅证明某个模的系数积分发散，不足以证明解确有奇性。
+\end{document}

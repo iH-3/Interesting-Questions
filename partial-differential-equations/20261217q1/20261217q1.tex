@@ -297,4 +297,34 @@ $\int_{0+}\mathrm dr/\Omega_V(r)<\infty$。
 在每点的有界邻域 $J$ 内，若对 $q=2^j$、$j$ 充分大有
 $\int_b^T\|U_{xt}(\cdot,s)\|_{L^q(J)}\,\mathrm ds\le Cq\log(\mathrm e q)$，
 则也可延拓。尚未证明每份初值都保持所需的位移模，一维整体存在性仍未判定。
+\newpage
+\paragraph{时间系数可积时的位移判据}
+第 24 稿把位移增量的常数换成随时间变化的系数。仍取上一页的 Osgood 连续模 $\omega$。对于几乎所有充分晚的时刻 $s<T$，若充分近的任意两点满足
+\[
+   |U(x,s)-U(y,s)|\le K(s)\omega(|x-y|),\qquad
+        \int_b^T K(s)\log(\mathrm e+K(s))\,\mathrm ds<\infty ,
+\]
+其中 $0\le b<T$、$K\ge0$，则解能光滑延拓过 $T$。允许在每点邻域内分别检验。例如 $\omega(r)=rL(r)\log(\mathrm e L(r))$，$K$ 可取任一 $L^q(b,T)$ 函数，$q>1$。
+
+\paragraph{先按时间积分的另一种检验}
+在每一时刻令 $A_s(r)$ 为横距不超过 $r$ 的两点间的位移差绝对值的上确界。设 $\Omega_q(r)=\|A_\cdot(r)\|_{L^q(b,T)}$，$1<q<\infty$。若
+\[
+         \sum_{j\gg1}
+         \left(\frac{2^j}{1+\mathrm e^{2^j}\Omega_q(\mathrm e^{-2^j})}
+         \right)^{q/(q-1)}=\infty ,
+\]
+则也可延拓。特别地，$\Omega_2(r)\le CrL(r)\sqrt{\log(\mathrm e L(r))}$ 即可。这里各尺度的峰值可以出现在不同时间。
+
+\paragraph{任一奇点的实际特征区域}
+若 $x_*$ 在 $T$ 时不能局部延拓，对每个 $s<T$，从所有 $(x_*,t)$、$s<t<T$ 沿两族特征反推到 $s$，将两足点间的区间取并再取闭包，记为 $I_s$。只在 $I_s$ 内计算上面的振荡与时间系数，上述两种充分条件仍都必须失效。此处不要求事先知道位移的上界或等度连续性。
+
+证明取 $m(s)=\max_{I_s}|U_x(\cdot,s)|$，在 $b$ 以前置零。由
+$\int_{s-\ell(s)}^s(1+m(v))\,\mathrm dv=\varepsilon$
+选取步长，其中 $\varepsilon>0$ 充分小。取
+\[
+   Z(s)=C\left(1+\log\frac{\varepsilon}{\ell(s)}
+                          +2\int_b^s\frac{\mathrm dv}{\ell(v)}\right).
+\]
+通过穿零前后的斜率差估计和区间长度下界，得到
+$m(s)\le 1+2A_s(r)/r$ 对每个 $0<r\le\exp(-Z(s))$ 成立。再对时间平均及各尺度求和得到上述结论。一维任意初值的整体存在性仍未判定。
 \end{problemnote}

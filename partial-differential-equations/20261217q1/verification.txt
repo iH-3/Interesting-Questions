@@ -90,3 +90,10 @@ Sec. 15, 17: smoothed velocity system and affine subtraction OK
 Sec. 13-17: dyadic cutoffs and outgoing error powers OK
 Sec. 21-25: Stieltjes integrand, iterated log and rate exponent OK
 Sec. 26-29: weighted slope and first hitting time rescaling OK
+=== verify_wave_1d_time.py.out ===
+Sec. 6-13: characteristic equations and smoothed velocity system OK
+Sec. 14-16: moving subtraction, F derivative and four-term difference OK
+Sec. 17: boundary and integral exponents in the absorption step OK
+Sec. 18-21: changing units, slope threshold and characteristic width OK
+Sec. 5, 23-25: clock, tail integral and integration by parts OK
+Sec. 26-30: dual coefficient, spatial moments and growth exponents OK
