@@ -1,0 +1,871 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=18pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz,type1cm}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1　一致斜率界下的穿零次数}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\linespread{1.39}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cmark}{\hfill\(\square\)}
+\newcommand{\Var}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\ds}{\partial_s}
+\newcommand{\dx}{\partial_x}
+\allowdisplaybreaks[1]
+\begin{document}
+\newcommand{\tm}{T_{\max}}
+\newcommand{\first}{\gamma_1}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bn}{\mathcal B}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\vg}{\mathcal V}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Iact}{\mathcal I}
+\newcommand{\Ta}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lin}{\mathsf L}
+\newcommand{\bk}{\mathsf b}
+\newcommand{\bb}{\mathsf c}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\ddt}{\mathsf D}
+\newcommand{\smallm}{\mu_*}
+\newcommand{\gap}{\mathsf g}
+\head{01\quad 20261217q1\quad 研究稿 19}{一维退化波方程在一致斜率界下的穿零次数}
+设 $f\in C_c^\infty(\R)$ 为实值函数，记
+\begin{equation}
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 \tag{P}
+\end{equation}
+的最大光滑存在时间为 $\tm(f)$。只在 $f(x)\ne0$ 时给 $U(x,\cdot)$ 的时间零点编号。问题是能否用 $\|f'\|_\infty$ 和观察时长，给出每个光滑解在这段时间里的穿零次数上界。
+
+\subh{定理 A\quad 斜率有共同上界的精确有限段}
+给定任意 $0<\varepsilon<1/4$。存在有限常数 $C_\varepsilon$ 和两列正数 $(T_j)_{j\ge1},(d_j)_{j\ge1}$，均与以后所取的 $N$ 无关，满足
+\begin{gather}
+ |T_1-1|<\varepsilon,\qquad
+ \left|\frac{3^{j-1}T_j}{2}-1\right|<\varepsilon\quad(j\ge2),
+ \qquad |d_j-2|<\varepsilon\quad(j\ge1),\label{bounds}\\
+ \lim_{j\to\infty}3^{j-1}T_j\in(0,\infty),\qquad
+ d_j\longrightarrow d_\infty>0 .\label{limits}
+\end{gather}
+令 $b_j=\sum_{i=1}^j T_i$，$b_\infty=\sum_{i\ge1}T_i<\infty$。对每个 $N\ge1$，存在非负光滑紧支初值 $f_N$，支集为单个闭区间，内部严格为正，且
+\[
+ f_N(0)=1,\qquad \|f_N'\|_\infty\le C_\varepsilon,\qquad
+ \tm(f_N)>b_N .
+\]
+中心前 $N$ 次穿零时刻恰为 $b_1,\ldots,b_N$，并且
+\begin{equation}
+ \boxed{\quad U^{f_N}(0,b_j)=0,\qquad
+       \partial_t U^{f_N}(0,b_j)=(-1)^j d_j\qquad(1\le j\le N).\quad}
+ \label{exact}
+\end{equation}
+
+\subh{和第 18 稿的关系}
+第 18 稿取 $b_j=2-3^{1-j}$、$d_j=2$，给出斜率的指数积分界。本稿把斜率本身一致控制，并保留对一列事先确定的时刻和速度的精确命中。这里 $T_{j+1}/T_j\to1/3$，未要求比值恒为 $1/3$。
+\newpage
+\head{02\quad 固定支集与统一时间上界}{更靠近反例的初值列}
+令 $\rho(x)=\exp(-1/(1-x^2))$ 于 $|x|<1$，其余为零。以下使用第 16 稿《一维退化波方程的逐次穿零与最大存在时间》的记号。若 $f\not\equiv0$，在初始非零集上可逐段定义各次穿零图 $\gamma_j^f(x)$，所有最早时刻 $m_j(f)=\min_x\gamma_j^f(x)$ 均取到，且
+\[
+ m_j(f)<m_{j+1}(f)<\tm(f),\qquad
+ \tm(f)=\lim_{j\to\infty}m_j(f).
+\]
+其中较晚的局部零点图可能超过全空间最大时间。
+
+\subh{定理 B\quad 只用一个固定支集}
+存在非负 $F\in C_c^\infty((-1,1))$，$F(0)>0$，以及 $g_N=\rho P_N$，其中 $P_N\in\mathbb Q[x]$ 在 $[-1,1]$ 严格为正，满足
+\begin{align}
+ &\|g_N-F\|_\infty\to0,\qquad
+ \sup_N\|g_N'\|_\infty<\infty,\qquad \inf_N g_N(0)>0,\nonumber\\
+ &\boxed{\qquad \gamma_N^{g_N}(0)<1<\tm(g_N),\quad U^{g_N}(0,1)\to0.\qquad}
+ \label{fixed}
+\end{align}
+可使 $\tm(F)>1$，且 $F$ 的解在中心于 $[0,1]$ 保持一个正常数。因而即使初值在每个 $C^{0,\alpha}$、$0<\alpha<1$ 中趋于同一光滑初值并有共同 Lipschitz 界，仍不能据此一致控制单位时间内的穿零次数。定理 B 不指定各间隔。共同终点的证明见第 27 节。
+
+\subh{定理 C\quad 斜率乘时间的阈值}
+有一个实数 $\Lambda$，$19/18\le\Lambda<\infty$。给定 $M,T>0$，考虑 $\|f'\|_\infty\le M$ 且 $\tm(f)>T$ 的全部初值。若 $MT<\Lambda$，每个初始非零点在 $[0,T]$ 上的穿零次数有统一上界。若 $MT>\Lambda$，即使限制为定理 B 中的有理多项式型初值，中心穿零次数也无统一上界。等号情形的确切条件见第 26 节。
+
+\subh{尚未交换的量词}
+定理 A、B 均允许初值随 $N$ 改变。第 16 稿的反例判据还要求对每一固定阶的导数有共同上界。后者在本稿所选的两列数据上都不能直接由一阶界得到。
+\newpage
+\head{03\quad 证明用的单段运算}{把各段变到同一尺度}
+本稿引用第 18 稿《一维退化波方程的固定公比穿零构造》第 3 至 8 节的周期近似及相位实现、第 9 和 13 至 17 节的角变量消去、第 19 至 23 节的矩参数，以及第 30 至 32 节的慢截断。下面写出具体接口，并证明需要改变的部分。
+
+设 $\TT=\R/(2\pi\mathbb Z)$，$\av a$ 表示圆周归一化积分，$\HH$ 的 Fourier 乘子为 $-\ii\sgn n$，$\tr_\theta a(x)=a(x+\theta)$。令
+\[
+ \omega_j=3^{(j-1)/2},\qquad \bk=\sqrt{2/3},\qquad \bb=1/\sqrt3 .
+\]
+第 $j$ 段把两族起始剖面同时除以 $\omega_j$，慢时间取 $z=\omega_j s$。每一族允许有一个零均值慢剖面 $a(x)$ 和若干对附加角变量均值为零的 $w_l(x,\xi_l)$，全实光滑。置
+\begin{align}
+ K_g(z)&=\log\av{\ee^{zg(\xi)}}_\xi,\quad
+ H(x,z)=za(x)+\sum_l K_{w_l(x,\cdot)}(z),\nonumber\\
+ \mathcal K(z)&=\log\av{\exp H(x,z)}_x,\qquad
+ J_z(x)=\exp(H(x,z)-\mathcal K(z)).\label{K}
+\end{align}
+取两族 $\mathcal K''$ 之和为 $V$，解
+\begin{equation}
+ y''+V(z)y=0,\quad (y(0),y'(0))=
+ \begin{cases}(1,0),&j=1,\\ (0,1),&j\ge2.\end{cases}
+ \label{oscillator}
+\end{equation}
+记首正根为 $l$，取 $t=\int_0^l y$、$v=-y'(l)$、$i=\int_0^l y^3$。若 $B_1=1$，$B_j=d_{j-1}/(2\omega_j)$ 于 $j\ge2$，则物理时间差、末速度绝对值及相位积分系数为
+\begin{equation}
+ T_j=B_j t/\omega_j,\qquad d_j=2B_j\omega_j v,\qquad
+ I_j=B_j^3 i/\omega_j .
+ \label{units}
+\end{equation}
+这些公式包括各段之间的速度传递，不能每段都重设 $d_{j-1}=2$。
+\newpage
+\head{04\quad 穿零传递}{空间和附加角变量分别怎样演化}
+由 $\partial_x X_z=J_z$、$X_0(x)=x$ 和 $\av{(\partial_z X_z)J_z}=0$ 确定空间升映射。具体地，用 $L_z(x)=\int_0^x J_z$，则 $X_z=L_z-\int_0^z\av{(\partial_r L_r)J_r}\dd r$。写 $X=X_l$，终端慢剖面为
+\begin{equation}
+ a^*(X(x))=\partial_z H(x,l)-\mathcal K'(l).
+ \label{slow}
+\end{equation}
+对每个角函数 $g(\xi)$ 定义 $\mathcal D_l g$，
+\begin{equation}
+ \Psi_l(\xi)=\int_0^\xi\exp(lg(u)-K_g(l))\,\dd u,\qquad
+ (\mathcal D_l g)(\Psi_l(\xi))=g(\xi)-K_g'(l).
+ \label{tilt}
+\end{equation}
+于是 $w_l$ 的终端值在新位置是原位置角函数经上述变换所得。以下用 $k$ 等标号表示角函数，避免与根 $l$ 混淆。
+
+\subh{两个输出族}
+给定相位 $\theta_j$，两族慢剖面按下式产生下一段的归一化起始值，
+\begin{equation}
+ \begin{aligned}
+ a_A^+&=-\bk\tr_{-\theta_j} a_A^*-\bb\HH\tr_{\theta_j}a_B^*,\\
+ a_B^+&=-\bk\tr_{\theta_j} a_B^*+\bb\HH\tr_{-\theta_j}a_A^* .
+ \end{aligned}\label{mix}
+\end{equation}
+对附加项，平移仍作用在空间，$\HH$ 换成角变量的 Hilbert 变换。去掉一个角变量时，第 18 稿的证明要求同一标号的不同来源在相加时空间支集分离。
+
+\subh{本稿所作的改变}
+第 18 稿先把等幅小波的个数取得很大，初始绝对振幅之和随之增长。这里选一列可求和的振幅，先由它确定无穷列目标数，再在指定段数以后截去未用的角变量。截断误差和空间分区误差需要分开控制。前者用矩参数补偿，后者用每条传播路径上的局部估计控制。
+\newpage
+\head{05\quad 先确定无穷个目标}{可求和的初始振幅}
+用整数 $m$ 确定一列正数
+\begin{equation}
+ a_k=c_m(m+k)^{-2},\quad k\ge1,\qquad
+ c_m=\left(\sum_{k\ge1}(m+k)^{-4}\right)^{-1/2}.
+ \label{weights}
+\end{equation}
+记 $\smallm=\max_k a_k$。用单调函数的积分比较可得
+\[
+ \sum a_k^2=1,\qquad \smallm=O(m^{-1/2}),\qquad
+ \sum a_k=O(\sqrt m),\qquad \sum a_k^4\le\smallm^2 .
+\]
+只在开始时按 $\eps$ 选一次 $m$。以下先允许可数个独立角，所有势函数都用绝对收敛的级数定义。
+
+\subh{不含空间变量的递推}
+初始两族的慢剖面为零，第 $k$ 个角函数分别为 $a_k\cos\xi$ 和 $-a_k\cos\xi$。在每次传递时，对指定的一个输出族，将来自两个输入族的角函数视作不同的独立项。具体地，每项先作 \eqref{tilt}，再根据 \eqref{mix} 乘 $-\bk$ 或作用 $\pm\bb\HH$。这里 $\HH$ 只作用于角变量。第 15 至 22 节将说明这种独立性如何实现。
+
+在第 $j$ 段固定输出族，用 $\pi$ 记录此前 $j-1$ 个输入族的选择。在路径 $\pi$ 上将各步系数的绝对值相乘，得 $p_\pi$。空积为一。由于 $\bk^2+\bb^2=1$，对每一输出族都有
+\begin{equation}
+ \sum_\pi p_\pi^2=1,\qquad
+ 0<p_\pi\le\bk^{j-1}.
+ \label{pathw}
+\end{equation}
+
+\subh{允许改变振幅}
+记 $g_{j,k,\pi}(u)$ 为初项改成 $\pm u a_k\cos\xi$ 后的角函数，$0\le u\le1$。常省略族别。计算时允许把各步根先指定为任意 $l_i\in[0,5]$，这些数对全部项相同，且求 $u$ 导数时保持不动。实际的根随后从总势按 \eqref{oscillator} 求出。
+\newpage
+\head{06\quad 一条路径上的角函数}{小振幅换元的逐步估计}
+取 $r=4$，用 $\sum_{h=0}^r\|\partial_\xi^h g\|_2^2$ 的平方根作 $H^r$ 范数，记为 $\|g\|_r$。对零均值实函数，$\HH$ 是等距映射。下面各常数与路径、根及 $m$ 无关。
+
+当 $G=\|g\|_r$ 足够小，$0\le l\le5$ 时有
+\begin{align}
+ \|\mathcal D_l g\|_r&\le(1+CG)G,\qquad
+ \|\mathcal D_l g-g\|_{r-1}\le CG^2,\label{change}\\
+ \|\partial_g\mathcal D_l(g)[h]\|_{r-1}
+   &\le(1+CG)\|h\|_{r-1}\quad(\av h=0).\nonumber
+\end{align}
+确实，$\|\Psi_l-\mathrm{id}\|_{r+1}\le CG$，其逆映射也有此界。前者由指数的乘积估计得到，后者由逐次微分逆映射公式得到，分母有正下界。对复合 $g\circ\Psi_l^{-1}$ 的各阶导数，最高项换元后范数至多增长因子 $1+CG$，其余项均含逆映射的二阶或更高导数，用一维 $H^1\subset L^\infty$ 得总余量 $O(G^2)$。又 $K_g'(l)=O(G^2)$。沿恒等映射至逆映射的线段积分一次给出第二式。对 $g$ 变分时，$\partial_g K_g'(l)[h]=O(G\|h\|_{r-1})$，逆映射变分在 $H^{r-1}$ 中为 $O(\|h\|_{r-1})$，它还要乘 $g'$。这证明末式。
+
+\subh{把常数保持在乘积外}
+在 \eqref{change} 中迭代并乘各步权重，有
+\begin{equation}
+ \|g_{j,k,\pi}(u)\|_r+
+ \|\partial_u g_{j,k,\pi}(u)\|_{r-1}\le C p_\pi a_k .
+ \label{angular}
+\end{equation}
+先假设各前缀的界为初始常数的两倍。全部增长因子的乘积至多 $\exp(C'\smallm\sum_{h\ge0}\bk^h)<2$，只需 $\smallm$ 足够小。归纳给出所需界。每个有限层上的角函数仍为光滑函数。
+\newpage
+\head{07\quad 方差与三阶累积量}{将各步误差求和}
+把 \eqref{change} 中的二次误差除以本步以前的权重，再沿路径求和。由于 $\sum_{h\ge0}\bk^h<\infty$，有
+\[
+ g=g_{j,k,\pi}(u)=p_\pi u a_k\cos(\xi+\psi_\pi)
+           +O_{H^{r-1}}(p_\pi a_k^2).
+\]
+这里 $\psi_\pi$ 来自符号及 Hilbert 变换。余弦三次方均值为零，故 $K_g'''(0)=\av{g^3}=O(p_\pi^3a_k^4)$。对 $0\le z\le5$，四阶导数为 $O(p_\pi^4 a_k^4)$，直接对 \eqref{K} 微分即得。因此
+\begin{equation}
+ \sup_{0\le z\le5}|K_g'''(z)|\le C p_\pi^3a_k^4 .
+ \label{third}
+\end{equation}
+含一次 $u$ 导数时只用 \eqref{angular}，上界改成 $C p_\pi^3 a_k^3$。
+
+\subh{逐步转移方差}
+换元 \eqref{tilt} 给出 $\av{(\mathcal D_l g)^2}=K_g''(l)$。下一项在零处的方差恰为这个数乘本步权重的平方。用 \eqref{third} 估计每一步 $K_g''(l)-K_g''(0)$，除以前缀权重的平方后求和。再利用 $K_g(0)=K'_g(0)=0$，得到
+\begin{align}
+ \left\|K_g(z)-p_\pi^2 u^2 a_k^2 z^2/4\right\|_{C_z^3}
+   &\le C p_\pi^2a_k^4,\label{quadratic}\\
+ \left\|\partial_u(K_g(z)-p_\pi^2 u^2 a_k^2 z^2/4)\right\|_{C_z^3}
+   &\le C p_\pi^2 a_k^3 .\nonumber
+\end{align}
+这里和下文 $C_z^h$ 取在 $[0,5]$ 上。
+
+固定段数以后，还可对先前各根求一次导数。为说明级数逐项微分合法，对小初始振幅 $a$ 作有限次光滑换元及线性运算，每一项和它的根导数在 $a=0$ 均消失，故在 $C^1_\xi$ 中均为 $O_N(a)$。这是有限维参数下的光滑函数，求导所需更高空间阶数只依赖 $N$。对数矩母函数及其根导数于是为 $O_N(a^2)$，可一致求和。
+\newpage
+\head{08\quad 无限递推的输出}{速度的乘积收敛}
+取 $u=1$，用两族全部 $K_g''$ 的和定义 $V_j$。记 $Q_j=V_j(0)$。对任意此前的根，\eqref{pathw}、\eqref{third} 及 \eqref{quadratic} 给出
+\begin{align}
+ Q_1=1,\qquad |Q_j-1|&\le C\smallm^2,\qquad
+ \|V_j-Q_j\|_{C_z^1}\le C\smallm^2\bk^{j-1},\nonumber\\
+ Q_{j+1}&=V_j(l_j).
+ \label{qrec}
+\end{align}
+末式把每个输入项分到两个输出族，再用方差转移和 $\bk^2+\bb^2=1$。从此按 \eqref{oscillator} 递归取实际首正根 $l_j$，用 \eqref{units} 定义无穷列目标 $T_j,d_j,I_j$。
+
+\subh{与各段常系数解比较}
+常势 $Q$ 对应的两种解为 $\cos(\sqrt Qz)$ 和 $\sin(\sqrt Qz)/\sqrt Q$。当 $Q$ 接近一时，首正根都在 $(1,4)$ 且斜率绝对值有正下界。写一阶系统的积分方程并用 Gronwall 不等式，解在 $C^1$ 中、根及三项输出在实数中，误差均为 $O(\|V-Q\|_\infty)$。初始值为零时利用初始正斜率排除更早的小根。故小 $\smallm$ 保证上述递推始终有定义，且
+\[
+ t_1=1+O(\smallm^2),\qquad
+ t_j=2/Q_j+O(\smallm^2\bk^{j-1})\ (j\ge2),\qquad
+ v_j=1+O(\smallm^2\bk^{j-1})\ (j\ge1).
+\]
+于是 $Q_j\to Q_\infty=1+O(\smallm^2)$，$d_j=2\prod_{h=1}^j v_h$ 趋于正数 $d_\infty=2+O(\smallm^2)$，且 $3^{j-1}T_j\to d_\infty/Q_\infty$。这证明 \eqref{bounds}、\eqref{limits}，只须 $m$ 充分大。后面再加几个绝对的小量条件，均不涉及 $N$。\cmark
+\newpage
+\head{09\quad 只留下有限个角变量}{截掉的尾部在四阶尺度上几乎是常势}
+固定 $N\ge1$，以后允许估计常数依赖 $N$，但凡涉及最终初始斜率的界都将单独说明。取互不相同的素数 $p_i>12$，规定 $\theta_i=2\pi/p_i$，$1\le i\le N$。第 $N$ 个相位只为最后的实际解选择而设。
+
+只留下第 5 节的 $k\le L$，令
+\begin{equation}
+ \delta^2=\sum_{k>L}a_k^2,\qquad
+ \delta^2\asymp_m L^{-3},\quad
+ \sum_{k>L}a_k^4=O_m(L^{-7})=o(\delta^4).
+ \label{tail}
+\end{equation}
+由 \eqref{quadratic} 和 \eqref{pathw}，在给定相同的根历史时，两族被删去的势之和为 $\delta^2+o(\delta^4)$，误差在 $C^1_z$ 中一致。这里用的是余弦三阶矩消失所给的四次幂，若只用三次幂，误差将大于下面的调节尺度。
+
+\subh{补回一个空间函数}
+给截断模型加一对初始慢剖面
+\begin{equation}
+                 (\delta w(x),-\delta w(x)),\qquad \av w=0 .
+ \label{tag}
+\end{equation}
+$w$ 属于第 10 节的有限维三角多项式族。此时仍让各条路径的角变量独立，所有角函数都与 $x$ 无关。称此为\textbf{空间均匀的角模型}，慢剖面一般随 $x$ 变化。
+
+固定所有根时，式 \eqref{K} 中的角贡献与 $x$ 无关，在 $J_z$ 和 \eqref{slow} 中精确消去。因此慢剖面按自身的规则演化，角函数沿原路径演化，总势是两项势相加。根由总势求出时才将它们耦合起来。
+
+先把前面各段的根固定为第 8 节的 $l_i$。这是为了计算局部参数，实际求解 \eqref{oscillator} 时仍将逐段更新根。
+\newpage
+\head{10\quad 矩参数的选择}{冻结先前各根所得的可逆映射}
+设第 $j$ 段两族慢剖面除以 $\delta$ 后为 $u_j^\delta,v_j^\delta$。记
+\begin{align*}
+ E_j^\delta&=\av{(u_j^\delta)^2+(v_j^\delta)^2},\qquad
+ C_j^\delta=\av{(u_j^\delta)^3+(v_j^\delta)^3},\\
+ D_j^\delta&=\kappa_4(u_j^\delta)+\kappa_4(v_j^\delta),\qquad
+ \kappa_4(a)=\av{a^4}-3\av{a^2}^2 .
+\end{align*}
+这些函数光滑延至 $\delta=0$。确实，在任何固定有限段内，换元的 Jacobian 为 $1+O_N(\delta)$，前述慢剖面均光滑依赖参数并在 $\delta=0$ 消失。一次项正是从 $(w,-w)$ 出发直接迭代 \eqref{mix}。$C_1^\delta$ 恒为零。
+
+\subh{引入第 18 稿第 19 至 23 节的有限维族}
+有一个含 $3N-1$ 个实参数 $\alpha$ 的光滑零均值族 $w=w(\alpha)$ 和基点 $\alpha_0$，使
+\begin{equation}
+ E_j^0=1,\qquad C_j^0=0,\qquad D_1^0=0,\qquad
+ D_j^*=D_j^0(\alpha_0).
+ \label{base}
+\end{equation}
+这里前三个等式取在基点。映射
+\[
+ \alpha\longmapsto
+ ((E_j^0)_{1\le j\le N},(C_j^0)_{2\le j\le N},(D_j^0)_{1\le j\le N})
+\]
+的导数在该点可逆。为核对引用，第 18 稿中正频率 $n$ 的首阶系数乘子为 $(c_j,-\bar c_j)$，其中 $c_1=1$，
+\[
+ c_{j+1}=-\sqrt2\,\ee^{-\ii n\theta_j}c_j
+                -\ii\ee^{\ii n\theta_j}\bar c_j .
+\]
+本稿将两者均除以 $\omega_j$，三组矩行依次除以 $\omega_j^2,\omega_j^3,\omega_j^4$，故保留原来的秩和所需基值。$N=1$ 时中间一组为空，仍有两个独立方向。
+\newpage
+\head{11\quad 四阶调节}{实际根的移动只产生较早段的影响}
+取有界参数 $e_j,q_j$，其中 $q_1=0$，另取充分小的 $r_j$。对 \eqref{base} 使用带参数的隐函数定理，可选取连续的 $\alpha$，使冻结根时精确满足
+\begin{equation}
+ E_j^\delta=1+\delta^2 e_j,\qquad C_j^\delta=\delta q_j,\qquad
+ D_j^\delta=D_j^*+r_j .
+ \label{tune}
+\end{equation}
+任意预先给定的有限 $e,q$ 界都可以，只需再把 $\delta$ 取得足够小。$r$ 取在一个固定小闭邻域。由对数矩母函数的 Taylor 展开，慢剖面的势为
+\[
+ \delta^2 E_j^\delta+\delta^3 C_j^\delta z+
+ \delta^4 D_j^\delta z^2/2+O_N(\delta^5).
+\]
+与 \eqref{tail} 合并，截断加慢剖面所得的总势减去第 8 节总势，在冻结根时为 $\delta^4 P_j+o(\delta^4)$，其中
+\begin{equation}
+ P_j(z)=e_j+q_jz+(D_j^*+r_j)z^2/2 .
+ \label{polynomial}
+\end{equation}
+
+\subh{逐段解冻}
+用 $V_j(z;l_1,\dots,l_{j-1})$ 标记无穷角模型对先前根的依赖。若实际根为 $l_i+\delta^4 h_i+o(\delta^4)$，则本段实际总势减去基准势为
+\begin{equation}
+ \delta^4\left(P_j+\sum_{i<j}h_i\partial_{l_i}V_j\right)+o(\delta^4).
+ \label{moving}
+\end{equation}
+第 7 节给出 $V_j$ 对根的连续可微性。尾项估计对根一致，慢势对先前根的导数为 $O_N(\delta^2)$，故得到此式。第 1 段右侧的和为空。
+
+由积分方程和简单根隐函数定理，根和三个输出都对势连续可微。因此归纳得到所假设的根展开，且 $h_i$ 是直到第 $i$ 段为止参数的仿射函数。所有小量在给定紧参数集上一致。
+\newpage
+\head{12\quad 每一段自身的响应}{时间、速度与相位积分三个方向}
+设基准解为 $y$，根为 $l$。沿势方向 $p$ 的变分满足
+\[
+ h''+Vh=-py,\qquad h(0)=h'(0)=0 .
+\]
+根的变分为 $-h(l)/y'(l)$。由 $y(l)=y''(l)=0$，三个输出的导数为
+\begin{equation}
+ \dot t=\int_0^l h,\quad \dot v=-h'(l),\quad
+ \dot i=3\int_0^l y^2h .
+ \label{variation}
+\end{equation}
+特别在 $V=1$ 时，$h(z)=-\int_0^z \sin(z-x)p(x)y(x)\dd x$。
+
+\subh{检查非退化性}
+第一段只取 $(\dot t,\dot v)$，按 $1,x^2/2$ 两列。在 $[0,\pi/2]$ 上两个积分权重为
+\[
+ -\cos x(1-\sin x),\qquad \cos x\sin x .
+\]
+相应响应矩阵的行列式为
+\[
+                  (\pi^2-12)/32\ne0.
+\]
+以后各段按 $1,x,x^2/2$ 三列，取 \eqref{variation} 全部三行。在 $[0,\pi]$ 上的积分权重依次为
+\[
+ -\sin x(1+\cos x),\qquad -\sin x\cos x,\qquad
+ -\sin x(1+\cos x)^2 .
+\]
+行列式为 $2\pi/27$，左上二阶子式为 $-\pi/2$。权重的推导见第 18 稿第 25 至 26 节，附带脚本用初等积分独立核对三个值。
+
+由 \eqref{qrec} 可使全部 $V_j$ 都落在常势一的一个固定小邻域。上述三个非零条件在这个邻域同时保持。物理单位的恢复 \eqref{units} 对本段的三个方向只作正对角缩放。前段速度改变所带来的项只涉及更早的参数。故总变分的可逆性可以逐段检查，既不需整个无穷矩阵有逆，也不需有限矩阵的逆有一致的范数界。
+\newpage
+\head{13\quad 先调时间和速度}{给相位积分留下独立的参数}
+以 $\lambda=1+\delta^4 s$ 为附加参数，考察 $3N$ 个输出
+\begin{equation}
+             G=((T_j^{\rm out},d_j^{\rm out},\lambda I_j^{\rm out}))_{j=1}^N.
+ \label{allout}
+\end{equation}
+右边带上标的量由当前模型计算。省略上标的 $T_j,d_j,I_j$ 始终指第 8 节的目标。由第 11 节，$G-((T_j,d_j,I_j))_j$ 等于 $\delta^4$ 乘以参数的一个仿射函数，再加一致的 $o(\delta^4)$。
+
+\subh{仿射函数的零阶选择}
+令 $s=0$。第一段取 $e_1=r_1=0$，由 $D_1^*=0$ 得 $P_1=0$。此时三个输出的四阶系数均为零。此后逐段令 $r_j=0$，选择 $e_j,q_j$ 抵消这段时间和速度的四阶系数。第 12 节的左上二阶子式非零，故每次都能作此选择。把各段第三项在这组参数上的四阶系数记为 $h_j^\circ$。它们只依赖这次有限构造，$h_1^\circ=0$。
+
+\subh{整个线性部分的可逆性}
+参数按 $(e_1,r_1,s)$ 及以后的 $(e_j,q_j,r_j)$ 排列。仿射函数的线性部分为分块下三角矩阵。第一个对角块中，前两行对 $s$ 的导数均为零，第三行对 $s$ 的导数为 $I_1>0$。余下二阶子式就是首段响应作正行缩放。以后各段对角块是三阶响应作正行缩放。故矩阵可逆。
+
+取逆仿射坐标 $\zeta\in\R^{3N}$，原点对应上面的选择。取半径 $r_0>0$ 足够小，使 $\|\zeta\|\le r_0$ 时全部 $r_j$ 都在第 11 节许可的邻域内。其余参数在该球上有界。这里 $r_0$ 在取 $L$ 以前已经固定。
+\newpage
+\head{14\quad 有限维目标球}{怎样把四阶精度传给后面的逼近}
+置
+\begin{equation}
+ g_L=((T_j,d_j,I_j+\delta^4 h_j^\circ))_{j=1}^N,\qquad
+ R_L=r_0\delta^4,\qquad Z=\delta^4\zeta .
+ \label{targetball}
+\end{equation}
+对充分大的 $L$，各第三分量及 $\lambda$ 均为正。在 $\|Z\|\le R_L$ 上，空间均匀的角模型满足
+\begin{equation}
+                   \|G(Z)-g_L-Z\|<R_L/16 .
+ \label{ball}
+\end{equation}
+只用到了展开的余项在紧集上的一致性。此处没有对后面的空间分区宽度、角频率或原方程的小周期求导。
+
+\subh{还须处理的两步}
+第一步将每个角函数放在有限个小圆弧上，用不同标号对应不同圆弧，保留同一标号的空间传递。这才使第 4 节的支集条件有可能满足。目标是使输出多出的小量小于 $R_L/16$。
+
+第二步把角变量从初值中逐个消去，使输出再改变小于 $R_L/16$。此后使用第 18 稿的相位实现引理。因为 $3/16<1/4$，误差合计仍有余量。
+
+\subh{为什么不能只用整体的高阶范数}
+两段空间分区的交界处，同一振幅可能分到两个不同的角变量。即使它们的平方和保持不变，四阶项通常也会改变。缩窄交界区可使积分误差小，但会使空间导数增大。式 \eqref{mix} 还有一个空间 Hilbert 变换，单用一致范数也不能完成估计。
+
+下面用按交界宽度缩放的一阶 Sobolev 范数。重要的是将不同路径的贡献分别估计。若把全部贡献直接相加，每次传递都有可能出现 $\bk+\bb>1$，便无法用同一 $m$ 处理任意长的有限段。
+\newpage
+\head{15\quad 圆周上的分区}{同一标号沿不同路径分离}
+对长度 $h\le N$ 的符号串定义平移量
+\[
+ \sigma=\sum_{i=1}^h \epsilon_i\theta_i \pmod {2\pi},
+ \qquad \epsilon_i=1\ \text{或}\ -1 .
+\]
+相同长度的不同串给出不同的平移量。将同余式乘以 $\prod_{i\le h}p_i$ 后逐个模 $p_i$ 考察即可。取这些同长度不同串间圆周距离的正下界 $\Delta$。第 $i$ 步的符号由输入族决定，$\tr_{-\theta_i}$ 使支集向右平移 $\theta_i$，$\tr_{\theta_i}$ 使之左移。
+
+\subh{切点和过渡}
+取有限切点集 $E$，相邻间距小于 $\Delta/8$。可微调各切点，使每一长度下所有 $e+\sigma$，$e\in E$，两两不同。只须避开有限个禁止差值。对宽度参数 $\eta>0$，在各切点 $e$ 的 $\eta$ 邻域之外用对应弧的权函数一，其余为零。在该邻域内只用左右两弧的权函数
+\[
+ \chi_{\rm left}=\cos\beta((x-e)/\eta),\qquad
+ \chi_{\rm right}=\sin\beta((x-e)/\eta),
+\]
+其中 $\beta$ 为固定光滑阶梯函数，在 $[-1,1]$ 外分别为零和 $\pi/2$，值域在二者之间。于是
+\begin{equation}
+           \sum_\nu\chi_\nu^2=1,\qquad \sum_\nu\chi_\nu\le\sqrt2.
+ \label{partition}
+\end{equation}
+初始两族仍取慢剖面 $\pm\delta w$，角函数改为
+\begin{equation}
+              \pm a_k\chi_\nu(x)\cos\xi_{\nu,k},
+              \qquad 1\le k\le L .
+ \label{partitiondata}
+\end{equation}
+
+先按固定的 $N,E$ 取 $L$ 充分大。均匀角模型的空间映射为恒等加 $O_N(\delta)$，故按该模型移动后的同标号弧仍严格分离，所有同长度切点像也仍严格分离。实际分区模型的相应性质将在归纳中证明。
+\newpage
+\head{16\quad 局部估计}{按过渡区宽度缩放的范数}
+对圆周函数定义
+\begin{equation}
+ \|u\|_\eta^2=\eta^{-1}\int_\TT |u|^2\,\dd x
+                    +\eta\int_\TT |u'|^2\,\dd x,\qquad 0<\eta<1 .
+ \label{scalednorm}
+\end{equation}
+用下标 $\eta;D$ 表示只在 $D$ 内积分。若一族 $u_\eta$ 的此范数有界，且在点 $a$ 的任意固定邻域外其范数都趋于零，就称它集中于 $a$。允许中心随 $\eta$ 趋向 $a$。
+
+\subh{四个直接性质}
+一、在每个长 $2\eta$ 的小区间上缩放到 $[-1,1]$ 得
+$\|u\|_\infty\le C\|u\|_\eta$，常数绝对。若有限多项集中于不同点，则
+\begin{equation}
+ \limsup_{\eta\downarrow0}\left\|\sum_h u_{h,\eta}\right\|_\infty
+ \le C\max_h\limsup_{\eta\downarrow0}\|u_{h,\eta}\|_\eta .
+ \label{max}
+\end{equation}
+在各点周围先取互不相交的固定小区间，在更小的区间内只需保留本项，其余项一致趋零。在所有小区间外同理。这里项数固定，右边常数与项数无关。
+
+二、集中项有 $\|u_\eta\|_1=o(\sqrt\eta)$，此处下标 $1$ 指 $L^1$。在长 $s$ 的小邻域内用 Cauchy 不等式得 $O(\sqrt{s\eta})$，外部为 $o(\sqrt\eta)$，最后令 $s\to0$。
+
+三、若保向光滑圆周映射 $X$ 满足 $D^{-1}\le X'\le D$，则
+\[
+              \|u\circ X^{-1}\|_\eta\le\sqrt D\,\|u\|_\eta .
+\]
+把两项分别换元即可。若 $X$ 一致趋于 $X_0$，集中点随之变为 $X_0(a)$。
+
+四、有限个集中项加一个范数 $o(1)$ 的余项，在上述三条中仍可逐项使用估计。以下在固定 $N,L$ 后才令 $\eta$ 趋于零。
+\newpage
+\head{17\quad 非局部运算}{Hilbert 变换保留集中性}
+圆周 Hilbert 变换的 Fourier 乘子给出
+\begin{equation}
+                           \|\HH u\|_\eta\le\|u\|_\eta.
+ \label{hilbert}
+\end{equation}
+若 $u$ 集中于 $a$，则 $\HH u$ 仍集中于 $a$。确实，对 $a$ 的给定邻域 $V$，取固定光滑截断 $\chi$，支集紧含在 $V$ 中，在 $a$ 附近为一。$(1-\chi)u$ 的范数趋零，微分截断产生的一项也趋零。余下 $\HH(\chi u)$ 在 $V$ 外可直接用核
+\[
+                    \frac{1}{2\pi}\cot\frac{x-y}{2}
+\]
+积分。该核和一阶 $x$ 导数在所需区域都有界。因此函数和导数在 $V$ 外都为 $o(\sqrt\eta)$，代入 \eqref{scalednorm} 即证。这个论证同样适用于平移后的集中点。
+
+\subh{比较两套坐标时的余项}
+设 $\bar X$ 为光滑参照映射，$X,\bar X$ 均有第 16 节的双边导数界，且
+\begin{equation}
+ \|X-\bar X\|_\infty=o(\sqrt\eta),\qquad
+ \|X'-\bar X'\|_{L^2}=O(\sqrt\eta).
+ \label{compareX}
+\end{equation}
+若 $\bar X$ 及 $A$ 有一致二阶导数及一阶导数界，则
+\begin{equation}
+         \|A\circ X^{-1}-A\circ\bar X^{-1}\|_\eta=o(1).
+ \label{comparesmooth}
+\end{equation}
+逆映射的一致差为 $o(\sqrt\eta)$。对逆映射导数，用 $1/(X'\circ X^{-1})$，先将分母中的 $X'$ 换成 $\bar X'$，换元后 $L^2$ 误差为 $O(\sqrt\eta)$，再更换自变量，误差为 $o(\sqrt\eta)$。链式法则给出 \eqref{comparesmooth}。这里参照映射的高阶界可以依赖 $N,L$，无需控制 $X''$。
+\newpage
+\head{18\quad 角贡献的差}{每条路径上只有交界处产生误差}
+规定常数
+\[
+ D=6/5,\qquad \bk\sqrt D=\sqrt{4/5}<1,\qquad
+ \bk^2\sqrt D<1 .
+\]
+假设以前各步的空间映射均满足 $D^{-1}\le X'\le D$，并一致趋于均匀角模型的对应映射。对第 $j$ 段的每条路径 $\pi$，记从初始位置到当前位置的映射为 $Y_\pi$，由以前各步的终端空间映射和指定平移依次复合而成。它与 $k,\nu$ 无关。
+
+由第 15 节的严格余量，当 $\eta$ 充分小时，同一标号来自不同路径的弧像不交，各切点像也仍有正的距离余量。假定此前每次相加均保持这种分离，则第 $j$ 段的每个角函数，在相应路径的弧像上恰为
+\[
+                g_{j,k,\pi}(\chi_\nu(Y_\pi^{-1}(x))).
+\]
+这是因为换元只作用于当前位置的角函数，且所有角变量共用本族的空间映射。弧像外对应的项为零。第一段直接由 \eqref{partitiondata} 得到。
+
+\subh{在相同的根历史下相减}
+把本族的角贡献 $\sum K$ 减去均匀角模型用同一组实际历史根算出的常数。在每条路径上，非交界位置恰有一个 $\chi_\nu=1$，差为零。在每个切点 $e$ 的过渡区，原位置坐标下的差为
+\begin{equation}
+ \sum_{k\le L}
+  \left[K_{g_{j,k,\pi}(u)}+K_{g_{j,k,\pi}(v)}
+             -K_{g_{j,k,\pi}(1)}\right],
+ \quad u=\cos\beta,\quad v=\sin\beta .
+ \label{defect}
+\end{equation}
+其中 $\beta$ 的自变量是 $(Y_\pi^{-1}(x)-e)/\eta$。由 $u^2+v^2=1$，\eqref{quadratic} 中的二次主项和它对该自变量的导数都精确抵消。
+\newpage
+\head{19\quad 归纳估计的起点}{交界误差和慢剖面误差的尺度}
+把 \eqref{defect} 搬到当前位置，记为 $F_{j,\pi,e}(x,z)$，省略族别。在过渡区外延为零。由 \eqref{quadratic}，对归一化的过渡变量，函数及其一阶导数的 $C_z^3$ 范数至多
+\[
+ C p_\pi^2\sum_{k\le L} a_k^3\le C p_\pi^2\smallm .
+\]
+这也是在原位置计算 \eqref{scalednorm} 所得的界，常数只多出固定过渡函数的因子。再沿 $Y_\pi$ 换元，得到对 $0\le h\le3$，
+\begin{equation}
+ \sup_z\|\partial_z^h F_{j,\pi,e}(\cdot,z)\|_\eta
+        \le C_0\smallm(\bk^2\sqrt D)^{j-1}.
+ \label{bounddef}
+\end{equation}
+每项集中于相应的切点像。常数 $C_0$ 与切点数、间距、$L,N$ 无关。
+
+\subh{归纳命题}
+用横线表示同一球参数下的均匀角模型。第 $j$ 段开始时要求以前的实际根与参照根相差 $o(\sqrt\eta)$，以前各步的空间映射满足第 18 节的假设。并要求本族的起始慢剖面满足
+\begin{equation}
+ a_j-\bar a_j=\sum_{\pi,e}U_{j,\pi,e}+o_{\|\cdot\|_\eta}(1),
+ \qquad \limsup_{\eta\downarrow0}\|U_{j,\pi,e}\|_\eta\le M_j ,
+ \label{slowerr}
+\end{equation}
+其中每项都集中于对应的切点像。第一段取 $M_1=0$，所有条件成立。
+
+对球参数的一致性可全程用子列检验。任取 $\eta$ 趋零和球参数收敛的序列，横线量始终取当前参数，集中点取极限参数的对应位置。参照映射和光滑慢剖面的固定阶界在球上一致，切点像的分离余量也一致。因此以下证明若在每条这样的序列上成立，就给出所需的一致结论。
+\newpage
+\head{20\quad 控制空间映射}{从积分小量恢复根和空间坐标}
+在 \eqref{K} 中相减，第 19 节的归纳命题给出
+\begin{equation}
+ H-\bar H=\sum_{\pi,e}(zU_{j,\pi,e}+F_{j,\pi,e})
+          +z\,o_{\|\cdot\|_\eta}(1)+o(\sqrt\eta).
+ \label{logerr}
+\end{equation}
+末项与 $x$ 无关，在 $C_z^3$ 中成立，它来自以前根的差。由 \eqref{max}，右侧及其前三阶 $z$ 导数在一致范数中的上极限至多 $C(M_j+\smallm)$。各集中项对 $z$ 的一致估计可直接从 \eqref{bounddef} 和支集得到。同时它们在 $L_x^1$ 中为 $o(\sqrt\eta)$，在 $L_x^2$ 中为 $O_{N,L}(\sqrt\eta)$。
+
+\subh{先得导数界，再得位置误差}
+参照的 $\bar H$ 减去空间常数后仅为 $z\bar a_j=O_N(\delta)$，且各段参照的 $\bar H$ 及所需 $z$ 导数有界。因此只要 $M_j+\smallm$ 充分小，再把 $\delta$ 取得足够小，空间振幅 $\osc_x H$ 便小于 $\log D$，故 $D^{-1}<J_z<D$。第 21 节验证这一小量条件可统一满足。
+
+由 \eqref{logerr} 的积分界，在 $[0,5]$ 上有
+\[
+ \|\mathcal K-\bar{\mathcal K}\|_{C_z^3}=o(\sqrt\eta),\qquad
+ \|J_z-\bar J_z\|_{L^1_x}+
+ \|\partial_z(J_z-\bar J_z)\|_{L^1_x}=o(\sqrt\eta).
+\]
+后两个差在 $L^2_x$ 中为 $O_{N,L}(\sqrt\eta)$。所以首正根及各输出与参照值相差 $o(\sqrt\eta)$。由第 4 节的积分公式，$X_z-\bar X_z$ 的一致范数为 $o(\sqrt\eta)$，在各自的终端根也成立。于是 \eqref{compareX} 成立。对下一步的弧像分离，只要使用这里的一致收敛。
+\newpage
+\head{21\quad 慢剖面的传递}{每次只乘一个路径系数}
+在 \eqref{slow} 中用终端根 $l$。将本族的终端慢剖面减去参照值，得到
+\begin{equation}
+ a^*-\bar a^*=
+ \sum_{\pi,e}\big(U_{j,\pi,e}+\partial_z F_{j,\pi,e}(\cdot,l)\big)
+                      \circ X^{-1}
+       +o_{\|\cdot\|_\eta}(1).
+ \label{starerror}
+\end{equation}
+事实上，\eqref{logerr} 的常数余项及 $\mathcal K'$ 的差均为 $o(\sqrt\eta)$，在缩放范数中为 $o(1)$。只对参照光滑项更换逆映射，由 \eqref{comparesmooth} 控制。参照项的根差也只给 $o(1)$。其余各项直接与实际 $X^{-1}$ 复合，不将陡峭的过渡区在两套坐标之间作 Taylor 展开。
+
+\subh{逐项估计}
+各项换元至多损失 $\sqrt D$。随后用 \eqref{mix}，每一个给定的输出路径有唯一的上一步路径及输入族。平移保持范数，Hilbert 变换由第 17 节控制，系数绝对值至多 $\bk$。两族传来的集中点经过平移后对应不同符号串，仍互相分离。由此 \eqref{slowerr} 传到下一段，可取
+\begin{equation}
+ M_{j+1}=\bk\sqrt D\,
+      \big(M_j+C_0\smallm(\bk^2\sqrt D)^{j-1}\big),\qquad M_1=0.
+ \label{recM}
+\end{equation}
+故 $M_j\le C_0\smallm\,\bk\sqrt D/(1-\bk\sqrt D)$。这给出了第 20 节所需的小量条件。先使 $m$ 达到这个绝对要求，再按 $N$ 取 $L$，最后令 $\eta$ 趋零，归纳没有用到尚未建立的本段导数界。
+
+至此，对于固定的 $N$ 和充分大的固定 $L$，分区模型所有段均满足同标号分离，输出一致趋于均匀角模型的输出。证明也给出各段 \eqref{oscillator} 的解在 $C^1_z$ 中的一致逼近。\cmark
+\newpage
+\head{22\quad 回到一维周期剖面}{精确命中前的最后一次逼近}
+先选 $\eta$ 使第 14 节的第一步完成，随后固定它。所有角变量数目有限，初始各项对球参数在 $C^\infty$ 中连续。用第 18 稿第 13 至 17 节逐个把初始 $\xi_{\nu,k}$ 换成某个大整数倍的空间变量，扣除相应均值。每次消去时以前所选频率固定，保留的标号仍有严格分离余量。对于固定有限次操作，输出和归一化曲线的累计误差可任意小。最后得到仅依赖一个空间变量的周期初始剖面 $(A_1,-A_1)$。由 \eqref{ball} 和第 14 节，
+\begin{equation}
+       \sup_{\|Z\|\le R_L}\|G(Z)-g_L-Z\|<3R_L/16 .
+ \label{lastball}
+\end{equation}
+
+\subh{直接估计初始剖面的最大值}
+在整个球上选 $L$ 时可附带要求 $\delta\|w\|_\infty<1$。每次消去时扣除的常数都可任意小，使绝对值之和小于一。由 \eqref{partition}，无论所取正整数频率多大，
+\begin{equation}
+                 \|A_1\|_\infty\le2+\sqrt2\sum_{k\ge1}a_k .
+ \label{gradient}
+\end{equation}
+这只使用初始函数的逐点界。后续的慢剖面无需在原来未归一化的尺度上有共同上界。
+
+\subh{选择实际周期}
+取 $h^{-4}=M\lambda$。对 $A_1$ 取周期原函数 $F_1'=2A_1$，$F_1(0)=0$。置
+\begin{equation}
+ p_N(x)=1+h^4 F_1(x/h^4),\qquad P_N^{\rm per}(x,0)=p_N(x).
+ \label{per}
+\end{equation}
+取零初速度。因 \eqref{gradient}，$p_N\to1$ 一致成立于 $M\to\infty$，并且 $p_N'=2A_1(\cdot/h^4)$。下一节只在满足 \eqref{lastball} 后才选择实际参数及 $M$。
+\newpage
+\head{23\quad 由周期到紧支集}{完成定理 A}
+在第 18 稿第 7 至 8 节的实现引理中，把给定的时间和速度换为 $g_L$ 的相应分量。该引理的证明只要求它们为正、平均首根简单及目标球误差条件。这里 \eqref{lastball} 满足该条件。具体地，将第 $j$ 段目标相位取为 $\theta_j+2\pi k_j$，使之除以 $M$ 后与 $(g_L)_{3j}$ 的距离不超过 $\pi/M$。在较早相位已命中的闭参数集上，实际三项输出与平均三项输出之差一致趋零，第三项用实际相位除以 $M$。
+
+把各标量小误差从该闭集连续延至整个球并保持其界，再对恒等映射加小误差求零点。由 Brouwer 不动点定理，$\|Z\|\le R_L$ 内有解。逐段代回便知各早先相位确实命中，所以延拓值均为实际值。于是周期解中心有 \eqref{exact}，且在整个周期上光滑存在至某个 $S_N>b_N$。
+
+\subh{附带的统一界与截断}
+可令 $\|p_N-1\|_\infty$ 任意小，且在 $[0,S_N]$ 上 $|P_N^{\rm per}|<4$。后一项由第 8 节的常势比较和第 18 稿第 5 至 6 节的曲线公式 $(-1)^{j-1}B_j^2 y^2$ 得到。各步逼近均可在固定 $N$ 下做到任意精确，最后稍缩短 $S_N$。
+
+取光滑截断 $\chi$，在原点附近为一，支集为单个闭区间，内部严格为正，$0\le\chi\le1$。按第 18 稿第 30 至 32 节，对充分小的 $\tau>0$，$f_N(x)=\chi(\tau x)p_N(x)$ 所得全空间解存在超过 $b_N$，在任意预先给定的中心区间与周期解相同。令 $\tau\|\chi'\|_\infty\|p_N\|_\infty\le1$，由 \eqref{gradient} 可取
+\[
+ C_\varepsilon=5+2\sqrt2\sum_{k\ge1}a_k=O(\varepsilon^{-1/2}),
+\]
+其中 $m$ 可取充分大的绝对常数乘 $\varepsilon^{-1}$ 再向上取整。定理 A 得证。\cmark
+\newpage
+\head{24\quad 把振荡放进固定平台}{先寻找全空间最早的第 $N$ 次穿零}
+取 $0\le G_0\le1$ 光滑，支集为 $[-1/2,1/2]$，内部为正，在 $[-0.3,0.3]$ 上为一。令 $F=A G_0$，其中 $A>0$ 充分小，使 $\tm(F)>1$，其解在 $[0,1]$ 上绝对值不超过 $2A$，并处处保持初始非零点的正性。前两项由 $U^F(x,t)=A U^{G_0}(x,At)$ 和短时光滑性得到，正性用第 11 稿首次穿零下界。再令 $4A<0.005$。在 $|x|\le0.25$ 内解始终为 $A$。
+
+取光滑函数 $0\le\zeta\le1$，在 $|x|\le0.01$ 为一，在 $|x|\ge0.02$ 为零。固定 $\lambda_0=4$，用第 23 节的周期初值置
+\begin{equation}
+ f_N^0(x)=F(x)+A\zeta(x)\big(p_N(\lambda_0 x/A)-1\big).
+ \label{insert}
+\end{equation}
+令 $\|p_N-1\|_\infty<1/(4N)$。于是 $f_N^0\to F$ 一致，且 $\|(f_N^0)'\|_\infty$ 有共同上界。内区间的比较解为
+\[
+          A P_N^{\rm per}(\lambda_0 x/A,\lambda_0 t).
+\]
+
+\subh{只在共同的存在区间上比较}
+令 $s_N=b_N/\lambda_0<3/4$。若 $m_N(f_N^0)>s_N$，则由第 16 稿定理 A，全空间解存在到 $s_N$ 以后。内区间的比较解在所需时间内传播速度小于 $4A$，故中心截至 $s_N$ 已有 $N$ 次穿零，矛盾。因此
+\begin{equation}
+              m_N(f_N^0)\le s_N<1,\qquad m_N(f_N^0)<\tm(f_N^0).
+ \label{minimum}
+\end{equation}
+这里使用的局部比较见第 16 稿第 15 至 20 节及第 18 稿第 30 节。沿比较解的收缩区间推进，边界速度严格大于已知解的速度，首次可能分离处可用局部唯一性继续，横截零点处用逆图。无需预先估计扰动区外传入的未知解的全局最大值。
+\newpage
+\head{25\quad 移动观测点}{保留同一个光滑极限}
+记 $m_N=m_N(f_N^0)$，取到此时刻的点为 $x_N$。在 $|x|\ge0.03$ 上，直到 $m_N$ 稍后，初始值 \eqref{insert} 的解与 $F$ 的解相同。确实，外区间的已知比较解是 $U^F$，传播速度至多 $2A$，只需在共同存在时间内比较。这说明 $|x_N|<0.03$。
+
+\subh{只移动扰动}
+把初值换成
+\[
+           \widetilde f_N(x)=F(x)+(f_N^0-F)(x+x_N).
+\]
+在 $|x|<0.12$ 内取原解的平移，在 $|x|>0.09$ 上取 $U^F$。重合区中，两者直到 $m_N$ 稍后都为 $A$，故拼成全空间光滑解。于是
+\[
+ \gamma_N^{\widetilde f_N}(0)=m_N<\min(1,\tm(\widetilde f_N)),\quad
+ \widetilde f_N(0)\ge 3A/4,\quad
+ \|\widetilde f_N-F\|_\infty\le A/(4N).
+\]
+斜率共同上界保持。若直接平移整个初值，外部固定函数也会随 $N$ 移动。
+
+\subh{有理多项式逼近}
+$\widetilde f_N/\rho$ 在 $[-1,1]$ 上延为非负光滑函数，在端点附近恒为零。先加小正常数，再在 $C^2$ 中用有理系数多项式充分逼近，保持严格正性。逼近可先对二阶导数用多项式一致逼近，再积分两次并逼近系数。
+
+对每个 $N$ 任选 $m_N<S<\min(1,\tm(\widetilde f_N))$。按第 12 稿定理 A，在 $C^2$ 中充分接近时，全空间解存在超过 $S$，且中心前 $N$ 个横截零点两侧的异号关系保持。再使 $C^2$ 误差小于 $A/(4N)$，即有 $\gamma_N^{g_N}(0)<\min(1,\tm(g_N))$。对差函数用 $\min(2\|u\|_\infty,\|u'\|_\infty |x-y|)$ 控制增量，得所述 Hölder 收敛。\cmark
+\newpage
+\head{26\quad 一个有限的临界乘积}{何时斜率和时间足以控制穿零次数}
+令
+\begin{equation}
+ \Lambda_N=\inf\{\|f'\|_\infty\,\gamma_N^f(x):
+      f\in C_c^\infty(\R),\ f(x)\ne0,\ \gamma_N^f(x)<\tm(f)\},
+ \qquad \Lambda=\lim_{N\to\infty}\Lambda_N .
+ \label{threshold}
+\end{equation}
+由严格递增的穿零时刻可知 $\Lambda_N$ 不减。第 11 稿的首次穿零下界和定理 A 给出
+\[
+              19/18\le\Lambda_N\le C_\eps b_\infty<\infty .
+\]
+下确界也可用 $\|f'\|_\infty m_N(f)$ 定义。
+
+\subh{限制初值类不改变下确界}
+取任意候选 $(f,x)$，选 $\gamma_N^f(x)<B<\tm(f)$。用第 16 稿定理 F 保留 $x$ 所在的非零分支，至 $B$ 的穿零图不变，斜率上界只乘 $1+\sigma$，其中 $\sigma>0$ 任意小。所得解也存在超过 $\gamma_N^f(x)$，因为原解的最早时刻序列最终超过 $B$，截取后同样如此。再用
+\[
+                 U(x,t)\longmapsto c^{-1}U(x_0+cx,t)
+\]
+使观测点为零，支集紧含在 $(-1,1)$ 中，斜率上界及时间不变。按第 25 节作有理多项式逼近，斜率和前 $N$ 个中心零点可任意接近。因此限制为定理 B 的多项式型初值并固定观测点，所得下确界相同。
+
+\subh{证明定理 C}
+若 $MT<\Lambda$，取 $\Lambda_N>MT$ 即得至多 $N-1$ 次。若 $MT>\Lambda_N$，选乘积小于 $MT$ 的多项式型候选。取有理数
+\[
+      \gamma_N^f(0)/T<q<\min\{\tm(f)/T,M/\|f'\|_\infty\}.
+\]
+则 $qU^f(x,qt)$ 给出所需例子。故 $MT>\Lambda$ 时次数无界。若 $MT=\Lambda$，次数有统一上界当且仅当某个 $\Lambda_N=\Lambda$。确实，此时任何第 $N+1$ 次穿零都会使第 $N$ 次的乘积严格小于 $\Lambda_N$。反向仍用上述严格不等式。\cmark
+\newpage
+\head{27\quad 共同的观察终点}{在 $t=1$ 仍光滑的初值列}
+\subh{定理 B 的最后一步}
+现把第 25 节的时间结论加强为定理 B 所需的
+\begin{equation}
+ \boxed{\qquad \tm(g_N)>1,\qquad
+    \gamma_N^{g_N}(0)<1,\qquad U^{g_N}(0,1)\longrightarrow0 .\qquad}
+ \label{strong}
+\end{equation}
+保持 $\tm(F)>1$ 和 $U^F(0,t)=F(0)>0$ 于 $0\le t\le1$。因而在一个有共同 Lipschitz 界的集合内，任取 $0<\alpha<1$，初值的 $C^{0,\alpha}$ 收敛仍不能保证同一时空点上的解值收敛到相应的解值。
+
+\subh{证明}
+暂将第 25 节得到的有理多项式型初值改记为 $u_k$，记 $s_k=\gamma_k^{u_k}(0)$。由第 25 节和第 11 稿，
+\[
+          0<\frac{19}{18\sup_i\|u_i'\|_\infty}
+               \le s_k<\min(1,\tm(u_k)).
+\]
+取严格递增子列 $k_N$，使 $s_{k_N}\to s_*\in(0,1]$。对每个 $k=k_N$，由 $U^{u_k}(0,s_k)=0$ 和连续性，可选有理数 $q_N$ 满足
+\[
+ s_k<q_N<\min(1,\tm(u_k),s_k+1/N),\qquad
+                   |q_N U^{u_k}(0,q_N)|<1/N .
+\]
+取 $g_N=q_Nu_{k_N}$，把原极限函数换为 $s_*F$。多项式系数仍为有理数。此时
+\[
+ \tm(g_N)=\tm(u_k)/q_N>1,\qquad |U^{g_N}(0,1)|<1/N .
+\]
+由于 $k_N\ge N$，中心在一以前已有至少 $N$ 次穿零。第 $k_N$ 次的时刻 $s_k/q_N$ 趋于一。新极限仍满足所需条件。定理 B 得证。\cmark
+
+这里并未给出 $\inf_N(\tm(g_N)-1)>0$。这组数据也无需与定理 A 的精确时刻相同。固定终点可以比较实际解值，而无需在解可能已经失效的时间作延拓。
+\newpage
+\head{28\quad 初始斜率的局部分布}{为何这列初值不能直接给出光滑反例}
+定理 A 的构造还可使 $f_N\to1$ 在每个有界区间上一致成立。对任意有界区间 $J$ 及任意连续函数 $\Phi$，可以同时做到
+\begin{equation}
+ \int_J\Phi(f_N'(x))\,\dd x\ \longrightarrow\
+ |J|\,\EE\Phi\left(2\sum_{k=1}^\infty a_k\cos\xi_k\right),
+ \label{law}
+\end{equation}
+其中 $\xi_k$ 为独立均匀角变量。此式也可将期望理解为有限乘积圆周积分的极限。由于 $\sum a_k<\infty$，右侧的随机变量有界。
+
+\subh{参数的附加选择}
+在第 23 节把保留的中心区间取为 $[-N,N]$，物理周期趋于零。在第 9 至 15 节附加要求 $L\ge N$、$\|\delta w\|_\infty\le1/N$，过渡区总长度小于 $1/N$。在过渡区外每个位置只有一组 $\chi_\nu=1$，所以角积分给出前 $L$ 项的独立余弦和，另加趋零的慢项。过渡区内仍有 \eqref{gradient} 的统一有界性。
+
+消去角变量时，用第 18 稿第 14 节的周期积分估计同时逼近初始斜率前 $N$ 阶矩，每个矩的合计误差小于 $1/N$，扣除均值造成的影响也包括在内。各参数球紧，故可一致选频率。对每个固定矩，物理区间两端不完整周期的积分误差趋零。最后在共同有界值域上用多项式一致逼近连续函数，即得 \eqref{law}。
+
+\subh{二阶矩给出的障碍}
+右侧斜率的均值为零，方差为 $2\sum a_k^2=2$。特别地，$f_N'\rightharpoonup0$ 在每个有界开区间的 $L^2$ 中成立，而 $\int_J|f_N'|^2\to2|J|$。这批数据在任意非退化区间内都没有 $C^1$ 收敛子列。对定理 B 的数据，第 12 稿的稳定性则排除了 $C^2$ 收敛子列。
+\newpage
+\head{29\quad 解在累积时刻前的极限}{一致有界的初始斜率与发散的非线性项}
+用第 8 节的无穷模型定义时间曲线 $W$。设 $b_0=0$，在第 $j$ 段置
+\begin{equation}
+ t=b_{j-1}+\frac{B_j}{\omega_j}\int_0^z y_j(r)\,\dd r,\qquad
+ W(t)=(-1)^{j-1}B_j^2 y_j(z)^2,\qquad 0\le z\le l_j .
+ \label{curve}
+\end{equation}
+则 $W'(b_j)=(-1)^jd_j$，内部有
+\begin{equation}
+ W'=(-1)^{j-1}2B_j\omega_j y_j',\qquad
+ W''=(-1)^j 2\omega_j^2 V_j(z).
+ \label{curvature}
+\end{equation}
+令 $W(b_\infty)=0$。由第 8 节，$W$ 在闭区间上 Lipschitz，但导数在末端无连续延拓。
+
+\subh{可以保持整个末端以前的逼近}
+在第 9 至 23 节各处同时要求曲线逼近即可使
+\[
+ \sup_{|x|\le N,\,0\le t\le b_N}|U^{f_N}(x,t)-W(t)|\longrightarrow0 .
+\]
+详细地，固定 $N$ 先令截断模型的曲线随 $L\to\infty$ 逼近目标，再依次缩窄过渡区、消去角变量和缩小物理周期。各段参数曲线按 \eqref{curve} 一致收敛，时间坐标严格递增，故端点对齐后的时间函数也一致收敛。实际各点的穿零时刻与中心的差可任意小，最后一段的末尾用第 18 稿第 29 节的穿零带估计。总误差可取小于 $1/N$。
+
+在 $\R\times(0,b_\infty)$ 的每个相对紧开集上，由
+$U U_x^2=(U^3)_{xx}/6-U_{tt}/2$ 得分布收敛 $U^{f_N}(U_x^{f_N})^2\to-W''/2$。每个 $j\ge2$ 的开段中，极限绝对值的时间积分为 $(d_{j-1}+d_j)/2$。故对任意有界非退化区间 $J$，
+\[
+       \int_0^{b_N}\!\!\int_J |U^{f_N}|\,|U_x^{f_N}|^2\,\dd x\,\dd t
+              \longrightarrow\infty .
+\]
+先用绝对值不超过一的光滑测试函数逼近任意有限段上的符号和区间截断，再令段数趋于无穷即可。
+\newpage
+\head{30\quad 末端放大后的形状}{一个与振幅列无关的极限}
+记 $r_j=b_\infty-b_{j-1}$，将第 $j$ 段起点至末端的全部曲线放到 $0\le s\le1$ 上，
+\[
+ Z_j(s)=\frac{(-1)^{j-1}W(b_\infty-r_js)}{d_\infty r_j}.
+\]
+这里 $s$ 表示剩余时间的比例。则 $Z_j$ 在 $[0,1]$ 上一致趋于下列连续函数，
+\begin{equation}
+ P(s)=\tfrac32(1-s)(s-1/3)\quad(1/3\le s\le1),\qquad
+ P(s/3)=-P(s)/3,\qquad P(0)=0 .
+ \label{tangent}
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=11cm,y=12cm]
+ \draw[->,muted] (-.025,0)--(1.065,0) node[right] {$s$};
+ \draw[->,muted] (0,-.09)--(0,.213) node[left] {$P$};
+ \draw[muted!50,densely dotted] (0,.166667)--(.66667,.166667)--(.66667,0);
+ \draw[teal,very thick,domain=.333333:1,samples=80] plot (\x,{1.5*(1-\x)*(\x-1/3)});
+ \foreach \k in {1,...,6}{
+  \pgfmathsetmacro{\scalep}{pow(3,-\k)}
+  \pgfmathsetmacro{\signp}{pow(-1,\k)}
+  \draw[teal,thick,domain=.333333:1,samples=32] plot ({\scalep*\x},{\signp*\scalep*1.5*(1-\x)*(\x-1/3)});
+ }
+ \foreach \u in {0,.111111,.333333,1}{\fill[ink] (\u,0) circle (1.05pt);}
+ \node[below left] at (0,0) {$0$};
+ \node[left] at (0,.166667) {$1/6$};
+ \node[above] at (.111111,0) {$1/9$};
+ \node[below right] at (.333333,0) {$1/3$};
+ \node[below] at (.666667,0) {$2/3$};
+ \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+\end{center}
+
+由第 8 节，$r_{j+1}/r_j\to1/3$ 且 $r_j\omega_j^2\to 3d_\infty/(2Q_\infty)$。在 $r_{j+1}/r_j<s<1$ 上，由 \eqref{curvature} 得
+\[
+ Z_j(1)=0,\qquad Z_j'(1)=-d_{j-1}/d_\infty\to-1,\qquad
+ Z_j''(s)=-2r_j\omega_j^2 V_j(z)/d_\infty\to-3
+\]
+（$j\ge2$），末项一致收敛。积分即得第一段的抛物线。其余部分用精确关系
+\[
+                 Z_j((r_{j+1}/r_j)s)=-(r_{j+1}/r_j)Z_{j+1}(s)
+\]
+逐段推出。各 $Z_j$ 具有共同 Lipschitz 界且在零处为零，故移动的分段端点不影响一致极限，靠近零的尾部也可一致舍去。这正是第 18 稿时间曲线从第一次穿零起，按剩余时间和速度归一化并把放大后的首段取正所得的形状。
+\newpage
+\head{31\quad 从极限曲线回到实际解}{在真实解上观察末端形状}
+第 30 节的极限还可以直接由定理 A 的初值列得到。令 $j=j(N)\to\infty$，$N-j(N)\to\infty$，例如取 $j=\lfloor N/2\rfloor+1$。取
+\[
+ L_N=b_N-b_{j-1}=r_j-r_{N+1},\quad
+ V_N(x,s)=
+ \frac{(-1)^{j-1}}{d_\infty L_N}
+ U^{f_N}(d_\infty L_N^2 x,b_N-L_Ns),\qquad 0\le s\le1 .
+\]
+则 $V_{N,ss}=V_N^2 V_{N,xx}$。这是从光滑解中截出一段再反向观察，$s=0$ 上没有要求初速度为零。每个原解仍由 (P) 的零初速度出发。
+
+\subh{一致收敛}
+第 29 节的总误差可以预先取到 $3^{-2N}$ 以内。由 $r_j\asymp 3^{1-j}$ 得 $r_{N+1}/r_j\to0$。对每个固定有界空间区间都有
+\[
+ \sup_{x,\,0\le s\le1}|V_N(x,s)-Z_j(s)|
+      \le C\frac{3^{-2N}+r_{N+1}}{L_N}\ \longrightarrow\ 0.
+\]
+确实，两个时间参数的距离至多为 $r_{N+1}$，$W$ 为 Lipschitz 函数，且 $|W(b_\infty-r_js)|\le C r_j$。因此 $V_N\to P$ 局部空间一致、全时段一致。极限满足 $P''=-3$ 于 $(1/3,1)$，尽管空间上为常数，再次说明此极限不能直接通过非线性项。
+
+\subh{末端的差商}
+由第 30 节在最外一段上的一致逼近，
+\[
+ \limsup_{t\uparrow b_\infty}\frac{|W(t)|}{b_\infty-t}
+ =d_\infty\max_{1/3\le s\le1}\frac{3(1-s)(s-1/3)}{2s}
+ =(2-\sqrt3)d_\infty .
+\]
+最大值点是 $s=1/\sqrt3$，奇偶段给出相反的符号。故 $W$ 在末端连单侧导数都不存在。这里的导数结论针对 $W$，未对单份光滑初值作出有限时间失效的断言。
+\newpage
+\head{32\quad 原问题的结论边界}{有限段、共同初值与核验范围}
+\subh{已经得到的结论}
+一、可以先给定同一列有有限累积时刻的目标，再对每个 $N$ 用全空间解精确实现前 $N$ 项。各初值的斜率有共同上界，穿零速度绝对值的极限严格为正。第 18 稿中的精确公比在这里改为渐近公比。
+
+二、将支集固定为 $[-1,1]$，允许初值具有同一个光滑极限，同时要求每个解在 $[0,1]$ 上光滑，仍有第 27 节的例子。统一的一阶界、固定的初始中心正下界和共同的光滑极限均不能给出这类解的穿零次数上界。
+
+三、$\Lambda$ 是对所有光滑紧支初值讨论次数上界时的有限阈值。第 26 节给出等号情形与 $\Lambda_N$ 是否提前达到极限之间的等价关系。尚未求出 $\Lambda$ 或判定是否提前达到。
+
+\subh{为什么还没有得到一份反例}
+第 16 稿给出的判据要求控制\textbf{同一份}初值的 $m_j$。这里 $m_N(f_N)$ 有界并不限制固定 $f_N$ 的后续 $m_j(f_N)$。第 28 节指出本构造中的振荡具体在哪个拓扑下阻碍取极限。第 29 节的曲线带有非消失的二次项极限，也不能用作由常初值出发的原方程解。一维所有光滑紧支零初速度数据是否均有整体光滑解仍未判定。
+
+\subh{核验与依赖}
+\texttt{verify\_wave\_1d\_lipschitz.py} 用精确运算核对权重、方差、尾项阶数、响应行列式、缩放范数、传递常数、末段曲率和放大公式等有限计算。脚本不验证无限递推的解析估计和偏微分方程的光滑存在性。上述各节引用的同题研究稿均附有独立源文和 PDF。先前各稿的程序也保留在同一目录中。
+\end{document}

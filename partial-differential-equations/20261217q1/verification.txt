@@ -52,3 +52,11 @@ Section 20. N=3, 13 x 17 grid, prime 12377, ranks [3, 2, 3].
 Section 23. Three diagonal moment blocks and the vanishing blocks verified.
 Sections 25-26. Response determinants (initial, later, leading minor):  (-12 + pi**2)/32  2*pi/27  -pi/2
 Sections 2, 10, 34. Pulse shape, time, speed and action verified.
+=== verify_wave_1d_lipschitz.py.out ===
+Sections 5-8 and 28. Tilted variance, path weights and cosine moments verified.
+Sections 9-11. Tail ratio O(1/R) and fourth-order correction verified.
+Sections 12-13. Three response determinants and initial phase column verified.
+Determinants: (-12 + pi**2)/32 2*pi/27 -pi/2
+Sections 15-21. Partition, Jacobian weights and contraction recurrence verified.
+Sections 24-29. PDE scaling, curvature and nonlinear distribution identity verified.
+Sections 30-31. Limiting parabola, endpoint quotient and PDE rescaling verified.
