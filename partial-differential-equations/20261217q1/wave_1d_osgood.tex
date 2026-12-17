@@ -1,0 +1,883 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=18pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz,type1cm}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}一维退化波方程\quad /\quad 光滑解}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1　时间导数的空间连续模与延拓}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}数学研究笔记\quad 2026 年 12 月 17 日}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\linespread{1.32}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cmark}{\hfill\(\square\)}
+\newcommand{\tm}{T_{\max}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ts}{t_*}
+\newcommand{\xs}{x_*}
+\newcommand{\vs}{v_*}
+\newcommand{\sg}{\sigma}
+\allowdisplaybreaks[1]
+\begin{document}
+\head{01\quad 20261217q1\quad 研究稿 21}{时间导数的空间连续模与一维光滑延拓}
+考虑原初值问题
+\begin{equation}
+ U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x)\in C_c^\infty(\R),\qquad
+ U_t(x,0)=0.\tag{P}
+\end{equation}
+设 $f$ 为实值，$T>0$，$U$ 在 $[0,T)$ 上光滑。写 $p=U_t$。下文控制 $p$ 对空间变量的变化，不对 $U_x$ 的增长率或穿零次数作先验假设。
+
+\subh{定理 A\quad 一个对数型延拓判据}
+对 $0<r\le1$ 置
+\begin{equation}
+ L(r)=\log(\ee/r),\qquad
+ \omega_*(r)=r L(r)\log(\ee L(r)).
+ \label{mod}
+\end{equation}
+若对充分晚的时刻和充分近的空间点，一致有
+\begin{equation}
+           |p(x,t)-p(y,t)|\le C\omega_*(|x-y|),
+ \label{global}
+\end{equation}
+则解可光滑延拓到 $T$ 以后。特别地，空间上一致的对数 Lipschitz 界 $C r\log(\ee/r)$ 已经足够。
+
+\subh{一个单侧的必要条件}
+若 $T=\tm(f)<\infty$，记 $S_T$ 为不可局部光滑延拓的点集。对 $\xs=\min S_T$ 有
+\begin{equation}
+       \boxed{\qquad
+       \limsup_{\substack{t\uparrow T\\r\downarrow0}}
+       \frac{|p(\xs-r,t)-p(\xs,t)|}{\omega_*(r)}=+\infty .
+       \qquad}\label{edge}
+\end{equation}
+对 $\xs=\max S_T$，把 $\xs-r$ 换成 $\xs+r$。更一般地，在任何邻接正则开区间的奇点，都可从该区间一侧作同样检验。
+
+这里用的是两变量联合上极限。每个固定 $t<T$ 时，单独令 $r\downarrow0$，商反而趋于零。第 2 至 9 节给出证明，第 10 至 19 节讨论振幅与斜率。
+
+\subh{更强的两点判据}
+第 20 至 28 节证明，两点间的一致速度模 $Cr\{L(r)\log(\ee L(r))\}^{3/2}$ 已能保证延拓。若只有 $CrL(r)^2$ 的界，有限时间累积会迫使
+\[
+       \limsup_{t\uparrow T}(T-t)^5\|U_x(\cdot,t)\|_\infty>0 .
+\]
+\newpage
+\head{02\quad 先把问题化为一条竖线}{只需要相邻两侧中的一侧}
+第 16 稿的定理 A 及第 24 节表明，若 $T=\tm(f)<\infty$，则 $S_T$ 为非空紧集，恰由初始非零且在 $T$ 以前无限次穿零的固定点组成。每个实际新增零点满足 $U_t\ne0$。以下只需研究这样的 $\xs$。
+
+记 $y(t)=U(\xs,t)$，$v(t)=y'(t)$。固定一侧方向 $\sg\in\{-1,1\}$，取充分晚的 $t_0<T$。设存在 $r_0>0$ 和非降的两个非负函数 $\mu,\nu$，在零处右极限为零，且对 $t_0\le t<T$、$0\le z\le r\le r_0$，
+\begin{equation}
+ \begin{aligned}
+ |U(\xs+\sg z,t)-y(t)|&\le\mu(r),\\
+ |p(\xs+\sg z,t)-v(t)|&\le\nu(r).
+ \end{aligned}\label{local}
+\end{equation}
+若只给定第二行，第一行可用
+\begin{equation}
+        \mu(r)=C_0r+(T-t_0)\nu(r),\qquad
+                  C_0=\|U_x(\cdot,t_0)\|_\infty
+ \label{primitive}
+\end{equation}
+得到。这里依靠时间积分，未对 $p$ 的空间导数取上界。
+
+\subh{何时有 $y(t)\to0$}
+若这一侧有一个距离小于 $r_0$ 的点在 $T$ 处正则，第二行立即给出 $v$ 有界。于是 $y$ 有有限左极限，无穷多个零点迫使极限为零。特别地，对 \eqref{edge} 中的端点，这个正则点始终可以选取。
+
+下面先在 $y(t)\to0$ 的情形证明。第 10 节说明，只要 $y$ 有界且有无限多个零点，在所用尺度条件下也能推出这个极限。
+
+\subh{要估计的量}
+在 $y$ 的一段单调运动中，把 $|y|$ 按二倍尺度分层。只在当前一层内对空间取平均，这样即使 $y$ 本身正在趋零，也能保留方程的符号。
+\newpage
+\head{03\quad 逐层估计}{把未知的空间梯度从右端消去}
+固定非负光滑函数 $\psi$，紧支于 $(0,1)$，且积分为一。写
+\[
+ \langle F\rangle_r=\int_0^1 F(\xs+\sg r z,t)\psi(z)\,\dd z .
+\]
+用 $\psi_r$ 表示对应的空间积分密度，故 $\|\psi_r''\|_1=r^{-2}\|\psi''\|_1$。以下未写下标的尖括号均指本节选定的平均。
+
+\subh{引理一\quad 单个振幅层内的速度变化}
+在一个闭时段 $I$ 上，设 $a/2\le |y(t)|\le a$，取 $0<r\le r_0$ 使 $\mu(r)\le a/32$。则
+\begin{equation}
+ \boxed{\quad
+ \osc_I v\le C\left\{\nu(r)+|I|
+            \left(\frac{\nu(r)^2}{a}+\frac{a^3}{r^2}\right)\right\}.
+ \quad}\label{layer}
+\end{equation}
+常数只依赖固定的 $\psi$，$I$ 可以取层内任意子区间。无需 $v$ 事先有界。
+
+\subh{两个平均量}
+改变整体符号使 $y$ 在 $I$ 上为正，仍记解为 $u$，相应时间导数记为 $u_t$。设
+\[
+                m=\langle u\rangle,\qquad
+                E=\tfrac12\langle (u-m)^2\rangle .
+\]
+有 $|u-m|\le a/16$，$15a/32\le u\le33a/32$。由 \eqref{local}，
+\begin{equation}
+ |E'|=|\langle (u-m)(u_t-m')\rangle|\le C a\nu(r),\qquad
+                   \langle (u_t-m')^2\rangle\le \nu(r)^2 .
+ \label{variance}
+\end{equation}
+第二式使用了平均值是最小二乘常数，取中心点的速度作比较。
+
+对方程取平均，分部积分给出
+\begin{equation}
+              m''=-2\langle u u_x^2\rangle+
+                              \tfrac13\int\psi_r'' u^3\,\dd x .
+ \label{mean}
+\end{equation}
+第一项可能很大，单凭 $u$ 的连续模不能直接估计它。
+\newpage
+\head{04\quad 局部方差恒等式}{利用第二个平均量控制第一项}
+对 $E$ 再求一次导数，在空间分部积分，有
+\begin{align}
+ E''&=\langle (u_t-m')^2\rangle+
+                  \langle (u-m)u^2u_{xx}\rangle\nonumber\\
+ &=\langle (u_t-m')^2\rangle-
+    \langle u(3u-2m)u_x^2\rangle+
+                  \int\psi_r'' G(u,m)\,\dd x ,\label{virial}\\
+ G(u,m)&=u^4/4-m u^3/3 .\nonumber
+\end{align}
+事实上 $G_u=(u-m)u^2$，且 $m$ 对空间为常数。这一步保留了 $E''$，积分以后只需两端的 $E'$。
+
+在选定层内，
+\[
+ 3u-2m=u+2(u-m)\ge 11a/32,\qquad
+             u(3u-2m)\ge 165a^2/1024 .
+\]
+故对任意 $t_1<t_2$ 属于 $I$，由 \eqref{variance}、\eqref{virial}，
+\begin{equation}
+ a^2\int_{t_1}^{t_2}\!\langle u_x^2\rangle\,\dd t
+ \le C\left(a\nu(r)+(t_2-t_1)
+                      \big(\nu(r)^2+a^4/r^2\big)\right).
+ \label{spend}
+\end{equation}
+右边未出现绝对速度 $m'$。方差自动消去了空间上相同的速度分量。
+
+\subh{回到中心速度}
+由 \eqref{mean}、\eqref{spend}，
+\[
+ |m'(t_2)-m'(t_1)|\le
+   C\left(\nu(r)+(t_2-t_1)
+              \big(\nu(r)^2/a+a^3/r^2\big)\right).
+\]
+根据整体符号，$m'$ 与 $v$ 或 $-v$ 的差在两端均不超过 $\nu(r)$，故得 \eqref{layer}。\cmark
+
+空间积分密度严格支于所选的一侧。整个计算只要求空间积分区域内的值与中心点相比变化较小。不要求该区间在特征传播下封闭，也没有在零点上除以 $u$。
+\newpage
+\head{05\quad 速度减半以前}{只沿一段单调轨迹求和}
+固定 $a_0>0$，令 $a_j=2^{-j}a_0$，$j\ge0$。分别选取 $0<r_j\le r_0^{\rm loc}$，其中 $r_0^{\rm loc}$ 表示 \eqref{local} 所用半径，要求
+\begin{equation}
+   \mu(r_j)\le a_j/32,\qquad
+   B_j=\sum_{k\ge j}\nu(r_k)+
+               \left(\sum_{k\ge j}\frac{a_k^4}{r_k^2}\right)^{1/2}<\infty.
+ \label{B}
+\end{equation}
+第二项保留了平方和。下文的 $r_0$ 在带指标时指 $a_0$ 所选的空间尺度。
+
+\subh{引理二\quad 从后续振幅估计当前速度}
+若 $y$ 在 $T$ 前有无穷多个零点并在任一紧时段仅有有限个，记
+\[
+                  A(t)=\sup_{t\le s<T}|y(s)|.
+\]
+对于 $t_0\le t<T$，只要 $A(t)\le a_j$，就有
+\begin{equation}
+                          |v(t)|\le C B_j .
+ \label{speed}
+\end{equation}
+常数与层数、当前速度及后续穿零次数均无关。
+
+\subh{证明的第一步}
+设 $V=|v(t)|>0$。由于 $t$ 以后还有相邻的两个零点，Rolle 定理给出后续的一个速度零点。令 $s_1>t$ 为 $|v|$ 首次下降到 $V/2$ 的时刻。于是 $y$ 在 $[t,s_1]$ 上严格单调，$|v|\ge V/2$。在此期间它本身至多穿零一次。
+
+对每个 $k\ge j$，$a_k/2\le|y|\le a_k$ 的时刻至多分成两段，分别对应正、负号。每段时长不超过 $a_k/V$。由 \eqref{layer}，这一层上各段的速度变化绝对值之和至多为
+\[
+       C\left(\nu(r_k)+
+          \frac{\nu(r_k)^2+a_k^4/r_k^2}{V}\right).
+\]
+\newpage
+\head{06\quad 穿过零点时的求和}{由速度控制振幅减半所需的时间}
+将第 5 节末式对 $j\le k\le N$ 求和。被略去的是 $|y|<a_{N+1}$ 的部分，若非空，它在单调时段内只有一段，长度不超过 $4a_{N+1}/V$。此处 $s_1<T$ 已固定，$v$ 在 $[t,s_1]$ 上连续，故这段的端值差趋于零。无需对逼近 $T$ 的所有时间段假设共同的速度连续模。
+
+令 $N\to\infty$，用 $\sum\nu(r_k)^2\le(\sum\nu(r_k))^2$，得到
+\[
+        \tfrac12 V\le C(B_j+B_j^2/V).
+\]
+若 $V\le B_j$ 则已足够，否则右边至多为 $2C B_j$。引理二得证。\cmark
+
+\subh{定理 B\quad 只用一侧空间模的级数判据}
+在 \eqref{local} 和 \eqref{B} 下，若 $y(t)\to0$ 且
+\begin{equation}
+                       \sum_{j\ge0}\frac{a_j}{B_j}=\infty ,
+ \label{series}
+\end{equation}
+那么 $y$ 不可能在 $T$ 前无限次横截穿零。
+
+确实，若有这样的穿零，则对所有充分大的 $j$，存在最后一次达到 $|y|=a_j$ 的时刻 $\tau_j$，且 $\tau_j<\tau_{j+1}<T$。这里用到了 $y(t)\to0$ 以及任意晚都有非零点。对 $t\ge\tau_j$ 有 $A(t)\le a_j$，故由 \eqref{speed}，
+\begin{equation}
+       \tau_{j+1}-\tau_j\ \ge\ \frac{a_j}{2C B_j}.
+ \label{times}
+\end{equation}
+求和与 $T$ 有限矛盾。\cmark
+
+注意 $\tau_j$ 是最后达到某个振幅的时刻，并非第 $j$ 次穿零时刻。使用最后达到的时刻，避免了假设每个脉冲的最大值依次下降，也允许振幅在若干次穿零后突然大幅减小。
+\newpage
+\head{07\quad Osgood 条件}{由一个连续模检验两组级数}
+设 $\omega$ 在 $[0,r_*]$ 上连续、严格递增，$\omega(0)=0$，且 $r\le C\omega(r)$。假设对某个 $\theta\in(1/4,1/2]$ 及充分小的 $r>0$ 有
+\begin{equation}
+             \omega(\theta r)\le \tfrac12\omega(r),\qquad
+                   \int_{0+}\frac{\dd r}{\omega(r)}=\infty .
+ \label{osgood}
+\end{equation}
+第二项称为 Osgood 条件。第一项用于估计较小振幅各层的总和，本稿没有把它从一般判据中去掉。
+
+\subh{推论}
+若 \eqref{local} 中 $\nu(r)\le C\omega(r)$，则可按 \eqref{primitive} 取 $\mu(r)\le C'\omega(r)$。把 $a_0$ 取小，按
+\[
+                      a_j=K\omega(r_j)
+\]
+选取各 $r_j$，其中 $K\ge32C'$ 为固定常数。于是 $r_{j+1}\ge\theta r_j$，
+\[
+ \sum_{k\ge j}\nu(r_k)\le C a_j,\qquad
+ \frac{a_{k+1}^2}{r_{k+1}}\le
+       \frac1{4\theta}\frac{a_k^2}{r_k}.
+\]
+因为 $4\theta>1$，\eqref{B} 成立且 $B_j\le C(a_j+a_j^2/r_j)\le C' a_j^2/r_j$。所需的发散性来自
+\begin{equation}
+ \int_{r_{j+1}}^{r_j}\frac{\dd r}{\omega(r)}
+           \le\frac{2K r_j}{a_j},\qquad
+                         \frac{a_j}{B_j}\ge c\frac{r_j}{a_j}.
+ \label{compare}
+\end{equation}
+因此只要 $y(t)\to0$，就不可能有无穷多个横截零点。
+
+这一论证不需要 $\omega$ 可微或凹。若有其他的 $\mu,\nu$，可直接使用 \eqref{B}、\eqref{series}，两者不必相同。
+\newpage
+\head{08\quad 对数临界尺度}{证明定理 A 和单侧必要条件}
+对第 1 节的 $\omega_*$，只取充分小的 $r$。它严格递增，且对任意固定 $0<\theta<1$，
+\[
+     \frac{\omega_*(\theta r)}{\omega_*(r)}\longrightarrow\theta.
+\]
+取 $\theta=1/3$ 即满足第 7 节的收缩条件。令 $z=\log(\ee/r)$，则
+\[
+       \int_{0+}\frac{\dd r}{\omega_*(r)}
+          =\int^{+\infty}\frac{\dd z}{z\log(\ee z)}
+          =+\infty ,
+\]
+其中等号表示相应截断积分的极限。
+
+若 $T=\tm(f)<\infty$ 而 \eqref{edge} 不成立，则在 $\xs$ 的左侧，充分晚时和充分小距离上有 \eqref{local} 的第二行，$\nu=C\omega_*$。第一行由 \eqref{primitive} 得到。左侧有正则点，故第 2 节保证 $y(t)\to0$。第 7 节遂排除该竖线的无限次穿零。这与第 16 稿的最大存在时间公式矛盾。右侧及任何邻接正则区间的情形同理。若 \eqref{global} 成立，最左侧点已给出矛盾，定理 A 得证。\cmark
+
+\subh{可用的其他模}
+例如取
+\[
+       \omega(r)=rL(r)^\beta\{\log(\ee L(r))\}^{\gamma},
+                    \qquad \beta,\gamma\ge0 .
+\]
+当 $\beta<1$，或 $\beta=1,\ \gamma\le1$，均可延拓。还可继续添加有限个依次迭代的对数因子，只要满足 \eqref{osgood}。若该积分收敛，本判据本身不给出反例。
+
+延拓结论只从 $\xs$ 附近的一侧排除一个可能的最早奇点。整个证明没有在每张穿零图上对 $\gamma_j'$ 或 $v_j'$ 作统一估计，没有预设 $\sup_{t<T}(T-t)\|U_x(t)\|_\infty$ 有限。
+\newpage
+\head{09\quad 有限次的定量版本}{为什么必须使用最后一次达到}
+设 $y$ 在 $t_0$ 以后有有限个零点。若某个闭时段 $[t_1,t_2]$ 上 $|y|\le a_j$，并且 $v(t_2)=0$，则引理二仍给出
+\begin{equation}
+       \sup_{[t_1,t_2]} |v|\le C B_j,\qquad
+                 |y(t_1)-y(t_2)|\le C B_j(t_2-t_1).
+ \label{finite}
+\end{equation}
+因为证明只使用了将来能够达到速度绝对值的一半。若 $v(t_2)$ 不为零，同一证明给出 $\sup |v|\le\max(2|v(t_2)|,C B_j)$。
+
+\subh{多个完整脉冲}
+在 $[a,b]$ 上考虑两个相邻零点，设中间的峰值 $M$ 满足 $a_j/2<M\le a_j$。取达到该峰值的时刻 $s$。对 $[a,s]$ 用 \eqref{finite}，再对 $[s,b]$ 反向使用。因为 \eqref{layer} 对时间反射不变，所以
+\begin{equation}
+                         b-a\ge c\,a_j/B_j.
+ \label{single}
+\end{equation}
+例如取 $\nu(r)\le C\omega_*(r)$，则峰值很小的一次完整振荡至少需要
+\[
+                \frac{c}{\log(\ee/M)\log(\ee\log(\ee/M))}
+\]
+的时间。这里由 $a_j=K\omega_*(r_j)$ 得 $\log(1/r_j)\sim\log(1/a_j)$，再用第 7 节的上界。
+
+单用 \eqref{single} 仍允许峰值下降极快而使时间总和有限。定理 B 用的是所有剩余峰值的上界，故无论当前脉冲跨越多少层，只要从较高振幅向较低振幅运动，沿途各层都须支付 \eqref{times} 的时间。这也是先用速度减半而非用单个脉冲估计的原因。
+\newpage
+\head{10\quad 当振幅有界时}{单侧条件在奇点集内部也可使用}
+设 $\xs$ 为某个有限时间累积点，且
+\[
+                         \sup_{t_0\le t<T}|y(t)|<\infty .
+\]
+只要有 \eqref{local}、\eqref{B}，便能推出 $v$ 有界及 $y(t)\to0$。事实上，在 $a_0$ 以上添有限多个二倍振幅层，直至盖住 $|y|$ 的上界。每个新增层取原 $a_0$ 对应的空间半径即可，两个级数仍有限。第 5 至 6 节的减半证明从最高层开始，给出一致的速度上界。无穷多次穿零遂迫使 $y(t)\to0$。
+
+因此在任何振幅有界的奇点，两侧分别都必须违反第 7 节的 Osgood 条件所对应的速度估计。若在整个 $[0,T)$ 上解值一致有界，这一结论适用于每个奇点，包括奇点集的内部。
+
+\subh{不使用振幅界的全局判定}
+若给定的是对所有 $x,y$ 的一致空间模，则也可从初始支集外部的固定点出发，用有限个长度不超过 $r_0^{\rm loc}$ 的区间连接到支集内的任意点。支集外 $U=p=0$，从而给出 $p$ 的一致上界。定理 A 只须选最左侧奇点，因此连这种全空间连结也可以省略。
+
+\subh{当级数收敛}
+若 \eqref{B} 成立但 \eqref{series} 不成立，设 $y(t)\to0$ 且在 $T$ 前无穷次穿零。由最后达到时刻的估计，对任意充分晚的 $t$，取 $a_{j+1}<A(t)\le a_j$，则
+\begin{equation}
+ T-t\ge c\sum_{k\ge j+1}\frac{a_k}{B_k},\qquad
+                        |v(t)|\le C B_j .
+ \label{tail}
+\end{equation}
+第一式从最后达到 $a_{j+1}$ 开始求和，它必不早于 $t$。这两式给出以下各节的衰减速度。
+\newpage
+\head{11\quad 空间 Hölder 模}{若仍有累积，振幅与速度必须同时衰减}
+以下定量结果均固定一个在 $T$ 前无限次穿零的 $\xs$，只要求 $y$ 有界或所选一侧有一个正则点。用第 2、10 节将极限归为零。设在该侧充分晚时，
+\[
+        |p(\xs+\sg r,t)-p(\xs,t)|\le C r^\alpha,\qquad
+                       \tfrac12<\alpha<1 .
+\]
+取 $\mu,\nu$ 为 $r^\alpha$ 的固定常数倍，$r_j=c a_j^{1/\alpha}$，其中 $c>0$ 足够小。令
+\[
+             \Gamma=\frac{\alpha}{1-\alpha}>1,\qquad
+             \kappa=2-\frac1\alpha=1-\frac1\Gamma\in(0,1).
+\]
+由几何级数，\eqref{B} 中 $B_j\le C a_j^\kappa$。置 $\delta=T-t$，由 \eqref{tail} 先得 $\delta\ge c a_j^{1/\Gamma}$，再得
+\begin{equation}
+          \boxed{\qquad A(t)\le C\delta^\Gamma,\qquad
+                      |v(t)|\le C\delta^{\Gamma-1}.\qquad}
+ \label{holder}
+\end{equation}
+关键是 $v$ 可以趋于零。仅从穿零的横截性无法取得与次数无关的正下界。
+
+\subh{当 Hölder 商一致趋于零}
+若模可取为 $o(r^\alpha)$，则 \eqref{holder} 的两项均可改成小 $o$。给定任意 $D>1$，在充分小的层上取 $r_j=D a_j^{1/\alpha}$，仍有 $\mu(r_j)\le a_j/32$，$\nu(r_j)\le a_j$。因此
+\[
+ B_j\le C(a_j+D^{-1}a_j^\kappa)\le C' D^{-1}a_j^\kappa
+\]
+从某层起成立，$C'$ 与 $D$ 无关。由 \eqref{tail} 得 $a_j\le C(\delta/D)^\Gamma$，并有 $|v|\le C\delta^{\Gamma-1}D^{-\Gamma}$。最后令 $D\to\infty$。
+
+若 $p$ 的上述小量只从某个较晚时刻成立，则将这个时刻以前的积分吸收到 \eqref{primitive} 的光滑项中即可。
+\newpage
+\head{12\quad 传回初始直线}{沿特征给振幅和速度的组合量作下界}
+为说明 \eqref{holder} 对全空间梯度的影响，记
+\[
+ m(t)=\|U_x(\cdot,t)\|_\infty,\qquad
+ \tau=\log(T/\delta),\qquad M(\tau)=\delta m(t),\qquad
+ I(\tau)=\int_0^\tau M(s)^2\,\dd s .
+\]
+这里 $m(t)$ 与第 3 节的局部平均无关。以下重写第 7 稿第 12 至 13 节的恒等式。对任一终点 $(\xs,t)$，沿 $X'=-U(X,t)$ 反推至零时刻。令
+\[
+    R=U_t+U U_x,\quad w=\delta U_x,\quad
+    Z=\delta R/(\sqrt2 b),\quad N=(U^2+Z^2)^{1/2},
+\]
+其中 $b=b(\tau)>0$ 可随时间变化。所有解值取在这条带符号的特征上，以下点号表示沿线对 $\tau$ 求导。有
+\[
+ \dot U=-2wU+\sqrt2 bZ,\qquad
+ \dot Z=-\sqrt2 w^2U/b+(w-1-\dot b/b)Z .
+\]
+由配方得到
+\begin{align}
+ \tfrac12 (N^2)^{\displaystyle\cdot}
+ &=-\left(b+w^2/b\right)U^2
+   -\left(1+b/2+w^2/(2b)+\dot b/b\right) Z^2\nonumber\\
+ &\qquad +b^{-1}\big((w-b)U-(w+b)Z/\sqrt2\big)^2 .
+ \label{square}
+\end{align}
+因此对常数 $b>0$ 有
+\begin{equation}
+       N(\tau)\ge c\exp\{-C_b\tau-I(\tau)/b\},
+              \qquad C_b=\max(b,1+b/2).
+ \label{lower}
+\end{equation}
+正数 $c$ 可与 $b$ 及终点时间无关。初始标签在同一初始非零分支内；按第 6 稿的初始零点邻域估计，在每个分支端点 $z$ 附近，$|U(x,t)|\le C|x-z|$ 对 $t<T$ 一致成立。因此在有限时间内，初始标签不能任意靠近端点，$N(0)\ge |f(X(0))|\ge c$。
+\newpage
+\head{13\quad 对全部晚时的限制}{对数时间内的梯度平方平均}
+在第 11 节假设下，沿以 $(\xs,t)$ 为终点的特征，终点处有
+\begin{equation}
+              N(\tau)\le C_b'\ee^{-\Gamma\tau}(1+M(\tau)).
+ \label{endpoint}
+\end{equation}
+其中的 $U U_x$ 项不能直接略去。若只在穿零时刻使用此式，会漏掉相邻时刻之间的梯度变化。
+
+\subh{定理 C\quad 必须达到的平均值}
+有
+\begin{equation}
+ \boxed{\quad
+ \liminf_{\tau\to\infty}\frac{I(\tau)}{\tau}\ge
+ F(\Gamma)=
+ \begin{cases}
+   (\Gamma-1)^2/2,&1<\Gamma\le3,\\
+   2(\Gamma-2),&3\le\Gamma\le4,\\
+   \Gamma^2/4,&\Gamma\ge4 .
+ \end{cases}\quad}\label{cost}
+\end{equation}
+这里左侧的分子是 $\int_0^t(T-r)m(r)^2\dd r$。
+
+若下极限有限，取实现它的 $\tau_n\to\infty$，则 $I(\tau_n)=O(\tau_n)$。在 $[\tau_n-1,\tau_n]$ 中取 $s_n$ 使 $M(s_n)^2\le I(\tau_n)$。这时以 $s_n$ 为终点使用 \eqref{lower}、\eqref{endpoint}，
+\[
+    I(\tau_n)\ge I(s_n)\ge
+                   b(\Gamma-C_b)s_n-O_b(\log(2+\tau_n)).
+\]
+除以 $\tau_n$ 再取极限，得到对每个 $b>0$ 的下界。对 $0<b\le2$ 最大化 $b(\Gamma-1)-b^2/2$，对 $b\ge2$ 最大化 $b\Gamma-b^2$，即得 \eqref{cost}。\cmark
+
+例如，若 $\limsup_{t\uparrow T}\delta m(t)\le A$，$A\ge2$，则 $\Gamma>2A$ 不可能。故在这个梯度增长假设下，只需一侧有指数 $\alpha>2A/(2A+1)$ 的速度 Hölder 界，就能排除第 11 节的累积。
+\newpage
+\head{14\quad 超过对数临界尺度}{剩余振幅比任意幂衰减都快}
+仍在第 11 节的局部情形下，将速度空间模改为
+\begin{equation}
+       \nu(r)\le C r\{\log(\ee/r)\}^\beta,\qquad
+                 \beta>1,\qquad d=\frac{1}{\beta-1}.
+ \label{super}
+\end{equation}
+此时第 7 节的积分收敛。按该节选择 $a_j=K r_j L(r_j)^\beta$，保留同样的几何级数估计。有 $\log(1/r_j)\asymp j+1$，因为
+\[
+ \log(1/a_j)=\log(1/r_j)-\beta\log L(r_j)-\log K .
+\]
+所以 $B_j\le C a_j(j+1)^\beta$。在 $a_{j+1}<A(t)\le a_j$ 时，\eqref{tail} 给出
+\[
+              \delta\ge c\sum_{k\ge j+1}(k+1)^{-\beta}
+                         \ge c'(j+1)^{1-\beta}.
+\]
+于是 $j+1\ge c''\delta^{-d}$。指数衰减吸收任意固定次幂后，有
+\begin{equation}
+        A(t)+|v(t)|\le C\exp(-c\delta^{-d}).
+ \label{flat}
+\end{equation}
+用对数时间书写，存在 $c_1>0$，使得对任意 $b(\tau)\ge1$，终点处
+\begin{equation}
+         N(\tau)\le C \exp(-c_1\ee^{d\tau})(1+M(\tau)).
+ \label{superend}
+\end{equation}
+
+\subh{这对空间梯度的含义}
+由第 13 节也可看出 $I(\tau)/\tau\to\infty$，因为 \eqref{super} 使任意小于一的正 Hölder 指数都适用。下两节给出更强的幂次限制。证明中仍然允许梯度的时间分布不均匀，且不会假定给定时刻梯度的空间最大值恰好位于 $\xs$。
+\newpage
+\head{15\quad 随时间变化的权重}{空间梯度必须超过的幂次}
+\subh{定理 D\quad 带权平方积分}
+在第 14 节的假设下，存在 $c>0$，使充分晚时满足
+\begin{equation}
+  \boxed{\quad \int_0^t (T-r)^{1+d}\|U_x(\cdot,r)\|_\infty^2\,\dd r
+                           \ge c\,(T-t)^{-d} .\quad}
+ \label{power}
+\end{equation}
+特别地，
+\begin{equation}
+                 \limsup_{t\uparrow T}(T-t)^{1+d}m(t)>0 .
+ \label{powerpoint}
+\end{equation}
+
+\subh{证明}
+令 $J(\tau)=\int_0^\tau \ee^{-ds} M(s)^2\,\dd s$。在 \eqref{square} 中取 $b(s)=\epsilon\ee^{ds}$，$\epsilon>0$ 固定。系数 $\dot b/b=d$，于是
+\[
+ N(\tau)\ge c\exp\left\{-(1+d)\tau-
+        \epsilon(\ee^{d\tau}-1)/d-J(\tau)/\epsilon\right\}.
+\]
+取 $\epsilon/d<c_1/2$，其中 $c_1$ 来自 \eqref{superend}。若 $J(\tau_n)=o(\ee^{d\tau_n})$，从 $[\tau_n-1,\tau_n]$ 中取 $s_n$ 使
+\[
+                  M(s_n)^2\le \ee^{d\tau_n} J(\tau_n).
+\]
+故 $\log(1+M(s_n))=O(1+\tau_n)$。以 $s_n$ 为终点在上下界中比较，因 $J(s_n)=o(\ee^{ds_n})$，得到矛盾。于是 $\liminf J(\tau)\ee^{-d\tau}>0$。换回物理时间即得 \eqref{power}。
+
+若 $\delta^{1+d}m(t)\to0$，对任意小的 $\lambda>0$，在充分晚时可用 $\lambda\delta^{-1-d}$ 控制 $m$。代入 \eqref{power}，左边至多为固定常数加 $\lambda^2\delta^{-d}/d$，不可能。\cmark
+\newpage
+\head{16\quad 另一组积分限制}{每次选择一个常权重}
+在 \eqref{super} 下，还有充分晚时成立的估计
+\begin{equation}
+          \int_0^t (T-r)m(r)^2\,\dd r
+           \ \ge\ c\,\frac{(T-t)^{-2d}}{1+\log(T/(T-t))}.
+ \label{logloss}
+\end{equation}
+它和 \eqref{power} 使用不同权重。不能把 \eqref{power} 中的权重直接换成积分右端点的值来推出 \eqref{logloss}。
+
+若 $\tau_n\to\infty$，$I(\tau_n)=o(\ee^{2d\tau_n}/\tau_n)$，仍在末单位时间区间内取 $M(s_n)^2\le I(\tau_n)$。从零到 $s_n$ 使用一个不随积分变量改变的参数
+\[
+              b_n=\max\{2,\sqrt{I(\tau_n)/\tau_n}\}.
+\]
+此时 $C_{b_n}=b_n$，且
+\[
+ b_n s_n+ I(s_n)/b_n
+       \le 2\tau_n+2\sqrt{\tau_n I(\tau_n)}
+       =o(\ee^{ds_n}).
+\]
+第 12 节的初始正下界不依赖 $b_n$，这与 \eqref{superend} 矛盾。故 \eqref{logloss} 成立。\cmark
+
+\subh{以 $\beta=2$ 为例}
+若 $p$ 具有一致的空间模 $Cr\log^2(\ee/r)$，而 $T$ 仍是有限最大时间，在最左侧奇点使用定理 D 即得
+\[
+ \limsup_{t\uparrow T}(T-t)^2m(t)>0,\qquad
+      \int_0^t (T-r)^2m(r)^2\,\dd r\ge c/(T-t).
+\]
+因此若 $m(t)=o((T-t)^{-2})$，在此速度模条件下就可延拓。这里的幂次二来自振幅层的时间尾和以及带权特征恒等式，两者都使用同一初值的整个后续演化。
+\newpage
+\head{17\quad 把空间估计的起点移到当前}{更强的梯度下界}
+第 15 节一直从固定的 $t_0$ 积分到 $T$。若每次只估计当前时刻以后的振幅，就能利用剩余时间的长度。沿用第 14 节的单侧条件 \eqref{super}，令
+\[
+          D=2d=\frac{2}{\beta-1},\qquad
+          q=1+D=\frac{\beta+1}{\beta-1}.
+\]
+\subh{定理 E\quad 变动起点的估计}
+若在 $\xs$ 有有限时间累积，且 $y$ 有界或相应一侧有正则点，则
+\begin{equation}
+ \boxed{\begin{aligned}
+  &\liminf_{t\uparrow T}\delta^D
+       \int_0^t(T-s)^{1+D}m(s)^2\,\dd s>0,\\
+  &\limsup_{t\uparrow T}\delta^{q}m(t)>0 .
+ \end{aligned}}\label{improved}
+\end{equation}
+这里 $\delta=T-t$，$m(t)=\|U_x(\cdot,t)\|_\infty$。特别地，$\beta=2$ 时所需的幂次由二提高到三。
+
+\subh{固定一个充分晚的 $t$}
+从此刻重新使用 \eqref{primitive}，在整个 $[t,T)$ 上可以取
+\[
+ \mu_t(r)=r\{m(t)+C\delta L(r)^\beta\},\qquad
+ \nu(r)=CrL(r)^\beta.
+\]
+取 $a_k=2^{-k}$，$k\ge1$，置
+\[
+ H_k=1+m(t)+\delta k^\beta+k^{\beta/2},\qquad
+                        r_k=c_0 a_k/H_k .
+\]
+先考虑 $m(t)\le\delta^{-q}$。对 $k\ge K=\lfloor\lambda\delta^{-D}\rfloor$，$\lambda>0$ 暂时固定，充分晚时有 $L(r_k)\le C_1 k$。事实上 $H_k$ 至多按 $k$ 的固定次幂增长，且 $\log(1/\delta)=o(K)$。这里 $C_1$ 可与 $\lambda,c_0$ 无关，允许充分晚的起点依赖二者。因此先固定足够小的 $c_0$ 就能使 $\mu_t(r_k)\le a_k/32$。
+\newpage
+\head{18\quad 只考察连续的若干层}{当前斜率与剩余振幅的二择一}
+由 $H_k^2\ge k^\beta$，
+\[
+      \nu(r_k)\le C a_k H_k,\qquad a_k^2/r_k=c_0^{-1} a_k H_k.
+\]
+对 $k\ge j\ge K$ 有 $H_k\le(k/j)^\beta H_j$。故从 $j$ 开始的两个级数满足 $B_j\le C a_j H_j$，常数独立于 $t,j,\lambda$。可用第 5 至 6 节的结论，直接以 $K$ 为第一层。
+
+若 $A(t)\ge a_K$，则从第 $K$ 层到第 $2K$ 层的最后达到时刻都在 $[t,T)$。由 \eqref{times}，
+\[
+  \delta\ \ge\ c\sum_{j=K}^{2K-1}H_j^{-1}\ \ge\
+          \frac{c' K}{1+m(t)+\delta K^\beta+K^{\beta/2}} .
+\]
+因 $D(\beta-1)=2$，有
+\[
+ \delta^2 K^{\beta-1}\le\lambda^{\beta-1},\qquad
+ \delta K^{\beta/2-1}=O_\lambda(\delta^{D/2}) .
+\]
+先选小 $\lambda$，再令 $\delta$ 充分小。把分母中除 $m(t)$ 外的项移至另一侧，得到 $m(t)\ge c' K/(2\delta)$。若一开始就有 $m(t)>\delta^{-q}$，同样的下界已成立。
+
+\subh{另一种可能}
+若 $m(t)\le\delta^{-q}$ 且 $A(t)<a_K$，当前速度由 \eqref{speed} 满足 $|v(t)|\le C a_K H_K$。$H_K$ 至多按 $1/\delta$ 的固定次幂增长。综上，每个充分晚的时刻至少有一式成立，
+\begin{equation}
+  m(t)\ge c\delta^{-q}
+  \qquad\text{或}\qquad
+  A(t)+|v(t)|\le C\exp(-c\delta^{-D}).
+ \label{alternative}
+\end{equation}
+这里没有把后一种估计预设为所有时刻共同满足的假设。
+\newpage
+\head{19\quad 两种情形的合并}{从逐时刻的限制得到积分下界}
+沿用第 12 节的对数时间及 $M=\delta m$。定义
+\[
+               J_D(\tau)=\int_0^\tau \ee^{-Ds}M(s)^2\,\dd s .
+\]
+若 $J_D(\tau_n)=o(\ee^{D\tau_n})$，$\tau_n\to\infty$，则存在 $s_n\in[\tau_n-1,\tau_n]$ 使
+\[
+        M(s_n)^2\le \ee^{D\tau_n}J_D(\tau_n)
+                      =o(\ee^{2Ds_n}).
+\]
+于是在这些终点，\eqref{alternative} 的第一种情形不成立。第二种情形给出
+\[
+    N(s_n)\le C\exp(-c_2\ee^{Ds_n})(1+M(s_n)),
+                 \qquad c_2>0 ,
+\]
+其中终点的权重只要大于一即可。取 $b(s)=\epsilon\ee^{Ds}$，$0<\epsilon<Dc_2/2$，由 \eqref{square} 沿各自的特征得到
+\[
+  N(s_n)\ge c\exp\big\{-(1+D)s_n-\epsilon\ee^{Ds_n}/D
+                                    -J_D(s_n)/\epsilon\big\}.
+\]
+由于 $J_D(s_n)=o(\ee^{Ds_n})$ 且 $\log(1+M(s_n))=O(1+s_n)$，上下界矛盾。因此
+\[
+           \liminf_{\tau\to\infty}\ee^{-D\tau}J_D(\tau)>0 .
+\]
+再用第 15 节的换元即得 \eqref{improved}。\cmark
+
+\subh{直接推论}
+在全空间有 $Cr\log^2(\ee/r)$ 的速度模时，若解不能通过 $T$，则
+\[
+  \int_0^t(T-s)^3\|U_x(\cdot,s)\|_\infty^2\,\dd s
+                   \ge \frac{c}{(T-t)^2}
+\]
+对充分晚的 $t$ 成立。因此 $\|U_x(\cdot,t)\|_\infty=o((T-t)^{-3})$ 即可排除累积。定理 E 给出必要的增长率，未证明幂次三可以实现。
+\newpage
+\head{20\quad 从中心比较到两点比较}{比 Osgood 条件更弱的连续模}
+第 2 至 19 节只比较 $\xs$ 和一侧近点的速度。现在要求该侧小区间内任意两点之间的速度差都有控制。这样可以对两个不相交的短区间各取一次平均。
+
+\subh{定理 F\quad 两点条件下的延拓}
+令 $J$ 为以 $\xs$ 为端点、长为正的单侧闭区间，取 $\beta,\gamma\ge0$。对一切充分晚的时刻及 $J$ 内距离 $r>0$ 充分小的任意两点，设
+\begin{equation}
+ \begin{aligned}
+ |p(x,t)-p(x',t)|&\le C r\,\Phi(L(r)),\qquad r=|x-x'|,\\
+ \Phi(z)&=z^\beta\{\log(\ee z)\}^\gamma .
+ \end{aligned}\label{allpairs}
+\end{equation}
+若 $\beta<3/2$，或 $\beta=3/2$ 且 $\gamma\le3/2$，那么只要 $y(t)\to0$，在 $\xs$ 就不可能有有限时间的无限次穿零。
+
+特别地，若全空间一致满足
+\begin{equation}
+ \boxed{\quad |p(x,t)-p(x',t)|
+      \le C r\{L(r)\log(\ee L(r))\}^{3/2},\quad}
+ \label{newmod}
+\end{equation}
+解可延拓到 $T$ 以后。若有有限最大时间，在最左侧奇点左方的每个邻接区间上都必然违反这一两点条件，最右侧同理。这里两个点都允许移动。
+
+\subh{第二个平均的作用}
+在一个振幅层上，若空间变化小，就直接在较宽区间内对 $u_{xx}$ 作平均。否则可以选取两个短区间，其上的位移相差振幅的固定比例。利用 $u_{tt}/u^2=u_{xx}$，每个区间给出一个关于中心加速度的关系。两个系数的比值随时间严格单调，因此能估计其中近似不变的曲率项。下文给出误差界，包括在某一层只停留极短时间的情形。
+\newpage
+\head{21\quad 振幅层上的归一化}{两个空间尺度与速度的比较}
+设 $a=2^{-k}$，$k$ 足够大，$\Lambda=\Phi(k)\ge1$。固定一个时段，所选竖线在其上满足
+\[
+        a/2\le |y|\le a,\qquad V\le |v|\le2V .
+\]
+换号使中心位移为正，记所得解为 $u$。令 $K=V/a$，从该段左端 $t_1$ 起取
+\[
+   t=t_1+s/K,\qquad x=\xs+\sg a z,\qquad
+   W(z,s)=u(x,t)/a,\qquad Y(s)=W(0,s).
+\]
+在 $0\le s\le b$ 上，$1\le|Y'|\le2$，$Y'$ 符号不变，故 $b\le1/2$，且
+\begin{equation}
+             W_{ss}=K^{-2}W^2 W_{zz}.
+ \label{normal}
+\end{equation}
+
+\subh{所用的空间控制}
+设 $B\ge\sqrt\Lambda$，并满足 $B\le C_0 k^{C_0}$。对 $0\le z,z'\le1$，设在 $c_0/B\le h\le1$、$|z-z'|\le h$ 时有
+\begin{equation}
+ \begin{aligned}
+ |W(z,s)-W(z',s)|&\le C B h,\\
+ |W_s(z,s)-W_s(z',s)|&\le C\Lambda h/K .
+ \end{aligned}\label{scaledmod}
+\end{equation}
+这里 $c_0>0$ 是充分小的固定数。第 25 节核实这些界，常数 $C$ 可在选 $c_0$ 之前固定，只需相应增大最低层数。
+
+\subh{引理三}
+令 $P=(\Lambda B)^{1/3}$，故 $\sqrt\Lambda\le P\le B$。存在统一常数 $C_*$，使
+\begin{equation}
+        K\ge C_*P\quad\Longrightarrow\quad
+                 \osc_{[0,b]}Y'\le C P/K .
+ \label{twolemma}
+\end{equation}
+若 $b=0$ 结论显然。以下设 $b>0$。
+\newpage
+\head{22\quad 对加速度的局部平均}{两次空间积分和一次时间积分}
+取 $\eta=1/16$。在 $s=0$ 时从 $z=0$ 开始，至多走到 $1/P$。若遇到 $|W(z,0)-Y(0)|=\eta$，记第一次达到的位置为 $R$，否则取 $R=1/P$。写 $H=1/R$。由 \eqref{scaledmod} 和 $c_0$ 足够小，
+\[
+          P\le H\le C B,\qquad R\ge 4c_0/B .
+\]
+在 $[0,R]$ 上令 $E=C\Lambda/(HK)$。式 \eqref{scaledmod} 给出 $|W_s-Y'|\le E$，且 $E\le CP/K$。增大 $C_*$ 使 $E\le\eta/100$，则在整个小矩形上 $1/3<W<2$。
+
+取支于 $[0,R]$ 内的非负光滑密度 $\psi$，积分为一，令
+\[
+ F(s)=\int\psi W^{-2}\,\dd z,\qquad
+ G(s)=K^{-2}\int\psi'' W\,\dd z .
+\]
+有 $F\asymp1$、$|F'|\le C$。由 \eqref{normal}，对任意子段 $I\subset[0,b]$，
+\begin{equation}
+       \left|\int_I (Y''-G/F)\,\dd s\right|\le CE .
+ \label{invert}
+\end{equation}
+事实上 $G=\int\psi W_{ss}W^{-2}\dd z$。把 $W_{ss}-Y''$ 写为 $\partial_s(W_s-Y')$，对时间分部积分，$W^{-2}/F$ 及其时间导数有共同上界，端点和积分余项均为 $O(E)$。
+
+\subh{先用整个区间}
+将固定光滑密度缩放到 $(0,R)$，则 $\|\psi''\|_1\le C H^2$。于是
+\begin{equation}
+                   \osc Y'\le C(E+b H^2/K^2).
+ \label{coarse2}
+\end{equation}
+若未达到 $\eta$，则 $H=P$，这已证明引理。以下只考虑达到 $\eta$ 的情形。
+\newpage
+\head{23\quad 在两端各取一个短区间}{比较两个系数的变化}
+在 $[0,c_0/B]$ 和 $[R-c_0/B,R]$ 内分别放置同一固定密度的缩放，记相应量为 $F_i,G_i$，$i=0,1$。把 $c_0$ 选得足够小，由 \eqref{scaledmod} 的第一式，两段上的 $W$ 值在 $s=0$ 时至少相差 $3\eta/4$。因 $|W_s-Y'|\le E$，这种分离在 $[0,b]$ 上至少保持 $\eta/2$，方向也不变。
+
+\subh{比值的导数有固定符号}
+令 $A_i=1/F_i$，则
+\[
+ \frac{A_i'}{A_i}
+    =2Y'\frac{\int\psi_i W^{-3}\,\dd z}{\int\psi_i W^{-2}\,\dd z}
+             +O(E).
+\]
+分式是 $1/W$ 的加权平均。两段上的 $1/W$ 值至少相差 $\eta/8$。因 $|Y'|\ge1$，再增大 $C_*$，可使 $A_1/A_0$ 的导数具有固定符号且绝对值至少为某个 $c>0$。
+
+\subh{曲率平均随时间的变化}
+由于 $\int\psi_i''=0$，可在计算 $G_i'$ 时减去各自区间内一点的 $W_s$ 值。由 \eqref{scaledmod} 的第二式，
+\[
+ |G_i'|\le C K^{-2} B^2\,\frac{\Lambda}{BK}
+                   = C\Lambda B/K^3 .
+\]
+此处用的是小区间内部的速度变化。只控制相对于中心的差一般会把 $B^{-1}$ 换成较大的 $H^{-1}$。
+
+用 $g_i=G_i(0)$ 代替 $G_i(s)$。由 \eqref{invert}，对任意 $I\subset[0,b]$，
+\begin{equation}
+ \left|\int_I(Y''-g_i A_i)\,\dd s\right|
+          \le C D_0,\qquad D_0=E+b^2\Lambda B/K^3 .
+ \label{freeze}
+\end{equation}
+\newpage
+\head{24\quad 只需一个二阶行列式}{短时间段也有一致的估计}
+把 $[0,b]$ 平分为 $I_-,I_+$，记 $a_{i,\pm}=\int_{I_\pm}A_i\,\dd s$。对每一半，\eqref{freeze} 中的两式相减，得到
+\[
+       |g_0 a_{0,\pm}-g_1 a_{1,\pm}|\le C D_0 .
+\]
+行列式的绝对值至少为 $c b^3$。事实上令 $Q=A_1/A_0$，则
+\begin{align*}
+ |a_{0,-}a_{1,+}-a_{1,-}a_{0,+}|
+ &=\left|\int_{I_-}\!\int_{I_+} A_0(s) A_0(t)
+                        [Q(t)-Q(s)]\,\dd t\,\dd s\right|\\
+ &\ge c\int_{I_-}\!\int_{I_+}(t-s)\,\dd t\,\dd s=c b^3/8 .
+\end{align*}
+因 $a_{i,\pm}\le C b$，得 $|g_i|\le C D_0/b^2$。代回 \eqref{freeze}，
+\[
+             \osc Y'\le C(E/b+b\Lambda B/K^3).
+\]
+
+\subh{与整段的空间平均取较小值}
+单独使用上式会在 $b$ 很小时发生损失。结合 \eqref{coarse2}，用 $\min(X,Y)\le\sqrt{XY}$，得到
+\begin{align*}
+ \osc Y'&\le C\left(E+\frac{\Lambda B}{K^3}
+                 +\min\left(\frac{E}{b},\frac{b H^2}{K^2}\right)\right)\\
+ &\le C\left(\frac{P}{K}+\frac{P^3}{K^3}
+                         +\sqrt{\frac{\Lambda H}{K^3}}\right)
+ \le C'\frac{P}{K}.
+\end{align*}
+最后一步用 $H\le CB$、$P^3=\Lambda B$ 以及 $K\ge P$。引理三得证。\cmark
+
+还原物理量，单个符号的振幅层上，速度变化至多为 $CaP$。引理只要求速度的绝对值处在 $[V,2V]$，没有使用速度自身的单调性。
+\newpage
+\head{25\quad 从振幅层回到一条竖线}{用后续振幅估计当前速度}
+令 $a_k=2^{-k}$、$\Lambda_k=\Phi(k)$。给定一个足够晚的时刻 $t_0$，对所有 $\theta\in[t_0,T)$、$x,x'\in J$，由 \eqref{allpairs} 及时间积分有
+\[
+ |U(x,\theta)-U(x',\theta)|
+ \le r\{m(t_0)+C(T-t_0)\Phi(L(r))\}.
+\]
+故可取
+\begin{equation}
+ B_k=1+m(t_0)+(T-t_0)\Lambda_k+\sqrt{\Lambda_k},\qquad
+               P_k=(\Lambda_k B_k)^{1/3}.
+ \label{choices}
+\end{equation}
+此处 $B_k$ 为第 21 节的空间参数，与第 5 节的级数无关。只要 $B_k$ 有固定的多项式上界，便有 \eqref{scaledmod}。具体地，$c_0/B_k\le h\le1$ 时 $L(a_k h)\asymp k$，故 $\Phi(L(a_k h))\le C\Lambda_k$。因 $r\Phi(L(r))$ 对充分小的 $r$ 递增，所有更短距离都可用 $r=a_k h$ 处的上界。比较常数可与 $c_0$ 无关，最低层数可以依赖 $c_0$。
+
+\subh{引理四}
+设 $y$ 在 $T$ 前无限次穿零。若上述估计对 $k\ge j$ 成立，则
+\begin{equation}
+            t\ge t_0,\quad A(t)\le a_j
+           \quad\Longrightarrow\quad |v(t)|\le C a_j P_j .
+ \label{sharpvelocity}
+\end{equation}
+这里 $P_k/P_j\le C(k/j)^{C'}$ 对 $k\ge j$ 成立，常数只依赖 $\beta,\gamma$，因为 \eqref{choices} 中各项的系数均非负。因此 $\sum_{k\ge j}a_k P_k\le C a_j P_j$。
+
+若 $|v(t)|=2V>0$，在其绝对值首次降至 $V$ 以前，取最后一次达到 $2V$ 的时刻作起点。于是该段上 $V\le|v|\le2V$，$y$ 严格单调。这一选取补上了引理三还需要的速度上界。
+\newpage
+\head{26\quad 改进的发散级数}{完成定理 F}
+若 $V\le C_* a_k P_k$ 对某个 $k\ge j$ 成立，引理四已经得证。否则，在每个所经的振幅层上都可应用引理三。一个层至多经过两段，单段上速度振荡不超过 $C a_k P_k$。按第 6 节的方法略去最接近零的部分再取极限，得
+\[
+              V\le C\sum_{k\ge j} a_kP_k\le C' a_jP_j .
+\]
+这就证明了 \eqref{sharpvelocity}。\cmark
+
+\subh{固定起点}
+固定 $t_0$，有 $B_k\le C\Lambda_k$，故 $P_k\le C\Lambda_k^{2/3}$。若 $y(t)\to0$ 且有无限次穿零，取第 6 节的最后达到时刻 $\tau_j$，那么
+\[
+       \tau_{j+1}-\tau_j\ge c/P_j
+             \ge c' j^{-2\beta/3}\{\log(\ee j)\}^{-2\gamma/3}.
+\]
+当 $\beta<3/2$，或 $\beta=3/2$ 且 $\gamma\le3/2$ 时，右端之和发散。前一情形可用任意小的正幂吸收对数，后一情形用对数积分。两种情形均与 $T$ 有限矛盾。
+
+若 $T$ 是有限最大时间，取 $\xs=\min S_T$，$J$ 取其左侧的小闭区间。第 2 节给出 $y(t)\to0$，故上述论证适用。对最右侧点同理。定理 F 得证。\cmark
+
+\subh{为何需要区分两个判据}
+在 \eqref{newmod} 下，$\int_{0+}\dd r/[r\{L(r)\log(\ee L(r))\}^{3/2}]$ 收敛。第 7 节的论证到此不能直接排除累积。新证明用两处曲率平均的时间变化和两处位移的分离，将级数中的指数乘了 $2/3$。若只给相对于 $\xs$ 的增量界，第 23 节对 $G_1'$ 的估计尚无依据，此时仍可使用定理 A、E。
+\newpage
+\head{27\quad 更弱的两点模}{有限时间累积会迫使梯度增长多快}
+\subh{定理 G}
+设 \eqref{allpairs} 中 $\gamma=0$，$\beta>3/2$。若在 $\xs$ 发生有限时间累积，且 $y$ 有界或该侧有正则点，置
+\[
+          D=\frac{4}{2\beta-3},\qquad
+          q=1+D=\frac{2\beta+1}{2\beta-3}.
+\]
+则定理 E 的 \eqref{improved} 对以上更大的 $D,q$ 仍然成立。特别地，对全空间一致的 $Cr\log^2(\ee/r)$ 速度模，若最大时间 $T$ 有限，则
+\begin{equation}
+ \boxed{\quad
+  \limsup_{t\uparrow T}\delta^5 m(t)>0,\qquad
+     \int_0^t (T-s)^5 m(s)^2\,\dd s\ge c\,\delta^{-4}.
+ \quad}\label{fifth}
+\end{equation}
+积分下界对所有充分晚的时刻成立。
+
+\subh{选择当前时刻为起点}
+固定 $t$，令 $\delta=T-t$，在 \eqref{choices} 中取 $t_0=t$。先假设 $m(t)\le\delta^{-q}$。令 $N=\lfloor\lambda\delta^{-D}\rfloor$，其中 $\lambda>0$ 待定。对所有 $k\ge N$，$B_k$ 都有一个与 $t$ 无关的多项式上界。事实上对每个固定 $\lambda$，充分晚时 $\delta^{-q}\le k^{1+q/D}$。故第 25 节的常数可在选择 $\lambda$ 以前固定。
+
+如果 $A(t)\ge a_N$，最后达到 $a_N$ 至 $a_{2N}$ 的时刻都不早于 $t$。由 \eqref{sharpvelocity} 及 $P_{2N}\le C P_N$，
+\begin{equation}
+            \delta\ge c\sum_{k=N}^{2N-1}\frac1{P_k}
+                     \ge c'\frac{N}{P_N}.
+ \label{block2}
+\end{equation}
+这里 $\Lambda_N=N^\beta$，所以
+\[
+      P_N^3=N^\beta\big(1+m(t)+\delta N^\beta+N^{\beta/2}\big).
+\]
+下节直接比较三次方，以便看清 $D$ 的来源。
+\newpage
+\head{28\quad 估计最后一段时间}{完成定理 G}
+将 \eqref{block2} 取三次方，得到
+\begin{align*}
+  0<c&\le \frac{\delta^3P_N^3}{N^3}\\
+     &\le 2\delta^{3-q}N^{\beta-3}
+                +\delta^4 N^{2\beta-3}+\delta^3 N^{3\beta/2-3}\\
+     &\le C_\lambda\delta^{D/2}
+                +\lambda^{2\beta-3}+C_\lambda\delta^{3D/4}.
+\end{align*}
+因为 $D(2\beta-3)=4$，第一、三项的指数分别为
+\[
+  3-q-D(\beta-3)=D/2,\qquad 3-D(3\beta/2-3)=3D/4 .
+\]
+选 $\lambda$ 使中间一项小于 $c/2$，再让 $\delta$ 足够小即矛盾。故当 $m(t)\le\delta^{-q}$ 时必有 $A(t)<a_N$，且由 \eqref{sharpvelocity}，
+\[
+            A(t)+|v(t)|\le C a_N(1+P_N)
+                         \le C'\exp(-c'\delta^{-D}).
+\]
+因此 \eqref{alternative} 对本节的 $D,q$ 成立。第 19 节只用了该二择一估计、$q=1+D$ 及特征配方，逐式应用就得定理 G。\cmark
+
+\subh{相同对数幂下的两种假设}
+以 $\beta=2$ 为例。若已知 $|p(\xs-r,t)-p(\xs,t)|\le Cr L(r)^2$，则在最左侧奇点定理 E 要求 $\limsup\delta^3m(t)>0$。若已知 $\xs$ 左侧小区间内任意两点都有同一估计，则定理 G 要求 $\limsup\delta^5m(t)>0$。两者都没有预设任何空间梯度增长率。
+
+幂次五来自 $\delta^4N^{2\beta-3}$ 的平衡。它是对可能反例的必要条件。本稿未构造达到此增长率的解，也没有证明它是最佳幂次。
+\newpage
+\head{29\quad 对固定初值的结论}{已排除的行为和反例仍需满足的条件}
+\subh{从初值出发}
+对于非零 $f\in C_c^\infty(\R)$，若相应最大光滑解在每个有限时间范围内、存在期间有 \eqref{global} 的界，则 $\tm(f)=+\infty$。允许常数依赖于所选的有限时间上限和 $f$。更局部地，若有有限最大时间，在最左侧奇点的左方和最右侧奇点的右方必须分别出现 \eqref{edge} 的失控。
+
+\subh{只比较中心和一侧各点}
+\begin{itemize}
+ \item 若在相应一侧有 $CrL(r)\log(\ee L(r))$ 的速度模，振幅从任一小正值逐级降至零所需时间的下界级数发散，排除有限时间累积。
+ \item 若只有 $CrL(r)^\beta$、$\beta>1$ 的模，累积会强制 \eqref{flat} 的振幅衰减，空间梯度还须满足定理 E 的 \eqref{improved}，即幂次至少达到 $(\beta+1)/(\beta-1)$。
+ \item 若只有 $Cr^\alpha$、$1/2<\alpha<1$ 的模，累积会强制 \eqref{holder} 的代数衰减和 \eqref{cost} 的对数时间平方平均下界。
+\end{itemize}
+
+\subh{同侧小区间内比较任意两点}
+定理 F 允许 \eqref{newmod} 的速度模。若只有 $Cr L(r)^\beta$、$\beta>3/2$ 的界，定理 G 给出 $(2\beta+1)/(2\beta-3)$ 次的空间梯度下界。特别地，$\beta=2$ 时，若梯度是 $o((T-t)^{-5})$，则无有限时间累积。
+
+第 20 稿说明，即使初值的一阶导数一致收敛、二阶导数在 $L^1$ 中收敛，时间导数也可能在一次穿零后失去一致稳定性。因此不能从这些初值界直接假定解族具有本稿所需的共同空间模。本稿没有证明每一份光滑初值均能保持 \eqref{global}，一维整体存在性仍待判定。
+
+\subh{核验范围}
+\texttt{verify\_wave\_1d\_osgood.py} 核验局部方差中的多项式、速度求和、特征配方、分段极值、两点比较中的行列式积分与幂指数。解析论证见正文。所引同题材料为第 6、7、16、20 稿，均保存在同一目录中。
+\end{document}

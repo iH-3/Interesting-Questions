@@ -60,3 +60,18 @@ Determinants: (-12 + pi**2)/32 2*pi/27 -pi/2
 Sections 15-21. Partition, Jacobian weights and contraction recurrence verified.
 Sections 24-29. PDE scaling, curvature and nonlinear distribution identity verified.
 Sections 30-31. Limiting parabola, endpoint quotient and PDE rescaling verified.
+=== verify_wave_1d_c1_endpoint.py.out ===
+Sections 4-8, 13-14 and 27. Transport, divergence residual and outgoing identities verified.
+Sections 14-16. Continuation constants and rescaled PDE factors verified.
+Section 20. Both fundamental solutions and the transmission matrix verified.
+Sections 21-23. Wronskian, two principal symbols and logarithmic coefficient verified.
+Sections 29-31. Amplitude scaling and vertical curvature factor verified.
+=== verify_wave_1d_osgood.py.out ===
+Sections 3-4. Mean, variance flux and positive coefficient verified.
+Sections 5-7. Shell cost, speed bound and radius comparison verified.
+Sections 8-11. Logarithmic primitive and decay exponents verified.
+Sections 12-13. Variable-weight square, breakpoints and three extrema verified.
+Sections 14-16. Weighted integral and supercritical exponent verified.
+Sections 17-19. Moving initial time, shell block and improved power verified.
+Sections 21-24. Scaling, determinant and both spatial tests verified.
+Sections 25-28. Two-point threshold, moving-time powers and beta=2 verified.
