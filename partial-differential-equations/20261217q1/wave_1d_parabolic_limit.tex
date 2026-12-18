@@ -1,0 +1,740 @@
+% !TeX program = xelatex
+% 独立研究稿 48。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,tikz,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，抛物线极限与特征流的伸缩},pdfsubject={20261217q1，固定时刻的导数分布、矩下界与穿零累积}}
+\newcommand{\rev}{d23a2da9d3a17dfe167826834f0035fdd24d6485}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.53}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 抛物线极限与特征流的伸缩}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace d23a2da}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+
+\newcommand{\dw}{\,\dd x\,\dd t}
+\newcommand{\av}[1]{\mathcal A_R\!\left[#1\right]}
+\newcommand{\sg}{\sigma}
+\newcommand{\ts}{t_*}
+\newcommand{\E}{\mathbb E}
+\newcommand{\mns}{-\sigma}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\ptitle{01}{20261217q1\quad 研究稿 48}{抛物线极限与特征流的伸缩}
+给定实值 $f\in C_c^\infty(\R)$，原题的一维情形为
+\[
+          U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .
+\]
+\src{wave_1d_return}{第 16 稿}将有限时间失去光滑性等价地归结为某个固定的初始非零点在有限时间内无限次穿零。\src{wave_1d_cascade}{第 18 稿}和\src{wave_1d_lipschitz}{第 19 稿}用随轮数变化的初值实现了任意长的有限段。放大后，位移可以在一轮内一致趋于与空间无关的抛物线。这个极限对导数有多强的要求？
+
+\sect{定理 A\quad 固定时段内的两种伸缩}
+设 $u_n$ 是方程 $u_{tt}=u^2u_{xx}$ 的光滑解，在开矩形 $(-L,L)\times I$ 内局部一致趋于
+\[
+ y(t)=H-\tfrac c2(t-t_c)^2>0,\qquad H,c>0 .
+\]
+记 $a<b$ 为这条抛物线延长后的两个根。固定 $\ts\in I$，设
+\[
+ d=\max\left\{\int_a^{\ts}y(t)\ddt,\ \int_{\ts}^b y(t)\ddt\right\}
+                <R<L .                                               \tag{1}
+\]
+从 $(\xi,\ts)$ 出发，设 $X'=-\sg u_n(X,t)$，$\sg=\pm1$，记流导数为 $J_{n,\sg}=\partial_\xi X$。
+
+\lead{对任意固定且充分靠近 $\ts$ 的 $t\ne\ts$，有
+\[
+ \max_{\sg,\,|\xi|\le R}J_{n,\sg}(\xi,t)\longrightarrow\infty,\qquad
+ \min_{\sg,\,|\xi|\le R}J_{n,\sg}(\xi,t)\longrightarrow0 .
+\]
+同时 $X$ 一致趋于平移。两项的实现点和方向可以不同。}
+
+$I$ 可以只含峰顶附近的一小段。式 (1) 使用延长后的根，并未要求解在这两个根附近收敛。第 2 页给出矩下界，第 20 页起讨论真实构造与固定初值。尚未判定一维整体光滑性。
+
+\p{02}{定量结论}{每个固定时刻都能检验的矩}
+设 $t$ 与 $\ts$ 之间的闭时段在 $I$ 内，且
+\[
+ D(t)=\int_{\ts}^t y(v)\,\dd v,\qquad R+|D(t)|<L,\qquad
+ \tau=\tau(t)=\int_{\ts}^t\frac{\dd v}{2\sqrt{y(v)}} .
+\]
+第 1 页所述结论对所有这样的 $t\ne\ts$ 成立。在起始时刻定义
+\[
+ A_{n,\sg}(\xi)=
+ \left.\frac{u_{n,t}+\sg u_n u_{n,x}}{\sqrt{u_n}}\right|_{(\xi,\ts)}
+        -\frac{y'(\ts)}{\sqrt{y(\ts)}},\qquad
+ \av{F}=\frac1{4R}\sum_{\sg=\pm1}\int_{-R}^R F_\sg(\xi)\,\dd\xi .
+\]
+紧集上只考虑充分大的 $n$，此时 $u_n>0$。记 $\kappa=c(1-d/R)>0$。
+
+\lead{\note{定理 B}对每个 $h\in\R$ 及 $p\in(-\infty,0)\cup(1,\infty)$，
+\begin{align}
+ \liminf_n\av{\exp(hA_n)}&\ge \exp(\kappa h^2/2),                    \tag{2}\\
+ \liminf_n\av{J_n(t)^p}&\ge \exp\big(\kappa(p^2-p)\tau^2/2\big).     \tag{3}
+\end{align}
+若收敛在全空间局部成立，先取上述下极限，再令 $R\to\infty$ 取下极限，可将 $\kappa$ 换成 $c$。}
+
+仅靠式 (3) 就能得到定理 A。若沿子列最大流导数有上界 $B$，则固定 $p>1$ 后左边沿这列至多为 $B^p$。取充分大的固定 $p$ 矛盾。对 $J^{-1}$ 同理。对 $p=0,1$，平均分别为一和趋于一，后一项由流本身趋于平移得到。
+
+\sect{与已有上界的关系}
+\src{wave_1d_characteristic_time}{第 47 稿}在远离零点时给出时空指数尾界。这里在一条固定水平线上得到双向指数矩下界，并允许初值、频率及相位任意变化。下界不以导数分布在空间上相同为前提。
+
+\p{03}{时空尺度}{一轮抛物线需要多宽的观察区间}
+若 $\ts=t_c$，令 $B=\sqrt{2H/c}$。则 $a=t_c-B,\ b=t_c+B$，
+\[
+        d=\tfrac23 HB,\qquad
+        \tau(t)=\frac1{\sqrt{2c}}\arcsin\frac{t-t_c}{B} .
+\]
+例如第 19 稿末端放大的第一段为
+\[
+ P(s)=\tfrac32(1-s)(s-1/3)=\tfrac16-\tfrac32(s-2/3)^2 .
+\]
+在 $s=2/3$ 起算，$c=3,\ d=1/27$。取 $R=2/27$，式 (2) 中的下界为 $\exp(3h^2/4)$。这只用到起算时刻附近的局部一致收敛。
+
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=10cm,font=\small]
+ \fill[paper] (.565,0) rectangle (.769,.186);
+ \draw[muted,->] (.282,0)--(1.073,0) node[right] {$s$};
+ \draw[muted,->] (.33333,-.025)--(.33333,.219);
+ \draw[teal,line width=1.2pt,domain=.33333:1,samples=65] plot(\x,{1.5*(1-\x)*(\x-1/3)});
+ \draw[muted,dashed] (.33333,.166667)--(.666667,.166667)--(.666667,0);
+ \node[left] at (.33333,.166667) {$1/6$};
+ \node[below] at (.33333,0) {$1/3$};
+ \node[below] at (.666667,0) {$2/3$};
+ \node[below] at (1,0) {$1$};
+ \node[ink,above] at (.666667,.188) {可只观察这一段};
+ \node[teal] at (.485,.039) {$d$};
+ \node[teal] at (.85,.039) {$d$};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}峰顶两侧的完整面积各为 $1/27$。浅色区示意已知收敛的时段。}
+\end{center}
+
+\sect{证明顺序}
+先证明各时刻的一阶导数有局部指数矩上界。再用另一族特征上的通量，证明沿线积分关于起点和时间同时紧致。这使流导数可用起始时刻的一个导数值和连续余项表示。
+
+流映射趋于平移，决定了导数分布的矩母函数。方程又给出两族方差之和。最后在实参数上延拓方差等式，才可在一个很短的观察时段内得到任意高次的矩下界。延拓对象是概率分布的矩母函数，整个证明不要求真解解析。
+
+\p{04}{一条特征线}{从单调性到固定时刻的指数矩上界}
+以下先允许 $y(t)$ 为任意连续正函数。局部估计只在开矩形的内部紧集上使用，可以略扩大紧集。暂略去 $n$，记
+\[
+ R_\sg=\frac{u_t+\sg u u_x}{\sqrt u},\qquad
+ D_\sg=\partial_t-\sg u\partial_x,\qquad \sg=\pm1 .
+\]
+直接微分，利用 $u_{tt}=u^2u_{xx}$，可得
+\[
+ D_\sg R_\sg=-\frac{R_{-\sg}^2}{2\sqrt u},\qquad
+ D_\sg\log u=\frac{R_{-\sg}}{\sqrt u}.
+                                                                    \tag{4}
+\]
+沿 $X'=-\sg u$，在起始时刻 $t_0$ 令 $J=1$，有
+\[
+ \frac{\dd}{\dd t}\log J=-\sg u_x,\qquad
+ \log J=\frac12\log\frac{u(X(t),t)}{u(\xi,t_0)}
+                -\int_{t_0}^t\frac{R_\sg(X(v),v)}{2\sqrt{u(X(v),v)}}\,\dd v .
+                                                                    \tag{5}
+\]
+
+\sect{引理 1\quad 每条水平线上的上界}
+在紧矩形 $K\times E$ 上，有 $\delta>0,\ C<\infty$ 使得
+\[
+       \sup_{t_0\in E}\int_K e^{\delta |R_{n,\sg}(\xi,t_0)|}\,\dd\xi
+                             \le C .                                 \tag{6}
+\]
+实际上，在略大的矩形上有 $m\le u_n\le M$，其中 $m>0$。用 $M$ 控制位移，可向两侧各走固定时长 $\ell>0$。若 $R_\sg(\xi,t_0)\ge0$，由单调性向过去走到 $t_0-\ell$ 时，
+\[
+        J\ge\sqrt{m/M}\exp\{\ell|R_\sg(\xi,t_0)|/(2\sqrt M)\}.
+\]
+若初值为负，向未来走到 $t_0+\ell$ 也有此下界。分别对起点积分，$J$ 的积分至多为像区间长度。取 $\delta=\ell/(2\sqrt M)$ 即得。\finish
+
+这里 $C,\delta$ 只需用到大小矩形的间隔、长度和 $m,M$。以下特别使用所有有限阶的水平截面积分界。
+
+\p{05}{对穿过特征线的量积分}{怎样控制一条线上另一族的平方}
+取 $Z=R_{-\sg}^2$，反向的一族给出
+\[
+ \partial_t Z+\partial_x(\sg uZ)=G,\qquad
+ G=-R_{-\sg}R_\sg^2/\sqrt u+\sg u_x Z .                             \tag{7}
+\]
+由式 (6) 及 $2\sg\sqrt u\,u_x=R_\sg-R_{-\sg}$，在紧矩形内 $Z,G$ 的空间 $L^2$ 范数对时刻和编号一致有界。
+
+\sect{两个相邻起点}
+固定 $t_0=\ts$，设 $X_i$ 从 $\xi_i$ 出发，$\xi_1<\xi_2$，两者均有速度 $-\sg u$。置
+\[
+    F_n(\xi,t)=\int_{\ts}^t 2u_n R_{n,-\sg}^2(X(v),v)\,\dd v ,
+\]
+其中整项均在轨迹上取值。对 $X_1(v)<x<X_2(v)$ 积分式 (7)，得到
+\[
+ \sg(F_n(\xi_2,t)-F_n(\xi_1,t))
+    =\int_{\ts}^t\!\int_{X_1}^{X_2}G\,\dd x\,\dd v
+        -\left[\int_{X_1}^{X_2} Z\,\dd x\right]_{\ts}^t .              \tag{8}
+\]
+这对 $t<\ts$ 也成立。若两条轨迹之间的最大距离为 $l$，则右侧绝对值至多为 $C\sqrt l$。
+
+\sect{同一起点的两个时刻}
+在轨迹上一段长度为 $\ell$ 的时间内，用本段轨迹和从末端沿相反速度反推的线组成三角形，底边落在段的起始时刻。相反速度的边上通量为零，底宽至多为 $2M\ell$。式 (7) 与 Cauchy 不等式遂给出
+\[
+                 |F_n(\xi,t_2)-F_n(\xi,t_1)|\le C\sqrt{|t_2-t_1|}.
+\]
+只需对短段使用，长段由有限分割处理。三角形均可放在略大的紧集内。
+
+\p{06}{沿线积分的紧性}{把导数最剧烈的变化留在起点}
+在所用闭时段和标签区间上，要求极限轨迹连同一个小邻域均在开矩形内。由速度的一致收敛，若 $\epsilon_n$ 是该邻域内 $|u_n-y|$ 的上界，则
+\[
+    |X_{n,\sg}(\xi,t)-(\xi-\sg D(t))|\le\epsilon_n|t-\ts| .           \tag{9}
+\]
+先用首次离开时刻证明轨迹确实留在邻域内。于是前页的 $l$ 至多为 $|\xi_2-\xi_1|+C\epsilon_n$。由连续性处理有限个较早的 $n$，可同时对两个符号选子列使 $F_n$ 一致收敛到连续函数。
+
+\sect{换成输运方程需要的权重}
+设
+\[
+ \begin{aligned}
+ B_{n,\sg}(\xi,t)
+    &=\int_{\ts}^t\frac{R_{n,-\sg}^2(X(v),v)}{2\sqrt{u_n(X(v),v)}}\,\dd v\\
+    &=\int_{\ts}^t\frac{1}{4u_n(X(v),v)^{3/2}}\,\dd_v F_n(\xi,v).
+ \end{aligned}
+\]
+$F_n$ 关于 $v$ 非降且总变差一致有界。积分系数可一致换成 $1/(4y(v)^{3/2})$，再用分段常数一致逼近该连续系数。因此 $B_{n,\sg}$ 一致收敛到连续函数 $B_\sg$，且 $B_\sg(\xi,\ts)=0$。
+
+\lead{记 $r_{n,\sg}(\xi)=R_{n,\sg}(\xi,\ts)$。沿每一条线精确地有
+\[
+          R_{n,\sg}(X(t),t)=r_{n,\sg}(\xi)-B_{n,\sg}(\xi,t) .        \tag{10}
+\]
+右侧第二项沿子列一致收敛。即使第一项随 $n$ 无界也能使用这个分解。}
+
+以下用递增参数 $\tau$，时间函数作为 $\tau$ 的函数时省略逆映射 $t=t(\tau)$。例如 $Y(\tau)=\sqrt{y(t(\tau))}$。在取子列的论证中可对紧矩形作可数穷竭。
+
+\p{07}{流导数与矩母函数}{起始切片上有哪些概率分布}
+把式 (10) 代入式 (5)，得
+\[
+ \begin{aligned}
+ \log J_{n,\sg}(\xi,t)&=-\tau r_{n,\sg}(\xi)+G_\sg(\xi,\tau)+e_{n,\sg},\\
+ G_\sg(\xi,\tau)&=\log\frac{Y(\tau)}{Y(0)}
+                     +\int_0^\tau B_\sg(\xi,v)\,\dd v,\\
+ |e_{n,\sg}|&\le o(1)(1+|r_{n,\sg}(\xi)|).
+ \end{aligned}                                                      \tag{11}
+\]
+其中 $o(1)$ 在所用闭区域上一致。它乘以起始值的原因是沿真正轨迹的计时系数也要换成极限系数。
+
+\sect{起始值的局部分布}
+固定 $\sg$，对测度 $\dd\xi\,\delta_{r_{n,\sg}(\xi)}(\dd r)$ 提取弱收敛子列。由式 (6) 无质量逃向无穷，极限可写为
+\[
+                         \dd\xi\,\nu_{\sg,\xi}(\dd r) .
+\]
+具体地，对每个有理数 $q$，把 $r\le q$ 对应的极限测度投影到标签轴上，所得测度介于零和 $\dd\xi$ 之间。取密度并在共同满测集上按 $q$ 单调排列，取右连续版本即为条件分布函数。两端极限为零和一，由总边缘测度或式 (6) 得到。这也给出了上述分解的直接构造。
+
+\sect{用到的收敛范围}
+在有界标签区间上，连续测试函数关于 $r$ 最多按 $C e^{\delta'|r|}$ 增长，$\delta'<\delta$ 时也有积分收敛。先截短再用式 (6) 即可。标签区间的指示函数也可用，因为端点的边缘测度为零。
+
+于是当 $|\tau|$ 充分小时，式 (11) 的指数可以在标签积分内取极限。而由式 (9)，对任何子区间 $[l,r]$，流导数在其上的积分趋于 $r-l$。下一页将比较这两个极限。
+
+\p{08}{控制任意一段内部时间}{怎样从小参数走到目标时刻}
+比较前页两个极限，先对有理 $\tau$ 再用连续性，得到对几乎处处的 $\xi$，
+\[
+          \int e^{-\tau r}\,\dd\nu_{\sg,\xi}(r)=e^{-G_\sg(\xi,\tau)} . \tag{12}
+\]
+这个关系对每个许可的内部目标时刻均成立。以下补出大参数时的可积性。
+
+\sect{在目标时刻以后留一点余量}
+记
+\[
+       \tau_n(\xi,t)=\int_{\ts}^t\frac{\dd v}{2\sqrt{u_n(X(v),v)}} .
+\]
+在式 (11) 中若保留 $-\tau_n r_{n,\sg}$，余项就是一致有界的量。设 $\tau>0$，沿同一族再走到一个稍晚的 $\tau'>\tau$，轨迹仍在内部。取 $\tau<\rho<\tau'$。由 $\tau_n(\xi,t(\tau'))>\rho$，对 $r_{n,\sg}<0$ 有
+\[
+                 e^{-\rho r_{n,\sg}}\le C J_{n,\sg}(\xi,t(\tau')) .
+\]
+在标签上积分即得一致上界。对 $r_{n,\sg}\ge0$ 左边本来就不超过一。负参数使用稍早的时刻。这证明在任一闭的内部参数区间，都可以在两端稍微扩大指数后作截断。故式 (12) 和带任意固定次多项式因子的极限均合法。
+
+\sect{连续版本}
+式 (12) 右端关于标签和参数连续。在任一较小的闭参数区间上，利用两端稍大的指数矩，左侧各阶导数一致有界。在满测集上令标签趋于任一点，概率分布紧，极限的矩母函数由式 (12) 唯一确定。事实上可将矩母函数延至含虚轴的竖条，再用特征函数唯一性。
+
+由此每个标签都有确定的弱连续版本，式 (12) 到处成立。关于参数的各阶导数也连续，且在实轴各紧子段上有统一的复邻域可用。这里只在已有的内部时间范围内作此断言。
+
+\p{09}{指数加权}{到达时刻的均值与方差}
+由式 (12)，$G_\sg$ 关于 $\tau$ 解析。因 $B_\sg$ 连续，式 (11) 说明 $Y$ 是 $C^1$ 函数。由于 $t'(\tau)=2Y(\tau)>0$，$y$ 关于 $t$ 也是 $C^1$ 函数。记
+\[
+  m(\tau)=\partial_\tau\log Y(\tau)=\frac{y'(t)}{\sqrt{y(t)}} .
+\]
+在零处求导得 $\int r\,\dd\nu_{\sg,\xi}=m(0)$。以下使用中心化的矩母函数及其对数
+\[
+ M_\sg(\xi,h)=\int e^{h(r-m(0))}\,\dd\nu_{\sg,\xi},\qquad
+ K_\sg=\log M_\sg,\qquad V_\sg=\partial_h^2 K_\sg .
+\]
+在已知参数范围内，
+\[
+ \begin{aligned}
+ K_\sg(\xi,-\tau)&=\tau m(0)-G_\sg(\xi,\tau),\\
+ m(\tau)&=m(0)+\partial_h K_\sg(\xi,-\tau)-B_\sg(\xi,\tau).
+ \end{aligned}                                                      \tag{13}
+\]
+特别地，$K_\sg(\xi,0)=\partial_h K_\sg(\xi,0)=0$，$V_\sg$ 为非负的加权方差。
+
+\sect{为什么要对分布重新加权}
+在目标时刻对 $x$ 积分，取 $x=X_{n,\sg}(\xi,t)$。由式 (9) 至 (13)，对任意紧支连续空间权重 $\psi$ 及连续的至多多项式增长的 $\varphi$，有
+\[
+ \begin{aligned}
+ &\lim_n\int \psi(x)\varphi(R_{n,\sg}(x,t))\,\dd x\\
+ &=\int\psi(\xi-\sg D(t))\int
+       \varphi(r-B_\sg(\xi,\tau))\,
+       \frac{e^{-\tau(r-m(0))}}{M_\sg(\xi,-\tau)}
+       \,\dd\nu_{\sg,\xi}(r)\,\dd\xi .
+ \end{aligned}                                                      \tag{14}
+\]
+只取反推标签留在所用区间内部的测试。式 (8) 至 (12) 给出截短后的收敛与尾部控制。故在 $x=\xi-\sg D(t)$，到达分布的均值为 $m(\tau)$，方差为 $V_\sg(\xi,-\tau)$。其中的权重来自空间换元的流导数。
+
+\p{10}{两族的联系}{方差相加恰好等于曲率的两倍}
+要从两族边缘分布得到曲率，还要确定混合二次项。记 $p=u_{n,t},\ w=u_{n,x},\ u=u_n$。利用原方程，
+\[
+ \partial_t((u-y)p)-\partial_x((u-y)u^2w)
+      =p^2-y'p-u^2w^2-2(u-y)u w^2 .
+\]
+由局部一致收敛和式 (6)，含 $u-y$ 的各项在分布意义下趋于零。又 $p$ 弱收敛到 $y'$，从而
+\[
+                 R_{n,+}R_{n,-}=p^2/u-uw^2
+                           \ \rightharpoonup\ (y')^2/y=m^2 .         \tag{15}
+\]
+除以 $u$ 时先一致换成 $y$，再用局部 $L^2$ 有界性。这一步没有假定两族在单个时刻独立。
+
+\sect{用原方程识别极限}
+由式 (14) 取二阶矩，在时间上用式 (6) 控制，得到
+\[
+       R_{n,\sg}^2\rightharpoonup m^2+V_\sg(x+\sg D(t),-\tau).
+\]
+另一方面，
+\[
+   4u w^2=(R_{n,+}-R_{n,-})^2
+               =\tfrac23\partial_{xx}(u^3)-2u_{tt}.
+\]
+两式及式 (15) 合并给出下列关系。
+
+\lead{\note{定理 C}在任意连续正的纯时间极限内，$y$ 实际为 $C^2$，且
+\[
+ \boxed{V_+(x+D(t),-\tau)+V_-(x-D(t),-\tau)=-2y''(t).}                \tag{16}
+\]
+只要求两族反推线均留在所用开矩形内。各分布沿同一提取子列定义。}
+
+右侧起初按分布解释，左侧连续，故等式逐点成立。特别地 $y$ 凹。若 $y''$ 在一时刻为零，那里每个标签的两族分布都退化为点质量，式 (14) 使曲率在该时刻附近也为零。由时间区间连通性，$y$ 或者仿射，或者处处 $y''<0$。
+
+\p{11}{纯时间极限}{在整条空间轴上还能推出解析性}
+这里暂设 $L=\infty$。对每个固定的内部时刻 $\ts$，式 (6) 至 (12) 用到的局部界可以在任意平移的单位区间上取同一常数。事实上只需在所用的较大紧矩形上有 $0<m_1\le u_n\le M_1$，充分大编号可以依赖矩形。对可数个区间同时取子列即可。
+
+\sect{对标签取长区间平均}
+在 $\tau=0$ 的某个邻域内，两族 $M_\sg$ 在同一复圆盘内一致有界。缩小圆盘后 $|M_\sg-1|<1/2$，故 $V_\sg$ 也在略小圆盘内解析且一致有界。令
+\[
+  C_R(v)=\frac1{2R}\int_{-R}^R
+           \big(V_+(\xi,-v)+V_-(\xi,-v)\big)\,\dd\xi .
+\]
+对实 $v$，将式 (16) 在 $[-R,R]$ 上平均，因两个平移仅改变有界长度的端部，
+\[
+           C_R(v)=-2y''(t(v))+O(1/R).
+\]
+由共同的复圆盘界，Taylor 系数逐项取收敛子列，在较小圆盘上一致收敛。因此 $C(v)=-2y''(t(v))$ 在 $v=0$ 附近解析。
+
+\sect{回到原时间}
+$Y=\sqrt y$ 满足
+\[
+      Y'=y'(t(v)),\qquad Y''=-C(v)Y,\qquad t'=2Y>0 ,
+\]
+这里 $Y,t$ 的撇号是 $v$ 导数。由解析系数的常微分方程及解析逆函数，$y$ 也解析。$\ts$ 任意，遂得整个正值时段的结论。
+
+\lead{因此，若纯时间正极限在全空间局部成立，且只在某个开时段等于一条抛物线，则同一连通正值时段都沿这条抛物线。}
+
+在有限宽度内，下一页起直接使用给定的抛物线。关于 $y$ 的解析性不跨越零点，穿零两侧的曲率可以不同。
+
+\p{12}{抛物线给出的平移}{为什么短时间内的信息足够}
+恢复 $y=H-c(t-t_c)^2/2$，$\ts$ 不必在峰顶。令
+\[
+ \theta_*=\arcsin\frac{\ts-t_c}{B},\qquad B=\sqrt{2H/c},\qquad
+ F(z)=z-z^3/3 .
+\]
+在实际时段内，$t=t_c+B\sin(\theta_*+\sqrt{2c}\,\tau)$。式 (16) 中令 $h=-\tau$，则相应的平移为
+\[
+   \Delta(h)=HB\left[F\big(\sin(\theta_*-\sqrt{2c}\,h)\big)
+                                -F(\sin\theta_*)\right].             \tag{17}
+\]
+这是实轴上的解析周期函数。因 $F$ 在 $[-1,1]$ 上递增，值域为 $[-2/3,2/3]$，
+\[
+          |\Delta(h)|\le d\quad(h\in\R),\qquad
+          \Delta'(0)=-2y(\ts)^{3/2}\ne0 .
+\]
+现在只知道对充分小的实 $h$ 有
+\[
+                V_+(x+\Delta(h),h)+V_-(x-\Delta(h),h)=2c .           \tag{18}
+\]
+在 $[-R,R]$ 附近有一点空间余量，所以可用同一小参数区间。
+
+\sect{要延拓的等式}
+给定任一实数 $h_1$。如果
+\[
+                \sum_{\sg=\pm1}\int_{-R}^R M_\sg(\xi,h_1)\,\dd\xi
+                         <\infty ,                                  \tag{19}
+\]
+则希望对零与 $h_1$ 之间的所有参数，在 $|x|<R-d$ 内延拓式 (18)。困难是式 (18) 中的标签跟着参数移动。只知道每个固定标签上的解析性，并不能直接代入移动标签。
+
+接下来的两步分别证明起始参数附近的空间解析性和它沿参数轴的保持。式 (19) 只是平均条件，允许个别标签上的矩母函数在端点发散。若连平均也发散，所求相应下界可直接从截断得到。
+
+\p{13}{第一步}{从两个方向得到标签的解析性}
+在 $\xi=\eta=\xi_0$ 附近用 $\xi=x+\Delta(h)$、$\eta=x-\Delta(h)$ 作坐标。由式 (17)，$h=g(\xi-\eta)$，其中 $g$ 是 $2\Delta$ 在零处的解析逆函数。式 (18) 变成
+\[
+ \underbrace{V_+(\xi,g(\xi-\eta))}_{W(\xi,\eta)}
+                       =2c-V_-(\eta,g(\xi-\eta)).
+\]
+固定实 $\xi$，左式在 $\eta$ 的一个复邻域解析且有界。固定实 $\eta$，右式对 $\xi$ 也有这一性质。这两个邻域和界可在一个小闭正方形上统一选取，依据是第 8、9 页的局部指数矩界。
+
+\sect{从分别解析到共同解析}
+在正方形中写 $\xi=\xi_0+l\cos s,\ \eta=\xi_0+l\cos t$。相应的连续双周期函数，对每个固定实 $t$ 可将 $s$ 移入统一宽度的复带，反之亦然。分别平移 Fourier 系数的一个积分路径，得
+\[
+     |\widehat W(j,k)|\le C\min(e^{-\epsilon |j|},e^{-\epsilon |k|})
+                \le C e^{-\epsilon (|j|+|k|)/2}.
+\]
+故双重级数在较窄的复带中绝对局部一致收敛，在实轴上等于原函数。在正方形内部用 $\arccos$ 的局部解析分支返回，得到 $W$ 的联合实解析性。
+
+\sect{还原矩母函数}
+将 $\eta=\xi-2\Delta(h)$ 代回，$V_+(\xi,h)$ 在 $(\xi_0,0)$ 附近联合解析。另一族同理。利用
+\[
+      K_\sg(\xi,h)=h^2\int_0^1(1-v)V_\sg(\xi,vh)\,\dd v,\qquad
+                       M_\sg=e^{K_\sg},
+\]
+得到 $K_\sg,M_\sg$ 的同样结论。对任意紧标签区间用有限覆盖，可在 $h=0$ 附近统一选取复邻域及上界。这里尚未要求式 (19)。\finish
+
+\p{14}{第二步}{平均矩有限时怎样继续移动标签}
+假设式 (19)，先取 $h_1>0$。在 $(-R,R)$ 中取任意闭子区间，参数化为 $\xi=\xi_0+l\cos s$。以下对一个符号略去下标，写
+\[
+ b_k(z)=\frac1{2\pi}\int_0^{2\pi}e^{-iks}\sin^2s\,
+                  M(\xi_0+l\cos s,z)\,\dd s ,\quad k\in\mathbb Z .
+\]
+在 $-\epsilon<\Re z<h_1$ 的竖条上，$b_k$ 全纯且关于 $k$ 一致有界。确实，对 $a=r-m(0)$ 有
+\[
+              |e^{za}|\le e^{-\epsilon a}+e^{h_1 a}.
+\]
+右端取期望后关于 $\xi$ 可积，$\epsilon$ 取充分小。因 $\sin^2s\,\dd s$ 推到标签轴得到有界密度，支配收敛和围道积分足以证明全纯性。前页还给出 $|z|<\rho$ 时 $|b_k(z)|\le C e^{-\alpha |k|}$，其中 $\rho,\alpha>0$。
+
+\sect{在竖条内传递指数衰减}
+若在某个半径 $r$ 的圆盘上有上述指数衰减，半径 $4r$ 的同心圆盘紧含于竖条，则在半径 $2r$ 的圆盘上仍有指数衰减，指数可以减半。对 $\log|b_k|$ 用内外两圆上的上界，在圆环上用关于 $\log|z-z_0|$ 的仿射函数比较即可。沿竖条内任一有限闭线段用有限个小圆盘重复，便得到沿途某个邻域上的一致指数衰减。
+
+所以 $\sum_k b_k(z)e^{iks}$ 在任一内部实参数附近关于 $s,z$ 联合解析。在实轴上由 Fourier 系数唯一性，该和几乎处处等于带 $\sin^2s$ 的被积函数。去掉区间两端，除以该权重并反解 $s$，便得到 $M$ 的联合解析版本。$h_1<0$ 时反向取竖条。整个论证只用式 (19) 和零附近的界。
+
+\p{15}{从延拓到下界}{两个不同标签上的方差之和}
+先在可数稠密的参数上比较第 14 页的解析版本与原矩母函数。由式 (19)，几乎每个标签的原积分在内部参数上解析，故可去掉同一个零测集使两版本在整个内部一致。不同子区间上的版本由连续性相接。对实参数，由中心化和 Jensen 不等式，$M_\sg\ge1$ 几乎处处，因而其连续版本处处至少为一。故 $K_\sg$ 及 $V_\sg$ 也联合实解析，且 $V_\sg\ge0$。
+
+\sect{允许移动的空间范围}
+若 $|x|<R-d$，两条移动标签 $x\pm\Delta(h)$ 始终在 $(-R,R)$。所以式 (18) 两边关于实参数 $h$ 解析。由零附近的等式，整个零与 $h_1$ 之间都有
+\[
+                      V_+(x+\Delta(h),h)+V_-(x-\Delta(h),h)=2c .
+\]
+积分后，用两次平移和方差非负，得到
+\[
+ \begin{aligned}
+ 4R\,\av{V(\cdot,h)}
+   &=\sum_{\sg=\pm1}\int_{-R}^R V_\sg(\xi,h)\,\dd\xi\\
+   &\ge \int_{-R+d}^{R-d}\!
+                (V_+(x+\Delta(h),h)+V_-(x-\Delta(h),h))\,\dd x\\
+   &=4c(R-d).
+ \end{aligned}                                                      \tag{20}
+\]
+也可只取 $|x|<R-|\Delta(h)|$，前提是从零到该参数的整条轨迹都留在标签区间内。下文固定使用 $R-d$，无须另作这一检查。
+
+\lead{在任何内部参数上，$\av{V(\cdot,h)}\ge\kappa$。对任一凸性差，只要它能表示成对 $K''$ 的非负加权积分，便可用同一个 $\kappa$。}
+
+若需同时使用一正一负两个端点，只对需要外推的一端假设式 (19)。另一端若在已知时段内，式 (12) 已给出所需的有限性。
+
+\p{16}{证明定理 B}{从方差到导数和流导数的矩}
+固定 $h$，在实现式 (2) 下极限的子列上作前述提取。由非负截断，
+\[
+       \liminf_n\av{e^{hA_n}}\ \ge\ \av{M(\cdot,h)} .
+\]
+若右端无穷，已经得证。当 $h=0$ 时等号成立。对其余情形取 $h_1=h$，式 (20) 给出
+\[
+ \av{K(\cdot,h)}=h^2\int_0^1(1-v)\av{V(\cdot,vh)}\,\dd v
+                                  \ge\kappa h^2/2 .
+\]
+这里二阶积分公式到端点也成立。几乎每个标签在端点的矩有限，由支配收敛，$K$ 从内侧连续至端点，再用非负核取极限。对标签和方向使用 Jensen 不等式即得式 (2)。
+
+\sect{流导数多一个归一化因子}
+若 $t=\ts$，则 $J_n=1$。以下设 $z=-\tau(t)\ne0$。由式 (11)、(13)，有
+\[
+       \log J_{n,\sg}(\xi,t)
+       = z A_{n,\sg}(\xi)-K_\sg(\xi,z)+o(1)(1+|A_{n,\sg}(\xi)|).
+                                                                    \tag{21}
+\]
+对式 (3) 的下极限重新选子列。只在有界起始值上取极限，再去掉截断，得
+\[
+      \liminf_n\av{J_n(t)^p}
+                  \ge\av{M(\cdot,pz)\exp(-pK(\cdot,z))}.
+\]
+因 $K(\cdot,z)$ 连续有界，若式 (19) 在 $pz$ 失败，右端为无穷。以下设它成立。置 $g_\sg(v)=K_\sg(\xi,vz)$。当 $p>1$ 时
+\[
+ g_\sg(p)-pg_\sg(1)
+    =\int_0^1(p-1)v g_\sg''(v)\,\dd v
+                      +\int_1^p(p-v)g_\sg''(v)\,\dd v .
+\]
+两核非负，总积分为 $(p^2-p)/2$。当 $p<0$ 时改为在 $[p,0]$ 上用 $v-p$，在 $[0,1]$ 上用 $(-p)(1-v)$。总积分相同。由式 (20) 和 $g''=z^2 V(\cdot,vz)$，取平均再用 Jensen 不等式即得式 (3)。\finish
+
+\p{17}{两侧的尾部}{平方指数矩在哪个范围内必定发散}
+对任意实数 $q$ 记 $q_+=\max(q,0)$、$q_-=\max(-q,0)$。由定理 B，对任一符号都有
+\[
+ \begin{aligned}
+ &\lim_{n\to\infty}\av{\exp\big(\lambda (A_n)_\pm^2\big)}
+                   =\infty &&\left(\lambda\ge\frac1{2\kappa}\right),\\
+ &\lim_{n\to\infty}\av{\exp\big(\lambda (\log J_n(t))_\pm^2\big)}
+                   =\infty &&\left(\lambda>\frac1{2\kappa\tau^2}\right).
+ \end{aligned}                                                       \tag{22}
+\]
+对 $\log J$ 的负部，第二行在等号时也成立。这里及下文固定 $\tau\ne0$。
+
+\sect{证明}
+对任意 $q\in\R,\ \lambda>0$，由配方得
+\[
+   \int_0^\infty e^{h q-h^2/(4\lambda)}\,\dd h
+                     \le 2\sqrt{\pi\lambda}\,\exp(\lambda q_+^2).
+\]
+先令 $q=\pm A_n$，取平均，再用 Fatou 引理和式 (2)。下界包含
+\[
+       \int_0^\infty \exp\big((\kappa/2-1/(4\lambda))h^2\big)\,\dd h .
+\]
+若二次项系数非负，积分发散。对 $q=\pm\log J_n$ 只用 $h>1$，由式 (3) 下界中的指数变为
+\[
+        (\kappa\tau^2/2-1/(4\lambda))h^2\mp\kappa\tau^2 h/2 .
+\]
+这给出式 (22) 及所说的负部端点。\finish
+
+\sect{居中后的端点}
+若改为 $q=\pm(\log J_n+\kappa\tau^2/2)$，两种符号下线性项都消失。居中后两侧在等号时都发散。以上只给出必发散的范围，并未声称对任意有限的 $R$ 都有相反方向的统一上界。
+
+\p{18}{同一条线的前后两段}{一次压缩与一次扩张怎样配对}
+固定 $\ts$ 及两端 $t_-<\ts<t_+$，均满足第 2 页的条件。记 $\tau_\pm=\tau(t_\pm)$。则存在两列带方向的起点，使每一列都沿自己的同一条特征线往前、往后走，并有
+\[
+\begin{array}{c|cc}
+ & J_n(t_-) & J_n(t_+)\\ \hline
+ A_n\longrightarrow+\infty & \longrightarrow\infty&\longrightarrow0\\
+ A_n\longrightarrow-\infty & \longrightarrow0&\longrightarrow\infty
+\end{array}
+\qquad
+   \frac{\log J_n(t_+)}{\log J_n(t_-)}
+                     \longrightarrow\frac{\tau_+}{\tau_-}.          \tag{23}
+\]
+式 (2) 先说明 $\max A_n\to\infty$ 且 $\min A_n\to-\infty$。分别取这两个极值点，式 (21) 在两端同用即可。具体地，对任意子列再按第 6 页提取，$K(\cdot,-\tau_\pm)$ 一致有界，除以 $A_n$ 后误差趋零。极限相同，故结论对原列成立。
+
+\sect{只在一轮内部测量积分}
+由式 (5) 可把伸缩写成沿线斜率积分。对 $t_1<t_2$，在 $\ts=t_1$ 的条件下有
+\[
+ \max_{\sg,|\xi|\le R}
+       \left(\pm\int_{t_1}^{t_2}\sg u_{n,x}(X(v),v)\,\dd v\right)
+                                     \longrightarrow\infty           \tag{24}
+\]
+对两个符号分别成立。因而用两族中最大的单条线斜率绝对值积分，或用空间上确界的时间积分 $\int_{t_1}^{t_2}\|u_{n,x}(\cdot,v)\|_\infty\,\dd v$，也都趋于无穷。空间区间可限制在两族轨迹经过的任一固定邻域内。
+
+这里没有在邻近穿零时刻取极限。只需取两个不同的固定内部时刻，即使在其间 $u_n$ 一致远离零，仍出现上述现象。
+
+\p{19}{分布的特殊情形}{何时必定得到正态分布}
+若在起始切片上两族极限分布各自与标签无关，则 $K_\sg$ 只依赖 $h$。由式 (18) 及零处初值，
+\[
+               K_+(h)+K_-(h)=ch^2\qquad(|h|\text{ 充分小}).
+\]
+从这两个中心分布独立取样 $a_+,a_-$，它们的和服从 $N(0,2c)$。这是在概率空间内另作的独立取样。原解在同一时刻的两个导数可以完全相关。
+
+\sect{两个因子分别是高斯矩母函数}
+对任意实 $h$，由独立性和非负积分，
+\[
+      M_+(h)M_-(h)=e^{ch^2},\qquad 1\le M_\sg(h)\le e^{ch^2}.
+\]
+故两函数延为整函数，乘积等式仍成立，且两者均无零点。取在零处为零的整对数 $K_\sg$，由 $|M_\sg(z)|\le M_\sg(\Re z)$ 得 $\Re K_\sg(z)\le c|z|^2$。再用两者之和为 $cz^2$ 得 $\Re K_\sg(z)\ge-2c|z|^2$。
+
+在半径 $r$ 的圆上，$\Re K_\sg$ 的第 $k>0$ 个 Fourier 系数等于 $K_\sg$ 的第 $k$ 个 Taylor 系数乘以 $r^k/2$。令 $r\to\infty$，得三次及以上各项均为零。因此
+\[
+             M_\sg(h)=e^{v_\sg h^2/2},\qquad
+             v_\sg\ge0,\quad v_++v_-=2c .
+\]
+允许方差为零。由式 (21)，按起始标签均匀取样有
+\[
+       \log J_{n,\sg}\ \Longrightarrow\ N(-v_\sg\tau^2/2,v_\sg\tau^2).
+\]
+这是分布收敛，任意高阶矩的收敛另需尾部控制。
+
+\lead{第 2 页的下界无需这里的空间齐次分布假设。仅有位移的纯时间极限时，本文保留两族随标签变化的概率分布。}
+
+\p{20}{两族局部分布相同的情形}{第 18 稿的构造达到大区间常数}
+还有一种充分条件。若在一个开标签区间内，起始时刻的两族分布在几乎每个标签处彼此相同，允许随标签变化，则在这个区间内都等于 $N(0,c)$，这里指中心化后的分布。
+
+\sect{证明}
+由连续性，两族 $V$ 相同。记 $W=V-c$，则
+\[
+             W(x+\Delta(h),h)+W(x-\Delta(h),h)=0
+\]
+在每个内点附近成立。取 $h=0$ 得 $W(\cdot,0)=0$。若低于 $k$ 阶的 $h$ 导数已在整个区间为零，上式取 $h$ 的 $k$ 阶导数再令 $h=0$，涉及空间导数的项全部消失，余下 $2\partial_h^kW(x,0)=0$。由第 13 页的解析性，$W$ 在零参数附近恒为零。积分两次即得 $M=\exp(ch^2/2)$。\finish
+
+例如原题在 $t=0$ 的速度为零，$y(0)=1$，则两族起始值为 $\pm\sqrt{u_n}\,\partial_x u_n$。若初始斜率的局部极限分布在几乎处处关于零对称，便满足上述条件。时间向左用偶反射延长。
+
+\sect{达到常数的真解}
+\src{wave_1d_cascade}{第 18 稿第 1、33、36 节}的同一列解在 $|t|<1$ 局部一致趋于 $1-t^2$，初始斜率在每个有界区间上趋于 $N(0,2)$，且有局部一致的平方指数矩界。故 $\ts=0,\ c=2$ 时对每个固定 $R>0$，
+\[
+ \lim_n\av{e^{hA_n}}=e^{h^2},\qquad
+ \lim_n\av{J_n(t)^p}=e^{(p^2-p)\tau^2}\qquad(h,p\in\R).
+\]
+式 (21) 给出每个收敛子列上的极限，平方指数矩界保证任意固定线性指数的尾部一致可积。由此第 2 页在 $R\to\infty$ 时的两个常数均不能提高。此例没有证明有限区间中的因子 $1-d/R$ 最优。
+
+\p{21}{固定倍数下的起点比例}{两种极端伸缩都出现在正比例的标签上}
+给定 $t_-<\ts<t_+$ 如第 18 页，固定任意 $B>1$。用第 2 页的平均计算起始标签和方向的比例。则
+\[
+ \begin{aligned}
+ \liminf_n\av{\mathbf1_{\{J_n(t_-)>B,\ J_n(t_+)<1/B\}}}&>0,\\
+ \liminf_n\av{\mathbf1_{\{J_n(t_-)<1/B,\ J_n(t_+)>B\}}}&>0 .
+ \end{aligned} \tag{25}
+\]
+比例下界可以依赖 $B$。特别地，不能把所要求的伸缩全部集中到比例趋于零的起点上。
+
+\sect{要用极限分布本身的矩}
+若第一项沿子列趋零，按第 6 至 9 页对该子列同时取两端的极限。令 $\mu$ 为按标签与方向平均后的中心化起始分布。第 16 页的证明实际给出
+\[
+                   \int e^{ha}\,\dd\mu(a)\ge e^{\kappa h^2/2}
+                                     \qquad(h\in\R).
+\]
+这是同一个 $\mu$ 的全部不等式。若某一矩无穷，相应不等式自动成立。故 $\mu((M,\infty))>0$ 且 $\mu((-\infty,-M))>0$ 对任何 $M>0$ 成立。仅从原序列的矩下界无法直接得到这个结论，因为大值可能逃向无穷。
+
+两端的 $K(\cdot,-\tau_\pm)$ 一致有界。取 $M$ 足够大，再取有限 $M'>M$ 使 $\mu((M,M'))>0$。由式 (21)，对充分大 $n$，凡 $M<A_n<M'$，都满足第一组伸缩不等式。开区间的概率下极限至少为 $\mu((M,M'))$，矛盾。第二组用负半轴证明。\finish
+
+\sect{每个固定阈值的结论}
+给定允许的时间和空间窗口，上述证明也可用于任意一列误差趋零的候选解。因而对每个 $B$，存在正的逼近容差和比例下界。此处用紧性证明存在，未算出两者随 $B$ 变化的最优值。
+
+\p{22}{回到固定初值}{末端放大若出现第 19 稿的曲线}
+设一份初值的解在 $[0,T)$ 光滑，$T<\infty$。固定一个位置 $x_0$，取 $r_n\downarrow0,\ b_n>0,\ \epsilon_n\in\{1,-1\}$，定义
+\[
+       u_n(x,s)=\frac{\epsilon_n}{b_n}
+                 U(x_0+b_n r_n x,T-r_n s).
+\]
+于是 $u_{n,ss}=u_n^2u_{n,xx}$，$u_{n,x}=\epsilon_n r_n U_x$。允许 $b_n$ 随轮次改变。假定在 $s_*=2/3$ 附近和 $|x|<L$ 上，局部一致有
+\[
+             u_n(x,s)\longrightarrow
+          P(s)=\tfrac32(1-s)(s-1/3),\qquad L>1/27 .                 \tag{26}
+\]
+只需这个局部条件。若 $u_n$ 收敛到第 19 稿第 30 页的整条曲线，自然也满足它。
+
+\lead{\note{推论}任取 $1/27<R<L$。固定充分靠近 $s_*$ 的 $s_-<s_*<s_+$，并取 $R+\max_\pm |D(s_\pm)|<L'<L$。令
+\[
+ m_n(t)=\sup_{|x-x_0|\le L'b_n r_n}|U_x(x,t)|.
+\]
+则两个相邻时段都满足
+\[
+ \int_{T-r_ns_+}^{T-r_ns_*}m_n(t)\ddt\longrightarrow\infty,\qquad
+ \int_{T-r_ns_*}^{T-r_ns_-}m_n(t)\ddt\longrightarrow\infty .           \tag{27}
+\]}
+
+事实上缩放保持沿线斜率绝对值的时间积分，式 (23) 的起点在同一个观察截面上，两个方向的轨迹都留在稍大的空间区间。用式 (5) 即得。
+
+由 Cauchy 不等式，若把 $m_n$ 换成全空间上确界，或把它的平方换成沿单条特征线的斜率平方并对线取上确界，相应时间区间上的平方积分乘 $r_n$ 都趋于无穷。故即使只要求趋于这段曲线，也排除了这些量的尺度一致上界。
+
+\p{23}{相邻轮次}{尺度比双侧受限时的累计斜率}
+假定第 22 页的放大极限 (26) 对整列 $r_j$ 成立，且
+\[
+               0<q_-\le r_{j+1}/r_j\le q_+<1 .
+\]
+例如第 19 稿的模型有 $r_{j+1}/r_j\to1/3$。在式 (27) 内取 $s_\pm$ 足够靠近 $s_*$，使 $q_+s_+<s_-$。则
+\[
+     I_j=[T-r_js_+,T-r_js_-]
+\]
+内部不交，按时间先后排列。写 $m(t)=\|U_x(\cdot,t)\|_\infty$。由式 (27)，$\int_{I_j}m\to\infty$。所以
+\[
+ \boxed{\qquad
+     \lim_{t\uparrow T}
+       \frac{\displaystyle\int_0^t m(v)\,\dd v}
+            {1+\log(T/(T-t))}=+\infty .\qquad}                       \tag{28}
+\]
+事实上在 $I_N$ 的右端到 $I_{N+1}$ 的右端之间，分子至少为已完成各段积分之和，其除以 $N$ 趋于无穷。由公比下界，分母至多为 $C(1+N)$。允许丢弃有限个早期时段。
+
+\sect{相邻两轮的峰顶}
+考虑同一尺度下两段相接的抛物线，时间长度为 $\ell_1,\ell_2$，连接处的导数绝对值同为 $v>0$。将每段变为正，沿各自峰顶起算有
+\[
+ c_i=2v/\ell_i,\quad H_i=v\ell_i/4,\quad d_i=v\ell_i^2/12.
+\]
+故第二轮若缩短到第一轮的 $q$ 倍，固定相对宽度 $R_i/d_i>1$，式 (2) 的指数系数增大为 $1/q$ 倍。用各轮相同的相对时间位置，式 (3) 的 $c_i\tau_i^2$ 则保持不变。这比较的是必要下界，没有假定两轮的导数分布相同。
+
+特别地，只要同一初值满足 $\int_0^t m=O(1+\log(T/(T-t)))$，就不可能在公比双侧受限的整列尺度上实现式 (26)。单个子列若过于稀疏，只能直接使用式 (27)。
+
+\p{24}{其他可能的时间轮廓}{有界伸缩对曲率的一个整体限制}
+仍设 $u_n\to y(t)>0$ 在全空间局部一致，$y$ 无须是抛物线。设在从 $\ts$ 到两个固定内部时刻 $t_-<\ts<t_+$ 的特征线上，流导数有共同上界。只要求每个紧标签区间最终成立，界与区间无关。例如在这段时间内，$\int\|u_{n,x}\|_\infty\ddt$ 有共同上界即可。
+
+\sect{两族起始分布都有有界支集}
+式 (5) 向过去控制起始正部、向未来控制起始负部，正如第 4 页证明式 (6) 时所用。因 $y$ 在所用时段内有正的上下界，故存在 $M<\infty$，使两族的中心化分布都支承在 $[-M,M]$ 内。于是对每个标签，
+\[
+       0\le V_\sg(\xi,h),\qquad
+       \int_{\R}V_\sg(\xi,h)\,\dd h\le 2M .
+\]
+第二式来自 $\partial_h K_\sg$ 在任何实参数处都是一个介于 $-M$ 与 $M$ 之间的加权平均。对每个实参数紧区间，这些 $V_\sg$ 在共同的复邻域内解析且一致有界。事实上 $M_\sg\ge1$ 于实轴，而支集界给出复邻域中统一的导数界。
+
+\sect{必要条件}
+第 11 页的长区间平均现在能在整条实参数轴上提取局部一致收敛子列。取极限及非负积分下极限，得到
+\[
+ \boxed{\quad -2y''(t(v))=C(v),\qquad C\ge0,\quad
+      C\text{ 在 }\R\text{ 上实解析},\quad \int_{\R}C(v)\,\dd v\le4M .\quad}
+\]
+等式只在实际参数区间内要求。其余部分是 $C$ 的解析延拓。特别地，只要局部曲率按这个参数有一个非零、非负的实解析周期延拓，上述有界伸缩便不可能。抛物线给出正常数。这个证明需要全空间的局部收敛，未使用第 13 至 15 页的有限区间论证。
+
+\p{25}{回看穿零处}{为什么还需要检验两个端点}
+定理 A 至 C 考察正值开段。在真正的一整段特征线上，还有一个只用振幅轨迹的必要条件。设 $X'=-\sg u$，$u$ 为在两次穿零之间取正号的解，写
+\[
+       Y_0(t)=u(X(t),t),\qquad k(t)=-\sg u_x(X(t),t).
+\]
+在这条线的两个相邻横截零点 $\alpha<\beta$ 之间，式 (4) 或直接求导给出
+\[
+  Y_0''=kY_0'+2k'Y_0,\qquad
+        \frac{Y_0''}{\sqrt{Y_0}}=2(k\sqrt{Y_0})'.
+\]
+因取的是单侧光滑解，$k$ 在两端有界，奇异权重可积。所以
+\[
+                    \int_\alpha^\beta
+                       \frac{Y_0''}{\sqrt{Y_0}}\ddt=0 .              \tag{29}
+\]
+真解沿整条线的振幅不可能是凹函数。该式也可从\src{wave_1d_ray}{沿线方程第 3 节}直接得到。
+
+\sect{一种过强的逼近要求}
+把两端仿射归一化到 $[0,1]$，再把振幅乘任一正常数，式 (29) 不变。若归一化的一列轨迹 $Y_j$ 在 $C^1[0,1]$ 中趋于 $P_0(t)=t(1-t)$，且 $\|Y_j''\|_{L^p(0,1)}$ 一致有界，$p>2$，则有矛盾。
+
+事实上 $Y_j\ge P_0/2$ 对充分大 $j$ 成立，由端点导数和内部一致收敛即得。若 $p'=p/(p-1)<2$，则 $Y_j^{-1/2}\to P_0^{-1/2}$ 于 $L^{p'}$。二阶导数弱收敛到 $-2$（$p=\infty$ 时可先降低指数），故式 (29) 左端趋于 $-2\pi$。
+
+这个检验需要端点信息。第 18 页的伸缩结论只要求内部的位移逼近，且保留两族轨迹之间的关系。式 (29) 单独不能控制相邻两轮的时间比。
+
+\p{26}{研究判断与复核范围}{下一步要比较哪些穿零数据}
+\sect{对原题的判断}
+\lead{下一步优先沿证明光滑性的方向，研究同一份初值的导数分布如何穿过零点。对第 19 稿的末端模型，式 (27) 排除了每轮峰顶附近特征线斜率积分有统一上界的情形。式 (28) 又说明，若相邻时间尺度之比双侧受限，整个累计最大斜率只有对数增长仍不够。}
+
+在反例方向，单看中心穿零时刻与速度还不能保证式 (26)。如果尝试实现这条纯时间曲线，式 (25) 要求在正比例的起点上出现前后相反的强伸缩。第 20 页说明这种现象可以由变动初值在单轮内实现，因此不能从它直接断言矛盾。
+
+一个可先检验的目标是证明，在连续按比例缩短的轮次中，至少有无穷多轮的峰顶时段满足单条特征线上斜率积分的一致界。由式 (24)，这样便能排除第 19 稿的末端形状。为此需要弄清式 (14) 所得的两族分布在穿零后能否反复恢复式 (2) 要求的尾部。若在零点处只保留平均穿零速度，会丢掉\src{wave_1d_averaging}{第 17 稿}已出现的相位影响。需要把到达零点前的分布与下一轮的起始分布联系起来。
+
+\sect{哪些情形仍未处理}
+式 (6) 需要局部正下界。式 (14) 未给出跨越零点的传递律。一般反例还可能没有纯时间极限，或没有相邻尺度比的正下界。一维整体光滑性仍未证明，也未构造同一份初值的有限时间累积。
+
+\sect{核验}
+配套程序核对特征输运、通量、混合项、变量变换、两类幂次核、归一化抛物线及高斯例子的代数等式。紧性、解析延拓、极限顺序及与原题的逻辑关系由正文证明。第 20 页的真解例子调用第 18 稿，其余矩下界的证明不依赖该例。
+
+\tinyref{各前置研究稿链接固定到本次工作开始时核对的仓库版本。}
+\label{last}\end{document}

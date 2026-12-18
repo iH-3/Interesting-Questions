@@ -973,4 +973,38 @@ $w_{k,t}+h w_{k,tt}$，其中两项的导数都先求出再限制到图上。余
              \sum_j(10^{-4}/64-64L_j)_+\le C_2 .
 \]
 因此，若有限时间内有无限轮，必有 $K_j\to\infty$ 且 $\liminf L_j>0$。能光滑延拓过 $T$ 等价于对每个固定初始非零点 $\sum_j L_j<\infty$。用 $\sum_j K_j<\infty$ 也等价。若归一化形状不变，面积缩小本身就可能使第一项级数收敛。下一步需要研究相邻轮次对尺度缩小的限制。一维整体光滑性仍未判定。
+\newpage
+\paragraph{抛物线极限要求怎样的特征流伸缩}
+第 48 稿考察在开矩形 $(-L,L)\times I$ 内局部一致趋于纯时间抛物线的光滑真解 $u_n$。设
+\[
+        y(t)=H-\tfrac c2(t-t_c)^2>0,\quad H,c>0,\qquad
+        d=\max\left\{\int_a^{t_*}y,\int_{t_*}^b y\right\}<R<L,
+\]
+其中 $a<b$ 是抛物线的两个根，$t_*\in I$。从 $(\xi,t_*)$ 沿速度 $-\sigma u_n$ 走到固定的 $t\in I$，记流导数为 $J_n=\partial_\xi X$。要求 $R+|\int_{t_*}^t y|<L$。记 $\langle\cdot\rangle$ 为在 $|\xi|\le R$ 和 $\sigma=\pm1$ 上的均匀平均，置
+\[
+ A_n=\frac{u_{n,t}+\sigma u_n u_{n,x}}{\sqrt{u_n}}(\xi,t_*)-
+       \frac{y'(t_*)}{\sqrt{y(t_*)}},\qquad
+ \tau=\int_{t_*}^t\frac{\mathrm dv}{2\sqrt{y(v)}},\qquad
+ \kappa=c(1-d/R).
+\]
+则对任意实 $h$ 及 $p<0$ 或 $p>1$ 有
+\[
+  \liminf_n\langle e^{h A_n}\rangle\ge e^{\kappa h^2/2},\qquad
+  \liminf_n\langle J_n^p\rangle\ge e^{\kappa(p^2-p)\tau^2/2}.
+\]
+只需在 $t_*$ 附近有一小段收敛就能检验第一式。固定 $t\ne t_*$，流映射趋于平移，但流导数的最大值趋于无穷，最小值趋于零。对任意预定的 $B>1$，向前扩张超过 $B$ 倍且向后压缩到 $1/B$ 以下的起点占正比例，反方向也成立。若 $L=\infty$，再令 $R\to\infty$，两式可取 $\kappa=c$。第 18 稿的一列真解达到这个常数。
+
+\paragraph{同一初值反复放大时的限制}
+取 $r_j\downarrow0,\ b_j>0,\ \epsilon_j=\pm1$，且 $r_{j+1}/r_j$ 远离零和一。若在 $s=2/3$ 附近、$|x|<L$、$L>1/27$ 上有局部一致收敛
+\[
+ \frac{\epsilon_j}{b_j}U(x_0+b_jr_jx,T-r_js)
+            \longrightarrow \tfrac32(1-s)(s-1/3),
+\]
+则每轮峰顶附近固定相对时段上的最大斜率时间积分趋于无穷。可选取互不重叠的时段，故
+\[
+     \lim_{t\uparrow T}
+     \frac{\int_0^t\|U_x(\cdot,v)\|_\infty\,\mathrm dv}{1+\log(T/(T-t))}
+                         =+\infty .
+\]
+这是第 19 稿末端形状在固定初值下的必要条件。一般反例未必具有这一形状。下一步需研究导数分布在穿零处的传递。一维整体光滑性仍未判定。
 \end{problemnote}

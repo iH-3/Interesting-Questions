@@ -287,3 +287,9 @@ PASS: coordinates, 7 exact checks
 PASS: extremals, 16 exact checks
 PASS: geometry, 14 exact checks
 PASS: 410 checks in total
+=== verify_wave_1d_parabolic_limit.py.out ===
+transport: 21 exact checks
+tilted_law: 21 exact checks
+power_kernels: 31 exact checks
+scaling: 19 exact checks
+PASS: 92 exact checks. Analytic and limit arguments are in note 48.
