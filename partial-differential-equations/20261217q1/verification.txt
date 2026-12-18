@@ -144,3 +144,9 @@ OK  differentiated equation, cutoff flux and time integration
 OK  shell weights and variance bound
 OK  secant refinement, nesting tolerance and sample bound
 PASS  44 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_moving.py.out ===
+OK  spatial projection, derivative pairing, cutoff and reflection
+OK  regularized center, width and powers in the acceleration estimate
+OK  kernel transport, moving mean and affine slope integral
+OK  normalization, mixed-norm exponents and terminal estimates
+PASS  60 exact checks (SymPy 1.14.0)

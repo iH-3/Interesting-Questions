@@ -533,4 +533,33 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
  G(T-\tau)\ge\exp\!\left(\exp\!\big(c\,\tau^{-1/(q-1)}\big)\right).
 \]
 图的斜率为 $-U_x/U_t$，大比值可能来自穿零速度过小。尚未从一般固定初值排除方差集中或零点图急剧变陡，一维原题仍未判定。
+
+\newpage
+\paragraph{移动平均与改进的累计方差下界}
+第 32 稿沿用上页的 $S_K,Z_K$，将 $S_K$ 判据的指数从 $3/2$ 提高到 $13/8$。若中心的零点在有限时刻 $T$ 累积，则
+\[
+ \limsup_{K=2^j\to\infty}\frac{S_K}{K^{13/8}\log K}=+\infty .
+\]
+逐个半径估计时，只需在每个可能累积的点证明 $\int_0^T v_{r_k}^2\,\mathrm dt=O(k^{5/8}\log k)$，就能排除该处的奇性。记
+\[
+ A_{K,p}=\int_0^T\left\|(v_{r_k}^2)_{k=0}^K\right\|_{\ell^p}\,\mathrm dt,
+ \qquad 1\le p\le\infty .
+\]
+若 $S_K$ 至多按多项式增长，发生累积时必有
+\[
+                     \sum_{K=2^j}\frac{K^{1+5/(8p)}}{A_{K,p}}<\infty ,
+\]
+这里略去有限个起始项。取 $p=\infty$ 时 $A_{K,p}=Z_K$，此时幂次保持不变。
+
+\paragraph{如何利用零点附近的退化}
+在归一化方程 $u_{ss}=\lambda^2u^2u_{yy}$ 中，用两个空间矩拟合直线 $a(s)+b(s)y$。对相邻尺度的斜率投影配对，控制 $b'$ 与某个常数的平方平均误差。再取非负光滑偶核 $\varphi$，支于 $(-1,1)$ 且积分为一。设
+\[
+ B=(\varepsilon^2+b^2)^{1/2},\qquad
+ z=-ab/B^2,\qquad w=\varepsilon^2/B^3,\qquad
+ \Phi=w^{-1}\varphi((y-z)/w).
+\]
+在核的支集上 $|a+by|\le C\varepsilon^2/B^2$。当 $b$ 过零时，核平滑地变宽。第 32 稿第 9 至 12 页利用 $u^2$ 在近零区域变小，同时估计核的时间变化，得到中心轨迹的仿射逼近。
+
+\paragraph{对零点图的限制}
+若 $S_K=O(K^{13/8}\log^2 K)$ 且仍有穿零累积，则上页的零点图斜率满足 $G(T-\tau)\ge\exp(\exp(c/\tau))$。若 $S_K=O(K^{5/3})$，则 $\tau^{16}\log G(T-\tau)\to\infty$。一般固定初值下仍缺少相应的上界，一维整体光滑性尚未判定。
 \end{problemnote}
