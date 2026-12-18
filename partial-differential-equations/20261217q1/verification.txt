@@ -252,3 +252,8 @@ p   z_p            M_p            M_p^0          M_p/M_p^0      4p M_p/M_p^0
 64  1.37494075e-2  3.16670222e-44  7.98305202e-42  3.96678140e-3  1.01549604e+0
 PASS: 1771 interval and rounding checks
 PASS: 2761 checks in total
+=== verify_wave_1d_paths.py.out ===
+PASS: 18 differential, scaling and interpolation identities
+PASS: 6288 rational comparisons and dyadic group checks
+PASS: 127 separated model, profile and endpoint checks
+PASS: 6433 checks in total
