@@ -108,3 +108,8 @@ Sec. 2-7: interpolation, trace measure, width and integral weights OK
 Sec. 9: both characteristic transport equations in both families OK
 Sec. 9-10: weights, local balance, zero and initial traces OK
 Sec. 11: full source oddness with frozen derivatives and local formula OK
+=== verify_wave_1d_flux.py.out ===
+PASS: characteristic equations, two divergences, local weight, side signs
+PASS: local mass, logarithmic multiplier, constant and scaling
+PASS: conjugated equation, moment identity and second-derivative constants
+PASS: tail sums, exchange of sums and product weights for N=1,...,20

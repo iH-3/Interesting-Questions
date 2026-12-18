@@ -382,4 +382,34 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
 若最大光滑时间有限，则 $\sum_jD_j^{-1}<\infty$。因此对每个固定 $C>0$，在 $N=2^k$ 的各组 $N\le j<2N$ 中，满足 $D_j\le Cj$ 的比例之和有限。若能对每份初值在无穷多个组内各找到固定正比例的轮次满足 $D_j\le C_f j$，就能证明整体光滑性。
 
 第 26 稿第 9 至 11 节给出速度项的通量恒等式和穿零两侧的抵消公式。尚缺关于轮次的统一估计。一维原问题仍未判定。
+\newpage
+\paragraph{穿零间隔内的一阶导数分布}
+第 27 稿从 $O=\{f\ne0\}$ 内出发，沿 $x'=-\sigma U$ 的特征线考察相邻两个零点 $a<b$。固定 $\sigma=\pm1$，令 $W=U_x$、$q_\sigma=U_t/U+\sigma W$。沿线有
+\[
+     -q_\sigma'=2W^2-3\sigma q_\sigma W+q_\sigma^2,\qquad
+            q_\sigma(a+)=+\infty,\quad q_\sigma(b-)=-\infty .
+\]
+由原函数换元和配方得，对任一有界区间 $I$，当 $b-a\to0$ 时，
+\[
+    \int_a^b\mathbf1_I(q_\sigma)W^2\,\mathrm dt\longrightarrow |I|/2,
+    \qquad
+    \int_a^b\frac{W^2\,\mathrm dt}{\sqrt{q_\sigma^2+\lambda^2}}
+       \ge\log\left(1+\frac1{\lambda(b-a)}\right)-\frac9{16}
+                  \quad(\lambda>0).
+\]
+第二式对任意长度成立。若在有限时间内失去光滑性，每个指定符号都至少有一条特征线，使第一式的积分在全部间隔上的和对任何非退化有界区间都发散。
+
+\paragraph{多轮通量与存在时间}
+取第 $n+1$ 次最早穿零的任一实现点，沿 $\pm|U|$ 反推至初始直线，记两侧围出的区域为 $\Omega_n$。固定 $\lambda>0$，令 $R_\sigma=U_t+\sigma U W$、$H_\sigma=U_{xt}+\sigma U U_{xx}$，并取
+\[
+ e_\sigma=\frac{W^2}{2\sqrt{R_\sigma^2+\lambda^2 U^2}},
+ \qquad E_\sigma=\frac{H_{-\sigma}^2}{2\sqrt{R_{-\sigma}^2+\lambda^2 U^2}} .
+\]
+将 $\partial_t e+\partial_x(\sigma U e)$ 在 $\Omega_n$ 上的积分对两种密度分别记作 $s_n,g_n$。固定一个符号时，每轮恰有一条侧边贡献通量。对各轮剩余时间求和可得
+\[
+    T_{\max}<\infty\quad\Longrightarrow\quad
+      \sum_{n\ge1}\exp(-s_n/n)<\infty,\qquad
+      \sum_{n\ge1}\sqrt{\frac{n}{1+\max(g_n,0)}}<\infty .
+\]
+因而若能对充分大的 $n$ 证明 $s_n\le n(\log n+\log\log n+C_f)$ 或 $g_n\le C_f n^3\log^2 n$ 中任一项，就能排除有限时间累积。这里无需另估零点图的倾斜，须控制直达初始直线的整个区域。第 27 稿第 17 至 19 节还给出只在指定比值范围内积分的计数公式。这些上界对一般初值仍待证明。
 \end{problemnote}
