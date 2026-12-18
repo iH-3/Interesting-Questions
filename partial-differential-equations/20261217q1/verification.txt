@@ -264,3 +264,10 @@ PASS: powers, 12 exact checks
 polynomial probe: I = 1/12091675115520 J = 1/8388608 k* J = 3*sqrt(10010)/1024
 PASS: moment, 20 exact checks
 PASS: 1607 checks in total
+=== verify_wave_1d_excursions.py.out ===
+PASS: flow, 14 exact checks
+PASS: triangles, 1274 exact checks
+PASS: energy, 174 exact checks
+PASS: scales, 2204 exact checks
+PASS: periodic, 244 exact checks
+PASS: 3910 checks in total

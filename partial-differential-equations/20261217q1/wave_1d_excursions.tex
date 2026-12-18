@@ -1,0 +1,836 @@
+% !TeX program = xelatex
+% 独立研究稿 45。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,tikz,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，单侧特征线往返与振幅放大},pdfsubject={20261217q1，用往返特征线的交点检验延拓和轮内集中}}
+\newcommand{\rev}{63df97eb43657e865878a8a7b6da95fc06f5b100}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\other}[2]{\href{\repo/blob/\rev/\pde/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.53}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 单侧特征线往返与振幅放大}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 18 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 63df97e}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ddx}{\,\dd x}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Cinf}{C_c^\infty(\R)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\mo}{\mathcal M}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sV}{\operatorname{var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\dX}{\partial_x}
+\newcommand{\dT}{\partial_t}
+\newcommand{\X}{\mathcal X}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\sg}{\sigma}
+\newcommand{\lam}{\lambda}
+\newcommand{\jet}{\mathcal J}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\op}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\tv}{\operatorname{Var}}
+\newcommand{\diff}{\mathfrak d}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\amax}{\mathfrak m}
+\newcommand{\dsp}{\mathfrak D}
+\newcommand{\distt}{\operatorname{dist}}
+\begin{document}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\avv}{\mathfrak a}
+\newcommand{\Yk}{Y_k}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\oo}{\mathcal O}
+
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\Qd}{\mathcal Q}
+\newcommand{\Lr}{\mathcal L}
+\ptitle{01}{20261217q1\quad 研究稿 45}{单侧特征线往返与振幅放大}
+设 $f\in\Cinf$ 为实值函数。能否对每个这样的 $f$ 将下列问题的光滑解一直延拓到正无穷？
+\[
+         U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\quad U_t(x,0)=0 .
+\]
+\src{wave_1d_return}{第 16 稿}把有限时间失去光滑性归结为某个固定点在有限时间内无限次穿零。前两稿研究沿路径的斜率积分。一轮是同一点相邻两次穿零之间的时段。
+
+\lead{\note{本稿的两个结论}只在中心右侧比较两种走法，一次往返，或中途回到中心再往返一次，已足以检验延拓。左侧单独使用也成立。若这种比较在一轮内总共只能得到很小的差 $\delta$，则该轮特征四边形内的最大振幅至少为中心峰值的 $\exp(c/\delta)$ 倍。}
+
+\sect{怎样观察}
+只须记录两条特征线相遇时的位置。第 2 至 5 页用这个位置的两个偏导数写出比较量。第 6 至 12 页证明，小积分差强迫中心在振幅较高时出现一段持续的大斜率。第 13 至 16 页将这段斜率向振幅增大的一侧传播。
+
+\sect{时间导数能否集中}
+第 17 至 21 页给出一段可以排除集中的区域。在该区域放大时间和对数空间尺度后，若两侧的比较量都小，归一化的位移及时间导数分别在平方平均意义下接近一条时间直线及其斜率。
+
+最后回到同一初值的多轮问题。上述区域未必覆盖一整轮，一维一般情形仍待判定。
+
+\p{02}{两种往返}{只观察中心的一侧}
+固定 $f(x_0)\ne0$，取竖线上相邻两次穿零 $a<b$。设解在两点之间的闭特征四边形 $\Qd$ 及其邻域光滑。记 $u=|U|$，在该区域内按同一符号光滑延拓。除上下顶点外 $u>0$。这是因为沿 $|X'|\le |U|$ 的路径穿过一张零点图时计数必增加，详见\src{wave_1d_diamonds}{第 7 稿第 2 页}。置
+\[
+   y(t)=u(x_0,t),\qquad W(t)=u_x(x_0,t),\qquad
+   A=\max_{[a,b]} y,\qquad H=\max_{\Qd}u .
+\]
+选定 $\sigma=1$ 或 $-1$。给定 $a<p<q<b$，从 $(x_0,p)$ 沿 $x'=\sigma u$ 向未来，从 $(x_0,q)$ 沿 $x'=-\sigma u$ 向过去。两条线在所选一侧唯一相交。令
+\[
+    X_\sigma(p,q)=\sigma(x_{\rm meet}-x_0)>0,\quad
+    I_\sigma(p,q)=\int_{\text{这次往返}}\sigma u_x\,\dd t .
+\]
+按时间先后积分。在 $p<m<q$ 处比较一次往返与分两次往返，写
+\[
+  C_\sigma(p,m,q)=I_\sigma(p,q)-I_\sigma(p,m)-I_\sigma(m,q).
+\]
+对任意时间区间 $J\subset[a,b]$ 定义
+\[
+ \Vv_\sigma(J)=\sup\sum_i|C_\sigma(p_i,m_i,q_i)|,\qquad
+ \delta_\sigma=\Vv_\sigma([a,b]),\qquad
+ G_\sigma=\sup_{a<p<q<b}|I_\sigma(p,q)|.                         \tag{1}
+\]
+上确界取遍有限多个内部不交的 $[p_i,q_i]\subset J$，各自取一个内分点。端点仍在 $(a,b)$。可用连续性取端点极限。
+
+在其余时间走中心线，每个小段都可把两种走法分别给两条路径，使差取正。故 $\delta_\sigma\le D$，其中 $D$ 是\src{wave_1d_paths}{第 43 稿}所有同端点路径的整轮积分差上确界。改回 $U_x$ 时整轮至多相差一个符号。
+
+\begin{center}
+\begin{tikzpicture}[x=0.84cm,y=0.84cm,font=\small,>=stealth]
+\definecolor{rust}{HTML}{AB4A22}
+\fill[paper] (0,2)--(1,1)--(2,2)--(1,3)--cycle;
+\draw[->,muted] (0,-.12)--(0,4.24) node[above] {$t$};
+\draw[teal,line width=1.3pt] (0,0)--(2,2)--(0,4);
+\draw[rust,line width=1.15pt,dashed] (0,0)--(1,1)--(0,2)--(1,3)--(0,4);
+\foreach \y/\u in {0/p,2/m,4/q} {\fill[ink] (0,\y) circle(1.65pt) node[left=2pt]{$\u$};}
+\draw[muted,dotted] (2,2)--(2,0);
+\draw[<->,ink] (.04,0)--(2,0) node[midway,below] {$X_+(p,q)$};
+\node[teal,anchor=west] at (2.3,2.7) {一次往返};
+\node[rust,anchor=west] at (2.3,1.6) {两次往返};
+\begin{scope}[shift={(7,0)}]
+\fill[paper] (0,2)rectangle(2,4);
+\draw[muted,->](-.1,0)--(4.5,0)node[right]{$\alpha$};
+\draw[muted,->](0,-.1)--(0,4.25)node[above]{$\beta$};
+\draw[muted] (0,0)--(4,4);
+\draw[teal,line width=1.3pt] (0,0)--(0,4)--(4,4);
+\draw[rust,dashed,line width=1.15pt] (0,0)--(0,2)--(2,2)--(2,4)--(4,4);
+\foreach \x/\u in {0/p,2/m,4/q}{\fill[ink] (\x,\x)circle (1.65pt);
+\node[below] at (\x,0){$\u$};\node[left] at (0,\x){$\u$};}
+\node[teal] at (1,3){$\int\!\!\int\mu$};
+\node[muted,anchor=west] at (3.1,1.3){$\alpha=\beta$ 为中心};
+\end{scope}
+\end{tikzpicture}
+
+{\footnotesize 左为等速示意图，右为第 5 页的标签坐标。浅色区域给出两种走法的积分差。}
+\end{center}
+\p{03}{主定理}{积分差、振幅比和延拓}
+以下 $c,C$ 均为绝对正常数，可随行改变。记
+\[
+   M=\max_{a\le p\le q\le b}\left|\int_p^q W(t)\ddt\right|,\qquad
+   L=\sup_{\lambda>0}\lambda
+              |\{t:y(t)\ge A/2,\ |W(t)|\ge\lambda\}|.
+\]
+\lead{\note{定理 A}对任意一侧 $\sigma$，均有
+\[
+ \boxed{\quad \delta_\sigma\big(1+\min\{M,G_\sigma,L,\log(H/A)\}\big)
+                         \ge c .\quad}                             \tag{2}
+\]
+若 $\delta_\sigma$ 足够小，$M,G_\sigma,L$ 的下界都可在同一个 $y\ge A/2$ 的子区间内取得。振幅放大可以发生在另一侧。}
+
+\sect{从一侧的相遇位置直接计算}
+第 4 页证明
+\[
+ I_\sigma(p,q)=\log\frac{-4\,\partial_pX_\sigma(p,q)\,
+                       \partial_qX_\sigma(p,q)}{y(p)y(q)},\qquad
+ y(p)=\lim_{q\downarrow p}\frac{2X_\sigma(p,q)}{q-p}.               \tag{3}
+\]
+因而 $\delta_\sigma,G_\sigma$ 两项仅使用同一侧的相遇位置函数。每一轮均可独立选择观察哪一侧。
+
+\sect{固定初值的推论}
+设解在 $[0,T)$ 光滑，$T<\infty$。在每个初值非零的固定点，按先后取 $T$ 以前的所有完整轮次，给第 $j$ 轮任选一侧，略去下标 $\sigma$。解能光滑延拓过 $T$ 当且仅当每个这样的点都有
+\[
+                \sum_j\delta_j<\infty,\qquad \sup_j G_j<\infty .    \tag{4}
+\]
+空集的上确界在此取零。必要性由延拓后每个点只有有限轮得到。充分性由式 (2) 排除固定点无限穿零，再用第 16 稿。第 22 至 24 页给出放宽条件和数量估计。
+
+\p{04}{交点坐标}{相遇位置为何记录斜率积分}
+反射空间后只算右侧，平移使 $x_0=0$。以下 $X=X_+$，记相遇时刻为 $t=t(p,q)$，$w=u_x$。因正速度线严格向右行进，负速度线从上端反推严格向右，两线的水平位置差关于物理时间严格递增，且两端异号。交点横截，随内点标签光滑变化。反推到中心说明这些交点恰好覆盖右半四边形的内部。
+
+记由下端出发到交点的流对起始横坐标的导数为 $J_1$，由上端反向到交点的相应导数为 $J_2$。标量流的变分方程给出
+\[
+   J_1=\exp\int_p^t w\,\dd t',\qquad
+   J_2=\exp\int_t^q w\,\dd t',\qquad J_1J_2=e^{I_+(p,q)}.
+\]
+被积函数均在对应特征线上取值。第二个指数中的反向积分和负号速度相互抵消。
+
+\sect{对出发时刻求偏导}
+改变 $p$ 时，固定观察时刻的下端流导数为 $-y(p)J_1$。交点还在固定的上端特征上。因此
+\[
+   X_p=-y(p)J_1+u t_p=-u t_p,\qquad
+   X_q= y(q)J_2-u t_q= u t_q .
+\]
+从而
+\[
+        P=-X_p=y(p)J_1/2,\qquad Q=X_q=y(q)J_2/2,\qquad
+        t_p=P/u,\quad t_q=Q/u .                                    \tag{5}
+\]
+这证明式 (3) 第一式。令 $q\downarrow p$，有 $J_2\to1$，再对 $X_q$ 积分得第二式。左侧反射后 $\partial_x u$ 变号，式 (3) 已包括该符号。\finish
+
+式 (3) 只在内部使用。上下顶点处的 $y$ 为零，不在此处取对数。路径积分本身按原定义连续到闭三角形，因为固定轮次中 $w$ 有界且流连续。
+
+\p{05}{一侧的面积积分}{两种走法的积分差对应一个特征矩形}
+在式 (5) 的标签坐标中，面积元为 $2PQ/u$。令
+\[
+    \mu(p,q)=u_{xx}(X,t)\,2PQ/u .
+\]
+把一次往返与中心线围成的区域按水平线积分，或用平面 Green 公式，得到
+\[
+ I_+(p,q)-\int_p^q W\,\dd t
+      =\int_p^q\int_\alpha^q\mu(\alpha,\beta)\,\dd\beta\,\dd\alpha .
+\]
+减去分两次走的两块三角形，恰好剩下一个矩形，
+\[
+          C_+(p,m,q)=\int_p^m\int_m^q
+                         \mu(\alpha,\beta)\,\dd\beta\,\dd\alpha .   \tag{6}
+\]
+以下先在非退化的区间 $J=[p_0,q_0]\Subset(a,b)$ 内工作。设 $d(J)=\sup_{p,m,q\in J}|C_+(p,m,q)|$，仍取严格递增的三个时刻。取
+\[
+ F(p,q)=\int_{p_0}^p\int_q^{q_0}\mu(\alpha,\beta)\,\dd\beta\,\dd\alpha
+       = C_+(p_0,p,q_0)-C_+(p_0,p,q).
+\]
+有 $F_{pq}=-\mu$、$|F|\le2d(J)$。所以对紧支于 $p_0<p<q<q_0$ 的核 $\Phi$，
+\[
+       \left|\iint u_{xx}\Phi\,\dd x\dd t\right|
+                    \le 2d(J)\,\|\partial_{pq}\Phi\|_{\rm TV}.      \tag{7}
+\]
+右侧把核拉回标签坐标，取混合导数的全变差。对光滑核这是两次分部积分。对混合导数为有限测度的有界核，可在标签坐标中作卷积后取极限。
+
+\sect{相加时需要的性质}
+若 $J_i$ 的内部不交，则 $\sum_i d(J_i)\le\Vv_+(J)$，只要 $J_i\subset J$。若重叠次数至多 $k$，按左端排序并逐次分配到已有区间都已结束的一组中，得到 $k$ 个内部不交的组，右端相应乘 $k$。
+
+
+\p{06}{局部估计之一}{把观测限制在半个特征四边形}
+\lead{\note{引理 1}在中心时段 $J=[-1,1]$ 上，设 $m\le y\le K$ 且 $|y'|+|W|\le K$，其中 $0<m<1<K$。存在只依赖 $m,K$ 的 $r>0$ 和 $C$，以及 $L_0(x,t)=a_0+b_0 x+c_0 t+d_0 xt$，使
+\[
+      \|u-L_0\|_{C^1([0,r]\times[-r,r])}\le C d(J).                \tag{8}
+\]
+这里只使用右侧的三时刻比较，左侧版本由反射得到。}
+
+由\src{wave_1d_paths}{第 43 稿第 6 页}的局部估计，在中心附近有大小仅依赖 $m,K$ 的矩形，其中 $u\ge c$ 且 $u,|\nabla u|\le C$。简要地，写 $R_1=u_t+u u_x$、$S_1=u_t-u u_x$，便有
+\[
+  (\partial_t-u\partial_x)R_1=S_1 u_x,\qquad
+  (\partial_t+u\partial_x)S_1=-R_1 u_x .
+\]
+向右延伸一小段距离，暂设 $u\ge m/2$、$u,|R_1|,|S_1|$ 低于初始上界的两倍再加二。以 $x$ 为参数回到中心，每单位横距的时间变化至多 $2/m$。沿线的右端除以 $u$ 后有界，故 $R_1,S_1$ 的变化为 $O(x)$。又 $u_x$ 有界，从中心沿水平线积分即可改进全部暂设。可在 $|t|\le1-4x/m$ 内作比较。
+
+\sect{所需的坐标导数}
+将右侧小矩形取得更小，使其中两条回溯线都在上述有界区域内。式 (5) 给出标签坐标的一阶导数界。直接由 $X_p=-u t_p,\ X_q=u t_q$ 和方程得
+\[
+ X_{pq}=-PQw/u,\quad t_{pq}=-PQ u_t/u^3,\quad
+                    (u^2)_{pq}=-4PQw^2 .                           \tag{9}
+\]
+第三式也可由 $(u^2)_p=2P S_1$、$P_q=PQw/u$ 得到。这里只用混合导数。坐标变换及其逆的一阶导数都有一致界。
+
+\p{07}{局部估计之二}{在特征线上检验斜率}
+在右侧矩形内部取固定非负光滑空间核 $\zeta$，积分为一，支集远离中心。记
+\[
+       A_0(t)=\int\zeta u\ddx,\qquad B_0(t)=\int\zeta w\ddx .
+\]
+以 $\Phi=u^2\zeta\psi$ 和 $-u^2\zeta'\psi$ 代入式 (7)。由式 (9) 和 $u_{tt}=u^2u_{xx}$，
+\[
+ |\langle A_0'',\psi\rangle|+|\langle B_0'',\psi\rangle|
+          \le C d(J)\|\psi\|_{W^{2,1}} .
+\]
+取内部固定时间区间，在两端分别对 $A_0,B_0$ 作直线插值，记为 $a(t),b(t)$。线性插值误差核是两端为零、内点处斜率跳跃为一的折线。延零后其二阶导数的全变差至多二。光滑逼近上式，得
+\[
+           |A_0-a|+|B_0-b|\le C d(J).                              \tag{10}
+\]
+
+\sect{沿特征线平均}
+取 $L_0=a(t)+xb(t)$，$e=u-L_0$。设 $x=\xi(t)$ 为一条留在上述小矩形内的特征段，内部在 $x>0$，允许一端位于中心。对紧支在段内部的光滑权重 $\psi$，令 $H_1(x)=\int_x^\infty\zeta(v)\,\dd v$。有
+\[
+ w(\xi,t)-B_0(t)=\int_0^\infty u_{xx}(x,t)
+              \big(\mathbf 1_{x<\xi(t)}-H_1(x)\big)\ddx .
+\]
+只在核支集上积分。括号在中心附近抵消。乘 $\psi$ 后拉回标签坐标，跳跃位于 $p$ 或 $q$ 为常数的直线上。混合求导至多产生一次线测度，其系数只含权重沿该线的一阶导数。例如对 $p=p_*$，$\partial_{pq}(\mathbf 1_{p<p_*}\psi)=\mathbf1_{p<p_*}\psi_{pq}-\delta_{p_*}\psi_q$，其中 $\psi$ 已拉回标签坐标。由式 (7)、(9)、(10)，
+\[
+             \left|\int\psi(t)e_x(\xi(t),t)\ddt\right|
+                       \le C d(J)\|\psi\|_{C^2}.                   \tag{11}
+\]
+支集可以趋近中心，常数与这段距离无关。
+
+\p{08}{局部估计之三}{函数值的检验与中心处的单侧极限}
+把上一页对斜率的空间积分从 $v$ 积到 $\xi(t)$，再对 $v$ 用 $\zeta$ 平均。记 $\bar v=\int v\zeta(v)\dd v$。所得等式的左端为
+\[
+           u(\xi,t)-A_0(t)-(\xi-\bar v) B_0(t),
+\]
+右端为 $u_{xx}$ 对下列核的积分，
+\[
+      (\xi(t)-x)_+-\int \zeta(v)(v-x)_+\dd v-(\xi(t)-\bar v)H_1(x).
+\]
+核在中心附近仍为零。在特征线上 $\xi'=\pm u$，故 $\xi''=\pm u_t+u u_x$ 有一致界。正部函数的折线沿同一标签直线，用式 (9) 分两侧求导，其混合导数的全变差有界。于是
+\[
+                \left|\int\psi e(\xi,t)\ddt\right|
+                        \le C d(J)\|\psi\|_{C^2}.                  \tag{12}
+\]
+式 (11) 也可用于权重 $\psi(t)u(\xi(t),t)$。此时应直接对第 7 页的核乘 $u(x,t)$，由 $(u^2)_{pq}$ 和 $u\ge c$ 知 $u_{pq}$ 有界。式 (10) 的误差只用乘子的上界。这样无需假设沿线的二阶导数有界。
+
+\sect{恢复一点处的梯度}
+置 $R_e=e_t+u e_x,\ S_e=e_t-u e_x$。由 $e_{tt}=u^2e_{xx}$，
+\[
+  (\partial_t-u\partial_x)R_e=S_1 e_x,\qquad
+  (\partial_t+u\partial_x)S_e=-R_1 e_x .                            \tag{13}
+\]
+从待估点沿负速度线向过去取长 $h$ 的一段，沿正速度线向未来取同样长的一段。两段均向右离开中心。在第一段，
+$R_e=\dd e(\xi(t),t)/\dd t+2u e_x$。用固定非负光滑核平移缩放至该段内部，积分为一。对第一项分部积分，用式 (12) 估计。第二项用上面的带权式 (11)。两项之和的平均值的绝对值至多为 $C h^{-4}d(J)$，第二段对 $S_e$ 同理。
+
+\p{09}{局部估计之四}{从短段回到长区间}
+若两段上的梯度上界为 $E$，由式 (13) 从平均回到端点，得到
+\[
+              |\nabla e|\le C_1 h^{-4}d(J)+ C_1 h E .
+\]
+在右半矩形内选取 $K_\infty=[0,r_0]\times[-r_0,r_0]$，以原点为中心按 $1-2^{-l-1}$ 缩小为 $K_l$，$l\ge0$。取 $h=h_0 2^{-l}$，使从 $K_l$ 出发的两段均在 $K_{l+1}$ 内，且 $C_1 h_0<1/32$。于是
+\[
+  E_l=\sup_{K_l}|\nabla e|\le C_1 h_0^{-4}16^l d(J)+E_{l+1}/32 .
+\]
+迭代并用固定解在 $K_\infty$ 上光滑，得 $E_0\le C d(J)$。在 $K_0$ 内固定一条小特征段，用式 (12) 估计平均值，再用梯度界得函数值的估计。引理 1 得证。\finish
+
+\sect{相邻窗口}
+在 $[t_*-h,t_*+h]$ 作换元
+\[
+       t=t_*+h\tau,\qquad x=A_1h\,\xi,\qquad v=u/A_1 .
+\]
+方程与沿线积分均不变。若 $1/2\le y/A_1\le1$，且
+$h(|W|+|y'|/A_1)\le K$，则在 $|\tau|\le r$ 上，$v_\tau(0,\cdot)$ 与常数、$v_\xi(0,\cdot)$ 与直线的误差至多为大窗上 $C d$。后一估计也适用于半矩形内的 $v_\xi$。
+
+特别地，在归一化后各项有界的长区间内，每个窗口半长固定，重叠次数有界，相邻小窗的重叠长度有正下界。比较重叠处的常数及直线，前者的差与后者的斜率差均为 $O(d_i+d_{i+1})$。由第 5 页，所有这些误差的和至多为 $C\delta_\sigma$。
+
+
+\p{10}{在峰值附近选点}{大斜率必须出现在高振幅处}
+以下取 $\delta_\sigma\le\varepsilon$，其中 $\varepsilon>0$ 充分小。先把中心峰值缩放到一，取一个最大点为时间零。令 $H_0$ 为到两侧首次降至 $1/2$ 的两个时长中较小者。写
+\[
+  d_0(t)=H_0-|t|,\qquad
+  K_0=1+\max_{[-H_0,H_0]} d_0(t)\max\{|y'(t)|,|W(t)|\}.
+\]
+\lead{有绝对常数 $c_0>0$ 使 $K_0\varepsilon\ge c_0$。}
+
+选定观测侧，并用 $d(J)$ 记该侧的单次比较上界。设先达到半高的是右端。令 $t_0=0$，取
+\[
+       h_i=\frac{H_0-t_i}{8K_0},\qquad
+       t_{i+1}=t_i+\tfrac12 r h_i,\qquad J_i=[t_i-h_i,t_i+h_i].
+\]
+在 $J_i$ 上 $d_0\ge7(H_0-t_i)/8$，故可用第 9 页的缩放估计，$r$ 取固定小常数。在 $[t_i,t_{i+1}]$ 上，
+\[
+     |y'(t)-y'(t_i)|\le C d(J_i)/h_i .
+\]
+各 $J_i$ 的重叠次数一致有界。事实上，包含同一点的窗口半长互相之比至多 $9/7$，其中心间隔至少为其中最小半长的固定倍数。
+
+由 $y'(0)=0$，每一项误差至多持续到 $H_0$，积分后
+\[
+  \tfrac12\le\int_0^{H_0}|y'|\ddt
+       \le C\sum_i\frac{H_0-t_i}{h_i}d(J_i)
+       \le C K_0\varepsilon .
+\]
+所有级数均可先取有限段。先达到半高的是左端时反射时间，一次往返的积分和分两次的积分都保留。由此也排除了 $\delta_\sigma=0$，因为固定光滑轮次的 $K_0$ 有限。\finish
+
+\p{11}{固定大斜率的一段}{在较长的归一化时段上控制两个导数}
+还原峰值 $A$。取第 10 页的最大点 $t_*$，令
+\[
+       h=\frac1{\max\{|W(t_*)|,|y'(t_*)|/A\}},\quad
+       R=\kappa/\varepsilon,\quad
+       v(\xi,s)=\frac{u(x_0+h A\xi,t_*+hs)}{A}.                     \tag{14}
+\]
+$\kappa>0$ 为稍后固定的绝对小常数，$\varepsilon$ 取得更小以使 $R$ 充分大。因 $d_0(t_*)/h=K_0-1$，在 $|s|\le 8R$ 上
+\[
+   1/2\le Y(s):=v(0,s)\le1,\quad
+   \max(|Y'|,|B|)\le2,\quad
+   \max(|Y'(0)|,|B(0)|)=1.
+\]
+这里 $B(s)=v_\xi(0,s)$，$d_0$ 取原时间尺度。以上只须 $8R\le(K_0-1)/2$。
+
+在 $[-7R,7R]$ 上用第 9 页的固定尺度窗口，令 $d_i$ 为各窗的三时刻比较上界。由 $\sum d_i\le C\varepsilon$，$Y'$ 的振荡至多为 $C\varepsilon$。因 $Y$ 在半高和峰值之间，
+\[
+              \sup |Y'|\le C/R,\qquad |B(0)|=1 .                 \tag{15}
+\]
+在每个小窗 $B$ 近于直线 $\ell_i$，误差至多为 $Cd_i$。相邻直线的斜率差可相加，故所有斜率互差至多 $C\varepsilon$。依次在共同点换用下一条直线，换线处的总跳跃至多 $C\varepsilon$。把总变化除以 $14R$，由 $|B|\le2$ 得
+\[
+     |\ell_i'|\le C/R,\qquad
+     |B(s)-B(s')|\le C(|s-s'|/R+\varepsilon).                      \tag{16}
+\]
+取 $\kappa$ 小于一及上述长度要求后固定。常数不依赖 $\varepsilon$。
+
+\p{12}{同一时间窗上的三种下界}{一次往返已经能积出大值}
+选绝对常数 $0<\alpha<1/4$ 充分小。由式 (15)、(16)，在 $|s|\le4\alpha R$ 上，
+\[
+      |B(s)-B(0)|\le1/16,\qquad |Y'(s)/Y(s)|\le1/16.               \tag{17}
+\]
+因此在这个窗口上，中心积分振荡及第 3 页的 $L$ 都至少为 $cR$。这两个量在式 (14) 下不变。
+
+\sect{把中心积分换成一次往返}
+在 $[-2\alpha R,2\alpha R]$ 内取任意 $s_1<s_2$。用等长分段使每小段长度至多为绝对小常数 $b_0$，段数至多 $1+4\alpha R/b_0$。取 $b_0$ 充分小，保证每小段上的一次往返落在以其中点为中心、引理 1 给出的半矩形内。这由第 6 页的局部速度上界保证。
+
+在该半矩形内，斜率和中心斜率与同一条时间直线的差至多为 $C d_i$，其中大窗可以取半长一。每小段的往返积分与中心积分之差至多为 $C b_0\varepsilon$。逐次把两段合成一段，每次代价至多 $\varepsilon$，于是
+\[
+ \left|I_\sigma(s_1,s_2)-\sigma\int_{s_1}^{s_2} B(s)\,\dd s\right|
+                         \le C(1+R)\varepsilon .                   \tag{18}
+\]
+此处 $I_\sigma$ 用归一化时间标签。若观测侧在左，运用引理时同时反射空间和斜率。取整个区间，中心积分绝对值至少为 $3\alpha R$，右侧一致有界，因此 $G_\sigma\ge c R$。
+
+\sect{量词}
+以上只要求一侧 $\delta_\sigma\le\varepsilon$。取 $\varepsilon=\delta_\sigma$ 即得式 (2) 的前三项。大于等于固定阈值时可直接减小式 (2) 中的 $c$。余下的振幅比较使用同一段式 (17)，无需对另一侧的积分作任何假设。
+
+
+\p{13}{向振幅增加的方向传播}{两个量保持在同一个正区间内}
+令 $\eta=\operatorname{sgn} B(0)$，反射到 $\eta$ 所指的一侧，把 $v(\eta x,s)$ 仍记为 $v(x,s)$，$x\ge0$。这是式 (14) 的无量纲横坐标。以下 $w=v_x$，$z=v_s/v$。置
+\[
+        P_+=w+z,\qquad P_-=w-z .
+\]
+由方程直接得到
+\[
+ \begin{aligned}
+    v w_x&=z_s+z^2,& v z_x&=w_s-wz,\\
+    (v\partial_x-\partial_s)P_+&=\tfrac12P_-(P_--P_+),&
+    (v\partial_x+\partial_s)P_-&=\tfrac12P_+(P_+-P_-).
+ \end{aligned}                                                     \tag{19}
+\]
+第二行右边在两量为正时有确定的比较方向。较大者沿自己的特征不增，较小者沿自己的特征不减。
+
+\lead{\note{引理 2}令 $l=\log(1+x)$。在
+\[
+          x\ge0,\qquad |s|+3l\le3\alpha R                           \tag{20}
+\]
+内，解处在原四边形内部，并有
+\[
+      3/4\le P_\pm\le5/4,\qquad
+      1/2+3x/4\le v(x,s)\le1+5x/4.                                \tag{21}
+\]}
+
+在中心由式 (17) 有 $7/8\le P_\pm\le9/8$。从 $x=0$ 开始暂设两量在 $[3/4,5/4]$ 中。水平积分 $w=(P_++P_-)/2$ 即得第二组界。两族线在 $l$ 坐标的时间速度不超过 $(1+x)/v\le2$，因此从截面退向中心时都留在式 (20) 内。
+
+沿 $P_+$ 的特征，方程是 $\dd P_+/\dd x=k(P_--P_+)$，$k=P_-/(2v)>0$，故解为初值与沿线 $P_-$ 的加权平均，初值有严格正的权重。另一族同理。任意有限截面都不可能首次碰到暂设的边界。
+
+\p{14}{振幅与积分下界}{一个横向长度呈指数增长的区域}
+两族回溯线分别到达中心窗口的内部。故在式 (20) 范围内不能先到达原四边形的边界。严格地说，可从任一已有截面的点向 $x=0$ 沿两族线回溯，其中心标签均满足 $|s|\le3\alpha R$。这些标签所给的相遇点构成原四边形内部的紧集，中心对角线也包括在内。若截面在预定长度以前停止，取极限后由式 (21) 仍有 $v>0$，可以继续。引理 2 得证。\finish
+
+\sect{定理 A 的最后一项}
+在 $l=\alpha R/2,\ s=0$ 处，$v\ge\tfrac12 e^{\alpha R/2}$。还原得
+\[
+                 H/A\ge\tfrac12 e^{\alpha R/2}.
+\]
+取 $\varepsilon=\delta_\sigma$，与第 12 页的估计合并即得式 (2)。\finish
+
+\sect{空间范围及能量}
+设 $\{f\ne0\}$ 中包含 $x_0$ 的分支长度为 $d_f$。允许路径不能穿过固定零点，由式 (20) 在原坐标中有
+\[
+   A h(e^{\alpha R/2}-1)\le d_f,\qquad
+           \frac{d_f\,\max_{y\ge A/2}|W|}{A}\ge e^{\alpha R/2}-1 . \tag{22}
+\]
+这里用到 $|B(0)|=1$。在 $0\le l\le\alpha R/2,\ |s|\le\alpha R$ 上，
+$|z|\le1/4,\ w\ge3/4$。令
+\[
+   E(\lambda)=\iint_{\Qd\cap\{|U_t|\le\lambda |U U_x|\}}
+                                    \frac{U_x^2}{|U|}\,\dd x\dd t .
+\]
+忽略顶点的零测集。式 (14) 后被积式为 $w^2\,\dd l\,\dd s/(v e^{-l})$。故 $E(1/3)\ge cR^2$。同一矩形上对无权平方积分有
+\[
+              \iint_{\Qd} U_x^2\,\dd x\dd t
+                  \ge c A R(e^{\alpha R/2}-1).                     \tag{23}
+\]
+
+\p{15}{补充的几何公式}{从斜率原函数估计相遇距离}
+以下两个结论用来比较两侧。仍用原尺度，给定一侧，令 $F(t)=\sigma\int^t W$，仅取其差值。对内部区间 $[p,q]$，记
+\[
+ \begin{aligned}
+ d_*&=\sup_{p\le i<j\le q}|I_\sigma(i,j)-F(j)+F(i)|,\\
+ K&=\max_{p\le m\le q}
+ \left(\int_p^m y(t)e^{-F(t)}\ddt
+                       \int_m^q y(t)e^{F(t)}\ddt\right)^{1/2}.
+ \end{aligned}
+\]
+\lead{\note{命题}有 $e^{-d_*/2} K\le X_\sigma(p,q)\le e^{d_*/2}K$。}
+
+将区间内所有标签对 $(i,j)$ 换成坐标 $(a_1,b_1)$，置
+\[
+         a_1=\int_p^i y e^{-F}\ddt,\qquad
+         b_1=\int_j^q y e^{F}\ddt .
+\]
+此时两偏导数 $X_{a_1},X_{b_1}$ 都为负，式 (3) 给出
+\[
+                  e^{-d_*}\le4 X_{a_1}X_{b_1}\le e^{d_*}.
+\]
+从原点沿直线到 $i=j=m$ 对应的 $(a_*,b_*)$，始终留在 $i\le j$。$X$ 从 $X_\sigma(p,q)$ 降到零。用算术几何平均不等式得到下降量至少为 $e^{-d_*/2}\sqrt{a_* b_*}$，再取最大值。
+
+求上界时，沿实际相遇时刻保持不变的曲线走到中心。即在物理坐标中沿水平线从交点走回中心，两标签逐渐靠拢。由式 (5)，沿该线两项 $-X_{a_1}\dd a_1$ 和 $-X_{b_1}\dd b_1$ 相等且非负。以任一正向参数记导数为点，
+\[
+   X_\sigma(p,q)\le e^{d_*/2}\int\sqrt{\dot a_1\dot b_1}
+                         \le e^{d_*/2}\sqrt{a_*b_*}.
+\]
+第二步是 Cauchy 不等式。这就证明了命题。\finish
+
+\p{16}{两侧的差别}{大斜率时一侧远行，另一侧停在近处}
+若 $\delta_+,\delta_-\le\varepsilon$，用同一个峰值窗口，取第 12 页 $[-2\alpha R,2\alpha R]$ 的两端为 $p,q$。在式 (14) 的坐标中计算距离。令 $\eta=\operatorname{sgn}B(0)$，
+\[
+             F(s)=\eta\int_0^s B(\tau)\,\dd\tau,\qquad
+                    15/16\le F'\le17/16.
+\]
+式 (18) 对两个方向都适用。第 15 页中相应的 $d_*$ 都有一致上界。对 $\eta$ 一侧用 $F$，另一侧用 $-F$，得
+\[
+ \boxed{\quad
+       X_\eta(p,q)\asymp e^{(F(q)-F(p))/2},\qquad
+       X_{-\eta}(p,q)\asymp1 .\quad}                               \tag{24}
+\]
+事实上在第一侧，两个积分分由靠近 $p$ 和 $q$ 的单位区间给出下界，上界用 $F'\ge15/16$ 积出指数尾。取 $m$ 在中点即可。在第二侧，任一 $m$ 给出的两个积分分别至多为 $C e^{F(m)}, C e^{-F(m)}$，取中点并利用两边的单位区间又有相应下界。
+
+\sect{原尺度的读法}
+把两个距离都乘回 $Ah$，比值不变。若令
+\[
+     K_{\rm rat}=\sup_{a<p<q<b}
+              \max\left\{\frac{X_+(p,q)}{X_-(p,q)},
+                           \frac{X_-(p,q)}{X_+(p,q)}\right\},
+\]
+则
+\[
+           \max(\delta_+,\delta_-)(1+\log K_{\rm rat})\ge c .        \tag{25}
+\]
+$\delta_\pm\le D$，故也可将左端的最大值换成 $D$。一次往返的两侧距离可以在同一张图上直接比较。若只控制一侧，式 (21) 和振幅下界仍成立，式 (24) 的双侧比较仅在两侧都满足要求时使用。
+
+
+\p{17}{轮内的一段}{怎样检验时间导数平方的集中}
+沿用第 13 页取向，$x\ge0$ 在振幅增大的一侧。引入变量
+\[
+    r=l/R,\quad \tau=s/R,\quad
+    V(r,\tau)=e^{-Rr}v(e^{Rr}-1,R\tau),\qquad
+    \Omega=[\alpha/4,\alpha/2]\times[-\alpha,\alpha].
+\]
+此后写 $w,z$ 在新坐标上的值时仍用原字母。记 $Z=Rz$，则 $V_\tau=VZ$。区域 $\Omega$ 完全在式 (20) 内，$V$ 在 $1/2$ 和 $5/4$ 之间。
+
+\lead{\note{定理 B}若 $\delta_+,\delta_-\le\varepsilon$，则上述窗口中有直线 $P_0(\tau)=a_1+b_1\tau$，使
+\[
+ \begin{aligned}
+  &\|V-P_0\|_{L^2(\Omega)}+\|w-P_0\|_{L^2(\Omega)}
+                +\|V_\tau-b_1\|_{L^2(\Omega)} \le C R^{-1/4},\\
+  &\sup_{|\tau|\le\alpha}
+             \big||B(R\tau)|-P_0(\tau)\big|\le C R^{-1/4}.
+ \end{aligned}                                                     \tag{26}
+\]
+其中 $R=\kappa/\varepsilon$，$|a_1|+|b_1|\le C$。只观测一侧时仍可用第 19 页的光滑轮廓估计。}
+
+\sect{结论所及的时段}
+取任一列 $\varepsilon\to0$。抽取子列使斜率趋于 $b$，式 (26) 给出 $V_\tau^2\to b^2$ 于 $L^1(\Omega)$，因而不会在这个区域内出现额外的集中测度。
+
+这同时改变了时间和空间的观察尺度，时间窗还依赖于解。即使 $\Omega$ 的两个坐标长度都固定，原时间窗长度也只有 $2\alpha R h$。不能将此结论外推到第 44 稿的折点，或任一给定的中心时刻。
+
+\begin{center}
+\begin{tikzpicture}[x=6.1cm,y=.8cm,>=stealth,font=\small]
+\fill[paper] (0,-3)--(0,3)--(1,0)--cycle;
+\fill[teal!25] (.25,-1)rectangle(.5,1);
+\draw[->,muted](-.04,0)--(1.09,0)node[right]{$r/\alpha$};
+\draw[->,muted](0,-3.23)--(0,3.25)node[above]{$\tau/\alpha$};
+\draw[ink](0,3)--(1,0)--(0,-3);
+\draw[teal,thick](.25,-1)rectangle(.5,1);
+\node[ink] at (.375,.44) {$\Omega$};
+\foreach \y in {-3,-1,1,3}{\node[left]at(0,\y){$\y$};}
+\foreach \x/\u in {.25/0.25,.5/0.5,1/1}{\node[below,fill=white,inner sep=1.5pt]at(\x,-.05){$\u$};}
+\node[text width=5.7cm,align=left,anchor=west,muted]at(1.24,0){大三角形是式 (20) 的区域。\\[7pt]深色矩形与中心竖线有正距离。在原空间中，它从 $A h(e^{\alpha R/4}-1)$ 的横距开始。};
+\end{tikzpicture}
+\end{center}
+
+\p{18}{时间轮廓的选取}{先用固定长度平均，再用平方根长度平均}
+在式 (17) 的范围内记 $B_1(s)=|B(s)|$。先取固定光滑、非负、偶对称、积分为一的核 $\chi$，支集足够小。置 $b=\chi*B_1$。在 $|s|\le 7\alpha R/2$ 上有
+\[
+ \|b'\|_\infty\le C/R,\quad
+ \|B_1-b\|_\infty+\|B_1-b\|_1+\|b''\|_1\le C/R .                  \tag{27}
+\]
+为此在第 11 页的固定小窗中再取半径一半的窗，预先把中心间隔取得足够小以仍能覆盖。卷积时不离开原小窗。$B_1$ 在那里与一条斜率为 $O(1/R)$ 的直线相差至多 $C d_i$。卷积保留直线，卷积核的二阶导数消去直线，所以每窗误差为 $O(d_i)$。用 $\sum_i d_i\le C\varepsilon$ 即得。
+
+再取固定光滑偶概率核 $\chi_0$，支集在 $[-1,1]$，令
+\[
+     H_1=\sqrt R,\qquad
+     B_2=(H_1^{-1}\chi_0(\cdot/H_1))*b,\qquad k=B_2'/B_2.
+\]
+以下各范数在 $|s|\le3\alpha R$ 上取。由式 (27) 和卷积不等式，
+\[
+ \begin{gathered}
+ 15/16\le B_2\le17/16,\quad \|k\|_\infty\le C/R,\qquad
+ \|B_2''\|_1\le C/R,\quad \|B_2''\|_2\le C R^{-5/4},\\
+ \|B_1-B_2\|_\infty\le C R^{-1/2},\qquad
+                   \|B_1-B_2\|_2\le C R^{-1/4}.                  \tag{28}
+ \end{gathered}
+\]
+最后一项用到偶核消去一次项。积分 Taylor 余项有
+$\|b-B_2\|_1\le C H_1^2\|b''\|_1\le C$。结合一致估计即得平方积分界。卷积只用稍大的已知窗口，$R$ 足够大时所留余量足够。
+
+\p{19}{空间方向的能量}{误差中的正项与抵消}
+在式 (20) 中写 $e=w-B_2$、$d=z-k$。由式 (19) 和 $k'+k^2=B_2''/B_2$，
+\[
+ v e_x=d_s+B_2''/B_2+2kd+d^2,\qquad
+ v d_x=e_s-wd-ke .
+\]
+分别乘 $e,d$，相加，除以 $v$。把通量对 $s$ 的导数提出，得到
+\[
+ \partial_x\frac{e^2+d^2}{2}-\partial_s\frac{ed}{v}
+      =\frac{e B_2''/B_2+2k ed-(2B_2-w)d^2}{v}.                    \tag{29}
+\]
+其中 $2B_2-w\ge5/8$。令 $J_l=[-3\alpha R+3l,3\alpha R-3l]$，
+$E_l=\tfrac12\int_{J_l}(e^2+d^2)\dd s$。由 $v e^{-l}\ge1/2$、$2|ed|\le e^2+d^2$，两端收缩给出的项吸收了通量。式 (28)、(29) 给出
+\[
+ \frac{\dd E_l}{\dd l}+c\int_{J_l}d^2\dd s
+       \le C R^{-2}E_l+C R^{-5/4}\sqrt{E_l},\qquad E_0\le C R^{-1/2}.
+\]
+初值还用到了式 (15)。在 $0\le l\le\alpha R/2$ 上，先对 $\sqrt{E_l+\nu}$ 积分再令 $\nu\downarrow0$，得 $\sup\sqrt{E_l}\le C R^{-1/4}$。代回得 $\int\!\int d^2\dd s\,\dd l\le C R^{-1/2}$。
+
+\sect{只用一侧比较量得到的结论}
+设 $B_*(\tau)=B_2(R\tau)$，$K_*=B_*'/B_*$。换元及 $V_l=w-V$（此处以 $l$ 为变量）给出
+\[
+ \|w-B_*\|_2+\|V-B_*\|_2\le C R^{-3/4},\qquad
+                   \|Z-K_*\|_2\le C R^{-1/4} .                   \tag{30}
+\]
+范数均在 $\Omega$ 上。对 $V$ 的界是把 $w-B_2$ 对 $l$ 与 $e^{-l}\mathbf1_{l\ge0}$ 卷积，初值误差至多为 $Ce^{-\alpha R/4}$。由此已有 $\|V_\tau-B_*'\|_2\le C R^{-1/4}$ 及 $\|B_*'\|_\infty\le C$，足以排除平方集中。
+
+\p{20}{再用放大侧的观测}{平均轮廓的二阶导数}
+现用向外放大的一侧也有 $\delta_\eta\le\varepsilon$。在第 17 页的 $\Omega$ 上，取固定光滑概率核 $\rho(r)$ 紧支在横坐标区间内部，$\Phi=\rho(r)\phi(\tau)$，其中 $\phi$ 在 $[-\alpha,\alpha]$ 两端为零，在外面延零。先设 $\phi$ 光滑紧支，记
+\[
+   N(\phi)=\|\phi\|_\infty+\|\phi'\|_\infty+\|\phi''\|_{\rm TV}.
+\]
+式 (7) 可用于整个支集，因为第 14 页保证两标签均在中心内部窗口中。混合导数的坐标计算由式 (9) 给出
+\[
+ \iint|\Phi_{pq}|\dd p\dd q
+   =\frac12\iint\left|\Phi_{ss}-v^2\Phi_{xx}-z\Phi_s-vw\Phi_x\right|
+                                                 \frac{\dd x\dd s}{v}.
+\]
+代入 $r=l/R,\ \tau=s/R$ 后，右边等于
+\[
+  \frac12\iint_\Omega
+     |\Phi_{\tau\tau}-V^2\Phi_{rr}-Z\Phi_\tau
+               + R V(V-w)\Phi_r|\,\frac{\dd r\dd\tau}{V}.
+\]
+若直接对原来的两个空间项分别估计，会多算一个 $R$。现在由式 (30) 及 $\|Z\|_2\le C$，上式至多为 $C R^{1/4}N(\phi)$。
+
+\sect{把原方程用在另一边}
+由 $v_{xx}=\partial_s(z/v)+2z^2/v$，式 (7) 变为
+\[
+ \left|\iint_\Omega \rho
+       \left(-\frac{Z}{V}\phi'+\frac{2Z^2}{V}\phi\right)
+                         \dd r\dd\tau\right|\le C R^{-3/4} N(\phi). \tag{31}
+\]
+这里用了 $\varepsilon=\kappa/R$。若 $\phi$ 为区间上光滑、两端为零的函数，先把延零函数的支集略向内部压缩，再卷积。$N$ 一致受控，一阶导数几乎处处收敛，故式 (31) 仍成立，常数可放大。
+
+\p{21}{用轮廓本身作检验}{得到时间直线以及斜率}
+在式 (31) 中把 $Z,V$ 换成 $K_*,B_*$。由式 (30)，$V,B_*$ 有正下界且 $K_*$ 一致有界。线性项的系数误差在 $L^2$ 中至多为 $C R^{-1/4}$。二次项先用
+$\|Z^2-K_*^2\|_1\le\|Z-K_*\|_2\|Z+K_*\|_2$，再更换分母。故
+\[
+ \left|\int_{-\alpha}^{\alpha}\frac{B_*''}{B_*^2}\,\phi\,\dd\tau\right|
+ \le C R^{-3/4}N(\phi)
+      + C R^{-1/4}\big(\|\phi'\|_2+\|\phi\|_\infty\big).             \tag{32}
+\]
+其中已用 $\int\rho=1$，并对时间分部积分。
+
+令 $P_0$ 为 $B_*$ 在两端插值得到的直线，$g=B_*-P_0$，取 $\phi=B_*^2 g$。由式 (28)，
+\[
+ \|B_*'\|_\infty+\|B_*''\|_1\le C,\qquad
+  N(\phi)\le C,\qquad
+  \|\phi'\|_2+\|\phi\|_\infty\le C\|g'\|_2 .
+\]
+$N(\phi)$ 的估计包括延零时一阶导数在两端产生的跳跃。式 (32) 左边为 $\|g'\|_2^2$，故
+\[
+ \|g'\|_2^2\le C R^{-3/4}+ C R^{-1/4}\|g'\|_2,\qquad
+                       \|g\|_\infty+\|g'\|_2\le C R^{-1/4}.
+\]
+与式 (28)、(30) 合并即得定理 B。\finish
+
+\sect{把第 14 页的区域进一步缩小}
+即使只在一侧有小比较量，式 (30) 已给出 $\iint_\Omega Z^2\le C$。取充分大的绝对常数 $C_0$，则在 $\Omega$ 至少一半的面积上 $|Z|\le C_0|w|$。还原即得
+\[
+                       E(C_0/R)\ge c R^2 .                          \tag{33}
+\]
+这只计入 $|U_t|$ 相对于 $|U U_x|$ 很小的部分。
+
+
+\p{22}{同一份初值的多轮问题}{只走一侧，且只在回到中心时读数}
+在固定点 $x_0$ 上取 $N$ 个连续完整轮次。每轮事先指定左侧或右侧，路径在该轮中依次作有限次该侧的往返，恰好覆盖全轮。只在每次回到中心时读取从第一轮开始的 $U_x$ 积分。各轮在顶点处可直接接合。
+
+\lead{\note{定理 C}有绝对常数 $c>0$，使某条这样的路径在一次返回时读数的绝对值至少为 $c\sqrt N$。若有限时间内有无限轮，可取一条路径，使每个 $N$ 的前 $N$ 轮中最大读数绝对值均达到上述下界。}
+
+若有 $G_j\ge\sqrt N$，选一次积分绝对值至少为 $\sqrt N/2$ 的往返。前后空隙各补一次往返，允许零长度的空隙不补。在这一次的起点和终点两次读数中，至少一次绝对值达到 $\sqrt N/4$，与此前累计的读数无关。
+
+否则由式 (2)，$\sum_{j\le N}\delta_j\ge c'\sqrt N$。每轮按式 (1) 取有限多个内部不交的三时刻比较，和至少为 $\delta_j/2$。按 $U_x$ 积分的大小把每次比较的两条路径分别给两人，所有空隙都补同样的一次往返。两个终值相差至少 $c'\sqrt N/2$，故即使预先给定相同起读数，仍有一个终值绝对值至少为 $c'\sqrt N/4$。
+
+\sect{同一条路径}
+依次在编号 $2^k$ 至 $2^{k+1}-1$ 的块内使用上述选择，带入上一块终值。前 $N$ 轮已完成的最大块长至少为 $N/4$。每个紧时间段内只有有限次换向。由第 16 稿，在有限最大时间处必有这样的中心。因此第 43 稿的延拓判据可以只检查这些单侧往返，且只检查回到中心时的读数。\finish
+
+\p{23}{若累计比较量有限}{振幅比和上一张零点图}
+固定一个初值，设中心在 $T<\infty$ 前无限次穿零。仍可每轮分别选择观测侧。设该选择满足 $\sum_j\delta_j<\infty$。记
+\[
+    a_j=\log(H_j/A_j),\qquad
+    s_N=\sum_{N\le j<2N}\delta_j,\qquad N=2^k .
+\]
+在该块内至少一半的轮次有 $\delta_j\le 2s_N/N$。由定理 A，充分大时，这些轮次满足
+\[
+       a_j\ge c N/s_N,\qquad \frac{H_j}{A_j}\ge\exp(c N/s_N).
+                                                                    \tag{34}
+\]
+由 $s_N\to0$，这在每个充分晚的块内都超过任意预先固定的 $\exp(CN)$。更精确地，由 Cauchy 不等式，
+\[
+         \sum_{N=2^k}\frac{N^2}{N+\sum_{N\le j<2N}a_j}<\infty .      \tag{35}
+\]
+事实上式 (2) 给出 $\sum_{N\le j<2N}(1+a_j)^{-1}\le C s_N$。
+
+\sect{用起始穿零速度作比较}
+这里将从第一次穿零开始的完整间隔依次编号为 $1,2,\ldots$。从第 $j+1$ 次中心穿零沿两条特征线向过去追到第 $j$ 张零点图。记两足点之间的空间区间为 $J_j$，图上速度绝对值为 $v_j$。有
+\[
+       H_j^2\le \int_{J_j} v_j(x)\ddx .
+\]
+对四边形内任一点，向过去追到同一张图，所得底弧包含在上述底弧内。由\src{wave_1d_flow}{第 8 稿第 3 页}，该底弧上的速度积分等于点值平方加上反向区域内 $2u u_x^2$ 的积分。取最大即得。
+
+所以若每个固定点上累计比较量有限，且对所有完整轮次有
+\[
+      \log\left(\frac{\int_{J_j}v_j\ddx}{A_j^2}\right)
+                      \le C_{x_0}j\log(2+j),
+\]
+则解可延拓。否则某中心有无限轮，式 (35) 左端至少按调和级数发散。
+
+\p{24}{只计算特定区域的积分}{一个逐块的延拓条件}
+用第 14 页的 $E$，记 $E_j$ 为第 $j$ 轮的积分。给定 $N=2^k$，令
+\[
+       \mathcal E_N=\sum_{N\le j<2N} E_j(1/N).
+\]
+只计 $N$ 至 $2N-1$ 轮，并且只取 $|U_t|\le |U U_x|/N$ 的部分。各四边形时间内部互不相交。每一轮的积分都有限。事实上在距端点时间 $s$ 处，顶点的横截性给出 $u\asymp s$，横截面长度为 $O(s^2)$，见\src{wave_1d_diamonds}{第 7 稿第 2 页}。
+
+\lead{\note{推论}若固定点在有限时间内有无限轮，且 $\sum_j\delta_j<\infty$，则
+\[
+              \sum_{N=2^k}\frac{N^{3/2}}{\sqrt{N+\mathcal E_N}}
+                                <\infty .                           \tag{36}
+\]}
+
+仍在式 (34) 的至少一半轮次内取 $\varepsilon=\delta_j$。此时
+$R=\kappa/\delta_j\ge\kappa N/(2s_N)$，其中 $s_N\to0$。故充分晚时 $C_0/R\le 1/N$。由式 (33)，每个入选轮次对 $\mathcal E_N$ 贡献至少 $cN^2/s_N^2$。于是 $\mathcal E_N\ge c N^3/s_N^2$，对 $s_N$ 求和即得式 (36)。\finish
+
+\sect{怎样用在原问题上}
+若在每个初值非零的固定点，累计比较量有限，且对所有完整块有
+\[
+               \mathcal E_N\le C_{x_0} N^3\log^2(2+N),
+\]
+则排除有限时间累积。因为 $N=2^k$ 时式 (36) 每项至少为 $c_{x_0}/(1+k)$。式 (35) 和式 (36) 给出了可分别尝试的两个条件。两者均未假设各点的常数相同。
+
+
+\p{25}{回到第 44 稿}{小积分差所需的实际空间范围}
+取\src{wave_1d_periodic}{第 44 稿第 2 至 5 页}的局部周期解，中心 $x_0=1$。此处用 $d$ 代替该稿的小参数 $h$，用 $\beta$ 代替其 $B$。因而
+\[
+  U=\beta x Y(S,t),\quad r=\beta^{-1}\log x,\quad
+  S=(r+L_0/2)/\beta,\quad \beta\asymp N d^{-5/2}.
+\]
+$N$ 为预定的周期数，$L_0=128(N+1)$。取任一完整轮次。该稿式 (9)、(12)、(14) 给出 $|Y_S/Y|\le C d^{-3/2}$，靠近零点要用 $Y_S$ 的线性消失。故在中心有
+\[
+        W=y(1+O(d^{7/2}))>0,\qquad M=\int_a^b W\ddt .
+\]
+按绝对值取正解。对 $F(t)=\int_a^t W$，两侧的 $I_\sigma(p,q)$ 都与 $\sigma(F(q)-F(p))$ 相差至多 $D\le C\sqrt d$，因为前后可补相同中心线。
+
+第 15 页公式适用于开区间内的标签，再取极限到端点。用 $y\dd t=(1+O(d^{7/2}))\dd F$ 后，向右的乘积为
+\[
+    (1-e^{-F(m)})(e^M-e^{F(m)})
+\]
+乘以 $1+O(d^{7/2})$。最大值在 $F(m)=M/2$，向左的对应乘积是上式乘 $e^{-M}$。于是
+\[
+ \begin{aligned}
+ X_+(a,b)&=(1+O(\sqrt d))(e^{M/2}-1),\\
+ X_-(a,b)&=(1+O(\sqrt d))(1-e^{-M/2}).
+ \end{aligned}                                                     \tag{37}
+\]
+由时间反射，右侧顶点在轮次中点。该稿式 (4)、(17)、(18) 给出全区 $|Y|\le1+C\sqrt d$，中点处 $|Y|=1+O(\sqrt d)$。全区 $x$ 至多为右侧顶点的横坐标，故
+\[
+                  H/A=(1+O(\sqrt d))e^{M/2}.                      \tag{38}
+\]
+
+\p{26}{一次往返与两次往返}{左右任一侧都能测出正确的量级}
+在第 44 稿的例子里还可以证明 $\delta_+\asymp\delta_-\asymp\sqrt d$。上界来自 $D$。为得下界，在轮次中点 $t_c$ 右方取 $t=t_c+d z$，$0\le z\le1$。本页只用 $z$ 作时间参数。在本轮正值表示中写 $\wt Y=|Y|$。设 $k_*,\psi$ 同该稿式 (4)、(5) 附近的定义。则
+\[
+ \wt Y=1+O(\sqrt d),\qquad
+ \partial_r u_x=k_*d^{-3/2}\psi''(z)+O(d^{-1}).
+\]
+事实上 $\partial_r u_x=\wt Y_S+\beta^{-2}\wt Y_{SS}$。由该稿第 9 页式 (14)，$|\wt Y_{SS}|\le C d^{-7/2}$。在 $S=0$ 处，正则化取极限后的初值为 $\wt Y_S=\wt Y_{tt}/\wt Y^2+O(\beta^{-2}d^{-7/2})$。用 $0\le S\le C d^{5/2}$ 和 $k_d=k_*+O(\sqrt d)$ 即得上式。
+
+标签为 $i<j$ 的往返在这里指从 $t_c+d i$ 至 $t_c+d j$。两条线速度为 $\pm\wt Y$，其相遇时刻的 $z$ 坐标为 $(i+j)/2+O(\sqrt d)$，故
+\[
+ r(t)=\sigma d\min(z-i,j-z)+O(d^{3/2}) .
+\]
+先对 $r$ 积分求出与中心斜率的差，再对时间积分。减去带 $\sigma$ 的中心积分后，一次往返的结果为
+\[
+  k_*\sqrt d\left[\psi(i)+\psi(j)-2\psi((i+j)/2)\right]+O(d).
+\]
+这是对帐篷形的分段直线两次分部积分，两次 $\sigma$ 相乘为一。
+
+取 $\psi$ 的正最大点 $\lambda\in(1/4,1/2)$。三时刻 $0,\lambda,2\lambda$ 的差中，$\sqrt d$ 的系数为
+\[
+       2k_*\big(\psi(\lambda/2)+\psi(3\lambda/2)-2\psi(\lambda)\big)
+                         \le-2k_*\psi(\lambda)<0 .
+\]
+这里 $\psi(\lambda/2)=0$。因此每侧只用一次三时刻比较便已得到下界。\finish
+
+\p{27}{结果范围与下一步}{固定初值还需证明什么}
+\lead{本稿优先推进一维光滑延拓。式 (4) 允许在一侧观测，式 (35)、(36) 还可用整块的增长率替代对每一轮的统一上界。尚未证明每份固定初值都满足这些条件。}
+
+\sect{下一步可检验的两个命题}
+固定一个初值和一个有限的观察时限。第一，能否在每个初始非零点，适当选择逐轮观测侧，使式 (1) 的积分差在完整轮次上可求和？每一项都能由式 (6) 的有符号面积积分得到。若只取最小的一侧，所需上界就是 $\sum_j\min(\delta_{+,j},\delta_{-,j})<\infty$。
+
+第二，在上述和有限的条件下，能否从固定初值排除式 (34) 的振幅放大？可尝试把第 23 页的速度积分上界与中心峰值联系起来。或者只在式 (33) 的区域内估计平方积分。任一方法只要给出第 23、24 页相应的增长上界，即可排除有限时限内的无限次穿零。
+
+\sect{反例方向的限制}
+第 44 稿的例子中，式 (38) 和第 26 页给出 $\log(H/A)\asymp N d^{-5/2}$、$\delta_\sigma\asymp\sqrt d$。这里的 $N$ 是预先指定的周期数，初值随 $N,d$ 改变。式 (26) 只排除选出窗口内特定缩放下的集中。上述结论没有把一串有限构造变成同一光滑初值的穿零累积，也没有确定式 (2) 中对数的最佳幂次。
+
+\sect{可独立复算的部分}
+\texttt{verify\_wave\_1d\_excursions.py} 用符号运算与有理数检查流导数、三角形分割、局部检验核、两个方向的输运方程、能量与换元、尺度幂次、倍增分组和周期例子的系数。解析估计及极限由正文证明。所引前稿的链接均固定到页脚所列提交。
+\label{last}
+\end{document}
+
