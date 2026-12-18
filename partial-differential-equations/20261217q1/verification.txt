@@ -299,3 +299,8 @@ modes: 35 exact checks
 phases: 44 exact checks
 sharpness: 16 exact checks
 PASS: 116 exact checks. Analytic and limit arguments are in note 49.
+=== verify_wave_1d_ray_products.py.out ===
+matrices: 39 exact checks
+arithmetic: 9 exact checks
+words: 8190 (all sign strings of length 1 through 12)
+PASS: 483368 exact checks. Analytic arguments are in note 50.
