@@ -293,3 +293,9 @@ tilted_law: 21 exact checks
 power_kernels: 31 exact checks
 scaling: 19 exact checks
 PASS: 92 exact checks. Analytic and limit arguments are in note 48.
+=== verify_wave_1d_zero_scattering.py.out ===
+coordinates: 21 exact checks
+modes: 35 exact checks
+phases: 44 exact checks
+sharpness: 16 exact checks
+PASS: 116 exact checks. Analytic and limit arguments are in note 49.
