@@ -183,3 +183,15 @@ OK  4100 interval families, overlaps, cuts and index packing
 OK  moving aperture, polynomial and logarithmic powers, mixed norms
 OK  signed variance flux and time weights with jumps
 PASS  4100 interval families and 120 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_resonance.py.out ===
+OK  optical coordinate, Hermite modes 0 through 84, physical curvatures
+OK  hypergeometric reduction, half trace, reflection, two crossing vectors
+OK  closed formulas, gap and speed increments, limits, scaling invariant
+OK  cubic index sets through order 48, shifted weights, flattened equation
+PASS  454 exact checks (SymPy 1.14.0)
+NUMERIC ONLY  60 digits, 48 Taylor steps of order 40, discrepancies < 1e-38
+  P = 3.708149354602744
+  A = 0.617278521044685
+  C = 2.285849009294695
+  d = -1.376348009794462
+  rho = 2.322040266326774
