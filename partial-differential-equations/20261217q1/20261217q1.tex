@@ -360,4 +360,26 @@ $0\le-(\mathrm e^{-C_2 F})'\le C_0 C_2$。积分至 $T$ 得
 若 $\int_{0+}\mathrm dr/\omega(r)=\infty$，令 $D_T(s)=1+\log((T-b)/\delta(s))$，则
 $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
 已足够延拓。各位移判据均可在每点的固定邻域内分别检验。尚未由任意初值推出这些判据，一维原问题仍未判定。
+\newpage
+\paragraph{研究方向与反例构造的限制}
+第 26 稿将下一步的重点放在同一份初值的相邻穿零间隔上。第 19 稿定理 B 给出的初值 $g_N$ 在固定支集上趋于光滑背景 $F$，令 $\varepsilon_N=\|g_N-F\|_\infty$。因背景在观察时段内中心不穿零，而每个 $g_N$ 的中心都穿零，首次穿零图的 $C^1$ 初值稳定性和插值不等式给出
+\[
+           \liminf_{N\to\infty}\varepsilon_N^{k-1}
+                         \|g_N^{(k)}\|_\infty>0\qquad(k\ge2).
+\]
+这排除了保持该极限而对每一固定阶导数都取得一致界的办法。其他极限仍须另行判断。
+
+\paragraph{相邻两次最早穿零之间的时间}
+对一份非零初值，记 $\gamma_j$ 为第 $j$ 次穿零图，$v_j$ 为图上速度的绝对值。置 $t_j=\min\gamma_j$，$\Delta_j=t_{j+1}-t_j$。取一个第 $j+1$ 次最早穿零点，沿速度 $\pm|U|$ 反推至第 $j$ 张图，记两足点之间的空间区间为 $J_j$。第 26 稿证明
+\[
+ D_j=\max_{J_j}v_j|\gamma_j'|+
+       2\left(\int_{J_j}|(\sqrt{v_j})'|^2\,\mathrm dx\right)^{1/2},
+                 \qquad \Delta_j D_j>10^{-6}/12 .
+\]
+两项分别控制零点图的倾斜与穿零速度的空间变化。证明只需在 $J_j$ 内一段 $\int\mathrm dx/v_j\le16\Delta_j^2$ 的短弧上检验。速度项来自零点图上 $\int |U_{xt}|^2\,\mathrm dx/v_j$ 的平方根。
+
+\paragraph{下一步的充分目标}
+若最大光滑时间有限，则 $\sum_jD_j^{-1}<\infty$。因此对每个固定 $C>0$，在 $N=2^k$ 的各组 $N\le j<2N$ 中，满足 $D_j\le Cj$ 的比例之和有限。若能对每份初值在无穷多个组内各找到固定正比例的轮次满足 $D_j\le C_f j$，就能证明整体光滑性。
+
+第 26 稿第 9 至 11 节给出速度项的通量恒等式和穿零两侧的抵消公式。尚缺关于轮次的统一估计。一维原问题仍未判定。
 \end{problemnote}

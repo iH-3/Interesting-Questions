@@ -103,3 +103,8 @@ Sec. 9-12, 15: characteristic transport, ratio and coefficient OK
 Sec. 12-16: two-line cancellation, replacement and boundary powers OK
 Sec. 17-22: slab factor, exponential comparison and square substitution OK
 Sec. 25-30: logarithmic time, example and interpolated exponents OK
+=== verify_wave_1d_balance.py.out ===
+Sec. 2-7: interpolation, trace measure, width and integral weights OK
+Sec. 9: both characteristic transport equations in both families OK
+Sec. 9-10: weights, local balance, zero and initial traces OK
+Sec. 11: full source oddness with frozen derivatives and local formula OK
