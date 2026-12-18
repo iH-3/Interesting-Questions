@@ -1,0 +1,790 @@
+% !TeX program = xelatex
+% 独立研究稿 47。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,tikz,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，沿特征线计时的多轮积分估计},pdfsubject={20261217q1，导数的临界幂次、指数尾界与穿零累积}}
+\newcommand{\rev}{2369b64447e2aad01c6b1b81ca4ed1576fcc25ce}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.53}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 沿特征线计时的多轮积分估计}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 2369b64}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+
+\newcommand{\Qd}{\mathcal Q}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\dt}{\partial_t}
+\newcommand{\dx}{\partial_x}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dw}{\,\dd x\,\dd t}
+\newcommand{\kp}{\kappa}
+\newcommand{\crit}{{p_*}}
+\newcommand{\vol}{|\Omega|}
+\newcommand{\av}[1]{\langle #1\rangle}
+\begin{document}
+\ptitle{01}{20261217q1\quad 研究稿 47}{沿特征线计时的多轮积分估计}
+给定实值 $f\in C_c^\infty(\R)$，考虑
+\[
+          U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\quad U_t(x,0)=0 .
+\]
+\src{wave_1d_return}{第 16 稿}把一维问题归结为有限时间内同一点能否无限次穿零。\src{wave_1d_peak_flux}{第 46 稿}在每轮峰顶附近给出了空间导数平方的带权积分下界。现在对同一初值的全部轮次证明一组上界。
+
+\sect{只用普通时间的结论}
+设 $U$ 在 $[0,T)$ 光滑，$T$ 有限，$I$ 是 $\{f\ne0\}$ 的一个分支。取 $\Om=I\times(0,T)$。从 $P\in\Om$ 沿两族特征分别向过去、未来走，遇到 $U=0$ 或时间端点就停。四段时长中最短的一个记作 $d(P)$。
+
+\lead{\note{定理 A}有绝对常数 $C$，使
+\[
+  \boxed{\quad
+   \iint_{\Om}\left[d\left(\left|\frac{U_t}{U}\right|+|U_x|\right)\right]^{4+2\sqrt2}
+                               \dw\le C\vol .\quad}                  \tag{1}
+\]
+在 $U=0$ 处令被积函数为零。无需初值的导数界或正下界，常数也不依赖穿零次数。}
+
+若沿每段把时长改为 $\int\sqrt{|U(P)|/|U(X(t),t)|}\ddt$，则可得指数尾界。第 3 至 15 页证明这些估计，并检验单族特征上的最优性。第 16 页起把上界与峰顶积分结合。
+
+\sect{尚缺的一步}
+计时在每次穿零处重新开始。若时长很短，式 (1) 对未乘时长的导数控制就会减弱。本稿给出累积时这一损失必须满足的级数条件，仍未判定一维整体光滑性。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[->,muted] (-5,-1.5)--(-5,1.65) node[above] {$t$};
+ \draw[muted,densely dashed] (-4,0)--(4,0);
+ \draw[ink,thick] (-4,-1.54).. controls (-2.8,-.60) and (0,-1.10)..(1.65,-1.32)
+                       .. controls (2.5,-1.43) and (3,-1.46)..(4,-1.31);
+ \draw[ink,thick] (-4,1.18).. controls (-2,1.87) and (0,1.21)..(1.1,1.02)
+                       .. controls (2,.86) and (3,.82)..(4,1.15);
+ \draw[teal,very thick] (-1.36,-.97)..controls(-1.36,-.54) and (-.74,-.35)..(0,0)
+                    ..controls(.74,.35) and (1.1,.58)..(1.1,1.02);
+ \draw[link,very thick] (1.65,-1.32)..controls(1.65,-.6) and (.74,-.35)..(0,0)
+                    ..controls(-.74,.35) and (-1.74,.72)..(-1.74,1.51);
+ \fill[ink] (0,0) circle (1.7pt) node[right=5pt,fill=white,inner sep=.5pt] {$P$};
+ \node[teal,left] at (-1.42,-.45) {$D_{-,0}^-$};
+ \node[link,right] at (1.60,-.57) {$D_{+,0}^-$};
+ \node[teal,right] at (1.18,.58) {$D_{-,0}^+$};
+ \node[link,left] at (-1.67,.71) {$D_{+,0}^+$};
+ \node[ink,right] at (4,-1.31) {$u=0$};
+ \node[ink,right] at (4,1.15) {$u=0$};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}四个时长按竖直方向的时间差计算。上标区分过去与未来，第一个下标确定特征族。}
+\end{center}
+
+\p{02}{正反时间都要用}{怎样量出特征线上的一段时间}
+在 $u=|U|>0$ 处，置 $z=u_t/u,\ w=u_x$。固定 $\sigma=\pm1$，取
+\[
+        X'=-\sigma u(X,t),\qquad q=z+\sigma w,\qquad s=z-\sigma w .
+\]
+方向的记法使得 $\dd\log u(X(t),t)/\dd t=s$，而 $q$ 沿线有不含二阶导数的微分方程。下文先从过去向未来计算，入口时刻允许随特征线改变。
+
+设当前时刻为 $t$，沿该线向过去遇到的首个零点或初始时刻为 $a$。定义
+\[
+ D_{\sigma,\kp}^-(P)
+       =\int_a^t\left(\frac{u(P)}{u(X(v),v)}\right)^\kp\dd v .
+                                                                    \tag{2}
+\]
+向未来遇到第一个零点或时间上界 $T$ 时停止，终点记为 $b$，相应积分从 $t$ 到 $b$，记作 $D_{\sigma,\kp}^+(P)$。若 $b=T$，按单调极限理解，允许无穷。取
+\[
+                d_\kp=\min_{\sigma=\pm1}\min(D_{\sigma,\kp}^-,D_{\sigma,\kp}^+).
+\]
+于是 $d_0=d$。单独沿一族并保留一个符号时，检验的量是
+\[
+      Y=D_{\sigma,\kp}^-(q)_+,\qquad r_+=\max(r,0).
+\]
+另一个时间方向控制 $D_{\sigma,\kp}^+(-q)_+$，因为反转时间并将 $\sigma$ 改为 $-\sigma$，特征轨迹相同而 $q,s$ 均变号。无穷乘零时按时间截短后取极限。
+
+\sect{估计可用在哪些区域}
+除了第 1 页的 $\Om$，还可用一族特征线扫过的区域。每条线上只取一段时间，入口和出口可以随标签改变。在入口重新计时，遇到零点也重新计时。只取一条特征线时，用特征流的空间导数作为时间积分的权重。下文分别说明哪些结论可在这样的局部区域中检验。
+
+\p{03}{从原方程到一条特征线}{沿线只剩下两个一阶导数}
+记 $D_-=\dt-\sigma u\dx$。由方程，
+\[
+ z_t=u u_{xx}-z^2,\qquad w_t=u z_x+wz,\qquad
+        D_- q=-z s=-\tfrac12(q+s)s .
+\]
+也可写成 $D_-(\sqrt u\,q)=-\tfrac12\sqrt u\,s^2$，见\src{wave_1d_return}{第 16 稿第 5 节}。所以每个正值段内 $q>0$ 的部分至多是一段，且位于起始一侧。
+
+令 $J>0$ 为固定时刻对起始横坐标求导所得的流导数，故
+\[
+          J'/J=-\sigma w=(s-q)/2,\qquad \dw=J\,\dd\xi\ddt .         \tag{3}
+\]
+这里 $\xi$ 是初始位置，撇号表示沿线求导。单条线上的 $J$ 可任取正的常数倍。写 $D=D_{\sigma,\kp}^-$，记 $V=Ds$，在 $q>0$ 时有 $Y=Dq$。由式 (2) 得
+\[
+ \begin{aligned}
+ D'&=1+\kp sD,\\
+ (JD)'/J&=1-Y/2+(\kp+1/2)V,\\
+ DY'&=Y+(\kp-1/2)YV-V^2/2 .
+ \end{aligned}                                                      \tag{4}
+\]
+
+\lead{\note{基本公式}设 $\Phi(0)=0$，在正半轴上分段光滑、连续非降。在 $q>0$ 处，
+\[
+ \begin{aligned}
+ \frac{(JD\Phi(Y))'}J
+  ={}&[1-Y/2+(\kp+1/2)V]\Phi(Y)\\
+     &+[Y+(\kp-1/2)YV-V^2/2]\Phi'(Y).
+ \end{aligned}                                                      \tag{5}
+\]
+在 $q\le0$ 处左端几乎处处为零。右端只涉及 $Y,V$，因而能在不同的轮次上使用同一组常数。}
+
+\p{04}{穿零与截短}{入口项为什么不会逐轮累加}
+在紧光滑时段内，固定空间点上 $U_{tt}=(UU_{xx})U$。故初始零点保持静止，$I$ 内的时间零点全部横截。特征不能碰到分支的静止端点，因为速度在每个紧时段上关于空间局部 Lipschitz。沿任一特征，零点处 $X'=0$，故同样横截。
+
+\sect{沿线积分}
+若入口 $a$ 是零点，存在 $v>0$ 使 $u(X(t),t)=v(t-a)+O((t-a)^2)$。因而对 $\kp<1$，
+\[
+ q,s=\frac1{t-a}+O(1),\qquad
+ D\sim\frac{t-a}{1-\kp},\quad Y\to\frac1{1-\kp},\quad
+                    JD\Phi(Y)\longrightarrow0.                    \tag{6}
+\]
+若在正值处开始，则 $D\to0,\ Y\to0$。在末端 $JD\Phi(Y)\ge0$，返回零点前还有 $q<0$。故积分式 (5) 后左边的积分非负。
+
+使用 $\Phi(Y)=Y^p,\ p>0$ 时，即使 $p<1$ 也可先在 $q>0$ 的内段上积分。$\sqrt u\,q$ 单调，正部的正幂可在保持严格正值的紧内段上使用链式法则，趋于零时由截短取极限。下文的非负积分项用单调收敛处理。
+
+\sect{从一条线回到整个区域}
+固定初始标签。在任一紧时间段，沿线零点不可能累积。对标签求导的公式 (3) 在各零点处连续相接，因速度为零，分段改变端时刻产生的位移项为零。也可对流取差商，在去掉有限个零点后用有界收敛求得式 (3)。
+
+先在每条线的每一段上用 $J\ddt$ 作测度，再求和、对标签积分。上下界均为非负积分，最后把截短时刻增至 $T$。向未来的计时随截短时刻非降，故反向估计也成立。零点图在时空中为零测集，可直接略去。这样即使 $T$ 前有无限多轮，右端仍只计算一次总面积。
+
+\p{05}{幂次估计}{完成平方后得到的区间}
+记 $\av{F}$ 为对 $J\ddt$ 的平均，取平均的范围是任一完整或截短的沿线段，$Y=0$ 的部分也计入分母。写
+\[
+             A=\kp-\tfrac12,\quad B_m=1+Am,\quad
+             C_m=m-1-B_m^2,\qquad m>1 .
+\]
+在 $q>0$ 处取 $\Phi(Y)=Y^{m-1}$，式 (5) 成为
+\[
+ \begin{aligned}
+ \frac{(JDY^{m-1})'}J
+     = mY^{m-1}
+      &-\frac{C_m}{2(m-1)}Y^m\\
+      &-\frac{m-1}{2}Y^{m-2}
+          \left(V-\frac{B_m}{m-1}Y\right)^2 .
+ \end{aligned}                                                      \tag{7}
+\]
+含 $Y^{m-2}$ 的项只在 $Y>0$ 上计算。若 $C_m>0$，由上页和 Hölder 不等式，
+\[
+     \av{Y^m}\le\frac{2m(m-1)}{C_m}\av{Y^{m-1}},
+       \qquad \av{Y^m}^{1/m}\le\frac{2m(m-1)}{C_m}.                  \tag{8}
+\]
+
+\sect{哪些参数能用}
+$C_m=-A^2m^2+2(1-\kp)m-2$。当 $|\kp|<1/\sqrt2$ 且 $\kp\ne1/2$ 时令
+\[
+       m_\pm=\frac{1-\kp\ \pm\sqrt{1/2-\kp^2}}{(\kp-1/2)^2},
+                       \qquad \beta=m_+ .                           \tag{9}
+\]
+两根之间 $C_m>0$。事实上 $m_-\ge1$，因为 $C_1\le0$ 且 $1-\kp-A^2=3/4-\kp^2>0$，抛物线顶点在一的右侧。由式 (8) 和降低幂次可得所有 $0<p<\beta$ 的平均上界。$\kp=1/2$ 时 $C_m=m-2$，第 9 页将单独处理。
+
+\begin{center}
+\begin{tikzpicture}[x=6.0cm,y=.26cm,font=\small]
+ \fill[teal!12] plot[variable=\r,domain=0:3.5,samples=100]
+       ({.5-(1+\r)/(1+\r*\r)},{1+\r*\r})
+        -- plot[variable=\r,domain=3.5:0,samples=100]
+       ({.5+(\r-1)/(1+\r*\r)},{1+\r*\r}) -- cycle;
+ \foreach \k in {-1,1}{
+ \draw[teal,thick] plot[variable=\r,domain=0:3.5,samples=100]
+       ({.5+(\k*\r-1)/(1+\r*\r)},{1+\r*\r});}
+ \draw[muted,->] (-.87,0)--(.92,0) node[right] {$\kappa$};
+ \draw[muted,->] (-.80,0)--(-.80,14.4) node[above] {$m$};
+ \draw[link,dashed] (0,0) node[below] {$0$}--(0,6.82843)--(-.8,6.82843) node[left] {$4+2\sqrt2$};
+ \fill[link] (0,6.82843) circle (1.5pt);
+ \draw[muted,dashed] (.5,0) node[below] {$1/2$}--(.5,13.25);
+ \node[below] at (-.5,0) {$-1/2$};
+ \node[teal] at (.26,7.7) {$C_m>0$};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}阴影表示式 (7) 中可以直接保留 $Y^m$ 正积分的参数。图只画出有限的 $m$ 范围。}
+\end{center}
+
+\p{06}{单族特征线的临界幂次}{上界取等的方向只剩一个比例}
+取第 5 页式 (9) 的参数，令
+\[
+           B=\frac{1+A\beta}{\beta-1},\qquad B^2=\frac1{\beta-1}.
+\]
+固定 $m\in(\max\{1,m_-,\beta-1\},\beta)$。由式 (8)，$\av{Y^{\beta-1}}$ 有只依赖 $\kp$ 的上界。以下 $C_\kp$ 可以随行改变。
+
+\lead{\note{定理 B}对任意一条特征的任一上述线段，及 $L\ge1$，
+\[
+ \begin{aligned}
+    \av{\ind_{\{Y>L\}}}&\le C_\kp L^{-\beta},\\
+    \av{\ind_{\{Y>0\}}Y^{\beta-2}(V-BY)^2}&\le C_\kp .
+ \end{aligned}                                                      \tag{10}
+\]
+把平均改成对应时空区域的面积平均，两式仍成立。}
+
+\sect{证明}
+第二式在式 (7) 中直接取 $m=\beta$ 即得。第一式用连续的分段幂函数
+\[
+         \Phi(y)=
+            \begin{cases}
+                 y^{\beta-1},&0\le y\le L,\\
+                 L^{\beta-m}y^{m-1},&y>L .
+            \end{cases}
+\]
+在 $Y\le L$ 的部分，式 (5) 至多为 $\beta Y^{\beta-1}$。在 $Y>L$ 的部分，按式 (7) 并记 $c_m=C_m/(2(m-1))>0$，其上界为
+\[
+           L^{\beta-m}(mY^{m-1}-c_mY^m)
+           \le \beta Y^{\beta-1}-c_m L^\beta .
+\]
+积分，使用边界项的非负性，即得第一式。\finish
+
+在 $Y>0$ 上有 $V/Y=s/q$。所以只要该比值与 $B$ 保持固定正距离，式 (10) 第二行就直接给出 $\beta$ 次幂积分界。对 $\kp=0$，这个唯一的特殊比例是 $1-\sqrt2$。
+
+\p{07}{两族特征线合用}{为什么普通时间能取到临界幂次}
+令 $q_1=z+w,\ q_2=z-w$，于是 $\max(|q_1|,|q_2|)=|z|+|w|$。先考虑 $|\kp|<1/\sqrt2,\ \kp\notin\{-1/2,1/2\}$。对每个 $q_i$，为其正部从过去计时、负部从未来计时。由式 (10) 第二行，换用较短的 $d_\kp$ 得
+\[
+  \iint_{\Om\cap\{q_i\ne0\}}
+       d_\kp^\beta |q_i|^{\beta-2}(q_{3-i}-Bq_i)^2\dw
+       \le 2C_\kp\vol,\qquad i=1,2 .                               \tag{11}
+\]
+时间反转时 $q_i$ 和 $q_{3-i}$ 同时变号，平方项不变。
+
+\sect{两个平方项不能同时为零}
+设 $|q_1|\ge|q_2|$ 且 $q_1\ne0$，置 $v=q_2/q_1$。去掉共同的时长因子再除以 $|q_1|^\beta$，第一个平方项变为 $(v-B)^2$。若 $v\ne0$，第二项变为 $|v|^{\beta-2}(1-Bv)^2$。在 $v=0$ 附近第一项已有正下界。在其余紧集上要使两者同时消失，必须 $v=B,\ Bv=1$。这要求 $\beta=2$。因 $C_2=1-4\kp^2$，两种可能的参数均已排除。交换两下标同理。由此
+\[
+       \iint_\Om[d_\kp(|z|+|w|)]^\beta\dw\le C'_\kp\vol .             \tag{12}
+\]
+$\kp=0$ 给出 $\beta=4+2\sqrt2$，即定理 A。\finish
+
+\sect{区别两种平均}
+式 (10) 针对单族，可用一条线的流导数加权。式 (12) 要把两族的线积分都换成同一时空区域上的面积积分。第 13 页的单族例子不会否定式 (12)。这里不主张式 (12) 的指数最优。
+
+\p{08}{权重参数的选择}{普通时间与平方根权重相距多远}
+取一个目标幂次 $m>1$。由 $C_m>0$ 得到计时权重的范围
+\[
+ \frac12-\frac{1+\sqrt{m-1}}m
+       <\kp<\frac12+\frac{\sqrt{m-1}-1}m .                          \tag{13}
+\]
+区间外仍可先升至更大的可用幂次再用 Hölder 不等式。下表列的是式 (7) 在该次幂上直接产生正系数的开区间。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccc}
+\toprule
+$m$ & 左端点 & 右端点\\
+\midrule
+$2$ & $-1/2$ & $1/2$\\
+$5$ & $-1/10$ & $7/10$\\
+$4+2\sqrt2$ & $0$ & $1/\sqrt2$\\
+$10$ & $1/10$ & $7/10$\\
+$26$ & $7/26$ & $17/26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{怎样读出特定权重下的量}
+普通时间对应 $\kp=0$，沿单族可直接取到小于 $4+2\sqrt2$ 的任何正次幂。取 $\kp=1/2$，式 (13) 对一切 $m>2$ 成立。此时
+\[
+       D=\sqrt{u(X(t),t)}
+                \int_a^t \frac{\dd v}{\sqrt{u(X(v),v)}} .
+\]
+若从入口到该点的全部振幅至多为 $H$，则 $D\ge(t-a)\sqrt{u/H}$。特别地，目标点位于这条线段的高振幅部分时，这一时长不会比普通时长小很多。若途中曾出现很高的振幅，两者则可能相差很大。
+
+在另一个特殊值 $\kp=-1/2$，式 (9) 给出 $\beta=2,\ B=-1$。此时两个平方项都只控制 $q_1+q_2=2z$，因此第 7 页的论证不适用。第 6 页的单族结论仍然成立。
+
+\p{09}{平方根权重}{指数尾界及其临界常数}
+以下取 $\kp=1/2$。先看式 (8) 给出的矩。对整数 $m\ge3$，
+\[
+           \av{Y^m}\le\frac{2m(m-1)}{m-2}\av{Y^{m-1}} .
+\]
+由 $m=3$ 的界可控制二阶矩，继而 $\av{Y^m}\le C\,2^m m!(m-1)$。因此 $\av{\exp(cY)}$ 对每个 $c<1/2$ 都有统一上界。为得到精确的尾部阶数，下面直接处理式 (5)。
+
+\lead{\note{定理 C}有绝对常数 $C$ 使任一正值线段上均有
+\[
+             \av{\ind_{\{Y>L\}}}\le C(1+L)e^{-L/2},\qquad L\ge0 .
+                                                                    \tag{14}
+\]
+常数 $1/2$ 和前面的线性因子对一般单族估计都不能改进。取四段最短时长，亦有
+\[
+   |\{P\in\Om:d_{1/2}(|z|+|w|)>L\}|
+                     \le 4C(1+L)e^{-L/2}\vol .                     \tag{15}
+\]}
+
+\sect{导数项最不利时的上界}
+对 $y>0$ 且 $\Phi(y),\Phi'(y)>0$，令 $k(y)=\Phi'(y)/\Phi(y)$。式 (5) 右端除以 $\Phi(Y)$ 并在 $V$ 上配方，得
+\[
+       1-Y/2+Yk(Y)+\frac1{2k(Y)}
+          -\frac{k(Y)}2\left(V-\frac1{k(Y)}\right)^2 .              \tag{16}
+\]
+$\kp=1/2$ 使式 (5) 中的 $YV$ 项恰好消去。取 $k$ 略小于 $1/2$，余下的负项可用来控制大值部分。式 (15) 由式 (14) 对四个方向应用后取并集得到。
+
+\p{10}{定理 C 的证明}{达到指数临界值还要保留一个线性因子}
+只需考虑 $L\ge24$。取连续非降函数
+\[
+ \Phi(y)=
+ \begin{cases}
+  (y/12)e^6/64,&0\le y<12,\\
+  e^{y/2}/(y-4)^2,&12\le y\le L,\\
+  e^{L/2}e^{(y-L)/4}/(L-4)^2,&y>L .
+ \end{cases}
+\]
+在第一段 $k=1/y$，式 (16) 前四项之和恰为二，所以式 (5) 右端至多是常数。在中段 $k=1/2-2/(y-4)>0$，前四项之和为
+\[
+             -\frac8{y-4}+\frac4{y-8}
+                 =-\frac{4(y-12)}{(y-4)(y-8)}\le0 .
+\]
+最后一段 $k=1/4$，前四项之和为 $3-y/4\le-y/8$。因此式 (5) 在 $Y>L$ 上至多为 $-Le^{L/2}/(8(L-4)^2)$。用第 4 页的积分法即得式 (14)。\finish
+
+\sect{对任意小集合积分}
+令 $F=d_{1/2}(|z|+|w|)$。若 $E\subset\Om$，$0<|E|\le\vol$，则
+\[
+                \iint_E F^2\dw
+                  \le C|E|\log^2\!\frac{e\vol}{|E|}.                \tag{17}
+\]
+事实上令 $K=8\log(e\vol/|E|)$。在分层公式 $2\int_0^\infty r|E\cap\{F>r\}|\dd r$ 中，前一段至多为 $K^2 |E|$，后一段由式 (15) 至多为 $C\vol(1+K)^2 e^{-K/2}$。两者给出式 (17)。
+
+对任一固定 $c<1/2$，同一尾界还给出 $\iint_\Om e^{cF}\dw\le C_c\vol$。后文将把这两种形式分别用于单轮和一列完整轮次。
+
+\p{11}{从一条线的数据得到局部解}{沿线常微分方程够用的情形}
+本节只讨论严格正的紧特征段，不含穿零端点。取 $\sigma=1$。给定 $[t_0,t_1]$ 附近的光滑函数 $y>0$，置 $s_0=y'/y$。给定光滑 $q_0$ 满足
+\[
+                    q_0'=-\tfrac12(q_0+s_0)s_0 .                   \tag{18}
+\]
+\lead{\note{局部实现引理}设 $X_0'=-y$。在整条紧弧 $(X_0(t),t)$ 的某个开邻域内存在光滑正解，使沿该弧
+\[
+             u=y,\qquad u_t/u+u_x=q_0,\qquad u_t/u-u_x=s_0 .
+\]
+邻域的宽度允许依赖数据及区间长度。}
+
+\sect{求交点的时间导数}
+用特征坐标 $(a,b)$，令 $b=0$ 对应给定弧，$a$ 在该弧上就是物理时间。设 $m=t_a,\ n=t_b,\ Z=(q+s)/2$。考虑
+\[
+ \begin{array}{ll}
+          m_b=-Zmn, & s_b=-Z q n,\\
+          n_a=-Zmn, & q_a=-Z s m .
+ \end{array}                                                       \tag{19}
+\]
+在 $b=0$ 上给 $m=1,\ s=s_0(a)$，在 $a=t_0$ 上给 $n=1,\ q=q_0(t_0)$。于 $b=0$，第二行恢复 $q=q_0(a)$ 和严格正的 $n$。
+
+取比原时间段略大的紧区间。给定接近初值的连续函数 $m,s$，第二行是关于 $a$ 的常微分方程，先线性求 $q$，再用指数求 $n$。由积分公式，这一操作在连续函数的一致范数下局部 Lipschitz。代入第一行后，关于 $b$ 的常微分方程在此函数空间内有局部解。具体地，取一致范数小球，在足够短的双向 $b$ 区间上，第一行的积分算子把小球映回自身且是压缩映射。
+
+\p{12}{局部实现引理的证明}{恢复物理坐标并验证原方程}
+由第二行 $n,q$ 关于 $a$ 有连续导数。此时第一行对 $m,s$ 是以 $a$ 为参数、系数 $n,q$ 已给定的光滑常微分方程，故 $m,s$ 也关于 $a$ 有连续导数。如此逐阶提升，关于 $b$ 的导数由第一行及第二行的积分公式依次得到。缩小区域后 $m,n>0$。
+
+依次求出下列三个函数，初值取在 $(t_0,0)$，
+\[
+ \begin{array}{ll}
+ t_a=m,\quad t_b=n, & t=t_0,\\
+ (\log u)_a=s m,\quad(\log u)_b=q n, & u=y(t_0),\\
+ X_a=-u m,\quad X_b=u n, & X=X_0(t_0).
+ \end{array}                                                       \tag{20}
+\]
+每一行都是闭形式。第一行由式 (19) 直接得到，第二行的混合导数同为 $-2Z^2mn$，第三行的混合导数同为 $-u(q-s)mn/2$。在 $b=0$ 上，各值与给定数据相符。
+
+\sect{为什么这给出一份解}
+雅可比行列式的绝对值为 $2u m n>0$。若 $(a,b)$ 与 $(\tilde a,\tilde b)$ 有相同的时间而 $a<\tilde a$，则 $b>\tilde b$，两点的 $X$ 严格有序。因此变换在小矩形内单射。
+
+用物理坐标读式 (20)，得到 $u_t/u=Z,\ u_x=(q-s)/2$。对一般光滑正函数恒有
+\[
+ (\dt-u\dx)(u_t/u+u_x)
+       = (u_{tt}-u^2 u_{xx})/u-Zs .
+\]
+式 (19) 中 $q_a/m=-Zs$，故方程成立。\finish
+
+若某一严格尾部不等式在给定弧的一段紧子区间上成立，则在足够窄的特征带上仍成立。流导数与式 (2) 也连续依赖入口标签。因此下文单条线的下界可在正面积特征带上取得，常数至多损失固定倍数。
+
+\p{13}{幂次的局部最优性}{用同一条公式检验一族权重}
+取实数 $b$，用新参数 $\ell$ 描述一条特征。从 $\ell=0$ 开始，令
+\[
+ \begin{aligned}
+   c&=b(1+b)/2,\qquad \frac{\dd t}{\dd\ell}=e^{c\ell},\\
+   y&=e^{b\ell},\qquad q=e^{-c\ell},\qquad s=bq .
+ \end{aligned}
+\]
+直接代入得 $s=y'/y,\ q'=-cq^2$，恰好满足式 (18)。每个有限 $\ell$ 段均可用局部实现引理。以 $J(0)=1$ 归一化，由式 (2)、(3) 得
+\[
+ \begin{aligned}
+ J\ddt&=e^{-\lambda\ell}\dd\ell,\qquad
+               \lambda=(1-2b-b^2)/2,\\
+ Y&=\int_0^\ell e^{h(\ell-v)}\dd v,\qquad
+               h=(\kp-1/2)b-b^2/2 .
+ \end{aligned}                                                      \tag{21}
+\]
+
+\sect{取临界的导数比例}
+若 $|\kp|<1/\sqrt2$ 且 $\kp\ne1/2$，取 $b=B$，定义见第 6 页。因为 $\beta$ 是 $C_m=0$ 的较大根，
+\[
+     h=\frac{2A(1+A\beta)-1}{2(\beta-1)}>0,\qquad \lambda=\beta h .
+\]
+故 $Y=(e^{h\ell}-1)/h$。将区间取至 $\ell=\log(1+hL)/h+2$，其中末尾一个单位区间全有 $Y>L$。其 $J\ddt$ 测度占比至少为 $c_\kp(1+hL)^{-\beta}$，与式 (10) 的幂次相同。
+
+在 $[0,M]$ 上，$Y^\beta e^{-\lambda\ell}$ 趋向 $h^{-\beta}$，而总测度有统一上界。故 $\beta$ 阶平均随 $M$ 发散。由连续性，在每个固定 $M$ 上可取足够窄的特征带，保留至少一半的平均值。单族估计一般不能改成同阶强积分界。
+
+\p{14}{指数尾部与参数范围}{为什么必须保留线性因子}
+取 $1\le t\le T_1$，选
+\[
+        y=t,\qquad s=1/t,\qquad q=1/t+1/\sqrt t .
+\]
+由式 (18) 验证后用局部实现引理。当 $\kp=1/2$ 时
+\[
+  J=e^{1-\sqrt t},\quad D=2(t-\sqrt t),\qquad
+                       Y=2\sqrt t-2/\sqrt t .
+\]
+置 $r=\sqrt t$，加权测度为 $2r e^{1-r}\dd r$。取 $\sqrt{T_1}=L/2+3$，其中 $L\ge4$。在 $L/2+2\le r\le L/2+3$ 上 $Y>L$。总测度有统一上界，故
+\[
+                 \av{\ind_{\{Y>L\}}}\ge c(1+L)e^{-L/2}.            \tag{22}
+\]
+这证明式 (14) 的尾部阶数达到最优。此例也使 $\av{e^{Y/2}}$ 无统一上界。
+
+\sect{若权重超出可用范围}
+若 $\kp\ge1/\sqrt2$，在式 (21) 中取 $b=-1+\sqrt2$。若 $\kp\le-1/\sqrt2$，取 $b=-1-\sqrt2$。两者均有 $\lambda=0$ 且 $h\ge0$。故 $J\ddt=\dd\ell,\ Y\ge\ell$。在 $[0,4L]$ 的后一半均有 $Y>L$。这排除了任何对全部正值特征段都成立且随 $L\to\infty$ 趋零的尾界。即使 $\kp\ge1$，在这里也只从严格正值处开始，式 (2) 没有入口奇性。
+
+\sect{结论的范围}
+这些局部例子检验了仅凭正值段内的方程能得到的单族界。它们没有要求某一整条初始直线上的时间导数为零，也没有给出无限多次穿零。把它们作为原题的一维反例还缺少初始条件及多轮演化两方面的证明。
+
+\p{15}{从单族到多轮}{计时从哪里开始，结论有何区别}
+设 $\Om=I\times(0,T)$。在每一族的每一条线内，按两个时间端点和全部零点分段。在紧时限上，每段 $J\ddt$ 的总量相加再对入口标签积分，恰为 $\vol$。以普通时间为例，式 (10) 给出
+\[
+ \sum_j\iint_{\Omega_j\cap\{q>0\}}
+       (D_{\sigma,0}^-)^\crit q^{\crit-2}
+                 (s+(\sqrt2-1)q)^2\dw\le C\vol ,                   \tag{23}
+\]
+其中 $\crit=4+2\sqrt2$，$\Omega_j$ 是第 $j$ 张图和第 $j+1$ 张图之间落入 $\Om$ 的部分，另含 $j=0$ 的初始段。每条线上穿过各图的次序与固定竖线相同，因为 $X'=0$ 于交点。最后截断的段也能使用。式 (23) 已经对全部轮次作了加法，不要求对每张图分别控制 $J$。
+
+\sect{两种可以直接使用的区域}
+第一种是在整个分支内按式 (2) 计时。对任意一族，仅在 $U=0$ 或时间端点重新开始。第 16 至 19 页将在这个区域上使用式 (1)、(15)。
+
+第二种是取一个时空矩形或特征四边形，每次从相应方向进入区域时也重新计时。与一条特征的交集若分成几段，可逐段使用。按第 4 页的论证，面积平均上界不变，四方向的最短时长也按新入口重新计算。第 20 至 22 页用这种方式给出局部推论。
+
+\sect{为什么可以向未来计时}
+在闭的截短时段上，反向流的标签取在较晚截面，仍用其自身的流导数换元。因此正反两个方向的权重在回到物理面积后完全相同。若时间上界本身就是最大光滑时间，先在内部截短再用单调收敛即可。
+
+\p{16}{用多轮上界约束原问题}{在峰顶集合上去掉导数}
+固定 $x_0\in I$。记该点的穿零时刻为 $t_1<t_2<\cdots$，只取 $t_{j+1}<T$ 的轮次。在 $(x_0,t_j)$ 与 $(x_0,t_{j+1})$ 之间，令 $\Qd_j$ 为可沿 $|X'|\le u$ 的路径从下顶点到达、又能到达上顶点的全部点。记
+\[
+  H_j=\max_{\Qd_j}u,\qquad \Delta_j=t_{j+1}-t_j,\qquad
+  G_j=\Qd_j\cap\{u>H_j e^{-1/8}\}.
+\]
+各 $G_j$ 的闭包紧含在 $\Om\cap\{u>0\}$，而且属于互不相交的时间段。由\src{wave_1d_peak_flux}{第 46 稿定理 B}，取 $\lambda=1,\ h=1/8$ 得
+\[
+     c_0:=10^{-4}/64
+            \le\iint_{G_j}\frac{w^2}{u}\dw=:\mu(G_j).
+                                                                    \tag{24}
+\]
+此处扩大了该稿使用的区域，去掉了对导数比值的限制，从而 $G_j$ 只涉及特征位置和振幅。
+
+\sect{两个不含导数的积分}
+记 $M=\vol$，$\dd\nu=\dw/M$。使用第 2 页的全时段计时，令
+\[
+    A=\frac{M}{u d_0^2},\qquad B=\frac{M}{u d_{1/2}^2},\qquad
+    K_j=\int_{G_j} A^{\sqrt2}\,\dd\nu,\qquad
+    L_j=\int_{G_j} B\log^2(e+B)\,\dd\nu .                            \tag{25}
+\]
+本页起 $A,B$ 专指上式中的函数。每个固定轮次的两项都有限且为正。事实上 $G_j$ 的闭包与时间端点及零集有正距离。由局部光滑性，从其中每点出发，四条弧都有统一长度的一小段，且振幅比有统一正下界。全时段的未来积分若在某一方向为无穷，也不影响四者的最小值。
+
+\p{17}{普通时间的级数条件}{每轮下界与有限总积分怎样配合}
+\lead{\note{定理 D}有绝对常数 $C_1,C_2$，对任意初值、任一分支、任一 $x_0\in I$ 及其在 $T$ 前的全部完整轮次，有
+\[
+ \begin{aligned}
+     \sum_j K_j^{-(1+\sqrt2)}&\le C_1,\\
+     \sum_j (c_0-64 L_j)_+&\le C_2 .
+ \end{aligned}                                                       \tag{26}
+\]
+特别地，若同一点在有限时间内发生无限次穿零，则 $K_j\to\infty$ 且 $\liminf L_j\ge c_0/64$。}
+
+\sect{第一式的证明}
+令 $F_0=d_0(|z|+|w|)$，$\crit=4+2\sqrt2$。由于 $2/\crit+1/\sqrt2=1$，由式 (24) 及 Hölder 不等式，
+\[
+ c_0\le \int_{G_j} F_0^2 A\,\dd\nu
+       \le\left(\int_{G_j} F_0^\crit\,\dd\nu\right)^{2/\crit}
+              K_j^{1/\sqrt2}.
+\]
+取 $\crit/2$ 次幂并移项，用 $\crit/(2\sqrt2)=1+\sqrt2$ 得
+\[
+            c_0^{\crit/2} K_j^{-(1+\sqrt2)}
+                         \le \int_{G_j} F_0^\crit\,\dd\nu .
+\]
+所有这些区域互不相交，故定理 A 给出第一式。
+
+\sect{不必检查每一轮}
+若选的是连续的 $N$ 轮，而在其中有 $k$ 轮满足 $K_j\le R$，则 $k\le C_1 R^{1+\sqrt2}$。在固定初值下，若有无限轮，则在 $j\ge N$ 的部分还可用趋于零的系数代替 $C_1$。因此可只对一部分有统一上界的轮次进行计数。
+
+\p{18}{平方根权重的条件}{对数平方来自指数尾界}
+令 $F=d_{1/2}(|z|+|w|)$。对任意 $x,y\ge0$，有
+\[
+          x^2y\le64y\log^2(e+y)+C e^{x/4}.                          \tag{27}
+\]
+事实上若 $x\le8\log(e+y)$，第一项已足够。否则 $y<e^{x/8}$，利用 $\sup_{x\ge0}x^2 e^{-x/8}<\infty$ 即得。
+
+由式 (24)、(25)、(27)，
+\[
+     c_0\le\int_{G_j} F^2 B\,\dd\nu
+            \le64L_j+C\int_{G_j} e^{F/4}\,\dd\nu .
+\]
+取差的正部后相加。因式 (15) 给出 $\int_\Om e^{F/4}\dd\nu\le C'$，定理 D 第二式得证。\finish
+
+\sect{一个延拓判据}
+记 $\mathcal G=\bigcup_jG_j$，取并集时固定 $x_0$。设解已在 $[0,T)$ 光滑，$T<\infty$。以下三个条件等价。
+\begin{enumerate}
+\item 解能在全空间光滑延拓过 $T$。
+\item 每个 $f(x_0)\ne0$ 的固定点都满足
+$\displaystyle\int_{\mathcal G}A^{\sqrt2}\dd\nu<\infty$。
+\item 每个这样的固定点都满足
+$\displaystyle\int_{\mathcal G}B\log^2(e+B)\dd\nu<\infty$。
+\end{enumerate}
+能延拓时，每个固定点只完成有限轮，由第 16 页知两个积分有限。若不能延拓，由\src{wave_1d_return}{第 16 稿定理 A}，有某个初始非零点在 $T$ 以前完成无限轮，定理 D 表明该点的两个积分都发散。判断时也允许在不同点分别选用第二项或第三项。这里对 $x_0$ 没有一致性要求。
+
+\p{19}{从级数到增长率}{允许普通时间的检验量逐轮增大}
+设有无限轮。对 $N=2^k$，记
+\[
+        \overline K_N=\frac1N\sum_{j=N}^{2N-1}K_j,\qquad
+        n_N(R)=\#\{N\le j<2N:K_j\le R\}.
+\]
+对任意正数列 $R_N$，式 (26) 给出
+\[
+   \sum_{N=2^k} \frac{N}{\overline K_N^{\,1+\sqrt2}}<\infty,\qquad
+   \sum_{N=2^k} \frac{n_N(R_N)}{R_N^{\,1+\sqrt2}}<\infty .           \tag{28}
+\]
+第一式用凸函数 $r\mapsto r^{-(1+\sqrt2)}$ 的 Jensen 不等式。第二式逐组保留小于等于阈值的项。这些组两两不交。
+
+\lead{例如，如果对每个可能累积的固定点，所有充分晚的组中至少有固定正比例的轮次满足
+\[
+                       K_j\le C[N\log(eN)]^{\sqrt2-1},
+\]
+则可以光滑延拓。比例和 $C$ 均可依赖初值及空间点。}
+确实 $(\sqrt2-1)(1+\sqrt2)=1$，故式 (28) 的第二个级数将至少像 $\sum_k1/(1+k)$ 一样发散。若去掉对数因子，只需这样的组有无穷多个。
+
+\sect{峰顶窗口仍可缩小}
+任取 $0<h_j\le1/8$，将 $G_j$ 改为 $u>H_j e^{-h_j}$ 的部分。仍用式 (25) 记其积分。式 (24) 的右端至少为 $10^{-4}h_j^2$，故
+\[
+      \sum_j h_j^\crit K_j^{-(1+\sqrt2)}\le C,\qquad
+      \sum_j(10^{-4}h_j^2-64L_j)_+\le C' .
+\]
+特别地，若 $\sum h_j^2=\infty$，第 18 页使用 $B$ 的判据不变。若改用 $A$ 且要求 $\sum K_j<\infty$，对第 17 页的 Hölder 估计再按 $j$ 用一次相同指数的 Hölder 不等式即可得出同一结论。
+
+\p{20}{单轮的局部推论}{峰顶面积很小时，哪些点必须靠近边界}
+固定一轮，暂去掉下标。取 $H,\Delta,G$ 如第 16 页，置
+\[
+      a=\frac{|G|}{H\Delta^2},\qquad
+      \mathcal B=\big\{|x-x_0|<2H\Delta,\
+                  t_j-\Delta<t<t_{j+1}+\Delta\big\}\cap\Om .
+\]
+传播速度在 $\Qd$ 内至多为 $H$，故整个四边形都满足 $|x-x_0|\le H\Delta/2$，且 $0<a\le1/2$。$\mathcal B$ 的面积至多为 $12H\Delta^2$。
+
+用第 15 页的第二种方式，从矩形的入口或最近的零点重新计时。所得最短时长记为 $\tilde d_0,\tilde d_{1/2}$。在 $G$ 上有 $u>H e^{-1/8}$。给定 $r>0$，用式 (1) 和 Hölder 不等式得
+\[
+ \begin{aligned}
+ \mu(G\cap\{\tilde d_0>r\Delta\})
+   &\le\frac{e^{1/8}}{H r^2\Delta^2}
+      \left(\iint_{\mathcal B}(\tilde d_0|w|)^\crit\dw\right)^{2/\crit}
+                       |G|^{1-2/\crit}\\
+   &\le C\,r^{-2} a^{1/\sqrt2}.
+ \end{aligned}                                                       \tag{29}
+\]
+将式 (17) 用于 $\mathcal B$ 中的 $G$，同理得
+\[
+ \mu(G\cap\{\tilde d_{1/2}>r\Delta\})
+                   \le C\,r^{-2} a\log^2(12e/a).                    \tag{30}
+\]
+两式都只用到矩形内的解。这里没有假设解在相邻轮次的峰值比有界。
+
+\sect{两种短时长同时出现}
+由式 (24)、(29)、(30)，取足够大的绝对常数 $C_*$，则在 $G$ 内至少有 $\mu$ 测度 $c_0/2$ 的点同时满足
+\[
+       \tilde d_0\le C_* \Delta a^{1/(2\sqrt2)},\qquad
+       \tilde d_{1/2}\le C_* \Delta\sqrt a\log(12e/a).              \tag{31}
+\]
+只需使两块删去的积分各不超过 $c_0/4$。实现两个最小值的弧可以不同。
+
+\p{21}{沿特征线查找原因}{短时长来自早遇零点还是更高振幅}
+仍取式 (31) 中的点，写 $\rho=C_*\sqrt a\log(12e/a)$。取 $0<\theta\le1$，考虑给出 $\tilde d_{1/2}$ 的那条弧。若沿线的实际时长至少为 $\theta\Delta$，令 $M_\theta$ 为头 $\theta\Delta$ 时长内 $u$ 的上确界，则
+\[
+      \rho\Delta\ge\tilde d_{1/2}
+          \ge\theta\Delta\sqrt{H e^{-1/8}/M_\theta},\qquad
+      \frac{M_\theta}{H}\ge e^{-1/8}\theta^2/\rho^2.                 \tag{32}
+\]
+也允许上确界无穷。若实际时长小于 $\theta\Delta$，则遇到零点、全局时间端点或矩形空间侧边。最后一种情形要求横向移动至少 $3H\Delta/2$，故沿所走的弧有 $\sup u/H\ge3/(2\theta)$。未截短矩形的上下边与 $G$ 的时间间隔至少为 $\Delta$，不会更早截断。
+
+\lead{\note{推论}若 $\rho<1$，取 $\theta=\rho^{2/3}$。在式 (31) 中的每一点，沿某条弧走不超过 $\theta\Delta$ 的时间，必遇到以下一种情况。
+\begin{itemize}
+ \item 遇到零点或全局时间端点。
+ \item 在这段弧上 $\sup u/H\ge e^{-1/8}/\theta$。
+\end{itemize}
+这里 $\theta\to0$ 随 $a\to0$ 成立。}
+
+\sect{怎样使用空间侧边的信息}
+若整个矩形内有 $u\le C_0 H$，且两全局时间端点距该轮都不小于 $\Delta$，那么在 $a$ 足够小时第二种情况不可能。于是至少有 $c_0/2$ 的峰顶积分来自沿某条特征在 $\theta\Delta$ 以内便遇到零点的点。若矩形中的振幅没有这一上界，必须保留式 (32) 所指的可能性。
+
+\p{22}{同一轮的内部估计}{把竖线上的高振幅时段扩到四边形}
+设原四边形内的一条竖线段 $x=x_1,\ p\le t\le q$ 满足
+\[
+                     u(x_1,t)\ge H e^{-1/32}\quad(p\le t\le q).
+\]
+这里要求整段都高。令 $\Qd'$ 为两端点之间的小特征四边形，显然 $\Qd'\subset\Qd$。
+
+\sect{选取正确的一对对角点}
+在特征坐标内 $F=u^2$ 满足 $F_{ab}=-4u^2w^2t_a t_b\le0$，见\src{wave_1d_diamonds}{第 7 稿第 3 页}。对 $\Qd'$ 内竖线右侧的点 $P$，沿正速度特征向过去、负速度特征向未来，分别与所给竖线段相交于 $P_-,P_+$。确实从下端点向未来的最右边界及从上端点向过去的最右边界都在 $P$ 的右侧，利用同族特征保序即可。左侧的点反射处理。
+
+以 $P_-,P_+$ 为下、上顶点的小四边形恰以 $P$ 为一个侧顶点。另一侧顶点记为 $P'$，它也在 $\Qd'$ 内。在相应的标签矩形上积分得
+\[
+        F(P)+F(P')\ge F(P_-)+F(P_+).
+\]
+因 $F(P')\le H^2$，得到 $F(P)\ge(2e^{-1/16}-1)H^2>e^{-1/4}H^2$。最后的不等式也可由 $2e^{-1/16}-1\ge7/8,\ e^{-1/4}\le4/5$ 验证。故 $\Qd'\subset G$。
+
+\sect{高振幅持续的时间}
+在 $\Qd'$ 内速度至少为 $H e^{-1/8}$。它的每一侧在某个水平截面上取到的横距，是从下端向未来和从上端向过去两个横距中较小的一个，故总宽度至少为 $2H e^{-1/8}\min(t-p,q-t)$。因此
+\[
+                |G|\ge \tfrac12H e^{-1/8}(q-p)^2,\qquad
+                q-p\le \sqrt{2e^{1/8} a}\,\Delta .                 \tag{33}
+\]
+这里 $a=|G|/(H\Delta^2)$。若竖线上有多段高振幅区间，对每一段均可分别使用这条界。
+
+\p{23}{严格正值的矩形内部}{无需预设斜率界的连续模}
+设矩形 $|x-x_c|<2H R,\ |t-t_c|<2R$ 上 $0<u\le H$。内矩形 $\mathcal B_1$ 把这两个半宽各缩小一半。在内矩形的每一点，任一方向到外矩形边界的时间至少为 $R$。按式 (2)，局部 $d_{1/2}\ge R\sqrt{u/H}$。令
+\[
+   \xi=\frac{x-x_c}{HR},\quad \tau=\frac{t-t_c}R,\qquad
+                        v=(u/H)^{3/2}.
+\]
+计算得到
+\[
+ \begin{aligned}
+   |v_\xi|&=\tfrac32 R\sqrt{u/H}|w|,\\
+   |v_\tau|&=\tfrac32 R(u/H)^{3/2}|z| .
+ \end{aligned}
+\]
+在标准内矩形 $(-1,1)^2$ 上，由式 (15)，
+\[
+           \int_{(-1,1)^2}\exp\big((|v_\xi|+|v_\tau|)/4\big)
+                                  \dd\xi\,\dd\tau\le C .            \tag{34}
+\]
+没有使用 $u$ 的统一正下界。
+
+\sect{从积分到点态差值}
+取 $(-1/2,1/2)^2$ 内距离为 $r\le1/8$ 的两点 $P,Q$，用以中点为心、半径 $r$ 的圆盘作共同平均。沿从 $P$ 出发的线段积分，再用极坐标，可把 $|v(P)-v_{\rm av}|$ 控制为
+\[
+   C\int_{|Y-P|<2r}\frac{|\nabla v(Y)|}{|Y-P|}\,\dd Y
+                \le C r^{1-2/m}\|\nabla v\|_{L^m},\qquad m\ge3 .
+\]
+第一步用径向积分中 $\int_0^{2r}s\dd s=2r^2$ 抵消平均的分母，第二步中共轭指数至多为 $3/2$。由式 (34)，梯度范数至多为 $Cm$。对 $Q$ 同样处理，取 $m=\max(3,\log(1/r))$ 得
+\[
+                     |v(P)-v(Q)|\le C r\log(e/r).                  \tag{35}
+\]
+若两点振幅均至少为 $cH$，直接换回 $u/H$ 只须乘一个依赖 $c$ 的常数。
+
+\p{24}{把正值区的估计用于峰值}{在最高点附近能保证多大的区域}
+仍用第 20 页的记号。设 $P$ 是 $\Qd$ 中的最高点。设 $0<R\le\Delta$，以 $P$ 为中心的矩形
+\[
+            |x-x_P|<4HR,\qquad |t-t_P|<2R
+\]
+包含在解的定义域内，且其中 $0<u\le2H$。将第 23 页的振幅上界换成 $2H$。因最高点处 $v=2^{-3/2}$，式 (35) 给出一个绝对常数 $\eta>0$，使
+\[
+         |x-x_P|\le\eta H R,\quad |t-t_P|\le\eta R
+                   \quad\Longrightarrow\quad u>H e^{-1/32} .
+\]
+若 $P$ 在侧边，这个矩形未必落在 $\Qd$ 内。以下直接比较与四边形的交集。
+
+\sect{先检查最高点到两个端点的距离}
+取从下顶点经过 $P$ 再到上顶点的允许路径。由于原矩形没有零点，$P$ 到两个顶点的时间差都大于等于 $R$。事实上，若时间差小于 $R$，则路径在 $\Qd$ 中速度不超过 $H$，相应顶点会落在原矩形中。
+
+在 $P$ 前后各取 $\eta R/4$ 的路径段。若路径恰沿特征线，两个端点间的可达区域可能退化为一条线。所以不能只用路径两端作为新顶点。
+
+\sect{位于中心竖线时}
+若 $P$ 位于中心竖线，整段 $[t_P-\eta R/4,t_P+\eta R/4]$ 都在 $\Qd$ 内。式 (33) 给出
+\[
+                         a\ge c (R/\Delta)^2.                       \tag{36}
+\]
+对一般最高点，下一页用水平截面补足这一估计。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+ \fill[teal!10] (0,0)..controls (0,.52) and (-.98,1.02)..(-2.3,1.70)
+ ..controls (-1.1,2.36) and (0,2.9)..(0,3.42)
+ ..controls (0,2.86) and (1.15,2.34)..(2.3,1.70)
+ ..controls (1.15,1.06) and (0,.56)..cycle;
+ \draw[ink,thick] (0,0)..controls (0,.52) and (-.98,1.02)..(-2.3,1.70)
+ ..controls (-1.1,2.36) and (0,2.9)..(0,3.42)
+ ..controls (0,2.86) and (1.15,2.34)..(2.3,1.70)
+ ..controls (1.15,1.06) and (0,.56)..cycle;
+ \draw[muted,dashed] (0,-.05)--(0,3.49);
+ \fill[teal] (1.15,1.46) rectangle (1.725,1.94);
+ \draw[teal,thick,dashed] (0,.64) rectangle (4.6,2.76);
+ \fill[ink] (2.3,1.70) circle (1.7pt) node[right] {$P$};
+ \node[muted,left] at (-.18,.23) {$x=x_0$};
+ \node[teal,right] at (4.65,2.75) {高振幅邻域};
+ \draw[teal,<-] (1.44,1.68)--(.45,1.68)--(-.3,1.68) node[left] {内矩形};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}最高点在右侧顶点时，向中心取一小段横距。图示内矩形的位置，尺寸未按比例绘制。}
+\end{center}
+
+\p{25}{最高点在侧边时}{从一侧向中心取水平线段}
+把 $\eta$ 减小到 $0<\eta<1/4$。若 $|x_P-x_0|\le \eta H R/2$，则中心竖线在 $|t-t_P|\le\eta R/4$ 内仍有 $u>He^{-1/32}$，直接用式 (33) 得到式 (36)。
+
+若 $x_P-x_0>\eta HR/2$，记原四边形右边界为 $x=b(t)$。它由两段特征拼成，故在整轮上 $|b(t)-b(t_P)|\le H |t-t_P|$。因 $b(t_P)\ge x_P$，在 $|t-t_P|\le\eta R/4$ 上有
+\[
+                b(t)\ge x_P-\eta HR/4 .
+\]
+于是矩形
+\[
+       x_P-\eta HR/2\le x\le x_P-\eta HR/4,\qquad
+                           |t-t_P|\le\eta R/4
+\]
+既在 $\Qd$ 内也在第 24 页的高振幅区域内，其面积为 $\eta^2 HR^2/8$。左侧的情形反射空间即可。这样对所有最高点均有式 (36)。\finish
+
+\lead{\note{推论}若 $a$ 充分小，在任一最高点 $P$ 附近，横向距离不超过 $C H\Delta\sqrt a$、时间距离不超过 $C\Delta\sqrt a$ 的范围内，至少出现以下一种情形。
+\begin{itemize}
+ \item 到达初始时间或所研究的终止时间。
+ \item 解出现零点，或在某处 $u>2H$。
+\end{itemize}}
+确实若没有这些现象，可在第 24 页取 $R=C'\Delta\sqrt a$，先固定 $C'>1/\sqrt c$，再取 $a$ 充分小以保证 $R\le\Delta$，与式 (36) 矛盾。
+
+此结论只要求在一个矩形内找到相应点。第 21 页的结论则沿指定的特征弧考察，适用于承载一定积分的点集。后者所给的时间尺度较宽。
+
+\p{26}{方向研判}{多轮上界已经控制了什么}
+\lead{本稿在任一初始非零分支上，控制了全部轮次的带时长积分。这个上界与 $T$ 之前有多少张穿零图无关。未解决的量是时长本身，尤其是高振幅处向四个方向走时最短的一段时间。}
+
+\sect{下一步优先研究光滑延拓}
+式 (28) 将一个充分目标写成零点图、振幅与特征位置的估计。对任意固定初值和可能发生累积的一个点，如果能在无穷多个 $N=2^k$ 上证明
+\[
+          \frac1N\sum_{j=N}^{2N-1}
+             \int_{G_j}\left(\frac{|\Omega|}{u d_0^2}\right)^{\sqrt2}
+                     \dd\nu \le C_{f,x_0,T} N^{\sqrt2-1},
+\]
+则排除这个点的有限时间穿零累积。该估计目前没有从初值推出。
+
+应当注意，即使各轮的归一化形状相同，时空面积 $H_j\Delta_j^2$ 的缩小也会使 $K_j$ 增大。例如若 $|G_j|$ 与 $H_j\Delta_j^2$ 同阶，且在 $G_j$ 上 $d_0$ 与 $\Delta_j$ 同阶，则
+\[
+          K_j^{-(1+\sqrt2)}\asymp H_j\Delta_j^2/|\Omega| .
+\]
+这种情况下，式 (26) 的第一项可求和已由面积不交得到。只控制各轮形状的一致性仍有这个缺口。需进一步比较相邻零点图上的数据，或找到跨轮次限制尺度缩小的量。
+
+\sect{反例方向的限制}
+第 13、14 页给出的局部正解检验了单族估计的最优阶数。它们没有把无限次操作接到同一条零初速度直线上。一维整体光滑性仍未判定。
+
+\tinyref{配套程序 \texttt{verify\_wave\_1d\_characteristic\_time.py} 复核输运公式、配方、临界指数、局部例子、积分权重及尺度换算。极限、局部解的存在和延拓论证见正文。}
+\label{last}
+\end{document}

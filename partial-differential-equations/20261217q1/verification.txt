@@ -279,3 +279,11 @@ PASS: peak, 10 exact checks
 PASS: layers, 8 exact checks
 PASS: absolute_gap, 166 exact checks
 PASS: 674 checks in total
+=== verify_wave_1d_characteristic_time.py.out ===
+PASS: transport, 11 exact checks
+PASS: powers, 354 exact checks
+PASS: exponential, 8 exact checks
+PASS: coordinates, 7 exact checks
+PASS: extremals, 16 exact checks
+PASS: geometry, 14 exact checks
+PASS: 410 checks in total

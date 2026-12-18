@@ -945,4 +945,32 @@ $w_{k,t}+h w_{k,tt}$，其中两项的导数都先求出再限制到图上。余
     \max\left\{0,\log\frac{N}{\max(1,2s/\kappa)}\right\}.
 \]
 若 $s=o(N)$，左端平均到每轮后仍趋于无穷。这里考察的是比值接近一和振幅接近峰值同时发生的区域，两个导数的绝对值之差可以很大。下一步优先研究同一初值在多轮中的积分上界。一维整体光滑性仍未判定。
+\newpage
+\paragraph{沿特征线计时的多轮积分上界}
+第 47 稿在一份初值的全部轮次上同时积分。设解在 $[0,T)$ 光滑，$T<\infty$。取初始非零分支 $I$，令 $\Omega=I\times(0,T),\ M=|\Omega|,\ u=|U|$。在 $u(P)>0$ 处，沿 $X'=\pm u$ 分别向过去与未来走，到零点或时间端点停止。四段普通时长的最小值记为 $d_0$。若每段改用
+\[
+       \int\sqrt{\frac{u(P)}{u(X(t),t)}}\,\mathrm dt
+\]
+计时，四个值的最小值记为 $d_{1/2}$。取 $F=|U_t/U|+|U_x|$，零点处的乘积置零。有绝对常数 $C$ 使
+\[
+ \frac1M\iint_\Omega(d_0F)^{4+2\sqrt2}\,\mathrm dx\,\mathrm dt\le C,
+ \qquad
+ \frac{|\{d_{1/2}F>L\}|}{M}\le C(1+L)e^{-L/2}\quad(L\ge0).
+\]
+沿 $X'=-\sigma u$ 记 $q=u_t/u+\sigma u_x,\ s=u_t/u-\sigma u_x$，其中 $\sigma=\pm1$。则 $q'=-(q+s)s/2$，流导数满足 $J'/J=(s-q)/2$。利用每次穿零时消失的边界项，可以把所有轮次加在一起。单独一族的临界幂次界只控制大值集合的测度。两族达到临界的比例条件互不相容，从而得到上面的强积分界。单族最优性的局部例子未满足原题的全部初始条件。
+
+\paragraph{把判据写成不含导数的积分}
+固定 $f(x_0)\ne0$。对于该点在 $T$ 前完成的每一轮，在特征四边形内取 $G_j=\{u>H_j e^{-1/8}\}$，其中 $H_j$ 为四边形内的最大振幅。令
+\[
+ K_j=\frac1M\iint_{G_j}\left(\frac M{u d_0^2}\right)^{\sqrt2}\,\mathrm dx\,\mathrm dt,
+ \quad
+ L_j=\frac1M\iint_{G_j}B\log^2(e+B)\,\mathrm dx\,\mathrm dt,\quad
+ B=\frac{M}{u d_{1/2}^2}.
+\]
+与第 46 稿的下界结合，得
+\[
+             \sum_j K_j^{-(1+\sqrt2)}\le C_1,\qquad
+             \sum_j(10^{-4}/64-64L_j)_+\le C_2 .
+\]
+因此，若有限时间内有无限轮，必有 $K_j\to\infty$ 且 $\liminf L_j>0$。能光滑延拓过 $T$ 等价于对每个固定初始非零点 $\sum_j L_j<\infty$。用 $\sum_j K_j<\infty$ 也等价。若归一化形状不变，面积缩小本身就可能使第一项级数收敛。下一步需要研究相邻轮次对尺度缩小的限制。一维整体光滑性仍未判定。
 \end{problemnote}
