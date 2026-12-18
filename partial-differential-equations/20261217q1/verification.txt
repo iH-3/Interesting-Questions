@@ -209,3 +209,15 @@ Conditions: {'center': True, 'derivatives': True, 'size': True, 'count': True}
 Accepted finite node: True
 Compact data 3E, H=1, n=7,8,12: finite counts [2, 1, 0]
 PASS  1143 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_certificate.py.out ===
+OK  weighted PDE and source derivatives through order 12
+OK  drift identities through order 12 and profile budgets for N=1..128
+OK  profile brackets, derivative bounds and rejection
+Theorem E, page 23 core: g=Q(2*N*tau*x)+2^(-3300*N^2)*p(x), p = ['1/4', '1/4', '1/4']
+31/192 < gamma_1 < 11/64
+95/192 < gamma_2 < 97/192
+53/64 < gamma_3 < 161/192
+Exactly 3 crossings by t=1, gamma_4 > 1
+Certified exactly 0 crossing(s) up to 1/16, gamma_1 > 1/16; eps=1/64
+OK  rational boxes, acceptance, rejection, sign windows and nesting
+PASS  11580 exact checks (SymPy 1.14.0)
