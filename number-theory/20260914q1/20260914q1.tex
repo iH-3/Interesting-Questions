@@ -1,0 +1,178 @@
+% !TeX root = euler-closure.tex
+% 20260914q1  Euler 函数闭包与无穷等比数列
+\begin{problemnote}{20260914q1}{2026-09-14}{Euler 函数闭包与无穷等比数列}
+\paragraph{问题}
+设 $\varphi$ 为 Euler 函数，$a_0,b_0$ 为互素互异的正整数。记 $S=S(a_0,b_0)$ 为包含
+$a_0,b_0$ 且满足下述条件的最小正整数集：
+\[
+ a,b\in S,\quad a\ne b,\quad \gcd(a,b)=1
+ \quad\Longrightarrow\quad \varphi(ab)\in S.
+\]
+证明若 $S$ 无限，则存在正整数 $a$ 和 $q>1$，使得
+$\{aq^N:N=0,1,2,\ldots\}\subseteq S$。
+
+\section{从闭包中选取一条无限路径}
+\begin{lemma}\label{q3:lem:odd}
+$S$ 中的奇数恰为 $C=\{c\in\{a_0,b_0\}:2\nmid c\}$。
+\end{lemma}
+\begin{proof}
+当 $m>2$ 时，模 $m$ 的可逆剩余类可按 $u,-u$ 两两配对，故 $\varphi(m)$ 为偶数。
+互异正整数之积若不超过 $2$，只能是 $1\cdot 2$，所得的 $1$ 已在集合中。
+\end{proof}
+
+对 $c\in C$ 和正偶数 $x$，先形式地定义 $T_c(x)=\varphi(c)\varphi(x)$。
+当 $\gcd(c,x)=1$ 时称这一步合法，此时 $T_c(x)=\varphi(cx)$，且奇偶性保证 $c\ne x$。
+称一串操作合法，是指每一步在当时的输入上都合法。
+
+\begin{lemma}\label{q3:lem:infinite-path}
+若 $S$ 无限，则存在两两不同的偶数 $x_n\in S$ 及 $c_n\in C$，使得
+\[
+ x_{n+1}=T_{c_n}(x_n),\qquad \gcd(c_n,x_n)=1\qquad(n\ge0).
+\]
+\end{lemma}
+\begin{proof}
+若初始数中有偶数，就以它为起点。若两者均为奇数，就以 $\varphi(a_0b_0)$ 为起点。
+特殊情形 $\{a_0,b_0\}=\{1,2\}$ 时闭包就是 $\{1,2\}$，可先排除。两偶数不能配对，两奇数的配对至多给出上述起点。因此从起点合法可达的偶数连同 $C$
+恰为 $S$。这里用到了最小性：这些数本身已构成满足题设的集合。
+
+若 $T_1(2)=1$，这一步只返回已有奇数，故只保留输出为偶数的边。每个可达偶数都有一条最短路径通向它，这条路径没有重复顶点。所有从起点出发且不重复顶点的有限路径按延长一步组成树，每个结点至多有两个子结点。若 $S$ 无限，树也无限。
+从根开始，每次选取一个仍有无穷多个后代的子结点，即得所需路径。
+\end{proof}
+
+\begin{lemma}\label{q3:lem:finite-primes}
+令 $P$ 为不超过 $\max(a_0,b_0)$ 的全体素数，$d=|P|$。则 $S$ 中各数的素因子都在 $P$ 中。
+\end{lemma}
+\begin{proof}
+由 $\varphi(m)=\prod_{r\mid m,\ r\ \text{为素数}} r^{v_r(m)-1}(r-1)$，
+新素因子只能来自某个 $r-1$，因而小于 $r$。逐步归纳即可。
+\end{proof}
+
+\clearpage
+\section{怎样从可重复的操作得到等比数列}
+记 $v_p(x)$ 为 $p$ 在 $x$ 中的指数，$\operatorname{supp}(x)$ 为 $x$ 的素因子集。
+以下仅考虑素因子均在 $P$ 中的数。由乘积公式，
+\begin{equation}\label{q3:eq:triangular}
+ v_p(T_c(x))=\max\{v_p(x)-1,0\}+v_p(\varphi(c))
+ +\sum_{\substack{r\in\operatorname{supp}(x)\\r>p}}v_p(r-1).
+\end{equation}
+特别地，存在仅依赖于初始数的常数 $K$，使每个指数一步至多增加 $K$。
+例如可取 $K=\max_{p\in P,\,c\in C}\bigl(v_p(\varphi(c))+\sum_{r\in P}v_p(r-1)\bigr)$。
+
+\begin{lemma}[Dickson 引理]\label{q3:lem:dickson}
+任意无穷多个依次排列且两两不同的上述正整数中，必有前一项真整除后一项（两项不必相邻）。
+\end{lemma}
+\begin{proof}
+每个非负整数序列都有无限不降子列：若有值出现无限次，取常值子列，否则每个尾部都无界，可取严格递增子列。依次对 $d$ 个素数的指数抽取子列，最后任取其中两项即可。
+\end{proof}
+
+\begin{lemma}\label{q3:lem:order-preservation}
+若正偶数 $x$ 真整除 $y$，则 $T_c(x)$ 真整除 $T_c(y)$。若两数的素因子集还相同，则
+$T_c(y)/T_c(x)=y/x$。
+\end{lemma}
+\begin{proof}
+从 $x$ 起依次乘入 $y/x$ 的各个素因子 $p$。若 $p$ 已出现，$\varphi$ 的值乘以 $p$；
+否则乘以 $p-1$，此时 $p$ 必为奇数。每次的倍数都大于 $1$。支撑相同时只发生第一种情况。
+\end{proof}
+
+\begin{proposition}\label{q3:prop:periodic-block}
+设 $u\in S$ 为偶数，非空有限操作串 $F$ 从 $u$ 起可无限合法重复，且 $u$ 真整除 $F(u)$。
+则存在偶数 $a\in S$ 和整数 $q>1$，使得 $F^N(a)=aq^N$ 对每个整数 $N\ge0$ 成立。
+\end{proposition}
+\begin{proof}
+设 $F$ 长为 $\ell$，记 $u_{n,j}$ 为从 $u$ 出发，做完 $n$ 轮再做前 $j$ 步的结果，
+其中 $0\le j\le\ell$。由引理~\ref{q3:lem:order-preservation}，
+每个固定位置 $j$ 都有 $u_{n,j}$ 真整除 $u_{n+1,j}$。
+因此各位置的素因子集随 $n$ 递增，且都是有限集 $P$ 的子集。
+取 $n_0$ 使所有位置的素因子集从该轮起均已稳定。对 $n\ge n_0$，再用同一引理逐步传递比值，得
+\[
+ \frac{u_{n+1,0}}{u_{n,0}}
+ =\frac{u_{n+1,1}}{u_{n,1}}=\cdots=
+ \frac{u_{n+1,\ell}}{u_{n,\ell}}
+ =\frac{u_{n+2,0}}{u_{n+1,0}}.
+\]
+取 $a=u_{n_0,0}$，$q=u_{n_0+1,0}/a$ 即可。真整除保证 $q$ 为大于 $1$ 的整数。
+\end{proof}
+
+\clearpage
+\section{互素条件怎样限制素因子的传播}
+在 $P$ 上画有向边 $r\to p$ 当且仅当 $p\mid r-1$。沿边素数严格减小，故路径长度至多为 $d-1$。
+由式~\eqref{q3:eq:triangular}，只要 $r$ 出现，下一步就会出现它的每个后继。因此对任意长度为 $k$ 的路径都有
+\begin{equation}\label{q3:eq:prime-chain}
+ r=p_0\to p_1\to\cdots\to p_k,\qquad
+ r\mid x_t\ \Longrightarrow\ p_k\mid x_{t+k}.
+\end{equation}
+这也适用于形式迭代，且允许 $k=0$。
+
+\begin{lemma}[固定操作的永久合法性]\label{q3:lem:permanent-legality}
+若从某个偶数 $x\in S$ 起能连续合法使用 $T_c$ 至少 $d+1$ 次，则可一直合法使用它。
+若还有 $c\ge5$，则原题结论成立。
+\end{lemma}
+\begin{proof}
+设某个 $p\mid c$ 出现在形式迭代 $T_c^m(x)$ 中。依式~\eqref{q3:eq:triangular} 逐步追溯，
+每一步或保留原素数，或沿一条边产生新素数，或从 $\varphi(c)$ 引入素数。
+删去保留原素数的步骤，得到从 $x$ 或 $\varphi(c)$ 的某个素因子到 $p$ 的路径。
+若起于 $x$，由式~\eqref{q3:eq:prime-chain}，$p$ 在前 $d-1$ 步内（含起点）已出现。
+若起于 $\varphi(c)$，该起始素因子在第一步就已引入，故 $p$ 至迟在第 $d$ 步出现。
+两者都违反前 $d+1$ 次操作的互素条件。
+
+若 $c\ge5$，则 $\varphi(c)\ge4$，因为 $1,2,c-2,c-1$ 给出四个不同的可逆类。
+若 $4\mid\varphi(c)$，由式~\eqref{q3:eq:triangular}，每步的 $2$-指数至少增加一。
+否则 $\varphi(c)$ 有奇素因子，从第一步的输出起，每个输入都有奇素因子 $r$，
+而 $2\mid r-1$，故此后每步的 $2$-指数也至少增加一。
+在严格增长的尾部应用引理~\ref{q3:lem:dickson}，取出真整除的两项。
+以两项之间的操作为 $F$，命题~\ref{q3:prop:periodic-block} 即给出结论。
+\end{proof}
+
+\paragraph{哪些指数决定合法性}
+对每个 $c\in C$，令
+\[
+ D_c=\{r\in P:\text{从 }r\text{ 有一条长度可为零的路径通向某个 }p\mid c\}.
+\]
+于是 $D_1=\varnothing$，且 $D_c$ 只含奇素数。若 $p\in D_c$ 且 $r\to p$，则 $r\in D_c$。
+因此在式~\eqref{q3:eq:triangular} 中，计算 $D_c$ 内的新指数只需知道其中的原指数和本步所选操作。
+这条性质对任意多个 $D_c$ 的并也成立。
+
+\clearpage
+\section{从无限路径中截取可重复的操作}
+设 $S$ 无限。取引理~\ref{q3:lem:infinite-path} 中的路径，删去有限前缀并重新编号，
+使余下用到的每个操作都出现无限次。记这些操作的参数集合为 $B\subseteq C$。
+由引理~\ref{q3:lem:permanent-legality}，以下只须考虑每个参数 $b\ge5$ 对应的操作至多连续使用 $d$ 次的情形。
+
+\begin{lemma}\label{q3:lem:danger-state}
+令 $D=\bigcup_{c\in B}D_c$，则沿这条路径，向量 $(v_p(x_n))_{p\in D}$ 只取有限多个值。
+\end{lemma}
+\begin{proof}
+固定 $c\in B$。先看 $c_n=c$ 且 $n\ge d$ 的时刻。对任意 $r\in D_c$，取一条长为 $k$ 的路径从 $r$ 通向 $p\mid c$。由于 $p\nmid x_n$，由式~\eqref{q3:eq:prime-chain} 得 $r\nmid x_{n-k}$，故
+\[
+ v_r(x_n)\le kK\le(d-1)K,\qquad v_r(x_{n+1})\le dK.
+\]
+再看相邻两次使用 $T_c$ 之间的空档。若空档非空，由 $|B|\le2$，其中只能重复同一个 $T_b$。
+若 $b\ge5$，空档长度至多为 $d$，每个指数至多再增加 $dK$。
+若 $b=1$ 或 $3$，记 $L_c(y)=\prod_{r\in D_c}r^{v_r(y)}$。此时
+\[
+ L_c(T_b(y))\mid\varphi(L_c(y)),\qquad L_c(T_b(y))\le L_c(y).
+\]
+事实上 $\varphi(b)$ 没有奇素因子，且 $D_c$ 外的素数不能沿边进入 $D_c$。
+所以即使空档任意长，$L_c$ 也不超过空档开始时的一致上界。
+加上首次满足 $n\ge d$ 且 $c_n=c$ 之前的有限项，便得 $D_c$ 内所有指数有界。对各 $c\in B$ 合并即得结论。
+\end{proof}
+
+\begin{proof}[原题的证明]
+抽取 $D$ 内各指数均恒定的无限子列。由引理~\ref{q3:lem:dickson} 可取 $i<j$，使
+$x_i$ 真整除 $x_j$，且二者在 $D$ 内的指数相同。令
+\[
+ F=T_{c_{j-1}}\circ\cdots\circ T_{c_i}.
+\]
+每个 $c\in B$ 的全部素因子都属于 $D$。因此从 $x_j$ 起重做 $F$，每一步在 $D$ 内的指数都与上一轮对应位置相同，故每步合法，轮末又回到相同的指数向量。归纳可知 $F$ 能无限合法重复。
+由命题~\ref{q3:prop:periodic-block}，存在 $a\in S$ 和整数 $q>1$ 使所有 $aq^N$ 均在 $S$ 中。
+\end{proof}
+
+\begin{example}
+取 $(a_0,b_0)=(7,11)$，则 $\varphi(77)=60$。交替使用两个操作，得到
+\[
+ 60\xrightarrow{T_7}96\xrightarrow{T_{11}}320
+ \xrightarrow{T_7}768\xrightarrow{T_{11}}2560.
+\]
+从 $96$ 起，两步后得到 $8\cdot96$。把偶数输入乘以 $8$ 保持互素条件，且输出也乘以 $8$，故 $96\cdot8^N\in S$ 对所有 $N\ge0$ 成立。
+\end{example}
+\end{problemnote}

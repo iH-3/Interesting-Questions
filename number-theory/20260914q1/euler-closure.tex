@@ -1,0 +1,72 @@
+% !TeX program = xelatex
+% 编译入口。请将本文件与 20260914q1.tex 放在同一目录，运行 XeLaTeX 两次。
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=26pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr,fontspec}
+\usepackage{titlesec,hyperref,bookmark}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+  \setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .1em
+\definecolor{ink}{HTML}{182D41}
+\definecolor{accent}{HTML}{096962}
+\definecolor{muted}{HTML}{536576}
+\hypersetup{pdftitle={Euler 函数闭包与无穷等比数列},
+  pdfsubject={一些有趣的问题 20260914q1},unicode=true,bookmarksnumbered=true,
+  colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}一些有趣的问题\quad / \quad 数论}
+\fancyhead[R]{\small\sffamily\color{muted}20260914q1}
+\fancyfoot[L]{\small\sffamily\color{muted}Euler 函数闭包\quad / \quad \nouppercase{\leftmark}}
+\fancyfoot[R]{\small\sffamily\color{accent}\thepage\enspace /\enspace \pageref*{q3:lastpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height 0.55pt\hfill}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{accent}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.1em plus .25em}{.55em}
+\titlespacing*{\subsection}{0pt}{.95em plus .25em}{.42em}
+\titlespacing*{\paragraph}{0pt}{.7em}{.5em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.19em}
+\setlength{\emergencystretch}{3em}
+\linespread{1.29}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlist[enumerate]{itemsep=.2em,topsep=.3em,leftmargin=2.1em}
+\newtheoremstyle{notestyle}{.7em}{.35em}{\normalfont}{}{\sffamily\bfseries\color{accent}}{。}{.45em}{}
+\theoremstyle{notestyle}
+\newtheorem{statement}{定理}[section]
+\newtheorem{lemma}[statement]{引理}
+\newtheorem{proposition}[statement]{命题}
+\newtheorem{corollary}[statement]{推论}
+\newtheorem{remark}[statement]{注}
+\newtheorem{example}[statement]{例}
+\renewcommand{\proofname}{\textup{\bfseries 证明}}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newenvironment{problemnote}[3]{%
+  \phantomsection\label{note:#1}
+  \pdfbookmark[0]{#3}{q3.title}
+  \noindent{\sffamily\color{accent}\small #1\qquad 原题日期\quad #2\qquad 修订日期\quad 2026-12-18}\par
+  \vspace{.8em}
+  \noindent{\sffamily\bfseries\color{ink}\fontsize{19pt}{25pt}\selectfont #3\par}
+  \vspace{.65em}
+}{\par\label{q3:lastpage}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt}
+\input{20260914q1.tex}
+\end{document}
