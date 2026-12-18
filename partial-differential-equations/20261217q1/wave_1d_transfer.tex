@@ -1,0 +1,621 @@
+% !TeX program = xelatex
+% 独立研判稿。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程穿零前后的特征通量比较},pdfsubject={20261217q1，穿零间隔与临界平方和}}
+\newcommand{\rev}{612c73a64f0f0ed77bc2c3651b9e7e3d38c5a460}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\other}[2]{\href{\repo/blob/\rev/\pde/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.46}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 穿零前后的特征通量}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 18 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 612c73a}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\Om}{\Omega}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\av}[2]{\left\langle #2\right\rangle_{#1}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ddx}{\,\dd x}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+\newcommand{\pa}{\partial_a}
+\newcommand{\pb}{\partial_b}
+\newcommand{\sI}{[0,1]}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Er}{\mathcal E}
+\newcommand{\ds}{\displaystyle}
+\begin{document}
+\ptitle{01}{20261217q1\quad 一维问题}{穿零前后的特征通量比较}
+设 $f\in C_c^\infty(\R)$ 为实值函数，求证或否定初值问题
+\[
+ U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0
+ \tag{P}
+\]
+总有整体光滑解。以下设 $f\not\equiv0$。记 $\gamma_j(x)$ 为 $f(x)\ne0$ 处第 $j$ 次穿零时刻，$v_j(x)=|U_t(x,\gamma_j(x))|$。由\src{wave_1d_return}{第 16 稿第 23、24 节}，逐段解定义了所有这些量，且
+\[
+ t_j=\min_{\{f\ne0\}}\gamma_j,\qquad \Delta_j=t_{j+1}-t_j>0,\qquad
+ \Tm=t_1+\sum_{j\ge1}\Delta_j .
+\]
+本文证明一次迅速返回对\textbf{上一次穿零以前}的解有定量要求。一般初值的级数是否发散仍未判定。
+
+\sect{只用穿零前的数据检验下一次返回}
+固定 $j\ge2$，简记 $\gamma=\gamma_j,\ v=v_j$。在同一个初始非零分支中，取第 $j$ 张图的一段，空间投影为非退化闭区间 $I$。记
+\[
+      M(I)=\int_I v\ddx,\qquad
+      \ell_I=\left(\int_I\frac{\dd x}{v}\right)^{1/2}.
+\]
+从图的两个端点向过去各走一条往区间内部的特征，速度绝对值为 $|U|$。若两线在遇到第 $j-1$ 张图以前相交，记交点为 $P_-(I)$，称 $I$ 在过去一侧可用。定义
+\[
+ \lambda_-(I)=\frac1{\ell_I}\left(1-\frac{U(P_-(I))^2}{M(I)}\right).
+\]
+向未来同样定义 $P_+(I)$、$\lambda_+(I)$，交点须严格早于下一张图。由第 4 页的公式，$\lambda_\pm$ 等于特征三角形中 $2|U|U_x^2$ 的积分除以 $\ell_I M(I)$。
+
+\lead{\note{定理 A}存在绝对常数 $c>0$。每次返回都能在 $\{\gamma_j\le t_{j+1}\}$ 内找到一段两侧可用的 $I$，使 $\ell_I\le4\Delta_j$，并且
+\[
+        \frac{c}{\Delta_j}\le \lambda_-(I),\,\lambda_+(I)
+                          \le\frac{1}{c\Delta_j}.
+\]
+两项取同一底弧。首次穿零只取未来侧 $\lambda_+$。大斜率的定位见第 13 页。}
+
+\sect{多次返回的后果}
+第 16、17 页把各轮贡献放在互不相交的区域内。若寿命有限，即使只看振幅下降且 $|U_t|\ge 3|U U_x|$ 的部分，$|U_x|^6/|U_t|$ 的时空积分在最早第 $n$ 次穿零以前也不可能是 $O_f(n^4\log^3(2+n))$。振幅上升的一侧也有同样限制。
+\vfill
+\tinyref{仓库材料固定在提交 612c73a。第 2 页给出局部比较定理，第 12 至 15 页证明定理 A 并讨论单步临界指数。第 17 页给出单侧延拓判据，第 18 页估计任意时间窗内的计数。}
+\p{02}{局部比较定理}{用零点图的两个分数阶半范数刻画通量}
+在所考察的分支内取坐标 $\dd y=\dd x/v(x)$，用同一字母表示区间和它在 $y$ 轴上的像。下式中长度、积分均按 $y$ 计算。对 $0<s<1$，置
+\[
+ e_s(g;I)^2=\frac1{|I|}\int_I\!\int_I
+       \frac{|g(z)-g(z')|^2}{|z-z'|^{1+2s}}\,\dd z\,\dd z',
+ \qquad d_s(g;J)=\sup_{I\subset J}e_s(g;I).
+\]
+所有区间上确界均取非退化闭子区间，允许等于原区间。定义
+\[
+ e(I)^2=e_{1/4}(\log v;I)^2+e_{3/4}(\gamma;I)^2,\qquad
+ \D(J)=\sup_{I\subset J}e(I).
+\]
+$e(I)$ 的量纲为时间的 $-1/2$ 次方。记
+\[
+ \M(J)=\sup_{I\subset J}\min\{e(I)^2,\ell_I^{-1}\},\qquad
+ \LL_\pm(J)=\sup_{\substack{I\subset J\\ I\text{ 在相应一侧可用}}}\lambda_\pm(I).
+\]
+在第一张图上只使用未来一侧，下文涉及两侧的命题在此均只取这一侧。对于 $j\ge2$，两侧都在第 16 稿给出的相邻光滑段内考察。涉及 $\Tm$ 以后的图值时采用逐段解，不假设全空间光滑寿命已越过相应时刻。
+
+\lead{\note{定理 B}对于每段紧弧 $J$，有绝对常数 $0<c<C<\infty$ 使
+\[
+             c\M(J)\le\LL_\pm(J)\le C\M(J).
+\]
+下界可以在两侧共用同一条子弧，$\M(J)>0$ 时可令这条子弧满足 $\lambda_\pm(I)\asymp \M(J)$。比较时允许缩短底弧，未断言每条给定的弧都满足两侧逐项可比。}
+
+\sect{小量形式与证明思路}
+令 $\delta=\sqrt{\ell_J}\D(J)$。存在绝对常数 $\delta_0>0$，当 $\delta\le\delta_0$ 时，$J$ 两侧可用，且
+\[
+  0\le1-U(P_\pm(J))^2/M(J)\le C\delta^2.
+\]
+若另有 $e(J)=\D(J)$，则两侧的左式均至少为 $c\delta^2$。第 3 至 11 页证明这个局部结论。关键在于用 $\dd m=v\dd x$ 给特征编号。此时控制线性主部所需的是平方积分，非线性余项在两条特征上均可直接积分。
+
+\tinyref{记号 $A\lesssim B$ 表示 $A\le CB$，$A\asymp B$ 表示两向均成立。除另行注明外，常数均为绝对常数，且可逐行改变。}
+\p{03}{准备}{归一化与临界乘积}
+以下 $d_s$ 和 $e_s$ 一律按其自变量计算。先记两条初等性质。
+
+\note{振荡估计}有 $\osc_I g\lesssim_s d_s(g;I)|I|^s$。事实上，将分母以 $|I|^{1+2s}$ 替代，得 $g$ 减去区间平均值后的均方根至多为 $d_s |I|^s$。从 $I$ 出发，对包含指定点的逐次二分子区间比较平均值，求和即得。因而将 $g$ 在端点外延为常数，所得全线 $d_s$ 至多增大固定倍。跨端点的部分可用
+$\int_0^L z^{2s}\int_{-\infty}^0(z-w)^{-1-2s}\dd w\dd z\lesssim_s L$；
+两点分处两端外时，用原区间长度 $l$ 和 $l^{2s}\int_0^L(l+z)^{-2s}\dd z\lesssim_s L$。
+
+\note{乘积估计}设 $A,B$ 光滑，$s=1/4$，则
+\[
+ \left|\int_a^b (A(z)-A(a))B'(z)\,\dd z\right|
+ \lesssim (b-a)d_{1/4}(A;[a,b])d_{3/4}(B;[a,b]).
+ \tag{1}
+\]
+缩放至单位区间。将 $A-A(0)$ 零延拓，因 $2s<1$，跨端点积分由上确界控制。将 $B-B(0)$ 常数延拓后乘在 $[0,1]$ 等于一的固定光滑紧支截断。两延拓的齐次 $H^s,H^{1-s}$ 半范数分别受相应的 $d$ 控制。截断产生的项用 $|\chi(x)-\chi(y)|\lesssim\min(1,|x-y|)$。由 Plancherel 和 Cauchy 不等式得 (1)。这里用到
+\[
+ \iint_{\R^2}\frac{|g(x)-g(y)|^2}{|x-y|^{1+2s}}\ddx\,\dd y
+     =C_s\int_\R|\xi|^{2s}|\widehat g(\xi)|^2\,\dd\xi ,
+\]
+它由对差分用 Plancherel 再令 $z=|\xi|(x-y)$ 得到。
+
+\sect{以一段图为单位}
+取 $J$ 左端 $x_0$，$v_0=v(x_0)$，$L=\sqrt{M(J)}/v_0$。按未来或过去方向选用
+\[
+    X=\frac{x-x_0}{v_0 L^2},\qquad
+    t'=\frac{\pm(t-\gamma(x_0))}{L},\qquad u=\frac{\pm U}{v_0 L}.
+\]
+$u$ 的符号独立选取，使所考察一侧为正。仍有 $u_{t't'}=u^2u_{XX}$。按 $a=M([x_0,x])/M(J)$ 参数化底弧，记归一化时刻 $g(a)$，速度 $V(a)=v(x)/v_0$。有 $\dd a=V\dd X=V^2\dd y/L^2$。下文归一化时均假设 $\delta=\sqrt{\ell_J}\D(J)\le\delta_0$。由振荡估计 $V=1+O(\delta)$，故 $L\asymp\ell_J$，$a$ 与单位化的 $y$ 坐标一致双 Lipschitz。由换元及差分比较，
+\[
+ d_{1/4}(V)+d_{3/4}(g)\lesssim\delta,\qquad
+ e_{1/4}(V;\sI)+e_{3/4}(g;\sI)\asymp \sqrt{\ell_J}\,e(J).
+\]
+\p{04}{特征几何}{将两条特征的出发值同时化为一}
+归一化以后将 $t'$ 写作 $t$。从标签 $a<b$ 分别沿 $X'=u$ 与 $X'=-u$ 走，若在下一零点前相遇，记交点为 $(X(a,b),t(a,b))$。令
+\[
+ r=b-a,\ F=u^2,\ h=F^{1/4},\quad P=X_a,\ Q=X_b,\quad
+ A=F_b,\ B=-F_a,\quad w=u_X,\ R_\pm=u_t\pm u w .
+\]
+
+\sect{参数区域}
+由横截性，图上 $u_t=V>0$，特征与图相交时 $t-g(a(X))$ 沿线的导数为一。同族特征保序，异族在正值区相向行进。因而一个可用标签对 $(a,b)$ 包含的所有 $a\le a'<b'\le b$ 均可用，交点给出整个特征三角形。具体地，内线从底弧出发，在到达相对的外侧边以前必先相交。区域内没有另一张零点图，因为每一点均能经允许曲线到达顶点，穿零计数沿曲线只增不减。过去侧将时间反转即可。可另参照\src{wave_1d_reflection}{第 14 稿第 10、11 节}。
+
+对角线附近的标签对一致可用。对固定光滑数据，令 $t=g(a)+\sqrt r\,z$，左右两线的位移绝对值之和在首项等于 $V(a)rz^2$，初始横距为 $r/V(a)+O(r^2)$。相交方程除以 $r$ 后在 $\sqrt r=0$ 光滑，正根 $z=1/V(a)$ 为单根。故可用隐函数定理，且 $t-g(a)\sim\sqrt r/V(a)$、$F/r\to1$。
+
+\sect{微分公式}
+固定时刻的两族流导数分别为 $2P,2Q$。例如固定 $b$ 求导，右侧线给出 $P=-u t_a$，左侧线给出 $P=\partial_a X_{\rm left}|_t+u t_a$。底弧波速为零，故固定时刻的流导数在出发时为 $1/V$。于是
+\[
+ t_a=-P/u,\qquad t_b=Q/u,\qquad A=2Q R_+,\quad B=2P R_-,
+ \qquad P,Q>0 .
+\]
+底弧 $P=Q=1/(2V)$，$A=B=1$。由流导数的方程与
+$(\partial_t\mp u\partial_X)R_\pm=\pm wR_\mp$ 得
+\[
+ (\log P)_b=Qw/u,\qquad (\log Q)_a=Pw/u,\qquad
+ A_a=-B_b=4PQw^2=:D\ge0 . \tag{2}
+\]
+故
+\[
+ A=1-\int_a^b D(s,b)\,\dd s,\quad
+ B=1-\int_a^b D(a,s)\,\dd s,\quad
+ F=r-\iint_{a\le c<d\le b}D(c,d)\,\dd c\,\dd d . \tag{3}
+\]
+由雅可比 $2PQ/u$，末项在物理坐标还原后给出
+$M(I)-U(P_\pm(I))^2=2\iint_{\Tri_\pm(I)}|U|U_x^2\ddx\ddt$，其中 $\Tri_\pm(I)$ 为相应的特征三角形。
+\p{05}{消去一次误差}{沿每条线减去它自己的穿零速度}
+定义
+\[
+ E_-=\frac{R_--V(a)}h,\qquad E_+=\frac{R_+-V(b)}h,\qquad
+ H=E_+-E_-+\frac{V(b)-V(a)}h=2hw .
+\]
+沿固定 $a$ 的线，$(\partial_t+u\partial_X)h=R_+/(2h)$。对 $E_-$ 求导后，分子中 $2uw+R_--V(a)$ 合成 $R_+-V(a)$。另一方向同理，得到
+\[
+ \begin{aligned}
+ \pb E_-&=-\frac A{4F}\left(E_++\frac{V(b)-V(a)}h\right),\\
+ -\pa E_+&=-\frac B{4F}\left(E_-+\frac{V(a)-V(b)}h\right).
+ \end{aligned} \tag{4}
+\]
+由 (3)，系数与 $1/(4r)$ 的偏差来自 $D$ 的积分，$D$ 对 $w$ 为二次。这一步不要求 $R_\pm$ 保持正号。
+
+\sect{对角线数据}
+定义 $G(0)=0,\ G'=-V^2g'$。图上 $u_X=-V^2g'$，因为 $\dd a/\dd X=V$。对固定解，沿竖线 $u_t$ 从根到交点的变化为 $O(r^{3/2})$，交点与两个足点的横距为 $O(r)$。由 (2)、(3)，在对角线附近 $F=r+O(r^2)$。因此
+\[
+       E_\pm=\pm r^{1/4}G'(a)+O(r^{3/4}). \tag{5}
+\]
+由 (1)，$G(b)-G(a)=-V(a)^2(g(b)-g(a))+O(\delta^2 r)$。把这个式子在每个子区间代入半范数，得到
+\[
+             d_{3/4}(G+g)\lesssim\delta^2,\qquad d_{3/4}(G)\lesssim\delta .
+\]
+
+\sect{线性比较解}
+令 $\Psi_{\tau\tau}=\tau^2\Psi_{zz}$，初值为 $(G,V)$。在 $\tau=\sqrt r,\ z=(a+b)/2$ 处定义
+\[
+ L_+=\frac{\Psi_\tau+\tau\Psi_z-V(b)}{\sqrt\tau},\qquad
+ L_-=\frac{\Psi_\tau-\tau\Psi_z-V(a)}{\sqrt\tau}.
+\]
+因为 $2\tau\pb=\partial_\tau+\tau\partial_z$，$-2\tau\pa=\partial_\tau-\tau\partial_z$，这两个量恰满足 (4) 中以 $(1,1,r,r^{1/4})$ 代替 $(A,B,F,h)$ 的方程，也满足 (5)。因此固定光滑解上 $E_\pm-L_\pm=O(r^{3/4})$。这个起始估计的常数可依赖高阶导数，只用来启动第 7 页的连续性论证。
+\p{06}{线性估计}{控制每个足点上的最大值分布}
+取 $k_\nu(q)=c_\nu[q(1-q)]^{\nu-1}$，$0<q<1$，常数使积分为一。写 $\langle f\rangle_\nu=\int_0^1 k_\nu(q) f(a+qr)\,\dd q$。有显式公式
+\[
+ \Psi(z,\tau)=\langle G\rangle_{1/4}+\tau\langle V\rangle_{3/4}.
+\]
+事实上对 $\tau^m\langle f\rangle_\nu$ 用波算子，$m=0,1$ 时余项除以 $\tau^m$ 为 $(2m+1)\int k_\nu(2q-1) f'-4r\int q(1-q) k_\nu f''$。分部积分后系数为 $2m+1-4\nu=0$，初值也正确。
+
+对 $I\subset[0,1]$，令 $B_I(x)$ 为下列两类绝对值的上确界之和，空集取零，
+\[
+           |L_+(a,x)|\quad(a<x),\qquad |L_-(x,b)|\quad(x<b),
+                          \qquad a,x,b\in I .
+\]
+记 $\|k\|_{p,I}=(|I|^{-1}\int_I |k|^p)^{1/p}$。我们证明
+\[
+                  \|B_I\|_{p,I}\lesssim p\delta\quad(1\le p<\infty). \tag{6}
+\]
+以 $L_+$ 为例，直接求导得
+\[
+ \Psi_\tau+\tau\Psi_z=\langle V\rangle_{3/4}
+ +2\tau\langle q G'\rangle_{1/4}
+ +2\tau^2\langle q V'\rangle_{3/4},
+\]
+其中 $q$ 表示核内的积分变量。令 $z'=r(1-q)$ 再将 $z'$ 简记为 $z$。除去 $r^{-1/4}(\langle V\rangle_{3/4}-V(b))=O(\delta)$，余项为两项之和。每项为
+\[
+ 2c_{1-s}\int_0^r f'(b-z) z^{-s}(1-z/r)^{1-s}\,\dd z ,
+ \qquad (s,f)=(3/4,G),(1/4,V).
+\]
+$L_-$ 改用 $a+z$ 和相反符号。去掉末因子至多有 $C\delta$ 误差，因为 $z^{-s}[(1-z/r)^{1-s}-1]$ 的全变差及端值至多为 $C r^{-s}$，可对 $f-f(b)$ 分部积分。
+
+\sect{截断积分的平方平均}
+把 $f$ 在 $I$ 外常数延拓，令 $T_l f(x)=\int_0^l f'(x-z)z^{-s}\dd z$。若 $K\subset I$、$l=|K|$，则 $\|T_l f\|_{2,K}\lesssim\delta$。减去 $K$ 中一点的值，乘以等于一于 $K+[-l,0]$、支集长 $O(l)$、导数 $O(1/l)$ 的光滑截断。第 3 页的延拓和截断估计给出齐次 $H^s$ 半范数不超过 $C\delta\sqrt l$。乘子
+$i\xi\int_0^l z^{-s}e^{-i\xi z}\dd z$ 的绝对值至多 $C_s|\xi|^s$，在 $1/|\xi|$ 处分开并分部积分即可。Plancherel 即得结论。
+\p{07}{逐尺度控制}{从平方平均到特征流的指数估计}
+令 $R=|I|$，$T=T_R f$。对二分子区间 $K$、$l=|K|$，在 $K$ 内有
+\[
+       \osc_K (T-T_l f)\lesssim\delta .
+\]
+确实，对 $[l,R]$ 上的差积分分部积分，两个函数值之差至多 $C\delta l^s$，权重的总变差及端值为 $O(l^{-s})$。由第 6 页，$T-T_l f$ 在 $K$ 上与 $T$ 的平均值 $T_K$ 相差至多 $C\delta$。特别地，$\|T-T_K\|_{1,K}\le C\delta$，$|T_I|\le C\delta$。
+
+\note{最大平均值的尾部}从 $K$ 开始，选极大的二分子区间 $J$ 使 $|T_J-T_K|>2C\delta$。它们总长至多为 $|K|/2$，且每次跳跃至多 $4C\delta$，后一点由父区间的均值和平均振荡界得到。在选出的区间内重复，经过 $n$ 代总长至多 $2^{-n}|I|$。故 $\sup_{K\ni x}|T_K|$ 的归一化 $L^p$ 范数至多 $C'p\delta$，由二分微分定理也控制 $|T|$。任意 $0<r\le R$ 可用 $r\le l<2r$ 的二分长度替代，对 $[r,l]$ 分部积分的误差至多 $C\delta$。于是 $|T_r f|\le |T|+\sup_{K\ni x}|T_K|+C\delta$。另一端用反射后的同一论证。这就证明了 (6)。
+
+\sect{启动非线性估计}
+在所有 $0<r\le r_0\le1$ 的标签对均可用时，对这个截段暂设
+\[
+ F\ge r/2,\qquad |E_\pm-L_\pm|\le\delta\sqrt r,\qquad
+             \|P_I^*\|_{16,I},\,\|Q_I^*\|_{16,I}\le 4 . \tag{7}
+\]
+这里最后一项遍历所有 $|I|\le r_0$，$P_I^*(a)=\sup_{b\in I,\ b\ge a}P(a,b)$，$Q_I^*(b)=\sup_{a\in I,\ a\le b}Q(a,b)$。对固定光滑数据，$\delta>0$ 时由 (5) 和对角线取值，三条件在足够短的截段严格成立。$\delta=0$ 时可先取任意小的正上界代替它，最后取极限。
+
+对 $a,b\in I$，$a<b$，由 (2)、(4) 及 (7)，
+\[
+ \left|\log(2V(a)P(a,b))\right|\le
+ C\int_a^b\frac{Q_I^*(z)}{(z-a)^{3/4}}
+        \big(B_I(a)+B_I(z)+\delta\big)\,\dd z
+ \le C|I|^{1/4}\big(B_I(a)+\delta\big). \tag{8}
+\]
+最后用归一化 Hölder 不等式，指数为 $16,16,8/7$，其中 $(3/4)(8/7)<1$。$Q$ 有交换两端点后的同样估计。
+\p{08}{非线性闭合}{二次的通量与三次的误差}
+由 (6) 和指数级数，若 $B=B_I$，则 $\av{I}{\exp(c B/\delta)}\le C$。这里 $\av{I}{\cdot}$ 表示区间平均，$n!\ge(n/\mathrm e)^n$ 即可。故 (8) 在 $\delta$ 足够小时把 (7) 的最后一项改进为 $2$。此外在整个所取截段上
+\[
+ \left\|\sup_{b\in I,\ b\ge a}|P(a,b)-1/2|\right\|_{8,I}
+ +\left\|\sup_{a\in I,\ a\le b}|Q(a,b)-1/2|\right\|_{8,I}
+ \lesssim\delta . \tag{9}
+\]
+这由 $|e^z-1|\le |z|e^{|z|}$、Hölder 不等式和 $V=1+O(\delta)$ 得到。
+
+\sect{面积上界}
+在 $I$ 的标签三角形 $\Tri_I=\{(a,b)\in I^2:a<b\}$ 上，$D=PQ H^2/h^2$。置 $K_I(x)=\delta+B_I(x)$，则
+\[
+ D(a,b)\lesssim
+ \frac{P_I^*(a)Q_I^*(b)}{\sqrt{b-a}}\big(K_I(a)+K_I(b)\big)^2 .
+\]
+在 $I^2$ 上用归一化积分。核 $\mathbf1_{a<b}(b-a)^{-1/2}$ 的 $L^{4/3}$ 范数为 $C|I|^{-1/2}$，其余因子在 $L^4$ 中由 (6)、(7) 控制，额外乘 $K_I(a)$ 或 $K_I(b)$ 也一样。具体地，对 $P_I^*,Q_I^*$ 用 $L^{16}$，对其余因子的乘积用 $L^8$，因为 $1/16+1/16+1/8=1/4$。因此
+\[
+ \iint_{\Tri_I} D\lesssim\delta^2 |I|^{3/2},\qquad
+ \iint_{\Tri_I} D(K_I(a)+K_I(b))\lesssim\delta^3 |I|^{3/2}. \tag{10}
+\]
+取 $I=[a,b]$，由 (3) 有 $0\le r-F\lesssim\delta^2 r^{3/2}$，改进了 (7) 第一项。
+
+\sect{沿线误差}
+令 $Z_\pm=E_\pm-L_\pm$。从 (4) 减去线性方程，在固定 $a$ 的线上得到
+\[
+ \left|\pb Z_-+\frac{Z_+}{4r}\right|
+ \lesssim\frac{|1-A|+\delta^2\sqrt r}{r}\,K_I(b),\qquad [a,b]\subset I .
+ \tag{11}
+\]
+这里先写 $A/F-1/r=(A-1)/F+(1/F-1/r)$，再用
+$|r^{1/4}/h-1|\lesssim\delta^2\sqrt r$。对 $Z_+$ 交换两端和 $A,B$。
+
+在 $s/2\le b-a\le s$ 上取 $I=[a,a+s]$。由 (3)、(10)，
+$\int_a^{a+s}|1-A(a,b)|K_I(b)\dd b\lesssim\delta^3s^{3/2}$。另一项直接用 (6)。故 (11) 右端在该段积分为 $O(\delta^3\sqrt s)$。
+\p{09}{完成上界}{从短标签距离延伸到整段图}
+从 $s=r$ 起逐次减半，(11) 的误差积分总和为 $O(\delta^3\sqrt r)$。令
+\[
+        B_*=\sup_{0<b-a\le r_0}
+             \frac{\max(|Z_-|,|Z_+|)}{\sqrt{b-a}} .
+\]
+由 (5) 对固定解它是有限的。将 (11) 沿各自特征积到底弧，得到
+\[
+ |Z_\pm|\le \int_0^r\frac{B_*\sqrt z}{4z}\,\dd z+C\delta^3\sqrt r
+       =(\tfrac12 B_*+C\delta^3)\sqrt r .
+\]
+故 $B_*\le 2C\delta^3$，也严格改进 (7) 第二项。这里的系数 $1/2$ 来自保留两族耦合项的准确系数。若只知道四分之一次幂的误差，就不能作这次吸收。
+
+\sect{首次失效不可能来自几何边界}
+各上界由连续性成立到一切可用的完整截段。严格地说，$P,Q$ 在对角线上连续，区间上确界再作归一化积分的量关于区间端点连续，在退化区间处取相应点值。其余两项由 (5) 和 $F/r\to1$ 也能连续补齐。故 (7) 不能在一切标签对仍可用时首次失效。
+
+若完整截段的最大长度小于一，或长度一的端点对不能相遇，取趋于边界的可用对。交点的位置均在对应底区间内。相邻两张图在这个固定紧区间上的时刻有界，故交点有收敛子列。第 16 稿的逐段光滑性保证两条线均可取到极限。由 $F\ge r/2$，极限交点振幅严格为正。若在此之前有相邻图的交点，由横截性，逼近时也会在此前相交，矛盾。故极限交点仍在正值段内且两速度相反非零，隐函数定理和紧性使完整截段还能延伸，或包含长度一的端点。这就得到整个标签三角形。
+
+\sect{所得的近似}
+由 (10) 及 $F(0,1)=U(P_\pm(J))^2/M(J)$，第 2 页的小量上界已证。再由 $H=2hw$、第 5 页的线性比较式，任意固定 $0<\rho<1$ 上有
+\[
+ \left\| w-\Psi_z\big((a+b)/2,\sqrt{b-a}\big)\right\|_{L^2(b-a\ge\rho)}
+       \lesssim_\rho\delta^3,\qquad
+        \|w\|_{L^4(b-a\ge\rho)}\lesssim_\rho\delta . \tag{12}
+\]
+确实，用 $Z_\pm=O(\delta^3\sqrt r)$，并将 $h$ 换成 $r^{1/4}$，其相对误差为 $O(\delta^2\sqrt r)$。其余项由 (6) 控制。这里及下两页的三角形范数均按 $\dd a\,\dd b$ 计算。
+\p{10}{下界的关键}{两类初值不能在整块区域上相互抵消}
+\note{线性引理}令数据为 $G,V$，且
+\[
+ d_{3/4}(G)+d_{1/4}(V)\le C_0,\qquad
+ e_{3/4}(G;\sI)+e_{1/4}(V;\sI)\ge c_0>0 .
+\]
+则有只依赖 $c_0,C_0$ 的 $\rho,c>0$，使第 6 页线性解满足
+\[
+                 \int_{b-a\ge\rho} |\Psi_z|^2\,\dd a\,\dd b\ge c . \tag{13}
+\]
+证明用反证法。否则可取一列数据使 $\rho=1/n$ 时积分趋零。两初值分别减去端点常数，不影响空间导数。由第 3 页的振荡估计和紧性，可取子列一致收敛。积分公式给出解的一致收敛，而每个远离 $r=0$ 的内部区域上空间导数趋于零。因此极限解在各水平截面上为常数。令 $\tau\downarrow0$ 得 $G$ 的极限为零，再除以 $\tau$ 对极限解取极限，得 $V$ 的极限也为零。
+
+\sect{分开左右端的高频部分}
+把每个数据 $f$ 常数延拓到全线，置
+\[
+ T_s^- f(x)=\int_0^\infty f'(x-z)z^{-s}\,\dd z,\qquad
+ T_s^+ f(x)=\int_0^\infty f'(x+z)z^{-s}\,\dd z .
+\]
+记 $A^\pm=c_{1/4} T_{3/4}^\pm G+c_{3/4}T_{1/4}^\pm V$。在 $r\ge r_*>0$ 上，第 6 页的两式相减给出
+\[
+          r^{1/4}\Psi_z=A^-(b)+A^+(a)+o(1) . \tag{14}
+\]
+误差在该区域一致趋零。因为去掉权重末因子、补入 $[r,\infty)$ 以及去掉端点差项，每项至多为 $C_{r_*}(\|G\|_\infty+\|V\|_\infty)$。这里是固定 $r_*$ 后令 $n\to\infty$。
+
+在任意两个正距离分离的内部小区间的有序直积上，右端两项之和趋于零于 $L^2$。对其中一个变量取光滑的单位质量加权平均，它自己的项趋零，因为 $T_s^\pm f$ 分布趋零。后一个事实由
+\[
+ T_s^- f(x)=s\int_0^\infty\frac{f(x)-f(x-z)}{z^{1+s}}\,\dd z
+\]
+及正向的对应式得到，差分转给检验函数后积分收敛。所以另一项趋于零于 $L^2$。分别在任一紧内区间的左方和右方选取辅助区间，得 $A^\pm\to0$ 于 $L^2_{\rm loc}(0,1)$。
+\p{11}{局部化与非线性下界}{从线性信号恢复两份数据}
+取 $\chi\in C_c^\infty(0,1)$。由第 10 页的差分式与 Minkowski 不等式，
+\[
+ \|T_s^\pm(\chi f)-\chi T_s^\pm f\|_2
+ \le C_s\|f\|_\infty\int_0^\infty
+   \|\chi(\cdot+z)-\chi\|_2 z^{-1-s}\,\dd z=o(1).
+\]
+故用 $\chi G,\chi V$ 构造的两个 $A^\pm$ 在全线 $L^2$ 中趋零。取 Fourier 核 $e^{-ix\xi}$，$T_s^-,T_s^+$ 的乘子分别为
+\[
+ \Gamma(1-s)|\xi|^s e^{i\,\sgn(\xi)\pi s/2},\qquad
+ -\Gamma(1-s)|\xi|^s e^{-i\,\sgn(\xi)\pi s/2}.
+\]
+可将积分核乘 $e^{-\eta z}$，使用 $\int_0^\infty z^{-s}e^{-(\eta+i\xi)z}\dd z
+=\Gamma(1-s)(\eta+i\xi)^{s-1}$，再令 $\eta\downarrow0$。提出各列的正系数及频率幂后，两列的相位角为 $3\pi/8,\pi/8$ 或它们的相反数，行列式绝对值为 $2\sin(\pi/4)$。因此
+\[
+            \|\chi G\|_{\dot H^{3/4}}+\|\chi V\|_{\dot H^{1/4}}\longrightarrow0.
+\]
+这给出每个紧内区间上的分数阶能量趋零。任取 $0<l<1/4$，若一点距端点不足 $l$ 且两点相距小于 $l$，两点同在长 $2l$ 的端区间内，未平均的双积分至多 $C l$。距离至少为 $l$ 的部分由一致趋零消失。先令 $n\to\infty$ 再令 $l\downarrow0$，即与 $c_0>0$ 矛盾。(13) 得证。\finish
+
+\sect{返回非线性方程}
+当 $e(J)=\D(J)>0$ 时，第 3、5 页给出 $(G,V-1)/\delta$ 满足线性引理，取 $\delta_0$ 足够小即可。把 $g$ 换成 $-g$ 后，上下界保持不变。因此两侧都可用同一 $\rho,c$。由 (12)、(13)，
+\[
+        \int_{r\ge\rho}w^2\,\dd a\,\dd b\gtrsim\delta^2,\qquad
+        \int_{r\ge\rho}w^4\,\dd a\,\dd b\lesssim\delta^4.
+\]
+由 (9)，$P,Q$ 不全在 $[1/4,1]$ 的集合面积为 $O(\delta^8)$。用 Cauchy 不等式去掉这部分，再去掉 $|w|<c_1\delta$ 的点，余集上 $w^2$ 的积分仍至少为 $c\delta^2$。因 $\int_E w^2\lesssim\delta^2|E|^{1/2}$，余集的标签面积至少为 $c_2>0$，且 $\iint D\gtrsim\delta^2$。小量下界得证。
+
+\sect{显式解核对}
+在 $x>-1$ 局部取 $U=t(1+x)$。这是零点图出发的算例，不满足原题初始条件。质量标签为 $m=x+x^2/2$。设 $A_0=1+2a$，$B_0=1+2b$，两线满足 $1+X=\sqrt{A_0}\exp(t^2/2)=\sqrt{B_0}\exp(-t^2/2)$，故
+\[
+ U(P_\pm)^2=\frac{\sqrt{A_0B_0}}{2}\log(B_0/A_0)
+         =r-\frac{r^3}{6A_0^2}+O_a(r^4).
+\]
+两侧亏损都为正。由于 $\ell_I\asymp_a\sqrt r$，这里 $\lambda_\pm(I)$ 和 $e(I)^2$ 都与 $r^{3/2}$ 同阶。
+\p{12}{从小量到任意图}{选出两侧共用的一段零点图}
+先证明定理 B。对紧弧上的光滑数据，$e(I)$ 关于两个端点连续，并在区间缩为一点时一致趋零。事实上每一项至多为 $C_s\|g'\|_\infty |I|^{1-s}$。故 $\D(I)$ 可以取到，且也关于端点连续。由紧性，$\M(J)$ 有限。
+
+\sect{任一侧的上界}
+对于可用的 $I$，通量公式给出 $0\le\lambda_\pm(I)\le1/\ell_I$。当 $\sqrt{\ell_I}\D(I)\le\delta_0$ 时，小量结论给出 $\lambda_\pm(I)\le C\D(I)^2$。否则 $1/\ell_I<\D(I)^2/\delta_0^2$，故总有
+\[
+ \lambda_\pm(I)\lesssim\min\{\D(I)^2,1/\ell_I\}\le\M(J).
+\]
+最后一步取使 $e(K)=\D(I)$ 的 $K\subset I$，利用 $\ell_K\le\ell_I$。
+
+\sect{同一子弧的下界}
+假设 $\M(J)>0$。取 $I\subset J$ 使 $\min(e(I)^2,1/\ell_I)\ge\M(J)/2$。固定 $0<\eta<\min(1,\delta_0)$。从一点起连续增大子区间至 $I$，可取 $I'\subset I$ 满足
+\[
+ \D(I')=\eta\min\{e(I),\ell_I^{-1/2}\}.
+\]
+再取 $K\subset I'$ 使 $e(K)=\D(I')=\D(K)$。此时 $\sqrt{\ell_K}\D(K)\le\eta$，因此小量下界同时给出 $\lambda_\pm(K)\gtrsim\D(K)^2\gtrsim\M(J)$。这证明定理 B。\finish
+
+\sect{迅速返回迫使底弧上有变化}
+设 $j\ge1$，简记 $\Delta=\Delta_j$。取实现 $t_{j+1}$ 的任一顶点，从它沿两条特征向过去到第 $j$ 张图，底弧记作 $J_*$。由\src{wave_1d_trace}{第 10 稿第 2 节}，整个闭三角形除底弧和顶点外同号，任一点向过去的子三角形均在其中。我们断言存在 $J_0\subset J_*$，使
+\[
+             \ell_{J_0}\le4\Delta,\qquad
+                         \D(J_0)\ge c_3/\sqrt\Delta .\tag{15}
+\]
+若 $\ell_{J_*}\le4\Delta$，则 $\sqrt{\ell_{J_*}}\D(J_*)>\delta_0$，否则两端出发的线在下一零点前已经相交，与顶点为零矛盾。故可取 $J_0=J_*$。长底弧情形见下一页。
+\p{13}{相邻两轮}{同一底弧两侧都必须有大斜率}
+若 $\ell_{J_*}>4\Delta$，沿顶点竖线从底弧向上移动，反向区域的底弧连续变化，可取 $\ell_{J_0}=4\Delta$。如 $\max_{J_0}v/\min_{J_0}v\le2$，则在这个子区域的每一点，由 (3) 的物理坐标式，
+\[
+    |U|^2\le \int_{J_0}v\ddx\le\ell_{J_0}^2(\max_{J_0}v)^2 .
+\]
+两侧速度在 $y$ 坐标中至多 $2\ell_{J_0}$，且在底弧为零，每条线走的时间至多 $\Delta$。相加得到 $\ell_{J_0}^2<4\ell_{J_0}\Delta$，矛盾。故 $\osc_{J_0}\log v>\log2$，第 3 页的振荡界给出 (15)。这一步沿用了\src{wave_1d_balance}{第 26 稿第 5 节}的宽度估计。
+
+\sect{定理 A 的证明}
+固定足够小的绝对常数 $\kappa<\min(c_3,\delta_0/2)$。与第 12 页相同，先连续截取再取最大值，得到 $I\subset J_0$，满足
+\[
+       e(I)=\D(I)=\kappa/\sqrt\Delta,\qquad
+       \delta=\sqrt{\ell_I}\D(I)=\kappa\sqrt{\ell_I/\Delta}\le 2\kappa .
+\]
+故对 $j\ge2$，两侧同时有 $\lambda_\pm(I)\asymp\delta^2/\ell_I=\kappa^2/\Delta$。这个 $I$ 是实际底弧的真子弧，因为 $J_*$ 的端点线在零点处相遇。由同族保序，未来一侧的交点在原反向区域内。定理 A 得证。\finish
+
+\sect{面积形式}
+令 $\ell=\ell_I$，$v_0$ 为左端穿零速度，$t_0$ 为左端时刻。在同一段 $I$ 的前后，各有一个可测集 $S_\pm\subset\Tri_\pm(I)$，使
+\[
+ \begin{gathered}
+ |S_\pm|\gtrsim v_0\ell^3,\qquad |I|_x\asymp v_0\ell^2,\qquad
+ \pm(t-t_0)\asymp\ell,\qquad |U|\asymp v_0\ell,\\
+             \boxed{\quad |U_x|\gtrsim(\ell\Delta)^{-1/2}
+                                        \quad\text{在 }S_\pm\text{ 上}.\quad}
+ \end{gathered} \tag{16}
+\]
+确实，取第 11 页末选出的集合。其上归一化雅可比 $2PQ/u$ 有固定正下界，$u\asymp1$。由 $t_b=Q/\sqrt F$ 沿线积分，(9) 和 $F/r=1+O(\delta^2\sqrt r)$ 给出归一化时刻 $g(a)+\sqrt r+O(\delta)$。其中 $r\ge\rho$ 且 $|g|\lesssim\delta$，故缩小 $\kappa$ 即可。最后用 $|w|=L|U_x|$、$L\asymp\ell$ 和面积缩放因子 $v_0L^3$。这里 $|I|_x$ 是空间投影的通常长度。两个集合不要求由同一批竖线穿过。
+
+\sect{同时限制时间导数}
+在 $r\ge\rho$ 上，由 (6)、(7) 和 $V=1+O(\delta)$ 有 $\|R_\pm-1\|_4\lesssim_\rho\delta$。可在上面的标签集合中再删去 $|R_+-1|>1/5$ 或 $|R_--1|>1/5$ 的点，所删面积为 $O_\rho(\delta^4)$。缩小 $\kappa$ 后仍保留固定正面积。还原到原坐标，在 $S_\pm$ 上有
+\[
+     |U_t|\asymp v_0,\qquad |U_t|\ge3|U U_x|,\qquad \pm U U_t>0 . \tag{17}
+\]
+\p{14}{临界指数}{平方和足以阻止任意快的单步返回}
+对 $y$ 区间 $J$ 及 $0<s<1$，令 $R=|J|$，$\omega_g(l;J)=\sup_{y,z\in J,\ |y-z|\le l}|g(y)-g(z)|$，置
+\[
+     B_s(g;J)^2=\sum_{k\ge0}
+       \left[\frac{\omega_g(2^{-k}R;J)}{(2^{-k}R)^s}\right]^2 .
+\]
+对任意 $I\subset J$，将双积分按两点距离落在 $(2^{-k-1}R,2^{-k}R]$ 分解。固定第一点，第二点的可选长度至多 $2^{1-k}R$。除以 $|I|$ 得
+\[
+                 d_s(g;J)\lesssim_s B_s(g;J) . \tag{18}
+\]
+因此 (15) 迫使某一段长度不超过 $16\Delta_j^2$ 的底弧上
+\[
+        B_{1/4}(\log v;J_0)+B_{3/4}(\gamma;J_0)
+                                   \gtrsim 1/\sqrt{\Delta_j}.
+\]
+\sect{一条竖线上的等待时间}
+还可直接在指定点附近使用小量上界。设 $y_*=y(x_*)$ 位于 $J$ 内部，记 $d$ 为它到 $J$ 两端的最小 $y$ 距离。以 $\gamma_j$ 为出发图，考虑存在相邻图的任一侧，则
+\[
+  \boxed{\quad |\gamma_{j\pm1}(x_*)-\gamma_j(x_*)|
+   \ \gtrsim\ \min\{\sqrt d,\D(J)^{-2}\}.\quad}
+\]
+零分母按正无穷取值。此式也适用于第 16 稿定理 B 的自由出发图和未来一侧的返回图。
+
+取 $\ell=c\min\{\sqrt d,\D(J)^{-2}\}$，其中 $c$ 是足够小的正绝对常数。将长 $\ell^2$ 的 $y$ 区间 $I$ 从 $[y_*-\ell^2,y_*]$ 连续平移至 $[y_*,y_*+\ell^2]$。沿途都有 $\sqrt\ell\D(I)\le\sqrt c$，故交点存在，并由两线横截而连续变化。它的横坐标严格在两足点之间，故某次恰为 $x_*$。此时按第 13 页对时刻的估计取 $r=1$，交点的归一化时刻为 $1+O(\sqrt c)$，而 $x_*$ 处底弧时刻为 $O(\sqrt c)$。还原时间即得结论。
+
+\sect{与第 17 稿的衔接}
+在\src{wave_1d_averaging}{第 17 稿第 3 节}的设置中，$\Gamma=0$ 于 $[-3,3]$。只需 $0<m\le v\le M$，且在 $[-2,2]$ 的原 $x$ 坐标中，$v-1$ 的 $1/4$ 阶和 $\gamma-\Gamma$ 的 $3/4$ 阶差分平方和一致有界，则 $[-1,1]$ 上有共同的正等待时间下界。事实上 $d\ge1/M$，$\log$ 在速度范围内 Lipschitz。由 (18) 先在 $x$ 坐标估计半范数，再利用 $x,y$ 双 Lipschitz 得 $\D(J)$ 一致有界。该稿从尺度一开始求和，较大的有限个尺度由将区间分成单位段来控制。
+
+第 17 稿定理 B 已构造出对每个 $p>2$，相应差分 $\ell^p$ 范数都趋零而等待时间趋零的例子。结合本页可知，在该单步问题中，\textbf{指数二是这族差分条件的分界}。这不等于证明临界范数下整个返回映射的连续性，也不把自由图数据视为已由固定初值实现。
+\p{15}{在原问题中的应用}{只向前一轮取数据的延拓判据}
+对 $j\ge2$ 和任意 $h>0$，在第 $j$ 张图上选取位于同一初始非零分支内、$\gamma_j\le t_j+h$ 且 $\ell_I\le4h$ 的过去一侧可用弧。令
+\[
+       B_j^-(h)=\sup_I
+       \frac{\int_I v_j\ddx-U(P_-(I))^2}
+            {\ell_I\int_I v_j\ddx}.
+\]
+若无可选弧则取零。有限下水平集紧，定理 B 和图的光滑性保证每个值有限。它随 $h$ 非降，只用第 $j$ 张图和前一段解。定理 A 给出
+\[
+      \boxed{\quad\Delta_j\le h\quad\Longrightarrow\quad h B_j^-(h)\ge c.\quad}
+\]
+令 $h_j>0$ 任意。若 $\Tm<\infty$，则 $\sum_{j:\ h_jB_j^-(h_j)<c}h_j<\infty$。特别地，若对某 $a>0,C<\infty,\theta>0$，无穷多个 $N=2^k$ 各有至少 $\theta N$ 轮 $N\le j<2N$ 满足 $B_j^-(a/j)\le Cj$，则必有 $\Tm=\infty$。因为取 $0<a'\le a$、$a'C<c$，每个这样的组就贡献至少 $\theta a'/2$ 的时间。又由 (16) 和 $I$ 上各竖线在两张图之间的次序，
+\[
+ \frac1{|I|_x}\int_I\int_{\gamma_{j-1}(x)}^{\gamma_j(x)}
+               |U_x(x,t)|^2\ddt\ddx\gtrsim\frac1{\Delta_j}.
+\]
+
+\sect{另一个只用一阶变化的版本}
+记 $\TV_K$ 为在 $y$ 区间 $K$ 上的全变差。若对所有 $K\subset J$ 有 $\TV_K g\le A|K|^s$，则 $d_s(g;J)\lesssim_s A$。事实上在 $K$ 内横距 $z$ 的差之平方积分，至多为 $Az^s\cdot z\TV_K g$，再乘 $z^{-1-2s}$ 积分至 $|K|$ 即得。故在 (15) 中可改用
+\[
+ \sup_{K\subset J_0}\left(
+ |K|^{-1/4}\int_K |U_{xt}|\,\dd y+
+ |K|^{-3/4}\int_K |U_x|\,\dd y\right)\gtrsim\Delta_j^{-1/2}.
+\]
+这里 $(\log v)_y=\pm U_{xt}$，$\gamma_y=\pm U_x$。分别控制弱 $L^{4/3}$、弱 $L^4$ 范数就能控制这两项，因为 $\int_K |g|\le p(p-1)^{-1}\|g\|_{p,\infty}|K|^{1-1/p}$。这里 $\|g\|_{p,\infty}=\sup_{s>0}s|\{|g|>s\}|^{1/p}$，测度为 $\dd y$。这放宽了\src{wave_1d_balance}{第 26 稿第 7 节}的 Lorentz 条件。例如在 $[0,1]$ 上，$(y+\eps)^{-1/p}$ 的弱 $L^p$ 范数一致有界，而 $L^{p,1}$ 范数随 $\eps\downarrow0$ 发散。
+
+\sect{未决的估计}
+还缺少从一份固定光滑初值推出上述正比例轮次上界的证明。下一步可直接比较相邻两轮的 $B_j^-$。定理 B 比较的是同一张图的两侧。对不同图反复乘一个固定大于一的常数，仍容许几何增长，不能推出所需结论。
+\p{16}{多轮估计}{只在振幅下降的一侧求和也足够}
+固定 $N\ge2$。取任一实现 $t_{2N}$ 的点 $Q_{2N}$，从它沿速度 $\pm|U|$ 向过去走到初始直线，所围闭区域为 $\Omega$。沿用\src{wave_1d_flux}{第 27 稿第 3 节}的计数 $n(x,t)$，即竖线 $x$ 在 $(0,t]$ 内的零点数。令
+\[
+ \begin{aligned}
+ \mathcal R_\pm&=\{(x,t):\ \pm UU_t>0,\quad |U_t|\ge 3|U U_x|\},\\
+ i_+(x,t)&=n(x,t),\qquad i_-(x,t)=n(x,t)+1,\\
+ \mathcal E^\pm_N&=\iint_{\Omega\cap\mathcal R_\pm\cap\{N\le i_\pm<2N\}}
+                       \frac{|U_x|^6}{|U_t|}\ddx\ddt .
+ \end{aligned}
+\]
+在上升侧 $i_+$ 是上一次穿零的编号，在下降侧 $i_-$ 是下一次穿零的编号。$\Omega$ 紧含在同一初始非零分支的光滑时段内，$U,U_t$ 不同时为零。因此两积分都有限。确实，$|U_t|$ 小时 $|U|$ 有正下界，积分密度至多为常数乘 $|U_t|^5$。
+
+\lead{\note{定理 C}存在绝对常数 $c>0$，使每个 $N\ge2$ 和每个上述顶点均有
+\[
+       \min(\mathcal E^+_N,\mathcal E^-_N)
+                   \ge c\,\frac{N^4}{(t_{2N}-t_N)^3}.
+\]
+两个积分都只含一阶导数。限制 $|U_t|\ge3|U U_x|$ 只针对被积点，无需沿整条特征线成立。}
+
+\sect{在一个区域中递归选点}
+记 $b_{2N}=t_{2N}$。从 $j=2N-1$ 倒推至 $N$，以 $Q_{j+1}$ 为顶点反推到第 $j$ 张图，取所得底弧上时刻最小的一点 $Q_j$，时刻记作 $b_j$。令 $d_j=b_{j+1}-b_j$。则
+\[
+          d_j>0,\qquad \sum_{j=N}^{2N-1}d_j=t_{2N}-b_N\le t_{2N}-t_N .
+\]
+这里没有使用 $d_j=\Delta_j$。第 12、13 页的证明只用底弧上时刻到顶点的时间差不超过 $\Delta$，且内部没有零点。因此由\src{wave_1d_trace}{第 10 稿第 2 节}，对每个 $Q_{j+1}$，以 $d_j$ 替代 $\Delta$ 后 (15) 至 (17) 全部成立。
+
+未来侧的小三角形在顶点的反向区域中。过去侧小三角形中每一点可沿特征到达底弧上的点，再沿允许曲线到达 $Q_{j+1}$。继续走可到达 $Q_{2N}$。因此两侧均包含在 $\Omega$。在过去侧集合内，竖线已穿零 $j-1$ 次，在未来侧集合内恰为 $j$ 次。这给出 $i_\pm=j$，故固定一个符号时，不同 $j$ 所选集合两两不交。
+
+对同一 $N$，下降和上升的两项分别在 $UU_t<0$ 和 $UU_t>0$ 上计算。这里按 $|U|$ 的增减区分两侧，不假设每两次穿零之间只有一个转折点。
+\p{17}{延拓判据}{六次方积分的增长限制}
+记所选区域为 $S_{j,\pm}$，各自的 $\ell,v_0$ 可以随 $j$ 变化。由 (16)、(17)，
+\[
+ \iint_{S_{j,\pm}}\frac{|U_x|^6}{|U_t|}\ddx\ddt
+      \gtrsim \frac{v_0\ell^3}{v_0(\ell d_j)^3}=d_j^{-3}.
+\]
+这说明选六次方的理由。即使穿零速度很小，或空间范围比 $v_0d_j^2$ 小得多，两者都从最终下界中消去。用凸性得到
+\[
+ \mathcal E^\pm_N\gtrsim\sum_{j=N}^{2N-1}d_j^{-3}
+          \ge \frac{N^4}{(\sum_{j=N}^{2N-1}d_j)^3}
+          \ge \frac{N^4}{(t_{2N}-t_N)^3}.
+\]
+定理 C 得证。\finish
+
+\sect{原题的两个充分目标}
+对每个 $N=2^k$ 独立选顶点和符号，记选中一侧的积分为 $E_N$。若 $\Tm<\infty$，定理 C 给出
+\[
+          \sum_{k\ge1}\left(\frac{2^{4k}}{E_{2^k}}\right)^{1/3}
+                        \lesssim \Tm-t_2<\infty . \tag{19}
+\]
+因此只要在无穷多组上 $E_N\le C_f N^4$，或在所有充分大的组上 $E_N\le C_f N^4\log^3(2+N)$，就得到整体光滑性。这里不要求每组都选择较大的一侧。
+
+还有一种不必寻找最早顶点的检验。固定 $T<\infty$，设解在 $[0,T)$ 光滑。若对某一固定符号和每个紧区间 $K\Subset\{f\ne0\}$ 都有
+\[
+ \iint_{\mathcal R_\pm\cap(K\times(0,T))}
+  \frac{|U_x|^6}{|U_t|\,(2+n(x,t))^4\log^4(2+n(x,t))}\ddx\ddt<\infty ,
+                         \tag{20}
+\]
+则能光滑延拓过 $T$。否则 $\Tm=T$，由\src{wave_1d_flux}{第 27 稿第 3 节}，所有 $\Omega$ 的空间投影位于有限个这样的 $K$ 内。固定符号时，各组的 $i_\pm$ 范围不交，故 (20) 给出 $\sum_k E_{2^k}/[2^{4k}(1+k)^4]<\infty$。用 Hölder 不等式，将此级数的项取 $1/4$ 次幂，(19) 的项取 $3/4$ 次幂，再相乘求和，得到 $\sum_k(1+k)^{-1}<\infty$，矛盾。
+
+\sect{下一步}
+可先估计下降侧，因为 $i_-<2N$ 所用各段均终止于第 $2N$ 张图以前。与第 27 稿第 2 节的带符号源项相比，这里的积分非负，只含一阶导数。代价是需要控制高次幂。本文给出必要下界和条件性延拓定理，尚未从固定初值推出所需的跨轮上界。
+\tinyref{附带程序 verify\_wave\_1d\_transfer.py 用 SymPy 作 99 项精确检查，核验微分公式、核矩、相位、显式算例和幂次。解析估计、紧性和几何论证由正文给出。}
+\p{18}{时间窗内的计数}{只计算大斜率区域上的积分}
+给定 $0\le a<b<\Tm$，令 $m(t)=\max_{x\in\{f\ne0\}}n(x,t)$，$q=m(b)-m(a)$。若 $q\le2$ 则无需估计。若 $q\ge3$，取任一实现 $t_{m(b)}$ 的顶点，记反推到初始直线的区域为 $\Omega_b$。对任一符号，记
+\[
+    F^\pm_{a,b}(L)=
+    \iint_{\substack{\Omega_b\cap\mathcal R_\pm\\
+                    a<t<b,\ |U_x|\ge L}}
+           \frac{|U_x|^6}{|U_t|}\ddx\ddt .
+\]
+\lead{\note{时间窗估计}存在绝对常数 $c,C>0$。若 $q\ge3$，则两种符号均有
+\[
+ q-2\le C(b-a)^{3/4}
+   \left[F^\pm_{a,b}\left(c\,\frac{q-2}{b-a}\right)\right]^{1/4}.
+\]
+因此只要有一个符号满足 $F^\pm_{a,b}(0)\le A$，就有 $q\le2+C(b-a)^{3/4}A^{1/4}$。这里估计的是全空间最大计数的增量，两端可以由不同的点实现。}
+
+\sect{为什么舍去两轮}
+令 $p=m(a),\,m=m(b)$。从 $Q_m$ 倒推，照第 16 页只取 $j=p+2,\ldots,m-1$，共 $q-2$ 项。因为 $t_{p+1}>a$，即使在过去侧，所选点的竖线也已穿零至少 $p+1$ 次，故两边的集合都在所给时间窗内。又有
+\[
+       \sum_{j=p+2}^{m-1}d_j\le t_m-t_{p+2}\le b-a .
+\]
+至少一半的项有 $d_j\le2(b-a)/(q-2)$。只保留它们，由 (16) 和 $\ell\le4d_j$ 得 $|U_x|\gtrsim d_j^{-1}\gtrsim(q-2)/(b-a)$。每项对积分的贡献至少为 $c_1d_j^{-3}$。相加即得。以上论证对 $p=0$ 仍成立。\finish
+
+\sect{对初值依赖的限制}
+\src{wave_1d_lipschitz}{第 19 稿定理 B}的 $g_M$ 有固定支集、一致初始斜率上界和共同的中心正下界，并满足 $t_M<1<\Tm(g_M)$。对 $M\ge3$ 取 $a=0,b=1$，有 $q\ge M$。于是两侧均有 $F^\pm_{0,1}(0)\gtrsim(M-2)^4$。即使把斜率截到 $c(M-2)$ 以上也成立。因此固定时间窗的统一上界必须使用更多初值信息。这个例子随 $M$ 改换初值，不能推出单份光滑初值发生无限次穿零。
+
+\sect{对下一步估计的要求}
+更具体地，设 $M=2^K$。对同一个 $g_M$ 检查 $1\le k<K$ 的全部 $E_{2^k}$，每组任取一侧。若 $E_{2^k}\le C_K 2^{4k}(1+k)^3$，则由定理 C 逐组相加，
+\[
+       1>t_{2^K}-t_2\gtrsim C_K^{-1/3}\sum_{k=1}^{K-1}\frac{1}{1+k}.
+\]
+所以这个上界中的常数至少要按 $(\log K)^3$ 增长。今后从初值高阶导数导出上界时，可先用这一族检验常数的依赖关系。
+\label{last}
+\end{document}

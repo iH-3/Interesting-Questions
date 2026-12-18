@@ -412,4 +412,33 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
       \sum_{n\ge1}\sqrt{\frac{n}{1+\max(g_n,0)}}<\infty .
 \]
 因而若能对充分大的 $n$ 证明 $s_n\le n(\log n+\log\log n+C_f)$ 或 $g_n\le C_f n^3\log^2 n$ 中任一项，就能排除有限时间累积。这里无需另估零点图的倾斜，须控制直达初始直线的整个区域。第 27 稿第 17 至 19 节还给出只在指定比值范围内积分的计数公式。这些上界对一般初值仍待证明。
+
+\newpage
+\paragraph{穿零前后的特征通量}
+第 28 稿考察第 $j$ 次穿零图 $t=\gamma_j(x)$ 上的一段区间 $I$。记 $v(x)=|U_t(x,\gamma_j(x))|$，
+\[
+ M(I)=\int_I v\,\mathrm dx,\qquad \ell_I=\left(\int_I\frac{\mathrm dx}{v}\right)^{1/2}.
+\]
+从底弧两端向未来沿向内的特征线行进，若在下一张零点图以前相遇，记交点为 $P_+$。反向到达上一张图以前的交点记作 $P_-$。以 $D_\pm$ 表示底弧与相应两条特征围成的区域。特征输运给出
+\[
+ \lambda_\pm(I)=\frac{M(I)-U(P_\pm)^2}{\ell_I M(I)}
+ =\frac{1}{\ell_I M(I)}\iint_{D_\pm}2|U|U_x^2\,\mathrm dx\,\mathrm dt .
+\]
+设 $\Delta_j=t_{j+1}-t_j$。当 $j\ge2$ 时，在 $\{\gamma_j\le t_{j+1}\}$ 内可以选到同一段 $I$，使两侧交点都存在，且对绝对常数 $c>0$ 有
+\[
+ \ell_I\le4\Delta_j,\qquad c/\Delta_j\le\lambda_\pm(I)\le1/(c\Delta_j).
+\]
+当 $j=1$ 时只取未来侧。因而短间隔迫使零点图前后都出现大斜率。
+
+\paragraph{只用一侧的延拓判据}
+对 $N\ge2$，取任一实现 $t_{2N}$ 的顶点，记其反推至初始直线的特征区域为 $\Omega$。设 $n(x,t)$ 为竖线在 $(0,t]$ 内的穿零次数，令 $i_+=n$、$i_-=n+1$。分别限制在振幅上升或下降的一侧，置
+\[
+ A_\pm=\Omega\cap\{\pm UU_t>0,\ |U_t|\ge3|UU_x|,\ N\le i_\pm<2N\},
+ \qquad E_N^\pm=\iint_{A_\pm}\frac{|U_x|^6}{|U_t|}\,\mathrm dx\,\mathrm dt .
+\]
+由第 28 稿定理 C，在各轮互不相交的区域上累加可得
+\[
+ \min(E_N^+,E_N^-)\ge c\,\frac{N^4}{(t_{2N}-t_N)^3}.
+\]
+取 $N=2^k$，每组任选一侧。若所选积分对充分大的 $k$ 均不超过 $C_f N^4\log^3(2+N)$，则 $t_{2N}-t_N\ge c_f/(1+k)$。求和得到 $T_{\max}=\infty$。尚未从一般固定光滑初值推出这个上界，一维原题仍未判定。
 \end{problemnote}

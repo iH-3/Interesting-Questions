@@ -113,3 +113,9 @@ PASS: characteristic equations, two divergences, local weight, side signs
 PASS: local mass, logarithmic multiplier, constant and scaling
 PASS: conjugated equation, moment identity and second-derivative constants
 PASS: tail sums, exchange of sums and product weights for N=1,...,20
+=== verify_wave_1d_transfer.py.out ===
+OK  nonlinear transports, mixed derivatives and area formula
+OK  linear transports, beta moments of degrees 0..10 and both phases
+OK  explicit nonlinear example U=t*(1+x)
+OK  integral powers, contraction and multi-step scaling
+PASS  99 exact checks (SymPy 1.14.0)
