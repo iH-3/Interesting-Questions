@@ -619,4 +619,38 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
 这里无需预设 $S_K$ 的增长率。若左端趋零，空间斜率的投影只在一个短时段内可能经过零。可在中心两侧各选一点，在整个时段至多穿零一次。再从四个截面中选出两个，两个截面沿同一侧通到该点都不经过零，但中心在其间至少穿零两次。这与时间零点的横截性矛盾。
 
 一般初值下，累计方差的上界与振幅骤降的排除仍待证明。一维整体光滑性尚未判定。
+
+\newpage
+\paragraph{穿零速度与振幅下降}
+第 35 稿对固定的 $f(x_0)\ne0$ 记 $g=U(x_0,\cdot)$，令
+\[
+  \mathcal X(I)=\sum_{k\ge0}r_k^{1/4}
+                   \left(\int_I v_{r_k}^2\,\mathrm dt\right)^{1/2},
+  \qquad H_i=\sup_{t_i<t<t_{i+1}}
+      \frac{|g(t)|}{\min(t-t_i,t_{i+1}-t)} .
+\]
+从每个零点向间隔内部逐次缩短时段。用空间平均估计两个相邻时段的时间直线斜率之差，再按半径求和，得
+\[
+       H_i\le C\mathcal X([t_i,t_{i+1}])^4,\qquad
+       \sum_{[t_i,t_{i+1}]\subset I}\sqrt{H_i}\le C\mathcal X(I)^2 .
+\]
+因此第 18 稿指定穿零速度绝对值为二的前 $N$ 次穿零要求 $\mathcal X([t_1,t_N])\ge c\sqrt{N-1}$。若 $t_i\uparrow T<\infty$ 且 $\mathcal X([0,T))<\infty$，则 $\sum_i\sqrt{|g'(t_i)|}<\infty$，且 $g(t)=o(T-t)$。
+
+\paragraph{两种符号的曲率限制}
+令 $\sigma_i$ 为 $g$ 在第 $i$ 个间隔内部的符号。由分部积分，
+\[
+ Q_i=\max_{t_i\le t\le t_{i+1}}(T-t)^3(-\sigma_i U_{xx}(x_0,t))_+,\qquad H_iQ_i\ge 1/4 .
+\]
+若上述 $\mathcal X$ 有限，必有 $Q_i\to\infty$。
+
+另取最后一次达到峰值 $A_i$ 的时刻 $s_i$，置
+\[
+   E_i=(t_{i+1}-s_i)\int_{s_i}^{t_{i+1}}(UU_{xx})_+(x_0,t)\,\mathrm dt,
+   \qquad n_i=1+\log(1/A_i).
+\]
+在 $S_K=O(K^p\log K)$、$5/3<p<2$ 下若仍有累积，则
+\[
+                    \limsup_{i\to\infty}\frac{E_i}{n_i^{6(2-p)/7}}=+\infty .
+\]
+研究方向优先估计同一初值下的累计方差。有限段构造还需控制初值的各阶导数，才能据此取得光滑极限。一维整体光滑性仍未判定。
 \end{problemnote}

@@ -163,3 +163,10 @@ OK  572 choices of temporal parities and orientations
 OK  16384 finite amplitude words, ties, skipped levels and remainders
 OK  series and record gap exponents
 PASS  17073 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_speed.py.out ===
+OK  slope functional, half-windows, PDE scaling and spatial projection
+OK  dyadic weights, geometric sums, dimension and scale exponents
+OK  sixteen cascade windows, signed slopes, midpoints and thresholds
+OK  Volterra iterates, energy comparison, curvature and record powers
+OK  Hardy identity, weighted density and conjugate exponents
+PASS  201 exact checks (SymPy 1.14.0)

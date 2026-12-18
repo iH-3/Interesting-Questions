@@ -1,0 +1,434 @@
+% !TeX program = xelatex
+% 独立研究稿 35。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程的穿零速度与振幅下降},pdfsubject={20261217q1，穿零间隔、反例构造与整体光滑性}}
+\newcommand{\rev}{5388dbe8fa976debe8754edd2a3aa7ab1e6a200e}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\other}[2]{\href{\repo/blob/\rev/\pde/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.53}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 穿零速度与振幅下降}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 18 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 5388dbe}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Lone}{\mathcal P_1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[2]{\left\langle #2\right\rangle_{#1}}
+\newcommand{\ddx}{\,\dd x}
+\newcommand{\ddy}{\,\dd y}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\dds}{\,\dd s}
+\newcommand{\ddu}{\,\dd\tau}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zt}{\mathcal Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\G}{\mathcal G}
+\newcommand{\wt}{\widetilde}
+\newcommand{\logp}{\log^+}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ol}{\overline}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\wtw}{\widetilde W}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wh}{\widehat}
+\newcommand{\fl}{\varphi}
+\newcommand{\la}{\lambda}
+\begin{document}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Pone}{\mathcal P_1}
+\newcommand{\xip}{\mathcal X}
+\newcommand{\PP}{\mathsf P}
+\ptitle{01}{20261217q1\quad 研究稿 35}{穿零速度与振幅下降}
+设 $f\in C_c^\infty(\R)$ 实值，$U$ 是下列问题在 $[0,T)$ 上的光滑解，
+\[
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .
+\]
+固定 $f(x_0)\ne0$，写 $g(t)=U(x_0,t)$。取 $r_k=R_0 2^{-k}$，使 $B_{R_0}=[x_0-R_0,x_0+R_0]$ 的内部包含初值支集。在 $B_{r_k}$ 上取空间平均，置
+\[
+ b_k=\av{B_{r_k}}{U_x},\qquad v_k^2=\av{B_{r_k}}{|U_x-b_k|^2},
+ \qquad Z_k(I)=\int_I v_k^2\ddt .
+\]
+此处 $Z_k$ 只计一层。记 $S_K(I)=\sum_{k=0}^K Z_k(I)$。省略时段表示取 $[0,T)$。另记
+\[
+                    \xip(I)=\sum_{k\ge0}r_k^{1/4}\sqrt{Z_k(I)} .
+\]
+对相邻零点间隔 $I_i=[t_i,t_{i+1}]$，令 $d_i=|I_i|$，$A_i=\max_{I_i}|g|$，
+\[
+             u_i=|g'(t_i)|,\qquad H_i=\sup_{t_i<t<t_{i+1}}\frac{|g(t)|}{\min(t-t_i,t_{i+1}-t)}.
+\]
+由端点差商和峰值处的取值，$H_i\ge\max\{u_i,u_{i+1},2A_i/d_i\}$。
+
+\lead{\note{定理 A}存在绝对常数 $C$，使每个光滑时段内的完整间隔都满足
+\[
+ H_i\le C\xip(I_i)^4,\qquad
+             \sum_{I_i\subset I}\sqrt{H_i}\le C\xip(I)^2 .       \tag{1}
+\]
+所以若 $\xip([0,T))<\infty$，在有限时间内无限次穿零必有 $u_i\to0$。}
+
+第 6 页用此检验固定速度的有限构造。第 7 至 10 页在累计方差另有上界时，把振幅骤降归结为末段上 $UU_{xx}$ 的正部过大。第 11 页给出另一符号的曲率下界。第 12、13 页比较两条研究路线。一维整体光滑性仍未判定。
+
+\p{02}{单端点估计}{用时间直线的斜率逼近穿零速度}
+从一个零点 $t_*$ 向一侧取长 $h$ 的闭时段 $J$，置 $G(s)=g(t_*\pm hs)$，$0\le s\le1$。记 $M=\max|G|>0$，在单位区间上定义
+\[
+   \PP F=12\int_0^1(s-1/2)F(s)\dds,\quad
+   p_h=\PP G/h,\qquad k=\lceil\log_2(R_0/(hM))\rceil .
+\]
+$\PP$ 提取时间仿射函数的斜率，$\norm{\PP}_{L^2\to\R}=\sqrt{12}$。允许 $k<0$。由各点的方程 $U_{tt}=(UU_{xx})U$ 及零初速度，初始零点不动，$b_j=0$、$Z_j(J)=2^j Z_0(J)$ 于 $j\le0$。记
+\[
+             D_h=\sqrt h\sum_{j\le k}\sqrt{Z_j(J)} .
+\]
+\lead{\note{引理}存在绝对常数 $\delta>0$。若 $D_h\le\delta$，则
+\[
+       M/h\le2|p_h|,\qquad
+       |p_{h/2}-p_h|\le C (M/h)\sqrt{h Z_{k-1}(J)} .            \tag{2}
+\]
+若另一端也是零点，则必有 $D_h>\delta$。}
+
+\sect{归一化}
+令 $w(y,s)=U(x_0+r_k y,t_*\pm hs)/M$，则 $w_{ss}=\la^2 w^2w_{yy}$，$1\le\la=hM/r_k<2$，且 $\max_s|w(0,s)|=1$。由
+$|b_j-b_{j-1}|\le\sqrt2 v_{j-1}$，有
+\[
+ \norm{\av{[-2,2]}{w_y}}_2\le C D_h,\qquad
+ \la^2\sum_{l\ge0}\norm{e_l}_2^2=h\sum_{j\le k-1} Z_j(J)\le D_h^2 .
+\]
+此处 $e_l$ 是 $w_y$ 在 $[-2^{l+1},2^{l+1}]$ 上的标准差，范数取单位时间段。于是 $D_h\to0$ 时，\src{wave_1d_peaks}{第 34 稿引理 1}给出 $|w|\le C$ 于 $|y|\le2$，且 $w(0,\cdot)$ 到时间直线的一致距离趋零。
+
+\p{03}{两个误差的不同用途}{为什么在缩短时段后仍能对误差求和}
+$w(0,0)=0$，最大绝对值为一。若它与直线 $\alpha+\beta s$ 一致相差至多 $\eps$，则 $|\alpha|\le\eps$、$|\beta|\ge1-2\eps$，且 $|\PP w(0,\cdot)-\beta|\le3\eps$。若另一端也为零，该直线两端绝对值均至多为 $\eps$，从而 $1\le2\eps$。取充分小的 $\delta$，得到 (2) 第一式和双零点结论。
+
+\sect{两个斜率的差}
+取积分为一、非负、偶、紧支于 $(-1,1)$ 的固定光滑核 $\fl$，置
+\[
+ a(s)=\int\fl w\ddy,\qquad q=\av{[-2,2]}{w_y},\qquad z=w_y-q .
+\]
+由空间积分基本定理和偶性，$|a-w(0,s)|\le C e_0(s)$。由 $w$ 的界及端点差商有 $|q|\le C$。写 $w_{yy}=z_y$，分部积分得
+\[
+ a''=-\la^2\int(\fl' w^2+2\fl w q)z\ddy
+                        -2\la^2\int\fl w z^2\ddy .
+\]
+故 $\norm{a''}_1\le C(\norm{e_0}_2+\norm{e_0}_2^2)\le C\sqrt{h Z_{k-1}(J)}$。从 $a$ 减去其起点切线 $l$，即得
+\[
+             \norm{w(0,\cdot)-l}_2\le C\sqrt{h Z_{k-1}(J)} .
+\]
+对 $F(s)=w(0,s)$，有 $p_{h/2}-p_h=(M/h)(2\PP[F(\cdot/2)]-\PP F)$。括号内的泛函在仿射函数上为零，而且在 $L^2$ 上有界。代入 $F-l$ 得 (2) 第二式。\finish
+
+\sect{为什么分两步}
+一致逼近只需把峰值和斜率联系起来，对误差没有速率要求。比较两段的斜率时，空间平均已给出均方误差的一次估计。这样，逐次减半时能对标准差求和。
+
+\p{04}{逐次减半}{同时控制起点速度和整个间隔}
+对从零点起算、长度 $d$ 的单侧时段 $I$ 和任意 $a>0$，定义
+\[
+       B(I,a)=\sum_{k\ge0}\min\{\sqrt d,(r_k/a)^{1/4}\}\sqrt{Z_k(I)} .
+\]
+\lead{\note{阈值估计}存在绝对常数 $c_0,C_0>0$。若 $B(I,a)\le c_0$，则
+\[
+         \sup_{t\in I,\ t\ne t_*}\frac{|g(t)|}{|t-t_*|}\le C_0\max\{a,\max_I|g|/d\}.                \tag{3}
+\]
+若另一端也是零点，则还有 $\max_I|g|/d<a$，从两端均可用 (3)。}
+
+令 $h_j=d\,2^{-j}$，$M_j$ 为相应单侧时段的最大绝对值。只对满足 $M_j\ge ah_j$ 的 $j$ 调用 (2)。此时 $D_{h_j}$ 的每个半径都满足 $r_k\ge ah_j^2/2$。固定 $k$ 后，由几何级数
+\[
+ \sum_{j:\,ah_j^2\le 2r_k}\sqrt{h_j}
+             \le C\min\{\sqrt d,(r_k/a)^{1/4}\}.
+\]
+对 $k<0$，右边的最小值至多为 $k=0$ 时的 $2^{-k/4}$ 倍，而 $\sqrt{Z_k(I)}=2^{k/2}\sqrt{Z_0(I)}$。于是
+\[
+           \sum_{j:\,M_j\ge ah_j}D_{h_j}\le C B(I,a).
+\]
+取 $c_0$ 充分小，可在所有这些层用 (2)。若 $I$ 的另一端也是零点，则 $j=0$ 必须不在其中，即 $\max_I|g|<ad$。
+
+在调用 (2) 的层有 $|p_{h_{j+1}}|\le(1+CD_{h_j})|p_{h_j}|$。在其余层直接用 $|p_{h_{j+1}}|\le6 M_j/h_j<6a$。由 $|p_d|\le3M_0/d$ 和上述求和，所有增长因子的积至多为 $\exp(C B(I,a))$。故每层均有 $M_j/h_j\le C\max\{a,M_0/d\}$，调用 (2) 时用其第一式。取 $|t-t_*|\le h_j<2|t-t_*|$ 即得 (3)。令 $t\to t_*$ 也控制了 $|g'(t_*)|$。\finish
+
+\p{05}{单点到多点}{速度的可和性及空间例外集}
+\sect{定理 A 的证明}
+在完整间隔上 $B(I_i,a)\le a^{-1/4}\xip(I_i)$。取 $a=(\xip(I_i)/c_0)^4$，由 (3) 得 $H_i\le C\xip(I_i)^4$。若 $\xip(I_i)=0$，取任意 $a>0$ 会得到 $A_i=0$，与横截性矛盾。对任意有限个内部不交的完整间隔，由三角不等式，
+\[
+ \left(\sum_i \xip(I_i)^2\right)^{1/2}
+ \le \sum_{k\ge0}r_k^{1/4}\left(\sum_i Z_k(I_i)\right)^{1/2}
+ \le \xip(I).
+\]
+取上确界即得 (1)。例如 $Z_k=O(2^{k/2}(1+k)^{-q})$、$q>2$ 且各外层积分有限时，$\xip([0,T))$ 有限。\finish
+
+\sect{哪些位置能有不可和的速度}
+设 $F(x)=\int_0^T|U_x(x,t)|^2\ddt$ 满足 $\int_\R F\ddx<\infty$。在初值支集内用统一的 $R_0$，并让中心 $x$ 变化。若
+\[
+       \sum_i\sqrt{H_i(x)}=\infty ,
+\]
+则这些 $x$ 构成的集合的 Hausdorff 维数至多为 $1/2$。事实上，取 $1/2<s'<s$。若对所有充分大的 $k$ 有
+$\int_{x-r_k}^{x+r_k} F\le r_k^{s'}$，则 $Z_k\le r_k^{s'-1}/2$，故 $\xip([0,T))<\infty$，矛盾。
+
+把实线按长度 $r_k$ 等分。若该积分大于 $r_k^{s'}$，则含 $x$ 的小段扩大为同心三倍后，积分也大于 $r_k^{s'}$。这些三倍区间几乎处处至多重叠三次，所以本层至多需 $3\norm F_1 r_k^{-s'}$ 个小段。例外点属于无穷多层的覆盖。将 $k\ge m$ 的直径 $s$ 次幂相加，不超过 $3\norm F_1\sum_{k\ge m}r_k^{s-s'}\to0$。让 $s\downarrow1/2$ 即得断言。
+
+\tinyref{这个维数界只针对上式发散的点。速度和峰值都很小的累积点可能不在其中。}
+
+\p{06}{检验第 18 稿}{固定穿零速度与逼近整段曲线}
+\src{wave_1d_cascade}{第 18 稿定理 A}对每个 $N$ 构造初值，使中心前 $N$ 次穿零满足
+\[
+              b_j^*=2-3^{1-j},\qquad g'(b_j^*)=2(-1)^j .
+\]
+这里星号用以区别于空间平均。代入 (1)，当 $N\ge2$ 时得到
+\[
+                \xip([b_1^*,b_N^*])\ge c\sqrt{N-1}.           \tag{4}
+\]
+常数与支集半径及初值无关。若同一初值能光滑存在到 $[0,2)$ 并实现全部指定时刻和速度，则 $\xip([0,2))=\infty$。特别地，$S_K$ 不可能有任何多项式上界。只要无穷多轮的速度有共同正下界，就有相同结论。
+
+\sect{如果还要求逼近整段曲线}
+第 18 稿定理 B 允许对任意有限段逼近分段抛物线 $W$。在第 $j$ 和第 $j+1$ 个指定时刻之间，$\tau=t-b_j^*$，
+\[
+      W(t)=(-1)^j(2\tau-3^j\tau^2),\qquad
+      b_{j+1}^*-b_j^*=2\cdot3^{-j}.
+\]
+令 $J=[b_j^*,b_{j+4}^*]$。若 $\max_J|g-W|\le3^{-j}/54$，则四个中点的值正负交替，绝对值至少为 $3^{-j}/54$。且 $M=\max_J|g|$ 满足
+\[
+    (53/54)3^{-j}\le M\le (55/54)3^{-j},\quad h=|J|=(80/27)3^{-j}.
+\]
+取 $\eta=1/55$，\src{wave_1d_peaks}{第 34 稿式 (4)} 给出
+\[
+ \begin{gathered}
+ S_{K_*}(J)\ge c\,3^j,\quad
+ K_*=k_++\lceil\log_2(2+k_+)\rceil+4,\\
+ k_+=\max\{0,\lceil\log_2(R_0/(hM))\rceil\}.
+ \end{gathered}                                               \tag{5}
+\]
+若 $R_0$ 一致有界，则 $K_*=O(j+1)$。式 (4) 只规定时刻和速度，使用全部半径。式 (5) 要求振幅信息，只需有限个半径。
+
+\p{07}{累计方差有多项式上界时}{用一轮的峰值控制两端的速度}
+以下设 $t_i\uparrow T<\infty$，并假设
+\[
+                  S_K\le C_*(1+K)^P,\qquad 0\le P<\infty.       \tag{6}
+\]
+由 (6) 得 $\xip([0,T))<\infty$，再由 (1) 得 $H_i\to0$，从而 $A_i\to0$。对充分晚的轮次置 $n_i=1+\log(1/A_i)$，这里和下文 $\log$ 表示自然对数。
+
+\lead{\note{定理 B}在 (6) 下，存在可依赖初值、$T$、中心和 (6) 中常数的 $c,C>0$，使
+\[
+  d_i\ge c n_i^{-(P+1)},\qquad
+                 H_i\le C A_i n_i^{P+1}.                       \tag{7}
+\]
+因而对某个 $c'>0$，充分晚时 $H_i\le\exp(-c'd_i^{-1/(P+1)})$。}
+
+取 $h=\lambda n_i^{-(P+1)}$、$a=A_i/h$，其中 $0<\lambda<1$ 待定。对任意 $J\subset I_i$、$|J|\le h$，以 $L=\lceil\log_2(R_0/(h A_i))\rceil$ 分割第 4 页的和。对固定 $\lambda$，充分晚时 $1\le L\le C n_i$，此处 $C$ 可与 $\lambda$ 无关。于是
+\[
+ \begin{split}
+ B(J,a)&\le\sqrt h\left(\sqrt{(L+1)S_L}
+                 +\sum_{j\ge1}2^{-j/4}\sqrt{Z_{L+j}}\right)\\
+        &\le C\sqrt h\,(1+L)^{(P+1)/2}\le C'\sqrt\lambda .
+ \end{split}
+\]
+首项用 Cauchy 不等式，尾项用 $r_{L+j}\le h A_i 2^{-j}$ 和 (6)。取 $\lambda$ 使最后一项不超过 $c_0$。若 $d_i\le h$，在 $I_i$ 上用 (3) 得 $A_i/d_i<a=A_i/h$，矛盾。故 $d_i>h$。从两端各取长 $h$ 的时段用 (3)，控制距任一端点不超过 $h$ 处的差商。距两端均超过 $h$ 时，直接用 $A_i/h=a$。这就证明了 (7)。最后 $A_i=\e^{1-n_i}$，而 $n_i\ge(\lambda/d_i)^{1/(P+1)}$，吸收多项式因子即可。\finish
+
+\p{08}{从末次峰值到穿零}{只计使绝对值向上弯曲的部分}
+令 $s_i$ 为 $I_i$ 中最后一次达到峰值的时刻，$\ell_i=t_{i+1}-s_i>0$。置
+\[
+ V(t)=U(x_0,t)U_{xx}(x_0,t),\qquad
+               E_i=\ell_i\int_{s_i}^{t_{i+1}}(V(t))_+\ddt .    \tag{8}
+\]
+在这一段内部有 $|g|''=V|g|$。$E_i$ 只计其中二阶导数为正的部分，不要求整段单调。下式不使用 (6)。
+
+\lead{\note{末段估计}对每一轮，
+\[
+                 A_i\le \ell_i u_{i+1}\exp(\sqrt{E_i}) .       \tag{9}
+\]}
+
+在 $0\le s\le1$ 上从右端反向计时，令 $y(s)=|g(t_{i+1}-\ell_i s)|$，$W(s)=\ell_i^2 V(t_{i+1}-\ell_i s)$。则
+\[
+ y''=Wy,\qquad y(0)=0,\qquad y'(0)=\ell_i u_{i+1},\qquad y(1)=A_i .
+\]
+端点导数取单侧值。令 $Y''=W_+Y$，初值与 $y$ 相同。由凸性延续，$Y>0$ 于 $(0,1]$ 且 $Y'$ 不减。又 $z=Y-y$ 满足
+\[
+ z(s)=\int_0^s(s-r)\{W_+(r)z(r)+W_-(r)y(r)\}\,\dd r ,
+ \qquad W_-=\max(-W,0).
+\]
+从零开始迭代，所有项非负。第 $m$ 次迭代的余项至多为 $\norm z_\infty\norm{W_+}_\infty^m/(2m)!$，故 $z\ge0$。
+
+若 $E_i=0$，则 $Y$ 为直线。否则取 $b=\sqrt{E_i}$、$Q=b^2Y^2+(Y')^2$。由 $2bYY'\le Q$ 得
+\[
+          Q'=2(b^2+W_+)YY'\le (b+W_+/b)Q .
+\]
+由于 $\int_0^1 W_+=E_i$，有 $Q(1)\le Q(0)\e^{2b}$。再用 $A_i\le Y(1)\le Y'(1)$ 即得 (9)。\finish
+
+\p{09}{相邻峰值之比}{累计方差与末段正部积分的关系}
+令 $D_i=\log(A_i/A_{i+1})=n_{i+1}-n_i$。由 (9) 及 (7) 在下一轮对同一个速度 $u_{i+1}$ 的上界，利用 $\ell_i\le T$ 得
+\[
+       D_i\le \sqrt{E_i}+C+(P+1)\log n_{i+1}.                  \tag{10}
+\]
+右侧最后一项可以换成当前轮的量。若 $D_i>0$，则
+$\log(n_i+D_i)\le\log n_i+D_i/n_i$。所以充分晚时
+\[
+                (D_i)_+\le 2\sqrt{E_i}+C'(1+\log n_i).         \tag{11}
+\]
+
+\lead{\note{定理 C}若 $5/3<p<2$ 且 $S_K=O(K^p\log K)$，则有限时间穿零累积必有
+\[
+        \boxed{\displaystyle
+         \limsup_{i\to\infty}
+                 \frac{E_i}{n_i^{\,6(2-p)/7}}=+\infty .}       \tag{12}
+\]
+特别地，$S_K=O(K^{7/4}\log K)$ 与 $E_i=O(n_i^{3/14})$ 同时成立即可排除该处的累积。}
+
+事实上，方差条件蕴含 (6)。由\src{wave_1d_peaks}{第 34 稿式 (22)}，$D_i/n_i^{3(2-p)/7}$ 的上极限为正无穷。由于 $p<2$，(11) 中的对数项除以这个正幂后趋零，故 (12) 成立。\finish
+
+\sect{这一条件检验什么}
+若每轮从最后一个峰值到右端零点都有 $UU_{xx}\le0$，则 $E_i=0$。即便振幅可能在一轮之内大幅下降，上述方差上界也足以排除累积。一般情形只需估计末段上的正部积分。这里没有假定 $U_{xx}$ 一致有界，也没有从初值证明该积分的上界。
+
+\tinyref{当 $p=2$ 时，(11) 中的对数项不能忽略。下一页用记录峰值的数目给出相应的对数条件。}
+
+\p{10}{接近二次幂时}{对数损失怎样进入峰值计数}
+\lead{\note{定理 D}下列两个条件同时成立时，该点不可能在有限时间内穿零累积，
+\[
+        S_K=O\!\left(\frac{K^2}{(\log K)^{4/3}}\right),\qquad
+                       E_i=O((\log n_i)^2).                    \tag{13}
+\]
+第二项只需在累积假设下对充分晚的轮次检验。}
+
+假设有累积。由 (11) 得 $(D_i)_+\le C\log n_i$。记 $\mathcal R=\{i:A_i=\max_{j\ge i}A_j\}$，相等的峰值全部保留。对 $\mathcal R$ 的两个相邻下标 $i<i'$，因 $A_{i'}\ge A_{i+1}$，令 $a_i=-\log_2 A_i$，则
+\[
+                 0\le a_{i'}-a_i\le C\log(2+a_i).
+\]
+$a_i$ 在这些下标上不减且趋于无穷。对充分大的二进整数 $N$，令 $m_N$ 为 $a_i\in[N,2N)$ 的记录数。由 $N$ 之前的最后一个记录走到首个不低于 $2N$ 的记录，所用 $m_N+1$ 步每步至多为 $C\log(2+2N)$。故 $m_N\ge cN/\log N$。
+
+\src{wave_1d_peaks}{第 34 稿定理 C}给出
+\[
+           \sum_{N=2^j}\frac{(m_N-3)_+^{7/3}}
+                                {(N+m_N)^{1/3}S_{3N}}<\infty .
+\]
+$m_N\le N$ 时，求和项至少为
+\[
+       c\,\frac{(N/\log N)^{7/3}}{N^{1/3}N^2/(\log N)^{4/3}}
+                  =\frac{c}{\log N}.
+\]
+$m_N>N$ 时该项至少为 $c m_N^2/S_{3N}\ge c'(\log N)^{4/3}$。两种情形均与级数收敛矛盾。\finish
+
+仅有 $S_K=O(K^2\log K)$ 时，同一计数仍需更多记录。若已知相邻振幅比有正下界，可直接用第 34 稿定理 A。
+
+\p{11}{弯向零值的部分}{每个间隔都要出现的曲率下界}
+设 $t_i\uparrow T<\infty$。记 $I_i$ 内部的符号为 $\sigma_i=\sgn g$，并令
+\[
+             Q_i=\max_{t\in I_i}(T-t)^3(-\sigma_i U_{xx}(x_0,t))_+ .
+\]
+这里看的是使 $|g|$ 向下弯曲的部分，符号与 (8) 相反。此页不用 (6)。
+
+\lead{\note{定理 E}对每个完整间隔都有
+\[
+          H_i Q_i\ge\tfrac14,\qquad
+          \sum_i Q_i^{-1/2}\le C\xip([0,T))^2.                 \tag{14}
+\]
+特别地，$\xip([0,T))<\infty$ 时必有 $Q_i\to\infty$。若同时有 $|U_{xx}(x_0,t)|=O((T-t)^{-3})$，则该点不能发生穿零累积。}
+
+\sect{证明}
+因两端为零，在 $I_i$ 上分部积分得
+\[
+ J=\int_{I_i}\frac{g^2}{(T-t)^2}\ddt
+    =-2\int_{I_i}\frac{gg'}{T-t}\ddt
+    \le 2\sqrt J\left(\int_{I_i}|g'|^2\ddt\right)^{1/2}.
+\]
+于是 $J\le4\int_{I_i}|g'|^2\ddt$。再由 $|g|\le H_i(t_{i+1}-t)\le H_i(T-t)$ 和 $g''=Vg$，
+\[
+  \int_{I_i}|g'|^2\ddt
+     =-\int_{I_i}V g^2\ddt
+     \le H_i Q_i J\le 4 H_i Q_i\int_{I_i}|g'|^2\ddt .
+\]
+最左端严格为正。约去这一项再用 (1)，得 (14)。\finish
+
+\sect{也可以用积分检验}
+令 $\dd\mu=\dd t/(T-t)$，$Q_{i,p}$ 表示定义 $Q_i$ 时被取最大值的函数在 $I_i$ 上的 $L^p(\mu)$ 范数，$1\le p\le\infty$。置 $F=g^2/(T-t)$、$D=\int_{I_i}|g'|^2\ddt$。从右端零点积分有 $\norm F_\infty\le D$，上面已证 $\norm F_{L^1(\mu)}\le4D$。故对共轭指数 $p'$，
+\[
+ D\le H_i Q_{i,p}\norm F_{L^{p'}(\mu)}
+      \le 4^{1/p'}H_i Q_{i,p}D .
+\]
+因此 (14) 中 $Q_i$ 也可换成 $Q_{i,p}$，第一式右边还能取 $4^{-1/p'}$。
+
+\sect{与多项式上界合用}
+在 (6) 下还可由 (7) 得 $Q_i\ge\tfrac14\exp(c'd_i^{-1/(P+1)})$ 于充分晚的每一轮。这里 $d_i$ 控制增长量，$T-t$ 在取到最大值的时刻计算。
+
+\p{12}{方向研判一}{优先证明固定初值的光滑延拓}
+\lead{\note{判断}建议先估计同一份初值在多个时段内产生的累计方差。理由是现有下界已能把一般反例和固定速度的反例区分开。即使第一步只能得到较弱的上界，也可以用第 8 页或第 11 页的曲率估计检验剩下的情形。这一选择不预判原命题的真假。}
+
+\src{wave_1d_return}{第 16 稿第 23、24 节}说明，若最大光滑时间 $T$ 有限，则存在固定 $f(x_0)\ne0$ 使 $t_i\uparrow T$。因而对所有可能的累积点，只要各自满足下表任意一行的两项条件，就能排除有限最大时间。常数可以依赖于中心与初值。
+\par\begingroup\small\renewcommand{\arraystretch}{1.5}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+方差条件 & 同时需要的条件 & 依据\\
+\midrule
+$\xip([0,T))<\infty$ & $U_{xx}(x_0,t)=O((T-t)^{-3})$ & 本稿定理 E\\
+$S_K=O(K^{5/3}\log K)$ & 无 & \src{wave_1d_outer}{第 33 稿定理 A}\\
+$S_K=O(K^{7/4}\log K)$ & $E_i=O(n_i^{3/14})$ & 本稿定理 C\\
+$S_K=O(K^2/(\log K)^{4/3})$ & $E_i=O((\log n_i)^2)$ & 本稿定理 D\\
+$S_K=O(K^2\log K)$ & $\liminf A_{i+1}/A_i>0$ & \src{wave_1d_peaks}{第 34 稿定理 A}\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+\sect{下一步从哪一项入手}
+令 $W=U_x$、$H_\pm=W_t\pm U W_x$。由 $W_{tt}=(U^2W_x)_x$，\src{20261217q1_review_31}{第 31 稿后的研判第 3 页}已把加权方差的二阶时间导数写成
+\[
+ \tfrac12 V_r''=\langle H_+H_-\rangle_r-\langle W_t\rangle_r^2
+        +\tfrac12\int(\chi_r' U^2)_x(W-\langle W\rangle_r)^2\ddx .
+\]
+这里均值与方差使用同一光滑概率密度 $\chi_r$。先按空间尺度相加，再对时间积分，检验乘积项与均值项的抵消能否给出第二行的上界。若只达到第三、四行的方差估计，就转查 (8)。目前尚未对一般初值证明任何一行的全部条件。
+
+\p{13}{方向研判二}{什么进展值得转向反例构造}
+\sect{先区分两种穿零序列}
+若有无穷多次穿零的速度绝对值超过某个正常数，或更一般地，若 $\sum_i\sqrt{u_i}=\infty$，则必须有 $\xip([0,T))=\infty$。\src{wave_1d_cascade}{第 18 稿}以及\src{wave_1d_lipschitz}{第 19 稿定理 A}指定的速度都属于这种类型。继续延长有限构造时，可先用第 6 页 (4) 的增长率检查其空间代价。
+
+若 $\xip([0,T))<\infty$，则速度必须衰减。由 (1)，$t\in I_i$ 时
+\[
+        |g(t)|\le H_i(t_{i+1}-t)\le C\xip(I_i)^4(T-t).
+\]
+第 5 页的平方和说明 $\xip(I_i)\to0$，故 $g(t)=o(T-t)$。补定义 $g(T)=0$ 后，端点的左导数为零。这只涉及端点差商，未证明 $g'(t)$ 在邻近时刻一致趋零。此类构造还须在每一轮满足 (14)。
+
+\sect{反例路线的转向条件}
+\src{wave_1d_lipschitz}{第 19 稿定理 B}能固定支集并控制初始斜率。该序列一致逼近一个在检验时段内保持光滑的背景 $F$。由\src{wave_1d_balance}{第 26 稿命题 A}，其误差 $\eps_N$ 趋于零时，初值二阶导数至少以 $c/\eps_N$ 增长。这条逼近方式无法直接给出光滑极限。
+
+\src{wave_1d_return}{第 16 稿定理 G}给出了可检验的等价目标。取 $\rho(x)=\exp(-1/(1-x^2))$ 于 $|x|<1$，其余为零。在 $g_N=\rho P_N$ 中取 $P_N\in\mathbb Q[x]$ 在 $[-1,1]$ 上严格为正。若中心第 $N$ 次穿零图时刻小于一，且每个固定阶数的初值导数都有与 $N$ 无关的一致界，就得到一维反例。反过来，存在反例也能给出这样的序列。
+
+若能在固定支集上逐次构造初值，使第 $n$ 步的 $C^n$ 改变量至多为 $2^{-n}$，同时保留并增加\src{20261217q1_review_31}{第 31 稿后研判第 5、6 页}的严格采样下界与存在时段，就应转为优先完成反例。当前缺少产生下一项的构造。
+
+\tinyref{程序 verify\_wave\_1d\_speed.py 检查投影、缩放、级数系数、能量恒等式与计数幂次。分析估计和无限过程的证明见正文。}
+\label{last}
+\end{document}
