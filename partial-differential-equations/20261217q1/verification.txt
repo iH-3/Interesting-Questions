@@ -257,3 +257,10 @@ PASS: 18 differential, scaling and interpolation identities
 PASS: 6288 rational comparisons and dyadic group checks
 PASS: 127 separated model, profile and endpoint checks
 PASS: 6433 checks in total
+=== verify_wave_1d_periodic.py.out ===
+PASS: transform, 10 exact checks
+PASS: energy, 1565 exact checks
+PASS: powers, 12 exact checks
+polynomial probe: I = 1/12091675115520 J = 1/8388608 k* J = 3*sqrt(10010)/1024
+PASS: moment, 20 exact checks
+PASS: 1607 checks in total
