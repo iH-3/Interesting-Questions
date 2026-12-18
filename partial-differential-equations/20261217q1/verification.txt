@@ -132,3 +132,10 @@ OK  normalization, radius selection and amplitude margins
 OK  window overlap, extrapolation and sign propagation
 OK  dyadic weights, weak L1 constants and annulus powers
 PASS  71 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_levels.py.out ===
+OK  secants, centered variance, adjacent means and Holder exponents
+OK  last and first half levels, interpolation and contraction margins
+OK  overlap, dyadic length classes and counting constant
+OK  annulus error, time fractions and location on a zero graph
+OK  series powers, inversion of the tail and graph growth thresholds
+PASS  59 exact checks (SymPy 1.14.0)

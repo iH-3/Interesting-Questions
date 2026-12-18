@@ -1,0 +1,479 @@
+% !TeX program = xelatex
+% 独立研究稿 31。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程的振幅分层与零点图斜率},pdfsubject={20261217q1，空间方差的累计下界}}
+\newcommand{\rev}{de5fff4efb1399bdf5016ad5a1f31fcc1060ef66}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\other}[2]{\href{\repo/blob/\rev/\pde/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.54}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 振幅分层与零点图}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 18 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace de5fff4}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Lone}{\mathcal P_1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[2]{\left\langle #2\right\rangle_{#1}}
+\newcommand{\ddx}{\,\dd x}
+\newcommand{\ddy}{\,\dd y}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\dds}{\,\dd s}
+\newcommand{\ddu}{\,\dd\tau}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zt}{\mathcal Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\G}{\mathcal G}
+\newcommand{\wt}{\widetilde}
+\newcommand{\logp}{\log^+}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ol}{\overline}
+\begin{document}
+\ptitle{01}{20261217q1\quad 研究稿 31}{振幅分层与零点图斜率}
+设 $f\in C_c^\infty(\R)$ 为实值函数。原题问下列初值问题是否总有整体光滑解。
+\[
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .  \tag{P}
+\]
+本稿给出两种延拓判据，并估计一旦发生有限时间穿零累积，零点图必须有多陡。一般初值能否满足判据仍未判定。
+
+设解在 $[0,T)$ 光滑，$0<T<\infty$。固定 $f(x_0)\ne0$，取 $R_0>0$ 使初值支集落在 $B_{R_0}$ 内部，其中 $B_r=[x_0-r,x_0+r]$。设 $r_k=2^{-k}R_0$，尖括号表示空间平均，记
+\[
+ W=U_x,\qquad b_r=\av{B_r}{W},\qquad v_r^2=\av{B_r}{|W-b_r|^2}.
+\]
+用以下两种次序汇总前 $K+1$ 个尺度的方差。
+\[
+ S_K=\sum_{k=0}^K\int_0^T v_{r_k}^2\ddt,\qquad
+ Z_K=\int_0^T\max_{0\le k\le K} v_{r_k}^2\ddt .
+\]
+
+\lead{\note{定理 A}若 $g(t)=U(x_0,t)$ 的零点累积于 $T$，则对 $K=2^j$ 有
+\[
+ \limsup_{j\to\infty}\frac{S_K}{K^{3/2}\log K}=\infty,\qquad
+ \limsup_{j\to\infty}\frac{Z_K}{K\log K}=\infty .         \tag{1}
+\]
+因此只需在每个 $f(x_0)\ne0$ 的点排除其中一种增长，便可延拓过 $T$。所用条件和常数可随点变化。}
+
+\tinyref{延拓一步使用\src{wave_1d_return}{第 16 稿第 23、24 节}的最大时间公式。第 9 页的级数形式还允许在分母中加入迭代对数。}
+
+\p{02}{零点图的定量限制}{接近临界增长时必须付出的代价}
+固定 $r_*>0$ 使 $B_{r_*}\subset\{f\ne0\}$。在这个区间内，每个时间零点都满足 $U_t\ne0$，因而能局部写成光滑图 $t=\gamma(x)$。设
+\[
+ G(t)=1+\sup\left\{
+ \frac{|U_x(x,s)|}{|U_t(x,s)|}:
+ x\in B_{r_*},\ 0<s\le t,\ U(x,s)=0\right\}.              \tag{2}
+\]
+空集的上确界在这里取零。由紧性，对每个 $t<T$ 有 $G(t)<\infty$。比值恰为 $|\gamma'(x)|$。
+
+\lead{\note{定理 B}仍假设 $g$ 的零点累积于 $T$。
+\begin{itemize}
+\item 若 $G(t)\le C(T-t)^{-a}$ 于充分晚的时刻，$a\ge0$，则在 $K=2^j$ 上有
+\[
+  \limsup_j\frac{S_K}{K^2\sqrt{\log K}}=\infty,\qquad
+  \limsup_j\frac{Z_K}{K^2}=\infty .                       \tag{3}
+\]
+\item 若某个 $q>1$ 使下列任一估计成立，
+\[
+ S_K=O(K^{3/2}\log^q K),\qquad
+ Z_K=O(K\log^q K),
+\]
+则存在 $c>0$，使对所有充分小的 $\tau>0$ 都有
+\[
+           G(T-\tau)\ge \exp\!\left(\exp\!\big(c\,\tau^{-1/(q-1)}\big)\right). \tag{4}
+\]
+\end{itemize}}
+
+这里估计的是单张图上某点的斜率，相应的图可以随时刻改变。大斜率可能来自穿零速度极小。式 (4) 本身没有给出 $|U_x|$ 的同阶下界。
+
+\p{03}{单个时段上的输入}{怎样从位移确定需要估计的方差}
+取闭区间 $I=[a,a+h]\subset[0,T)$，其中 $h>0$。写 $M=\max_I|g|>0$，$M_r=\max_{B_r\times I}|U|$。对 $m\ge3$ 置
+\[
+ P_r=\left[\int_I|b_r|\ddt-m\inf_{\ell\in\Lone}
+                   \int_I|b_r-\ell|\ddt\right]_+ ,
+\]
+其中 $\Lone$ 是时间仿射函数全体。取网格 $\{r_k:k\in\mathbb Z\}$ 中满足
+\[
+                     128 R(1+P_R)>h M_R                 \tag{5}
+\]
+的最小半径 $R=r_k$。大半径时由紧支性成立，小半径时 $M_R\ge M$ 且 $P_R$ 有界，故该选择存在。
+
+\sect{相对误差}
+\src{wave_1d_variance}{第 30 稿定理 A}说明，对绝对常数 $C$ 有
+\[
+ \frac{\inf_{\ell\in\Lone}\max_I |g-\ell|}{M}
+ \le C\sqrt{(1+m)\left\{ h\int_I v_R^2\ddt+
+                             (1+P_R)\int_I v_R\ddt\right\}}. \tag{6}
+\]
+其证明在 $R/2$ 处缩放，以空间两矩拟合对时间和空间分别仿射的解，再用两组实际特征区间比较任意顶点的值。常数不依赖 $I,M,m$。
+
+\sect{外层尺度}
+由固定 $x$ 时的常微分方程 $U_{tt}=(UU_{xx})U$ 及零初速度，初始零点恒为零。于是 $b_{r_k}=0$、$v_{r_k}^2=2^k v_{R_0}^2$ 于 $k\le0$。对 $k\ge1$，
+\[
+ |b_{r_k}-b_{r_{k-1}}|\le\sqrt2\,v_{r_{k-1}},\qquad
+ |b_{r_k}|\le\sqrt2\sum_{i=0}^{k-1}v_{r_i}.              \tag{7}
+\]
+
+\p{04}{空间尺度的截止位置}{用振幅和时长限制下标}
+对 $1\le p\le\infty$，记 $\beta=1-1/(2p)$，
+\[
+ A_K(I)=\int_I\norm{(v_{r_i}^2)_{0\le i\le K}}_{\ell^p}\ddt,\qquad
+ A_K=A_K([0,T)).
+\]
+其中 $p=1,\infty$ 分别给出 $S_K,Z_K$。由 (7) 和两次 Hölder 不等式，在 $1\le k\le K$ 时
+\[
+ \sum_{i<k,\,i\ge0}\int_I v_{r_i}\ddt\le k^\beta\sqrt{h A_K(I)},
+ \qquad P_{r_k}\le\sqrt2\,k^\beta\sqrt{h A_K(I)} .       \tag{8}
+\]
+以下先假设对某个 $p$，存在有限常数 $C_*,b\ge0$ 使
+\[
+                      A_K\le C_*(1+K)^b .               \tag{9}
+\]
+证明 (1)、(3) 时，若待证比值上极限有限，单调性就给出 (9)。换用别的 $p$ 至多损失因子 $K+1$。
+
+\sect{选定半径的下标}
+将 (8) 中的 $K$ 取作 $k$。当所选下标 $k\ge1$ 时，由 (5) 及 $h\le T$，
+\[
+ h M<128 R_0\,2^{-k}(1+P_{r_k})\le C\,2^{-k}(1+k)^{1+b/2}.
+\]
+吸收多项式因子即得
+\[
+ k\le C\big(1+\logp(1/M)+\logp(1/h)\big),\qquad
+ \logp x=\max(0,\log x).                                 \tag{10}
+\]
+特别地，若 $M=2^{-n}$ 且 $h\ge c(1+n)^{-a}$，$a$ 固定，则将 $k=O(n)$ 代回上一行的指数估计可得 $k\le n+O(\log n)$。这些截止位置对 $m$ 一致。
+
+\p{05}{最后达到各级振幅的时刻}{先取得不依赖零点间隔的下界}
+为区分平均斜率和方差，再记
+\[
+ B_K(I)=\int_I\max_{0\le i\le K}|b_{r_i}|^2\ddt,\qquad
+ D_K(I)= Z_K(I)+\sqrt{Z_K(I) B_K(I)}.
+\]
+$Z_K(I)$ 表示把第 1 页的时间积分限于 $I$，省略 $I$ 表示整个 $[0,T)$。由 (7)，
+\[
+ D_K(I)\le(1+\sqrt2\,K^\beta)A_K(I).
+\]
+若所选下标 $k\le K$，包括负下标，则 (6) 花括号内的量至多为
+\[
+              hD_K(I)+\sqrt{hD_K(I)} .                  \tag{11}
+\]
+由 (9) 可固定 $P\ge2$ 使 $D_K\le C(1+K)^P$。
+
+\sect{无限次穿零时必有 $g(t)\to0$}
+以下假设 $g$ 的零点累积于 $T$。每个时间零点横截，故可取依次趋于 $T$ 的相邻零点对。若某列相邻零点间的 $M$ 有正下界，在这些区间上取 $m=3$，则 (10) 允许取 $K=O(1+\log(1/h))$。故 $hD_K\to0$。但两端为零时，仿射函数在两端的误差控制其自身最大绝对值，故 (6) 左端至少为 $1/2$，矛盾。
+
+\sect{振幅分层}
+补定义 $g(T)=0$。对充分大的整数 $n$ 记
+\[
+ M_n=2^{-n},\qquad s_n=\max\{t\le T:|g(t)|=M_n\},\qquad
+ h_n=s_{n+1}-s_n .
+\]
+由连续性，$s_n<s_{n+1}$ 且 $[s_n,T]$ 上 $|g|\le M_n$。有 $s_n\uparrow T$，否则 $g$ 在一段时间上恒为零，与 $f(x_0)\ne0$ 矛盾。
+
+\p{06}{短时段递推}{过快的减半会阻止后面的穿零}
+\lead{\note{引理}对充分大的 $n$ 有 $h_n\ge c n^{-P}$。常数允许依赖 (9) 以及固定的解和 $T$。}
+
+考察满足 $n\to\infty$、$h_n n^P\to0$ 的任一子列。写
+\[
+ d=(T-s_n)/h_n>1,\qquad y(z)=g(s_n+h_n z)/g(s_n).
+\]
+于是 $y(0)=1$，$y(1)=\pm1/2$，$|y|\le1$，$y(d)=0$。任取 $1\le u\le5$、$u<d$，在 $[s_n,s_n+u h_n]$ 上用 (6)，取 $m=3$。由 (10) 只需用到 $K=O(n+1+|\log h_n|)$，故
+\[
+ u h_n D_K\le C h_n(n+1+|\log h_n|)^P\longrightarrow0 .
+\]
+误差对 $u$ 一致。将近似直线换成通过 $z=0,1$ 两个实际值的直线，误差至多乘十。由连续性，
+\[
+ \max_{0\le z\le\min(5,d)}
+ \big|y(z)-1-(y(1)-1)z\big|\to0 .
+\]
+在 $z=5$ 两条候选直线的绝对值均大于一，故最终 $d<5$。在 $d$ 处用零值可知 $y(1)=1/2$ 且 $d\to2$。故 $[0,1]$ 上没有零点。在最后一次达到绝对值 $1/4$ 时，$z$ 只能趋于 $3/2$ 或 $5/2$，但 $d\to2$ 排除了后者。于是 $h_{n+1}/h_n\to1/2$。
+
+由子列反证，存在 $\eta>0$，使充分晚时若 $h_n n^P\le\eta$，则 $[s_n,s_{n+1}]$ 无零点且 $h_{n+1}\le3h_n/4$。再令 $3(1+1/n)^P/4<1$，便有 $h_{n+1}(n+1)^P\le\eta$。该条件可一直传递，违背无限次穿零。\finish
+
+\tinyref{分层方法见\src{wave_1d_diamonds}{第 7 稿第 18、19 节}。这里用 (6) 估计减去空间平均斜率后的误差。}
+
+\p{07}{从最后一次到第一次}{留出已知没有零点的子区间}
+从 $s_n$ 起，记 $\ell_n$ 为首次降到绝对值 $M_n/2$ 的等待时间。则 $0<\ell_n\le h_n$，且
+\[
+ M_n/2\le |g|\le M_n\quad(s_n\le t\le s_n+\ell_n).
+\]
+两个端值同号。这一步给出第 11 页定位单张零点图所需的无零点时段。
+
+\sect{长度下界}
+若 $s_n+5\ell_n<T$，置 $I_n=[s_n,s_n+5\ell_n]$。归一化到 $[0,5]$ 后，中心函数在 $0,1$ 取 $1,1/2$，在整个区间内绝对值至多为一。故
+\[
+ \inf_{\ell\in\Lone}\max_{I_n}|g-\ell|\ \ge M_n/20 .    \tag{12}
+\]
+事实上若相对误差为 $e$，则在 $5$ 处与直线 $1-z/2$ 的差至多为 $(1+4+5)e$，而它至少为 $1/2$。
+
+若 $\ell_n\ge h_n/5$，第 6 页已给出 $\ell_n\ge c n^{-P}$。否则 $I_n$ 存在，若沿子列 $\ell_n n^P\to0$，同页的短时段估计与 (12) 矛盾。故总有 $\ell_n\ge c n^{-P}$。
+
+\sect{每组可用的下标}
+令 $N=2^j$，$J_N=[s_N,s_{2N}]$，$L_N=|J_N|$。在 $N\le n<2N$ 中只保留 $s_n+5\ell_n<s_{2N}$ 的下标，称其集合为 $\mathcal I_N$。由于 $h_n\ge\ell_n$，每舍去一个下标，剩余长度 $s_{2N}-s_n$ 在下一步至多为原来的 $4/5$。而最后一步前还剩 $h_{2N-1}\ge c(2N)^{-P}$，故只舍去 $O(\log N)$ 个。对保留的下标，由 (10) 选出的 $k$ 均不超过 $3N$。
+
+\p{08}{控制重叠}{同组时段怎样累加}
+$n\in\mathcal I_N$ 时，由 (6)、(11)、(12)，取 $m=3$ 得
+\[
+                     \ell_n D_{3N}(I_n)\ge c .           \tag{13}
+\]
+不能把所有 $I_n$ 直接当成互不重叠的区间。以下估计还要用于 $A_{3N}$。
+
+\lead{\note{计数引理}记 $F$ 为 $D_{3N}$ 或 $A_{3N}$。若 $\mathcal E\subset\mathcal I_N$ 的每个下标均有 $\ell_n F(I_n)\ge b_0>0$，则
+\[
+                 b_0\,(\#\mathcal E)^2\le C L_N F(J_N). \tag{14}
+\]}
+
+设 $m_0=\#\mathcal E>0$。因 $[s_n,s_n+\ell_n]$ 内部互不相交，至少一半下标满足 $\ell_n\le u=2L_N/m_0$。按 $a/2<\ell_n\le a$ 分组，其中 $a=2^{-i}u$，$i=0,1,\ldots$。同组起点彼此相距大于 $a/2$，且 $I_n$ 长至多 $5a$，故重叠次数至多十一。
+
+对 $A_{3N}$ 直接把被积函数相加。对 $D_{3N}$ 的乘积项用
+\[
+ \sum_n\sqrt{Z_{3N}(I_n)B_{3N}(I_n)}
+ \le\left(\sum_n Z_{3N}(I_n)\sum_n B_{3N}(I_n)\right)^{1/2}
+\]
+并在两个和中分别用重叠次数。故一组内 $\sum F(I_n)\le11F(J_N)$，这一组至多有 $11aF(J_N)/b_0$ 项。对 $a$ 求和得 $m_0/2\le22uF(J_N)/b_0$，即 (14)。\finish
+
+由 (13)、(14) 及 $\#\mathcal I_N\ge N/2$，得到
+\[
+ N^2\le C L_N D_{3N}(J_N)\le C' L_N N^\beta A_{3N}(J_N). \tag{15}
+\]
+
+\p{09}{累计方差的下界}{对连续的振幅等级分组求和}
+各 $J_N$ 在 $N=2^j$ 时内部不交，故 $\sum_j L_{2^j}<\infty$。由 (15)，对充分大的二进整数 $N$，分母均为正，并且
+\[
+ \sum_{N=2^j}\frac{N^2}{D_{3N}(J_N)}<\infty,\qquad
+ \sum_{N=2^j}\frac{N^{2-\beta}}{A_{3N}(J_N)}<\infty .      \tag{16}
+\]
+这里和下文的级数均略去有限个起始项。由于 $3N<4N$，换成整段时间上的量再将下标平移两位，得到
+\[
+ \boxed{\displaystyle
+ \sum_{K=2^j}\frac{K^2}{D_K}<\infty,\qquad
+ \sum_{K=2^j}\frac{K^{2-\beta}}{A_K}<\infty .}            \tag{17}
+\]
+
+\sect{推出定理 A}
+若 $A_K=O(K^{2-\beta}\log K)$ 于 $K=2^j$，则 (9) 成立，(17) 第二个级数却至少含有调和级数的常数倍。这一矛盾在 $p=1,\infty$ 时分别得到 (1) 两式。若将上界再乘 $\log\log K$，所得级数仍发散。\finish
+
+\sect{一个逐半径的充分条件}
+假设在 $x_0$ 处有
+\[
+ \int_0^T v_{r_k}^2\ddt
+ \le C\sqrt{1+k}\,\log(\e+k)\,\log\log(\e^\e+k)
+ \qquad(k\ge0).
+\]
+逐项相加给出上述改进后的 $S_K$ 上界，故该处没有无限次穿零。此处允许平均斜率随空间尺度累加。若直接把 (7) 平方，所得原始二次矩的上界会多出至多二次的下标因子。
+
+\p{10}{方差较小的单个时段}{选定半径必须很小}
+现在固定 $n\in\mathcal I_N$，写 $I=I_n$，$h=5\ell_n$，并置
+\[
+ d=hA_{3N}(I),\qquad m=2^{20}.
+\]
+按这个 $m$ 重选 (5) 的半径 $R=r_k$，仍有 $k\le3N$。由 (6) 和 (12)，
+\[
+      c_1\le d+(1+P_R)\sqrt d ,
+\]
+其中 $c_1>0$ 固定。因此 $d>0$。当 $d$ 充分小时，
+\[
+ B:=\int_I |b_R|\ddt\ \ge P_R\ge c_2 d^{-1/2}\ge1,\qquad
+ k\ge c_3 d^{-1/\beta}.                                 \tag{18}
+\]
+第二式来自 (8)，此时 $k$ 必为正。取实现 $L^1$ 最小距离的仿射函数 $\alpha$。极小值由有限维空间上的连续性和有界次水平集取得。由 $P_R>0$，
+\[
+                \int_I |b_R-\alpha|\ddt\le 2^{-20}B .   \tag{19}
+\]
+
+\sect{同时比较许多半径}
+令 $l=\lfloor c_4 d^{-1/\beta}\rfloor$，其中 $c_4$ 足够小，故可要求 $28\le l\le k/2$。对 $2^{28}R\le|z|\le2^lR$，取 $r_i/2<|z|\le r_i$，则
+\[
+ \abs{\frac{U(x_0+z,t)-g(t)}{z}-b_{r_i}(t)}\le4v_{r_i}(t).
+\]
+事实上只需在这两个空间点之间积分 $W-b_{r_i}$。再由 (7) 把 $b_{r_i}$ 换成 $b_R$，全部半径的总误差可同时用 $6\sum_{i=k-l}^{k} v_{r_i}$ 控制。其时间积分至多为 $6(l+1)^\beta\sqrt d$。由 (18)，先取 $c_4$ 足够小，再令 $d$ 足够小，可使该项至多为 $2^{-20} B$。
+
+\p{11}{无零点的中心时段}{在相邻的零点图上定位大斜率}
+由 (5) 得 $hM_n/(2^{28} R)\le2^{-20} B$。加上 (19) 和第 10 页末的误差，得到
+\[
+ \int_I\sup_{2^{28} R\le|z|\le 2^lR}
+ \abs{\frac{U(x_0+z,t)}{z}-\alpha(t)}\ddt\le 2^{-16} B . \tag{20}
+\]
+令 $I'=[s_n+\ell_n/4,s_n+3\ell_n/4]$，长度为 $h/10$。在 $I$ 上 $\max|\alpha|\ge B/(2h)$。若存在 $|\alpha|\le B/(256h)$ 的点，则 $|\alpha'|\ge B/(4h^2)$，故这些点的长度至多为 $h/32$。由 (20)，上确界超过 $B/(512h)$ 的时段长度至多为 $h/128$。因此在 $I'$ 中至少有长 $h/20$ 的时间集合，同时满足
+\[
+ U(x_0+r,t)U(x_0-r,t)<0\qquad(2^{28}R\le r\le 2^lR).    \tag{21}
+\]
+
+\sect{只需一张图}
+固定其中一个 $t$。缩小 $d$ 的阈值可使 $2^l R\le r_*$。由 (21) 可在 $0<|x-x_0|\le 2^{28}R$ 找到空间零点，取离中心最近的一个 $y$。沿过 $(y,t)$ 的图向 $x_0$ 走，直至离开 $[s_n,s_n+\ell_n]$。它必先碰到时间边界，因为该段中心没有零点。在此紧矩形内 $U_t$ 在零集上非零，图可一直延续到边界。
+
+图上时间变化至少为 $\ell_n/4$，用中值定理得到
+\[
+ G(s_n+\ell_n)\ge \ell_n/(4\cdot2^{28}R).               \tag{22}
+\]
+若中心在 $t$ 前穿零 $\nu$ 次，该图只能是第 $\nu$ 或第 $\nu+1$ 张。因为中心至 $y$ 的开线段没有空间零点，其上的时间穿零次数恒为 $\nu$。第 $i$ 张图附近，非零点的计数只能是 $i-1$ 或 $i$，所以 $i=\nu$ 或 $i=\nu+1$。当 $\nu=0$ 时只能取第一张。
+
+\p{12}{平均斜率和零点图的关系}{把空间下标换成零点图的斜率}
+固定 $p$，令
+\[
+                 Q_N=1+\log N+\log G(s_{2N}) .
+\]
+当第 10 页的 $d$ 充分小时，由 (22) 和 $\ell_n\ge c n^{-P}$，
+\[
+ k=\log_2(R_0/R)\le C+P\log_2 n+\log_2 G(s_{2N})\le C'Q_N .
+\]
+与 (18) 合并给出 $d Q_N^\beta\ge c$。当 $d$ 不小时由 $Q_N\ge1$ 得到同一个结论。这里 $G$ 只涉及 $B_{r_*}$ 上的零点图，不必估计该区域以外的斜率。
+
+\lead{\note{定理 C}若 $g$ 的零点累积于 $T$ 且有 (9)，则对所有充分大的 $N=2^j$，
+\[
+ N^2\le C L_N A_{3N}(J_N)\min\{N,Q_N\}^{\beta}.          \tag{23}
+\]
+于是
+\[
+              \sum_{N=2^j}\frac{N^2}{A_{3N} Q_N^\beta}<\infty .
+\]}
+
+将 $\ell_n A_{3N}(I_n)\ge c Q_N^{-\beta}$ 代入 (14)，再与 (15) 合并，即得 (23)。级数结论用 $\sum L_N<\infty$。\finish
+
+\sect{当 $G$ 至多按剩余时间的负幂增长}
+因为 $T-s_{2N}\ge h_{2N}\ge c(2N)^{-P}$，此时 $Q_N=O(\log N)$。若在二进下标上有
+\[
+                      A_K=O\big(K^2(\log K)^{1-\beta}\big),
+\]
+则 (9) 成立，定理 C 的级数却发散。取 $p=1$ 和 $p=\infty$，便分别得到定理 B 的 (3)。
+
+\p{13}{临界幂次附近}{对所有充分晚的时刻给出下界}
+设 $q>1$ 且
+\[
+                    A_K\le C K^{2-\beta}(\log K)^q
+\]
+在充分大的二进下标上成立。单调性允许将 $K$ 换成 $3N$。对 $N=2^j$，式 (23) 中两种上界分别给出
+\[
+      L_N\ge c j^{-q},\qquad Q_N\ge c\,2^j j^{-q/\beta}. \tag{24}
+\]
+第二式只用了 $L_N\le T$。由于 $1+\log N=O(j)$，故
+\[
+ \log G(s_{2N})\ge c'\,2^j j^{-q/\beta},\qquad
+ T-s_{2N}=\sum_{i>j}L_{2^i}\ge c_5 j^{1-q}.             \tag{25}
+\]
+这里要把余下的所有分组相加。只用下一组的长度会使最后的指数减小。
+
+\sect{换回剩余时间}
+给定充分小的 $\tau>0$，取 $j=\lfloor(c_5/\tau)^{1/(q-1)}\rfloor$。此时 $s_{2N}\le T-\tau$。由 $G$ 的单调性，
+\[
+ \log\log G(T-\tau)\ge j\log2-\frac q\beta\log j+\log c'
+                         \ge c_6\tau^{-1/(q-1)} .
+\]
+这证明 (4)，也就完成了定理 B。\finish
+
+\lead{\note{一个具体量级}若能证明某个固定点满足 $S_K\le C K^{3/2}\log^2 K$，那么在该点出现有限时间穿零累积，必有
+\[
+            \log\log G(T-\tau)\ge c/\tau .
+\]
+在这个方差假设下，证明 $\log\log(\e^\e+G(T-\tau))=o(1/\tau)$ 就足以排除累积。}
+
+\p{14}{介于两个幂次之间}{低于二次增长时的零点图}
+设 $0<\sigma<\beta$，且 $A_K=O(K^{2-\sigma})$。以 $N=2^j$ 代入 (23) 得
+\[
+ L_N\ge c N^{-(\beta-\sigma)},\qquad
+ Q_N\ge c N^{\sigma/\beta}L_N^{-1/\beta}.
+\]
+故存在 $c_7>0$ 使 $T-s_{2N}\ge c_7 N^{-(\beta-\sigma)}$。置
+\[
+              \nu=\frac{\sigma}{\beta(\beta-\sigma)},\qquad
+              \tau_j=c_7 2^{-j(\beta-\sigma)}.
+\]
+则 $G(T-\tau_j)\ge G(s_{2N})$，由 $L_N\to0$ 知
+\[
+        \tau_j^\nu\log G(T-\tau_j)\longrightarrow\infty .
+\]
+相邻 $\tau_j$ 比值固定，故由单调性该极限对一切 $\tau\downarrow0$ 成立。
+
+\sect{积分形式}
+由第 12 页的级数结论及 $Q_N\le C\log G(T-\tau_j)$，有
+\[
+ \sum_j\frac{2^{j\sigma}}{(\log G(T-\tau_j))^\beta}<\infty,\qquad
+ \int_0^{\tau_*}\frac{\tau^{-\beta\nu}}
+ {(\log G(T-\tau))^\beta}\frac{\dd\tau}{\tau}<\infty .
+\]
+第二式在充分小的 $\tau_*>0$ 上成立。把积分分成 $[\tau_{j+1},\tau_j]$，每项由相应级数项的常数倍控制即可。
+
+\sect{例子}
+取 $S_K=O(K^{7/4})$，相应的参数为 $\beta=1/2$、$\sigma=1/4$、$\nu=2$。在这一方差上界下，若还满足
+\[
+                   \log G(T-\tau)=O(\tau^{-2}\log^2(1/\tau)),
+\]
+便可排除无限次穿零。事实上，上述积分将至少按 $\int_0^{\tau_*}\dd\tau/(\tau\log(1/\tau))$ 发散。
+
+\p{15}{对反例构造的约束}{必须在许多个振幅等级上出现}
+仍设 $A_K=O(K^{2-\sigma})$ 且 $0<\sigma<\beta$。第 14 页使用了截至某时刻的上确界。进一步可以定位实际出现大斜率的时段。对 $n\in\mathcal I_N$ 写 $d_n=5\ell_n A_{3N}(I_n)$。以 $b_0=N^{-\sigma}/5$ 代入 (14) 得
+\[
+ \#\{n\in\mathcal I_N:d_n>N^{-\sigma}\}
+ \le C\sqrt{N^\sigma L_N A_{3N}}\le C' N\sqrt{L_N}=o(N).
+\]
+加上第 7 页舍去的 $O(\log N)$ 项，其余 $N-o(N)$ 项都满足第 10 页的小量条件。于是对这些 $n$ 有
+\[
+ c N^{\sigma/\beta}\le k\le n+C\log n,\qquad
+ G(s_n+\ell_n)\ge \exp(c' N^{\sigma/\beta}).
+\]
+第二式来自 (22) 和 $\ell_n\ge c n^{-P}$。更精确地，右侧下界由穿过 $B_{2^{28}r_k}\times[s_n,s_n+\ell_n]$ 的一张图上的某点实现。这些时段内部不交，图号允许重复。
+
+\sect{两个空间方向的符号}
+在每个这样的时段内，至少四分之一的时间有 (21) 的共同异号结论，因为 $h/20=\ell_n/4$。半径上下限之比至少为 $\exp(cN^{\sigma/\beta})$，且上限不超过 $R_0\,2^{-k/2}$。第 30 稿第 15 页在另一假设下得到例外比例趋于零的时间窗。这里保留固定的正比例，同时把时间限定在中心与零有定量距离的区间中。
+
+\lead{这给出检验反例的一种方法。若固定初值下的累计方差低于上述幂次，就需要在同一条中心竖线附近的许多互不重叠时段重复产生极陡的零点图。仅在单个时刻观察到一次很大的斜率仍不足以推出有限寿命。}
+
+\p{16}{证明结构小结}{怎样从固定初值检验下一步}
+\sect{三处不同的时间区间}
+\begin{itemize}
+\item $[s_n,s_{n+1}]$ 使用两次最后达到给定振幅的时刻。对这些区间做递推，得到减半时长的负幂下界。
+\item $[s_n,s_n+\ell_n]$ 只到首次减半。中心在整段内保持同号，因而能在相邻零点图上定位斜率。把时长放大五倍所得 $I_n$ 具有统一的仿射逼近误差下界。
+\item $[s_N,s_{2N}]$ 包含连续的 $N$ 个振幅等级。按 $\ell_n$ 大小分组控制 $I_n$ 的重叠，最后把整组所用的时间相加。
+\end{itemize}
+
+\sect{与已有结果的关系}
+\src{wave_1d_diamonds}{第 7 稿}估计斜率的原始二次矩。\src{wave_1d_endpoint}{第 29 稿}从位移的空间连续模控制累计斜率。\src{wave_1d_variance}{第 30 稿}给出单个时窗的相对仿射估计。本稿用许多振幅等级共同限制同一初值的演化，给出扣除各自空间平均值后的级数判据。
+
+\sect{仍缺的估计}
+例如，若能对每个可能累积的点证明 $S_K=O_f(K^{3/2}\log K)$，定理 A 就会排除一维反例。若只得到 $S_K=O_f(K^{3/2}\log^2 K)$，还可用第 13 页的零点图判据。两个上界都需要跨越任意多轮的控制。初始光滑性只直接给出每个紧的光滑时段上的有限性。
+
+\tinyref{配套程序 verify\_wave\_1d\_levels.py 核验插值常数、时段重叠、尺度幂次与量级换算。最大时间公式、仿射估计及由有限组转入无限级数的论证由所引前稿和本文给出。}
+\label{last}
+\end{document}
