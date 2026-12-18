@@ -473,4 +473,34 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
                   \|U_x(\cdot,t)\|_{L^{p,\infty}(I_t)}\,\mathrm dt>0 .
 \]
 第二式取 $r=\exp(-p)$。第一式改进了第 25 稿的平方根对数下界。尚未从任意初值排除上述增长，一维整体存在性仍未判定。
+
+\newpage
+\paragraph{同心区间上的斜率方差}
+第 30 稿固定 $f(x_0)\ne0$，令 $B_r=[x_0-r,x_0+r]$，以 $b_r(t)$ 表示 $U_x$ 在 $B_r$ 上的平均，$v_r(t)$ 表示它的标准差。令 $d_j=T2^{-j}$，$J_j=[T-d_j,T-d_j/4]$，$r_k=R_0 2^{-k}$，其中 $B_{R_0}$ 的内部包含初值支集。若该点穿零时刻累积于有限的 $T$，则
+\[
+ \limsup_{j\to\infty}\sup_{k\ge0}
+ \left\{|J_j|\int_{J_j}v_{r_k}^2\,\mathrm dt+
+ (1+k)\left(\int_{J_j}v_{r_k}\,\mathrm dt\right)^2\right\}\ge c_0>0 .
+\]
+这里先在同一个空间尺度上对时间积分，最后再取上确界。若在每个 $f(x_0)\ne0$ 的点上该上极限均小于绝对常数 $c_0$，则由第 16 稿第 24 节可光滑延拓过 $T$。
+
+\paragraph{每个时间窗只检验一个半径}
+取 $I=[a,a+h]$，记 $g=U(x_0,\cdot)$，$M=\max_I|g|$。置
+\[
+ P_r=\left[\int_I|b_r|\,\mathrm dt-
+ 3\inf_{\ell\ \text{仿射}}\int_I|b_r-\ell|\,\mathrm dt\right]_+ .
+\]
+在 $\{2^nR_0:n\in\mathbb Z\}$ 中取满足 $128R(1+P_R)>h\max_{B_R\times I}|U|$ 的最小半径 $R$。缩放到固定矩形，分别比较原解与双仿射解的特征区间，得到
+\[
+ \inf_{\ell\ \text{仿射}}\max_I|g-\ell|
+ \le CM\left(h\int_I v_R^2\,\mathrm dt+(1+P_R)\int_Iv_R\,\mathrm dt\right)^{1/2}.
+\]
+若两端为零，左端至少为 $M/2$。若零点间隔相差很大，则在相邻的 $J_j$ 上递推，足够好的仿射近似会迫使后续轨迹保持同号。
+
+\paragraph{平均斜率很大时的必要结构}
+若穿零仍在 $T$ 前累积，且 $H_j=\sup_{k\ge0}|J_j|\int_{J_j}v_{r_k}^2\,\mathrm dt\to0$，则沿某列窗口存在 $0<a_j<c_j\to0$、$c_j/a_j\to\infty$，使除去相对长度趋于零的时刻后，同时有
+\[
+ U(x_0+r,t)U(x_0-r,t)<0\qquad(a_j\le r\le c_j).
+\]
+第 30 稿第 14、15 页给出这一整段半径上 $U(x,t)/(x-x_0)$ 的共同时间仿射近似。一般初值下仍须处理方差集中或上述两侧异号的情形，一维原题尚未判定。
 \end{problemnote}

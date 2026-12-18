@@ -125,3 +125,10 @@ OK  both characteristic families, ratio, averaging and cancellation
 OK  incoming wave packets, linear energy and local averages
 OK  dyadic sums, endpoint powers and amplitude threshold
 PASS  62 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_variance.py.out ===
+OK  spatial moments, time projection and exact biaffine family
+OK  signed fluxes, time weight and nonconstant stationary profile
+OK  normalization, radius selection and amplitude margins
+OK  window overlap, extrapolation and sign propagation
+OK  dyadic weights, weak L1 constants and annulus powers
+PASS  71 exact checks (SymPy 1.14.0)
