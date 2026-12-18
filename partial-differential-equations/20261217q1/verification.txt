@@ -97,3 +97,9 @@ Sec. 17: boundary and integral exponents in the absorption step OK
 Sec. 18-21: changing units, slope threshold and characteristic width OK
 Sec. 5, 23-25: clock, tail integral and integration by parts OK
 Sec. 26-30: dual coefficient, spatial moments and growth exponents OK
+=== verify_wave_1d_slope.py.out ===
+Sec. 5-7: block identities, three dyadic powers and rescaling OK
+Sec. 9-12, 15: characteristic transport, ratio and coefficient OK
+Sec. 12-16: two-line cancellation, replacement and boundary powers OK
+Sec. 17-22: slab factor, exponential comparison and square substitution OK
+Sec. 25-30: logarithmic time, example and interpolated exponents OK

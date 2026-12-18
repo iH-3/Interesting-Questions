@@ -327,4 +327,37 @@ $\int_{s-\ell(s)}^s(1+m(v))\,\mathrm dv=\varepsilon$
 \]
 通过穿零前后的斜率差估计和区间长度下界，得到
 $m(s)\le 1+2A_s(r)/r$ 对每个 $0<r\le\exp(-Z(s))$ 成立。再对时间平均及各尺度求和得到上述结论。一维任意初值的整体存在性仍未判定。
+\newpage
+\paragraph{累计斜率的对数下界}
+第 25 稿仍取上页实际特征区间 $I_t$。记 $m(t)=\max_{I_t}|U_x(\cdot,t)|$，
+$F(t)=\int_b^t m(s)\,\mathrm ds$，$\delta(t)=T-t$。存在绝对常数 $C_2>0$，对每个 $f(x_*)\ne0$，在 $b\le t<T$ 上有
+\[
+          2+m(t)\le C_0\exp(C_2 F(t)).
+\]
+$C_0$ 可依赖初值、$b,T,x_*$ 与早期的光滑界。证明按斜率积分分段，利用同族特征之间的位移差作分部积分，使每段的估计常数与所涉时间尺度之比无关。
+
+若 $x_*$ 为奇点，第 8 稿给出 $F(t)\to\infty$。由上式，
+$0\le-(\mathrm e^{-C_2 F})'\le C_0 C_2$。积分至 $T$ 得
+\[
+          F(t)\ge C_2^{-1}\log(1/\delta(t))-C .
+\]
+这在每个充分晚的截点都成立。第 9 稿对峰值有更强的数值界。这里即使峰值很高，若累计量沿一列截点小于对数阶，也能排除奇性。
+
+\paragraph{位移的时间一次积分}
+仍用上页的 $A_s(r),Z(s)$。第 25 稿证明 $Z(t)\le C(1+F(t))^2$。若有奇点，在其实际区域内必有
+\[
+    \liminf_{r\downarrow0}\frac{\int_b^T A_s(r)\,\mathrm ds}
+                        {r\sqrt{L(r)}}>0,\qquad L(r)=\log(\mathrm e/r).
+\]
+若能取共同上界 $A_s(r)\le K(s)\omega(r)$，则还有如下延拓判据。取 $0\le\beta<1$、$\alpha=(1-\beta)/(2-\beta)$，只要
+\[
+ \int_b^T K(s)\log^\beta(\mathrm e+\delta(s)K(s))\,\mathrm ds<\infty,\qquad
+ \int_{0+}\frac{\mathrm dr}{\omega(r)L(r)^\alpha}=\infty
+\]
+即可排除奇性。例如 $K\in L^1$ 时可取 $\omega(r)=r\sqrt{L(r)}\log(\mathrm e L(r))$。
+
+\paragraph{一般 Osgood 模}
+若 $\int_{0+}\mathrm dr/\omega(r)=\infty$，令 $D_T(s)=1+\log((T-b)/\delta(s))$，则
+$\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
+已足够延拓。各位移判据均可在每点的固定邻域内分别检验。尚未由任意初值推出这些判据，一维原问题仍未判定。
 \end{problemnote}
