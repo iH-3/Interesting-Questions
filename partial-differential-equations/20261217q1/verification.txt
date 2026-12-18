@@ -170,3 +170,9 @@ OK  sixteen cascade windows, signed slopes, midpoints and thresholds
 OK  Volterra iterates, energy comparison, curvature and record powers
 OK  Hardy identity, weighted density and conjugate exponents
 PASS  201 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_nearest.py.out ===
+OK  1296 piecewise-linear profiles, 19 times, 3 radii, superlevel intervals and variation
+OK  21660 branch signs, 2460 ties, 734 side changes, 136 nearest horizontal segments
+OK  PDE and projection scaling, affine bounds, root location and speed
+OK  interval counts, harmonic endpoint, graph repetitions and tail powers
+PASS  1296 geometric tests and 171 exact checks (SymPy 1.14.0)

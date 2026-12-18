@@ -653,4 +653,35 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
                     \limsup_{i\to\infty}\frac{E_i}{n_i^{6(2-p)/7}}=+\infty .
 \]
 研究方向优先估计同一初值下的累计方差。有限段构造还需控制初值的各阶导数，才能据此取得光滑极限。一维整体光滑性仍未判定。
+
+\newpage
+\paragraph{最近空间零点与光滑延拓}
+第 36 稿固定 $f(x_0)\ne0$，在 $\{f\ne0\}$ 中取以 $x_0$ 为中心的闭区间 $B_{r_*}$。记 $D(t)$ 为 $x_0$ 到 $U(\cdot,t)$ 零点集的距离与 $r_*$ 的较小值。若 $0<D(t)<r_*$ 且 $D$ 可微，置
+\[
+   \Lambda(t)=\log_2^+\frac{r_*}{D(t)+T|D'(t)|},\qquad
+   \Lambda_{\downarrow}(t)=\Lambda(t)\mathbf1_{\{D'(t)<0\}} .
+\]
+其余时刻两者取零。设 $r_k=R_0 2^{-k}$，初值支集在 $B_{R_0}$ 内部，记 $S_K=\sum_{k=0}^K\int_0^T v_{r_k}^2\,\mathrm dt$，其中 $v_{r_k}^2$ 是 $U_x$ 在 $B_{r_k}$ 上的空间方差。下列任一行均可排除中心在 $T$ 穿零累积，无须限制相邻振幅的比值，
+\[
+ \begin{array}{ll}
+ S_K=O(K^2\log K),&\displaystyle\int_0^T\Lambda^{1/3}\,\mathrm dt<\infty,\\[5pt]
+ S_K=O(K^{5/3+\alpha}\log K),&
+ \displaystyle\int_0^T\Lambda_{\downarrow}^{\alpha}\,\mathrm dt<\infty,\quad 0<\alpha<1/3 .
+ \end{array}
+\]
+
+\paragraph{为什么可以只看向中心靠近的零点}
+令 $\gamma_i(x)$ 表示第 $i$ 次穿零的时刻。若 $\gamma_i(x_0)<t<\gamma_{i+1}(x_0)$，则对 $0<r<r_*$，
+\[
+ D(t)>r\quad\Longleftrightarrow\quad
+          \max_{B_r}\gamma_i<t<\min_{B_r}\gamma_{i+1} .
+\]
+因此同一轮内 $D$ 的上水平集是区间。在任一子区间 $J$ 上有 $\int_J|D'|\,\mathrm dt\le2\sup_J D$。距离下降时，几乎处处有 $|D'|=1/|\gamma_{i+1}'(x)|$，其中 $x$ 是任一最近零点。按中心振幅逐次减半来分组，利用上式和第 34 稿的投影估计，可以限制最近零点既近又慢的时刻所占的长度。
+
+令 $G(t)$ 为截至 $t$ 在 $B_{r_*}$ 上各零点图绝对斜率的上确界加一。若 $S_K=O(K^{7/4})$ 仍有累积，则对充分小的 $\tau>0$，
+\[
+                   \big|\{0<t<T-\tau:\Lambda_{\downarrow}(t)\ge c\tau^{-12}\}\big|\ge\tau ,
+       \qquad \log G(T-\tau)\ge c'\tau^{-12} .
+\]
+第一式限制大斜率出现的总时长。第二式只计满足 $\gamma_j(x)<\gamma_j(x_0)$ 的图段也成立。下一步优先估计固定初值下的累计方差和这些图段的贡献。尚未从一般初值推出所需上界，一维原题仍未判定。
 \end{problemnote}
