@@ -1,0 +1,1029 @@
+% !TeX program = xelatex
+% 独立研究稿 42。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，窄脉冲与穿零时刻的可调范围},pdfsubject={20261217q1，局部非线性余项、分数阶响应与临界失稳}}
+\newcommand{\rev}{27f36ed4f29b3fecff44b01d4c9aec33fd60d5cc}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\other}[2]{\href{\repo/blob/\rev/\pde/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.53}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 窄脉冲与穿零时刻的可调范围}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 18 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 27f36ed}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ddx}{\,\dd x}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Cinf}{C_c^\infty(\R)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\mo}{\mathcal M}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sV}{\operatorname{var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\dX}{\partial_x}
+\newcommand{\dT}{\partial_t}
+\newcommand{\X}{\mathcal X}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\sg}{\sigma}
+\newcommand{\lam}{\lambda}
+\newcommand{\jet}{\mathcal J}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\op}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\tr}{\operatorname{arctanh}}
+\newcommand{\PiPol}{\mathcal P_{p-1}}
+\newcommand{\Wt}{\mathcal W}
+\newcommand{\Ts}{\mathcal S}
+\newcommand{\px}{\partial_\xi}
+\newcommand{\pt}{\partial_\tau}
+\begin{document}
+\ptitle{01}{20261217q1\quad 研究稿 42}{窄脉冲与穿零时刻的可调范围}
+考虑一维方程
+\[
+ U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\quad U_t(x,0)=0,\qquad f\in\Cinf .
+\]
+设 $f(0)>0$，固定原点的第 $j$ 次穿零。沿右侧反向特征找到初始落点 $a$。若只许在 $(a-\delta,a)$ 内改变初值，改动的 $C^{j+1}$ 范数至多为 $\eps$，还要求穿零速度完全不变，时刻最多能提前多少？
+
+\lead{\note{最优提前量}令 $p=j+1$。对固定初值和编号，当 $\delta\downarrow0$ 时，提前量的上确界为
+\[
+                (K_{j,p}+o(1))\,\eps\,\delta^{\,p-1/4}.
+\]
+第 3 页给出正系数 $K_{j,p}$。第 20 至 25 页将它化为一个单变量方程，算出前几项并求出大编号渐近式。允许所有满足上述条件的光滑改动，不限制更高阶导数。}
+
+\sect{为什么关心这个阶数}
+\src{wave_1d_certificate}{第 40 稿}在完成 $j-1$ 步后，留下的是一个 $C^{j+1}$ 初值球。\src{wave_1d_response}{第 41 稿}能在球内局部调节下一次穿零。本稿求出使用这一小段初始区间的代价。即使有逐次放大，扣除各阶导数的代价以后，系数中仍要除以 $j!$。
+
+\sect{允许两侧同时改动}
+第 26 至 33 页证明，保留直到 $T<t_j$ 的中心 $U,U_x$，恰好等价于保留该时段对应的反向特征区间上的初值。此时两端外都可改动。保持穿零速度时，最优提前量与 $\eps(t_j-T)^{2j+3/2}$ 同阶，式 (39) 给出准确系数。
+
+\sect{另一个现象}
+若只要求初值在 $C^{1,1/4}$ 中任意接近，甚至可以固定本次时刻和速度，把零点图的斜率改成任意实数。这个结论适用于每个固定编号。这些改动都可保留预先指定的较早中心历史。一维整体光滑性仍待判定。
+
+\p{02}{对象和约定}{哪一次穿零，哪一侧初值}
+使用\src{wave_1d_return}{第 16 稿第 23、24 节}的逐段解。在 $\{f>0\}$ 中含零的分支 $I$ 上，它在 $0\le t<\Theta(x)$ 光滑，依次有
+\[
+ 0<\gamma_1(x)<\gamma_2(x)<\cdots,\qquad
+ \Theta(x)=\sup_i\gamma_i(x),\qquad
+ v_i(x)=(-1)^i U_t(x,\gamma_i(x))>0 .
+\]
+某点有限时间内失去光滑性只可能发生在这些图的累积处。逐段解允许其他位置先累积。全空间最大光滑时间可能早于本文考察的时刻。负分支可以变号处理。
+
+固定 $j\ge1$，写 $t_j=\gamma_j(0),\,v=v_j(0),\,c=|U|$。令
+\[
+ X_t(y,t)=-c(X(y,t),t),\qquad X(y,0)=y,\qquad X(a,t_j)=0 .
+\]
+沿这条线有 $j$ 个相遇时刻 $s_1<\cdots<s_j=t_j$。一般 $s_i$ 与 $\gamma_i(0)$ 不相等。置
+\[
+ J=X_y(a,t_j)=\exp\left(-\int_0^{t_j}c_x(X(a,t),t)\ddt\right)>0,\qquad
+ C_j=\tfrac12(\sqrt2)^{j-1}\sqrt{f(a)} .
+\]
+相遇点上 $c_x$ 的取值不影响积分。沿曲线 $t-\gamma_i(X)$ 在每个零点的导数为一。用分段光滑的流和横截相交，在附近各标签上仍可依次通过这些图。由于相交处两侧 $X_t$ 都为零，$X_y$ 连续且有正下界。详见\src{wave_1d_response}{第 41 稿第 6、7 页}。
+
+\sect{允许保留的历史}
+预先固定任意 $0\le T<t_j$。由反向特征的保序性，从 $(0,T)$ 出发的右侧落点严格小于 $a$。下文各项改动均可使新旧解在某个 $|x|\le\rho,\ 0\le t\le T$ 上完全相等。取 $T>\gamma_{j-1}(0)$ 就保留了前面所有穿零附近的整个中心演化。约定 $\gamma_0=0$。
+
+\p{03}{定理 A}{固定速度时的最优提前量}
+令 $\al=1/4,\ \be=3/4$。用 $\PiPol$ 表示次数至多 $p-1$ 的实多项式。对整数 $p\ge j+1$ 定义
+\[
+ \begin{aligned}
+ M_p&=\min_{P\in\PiPol,\,d\in\R}
+    \int_0^1 \left|u^{p-1-\al}-P(u)-d u^{p-1-\be}\right|\dd u,\\
+ K_{j,p}&=\frac{C_j c_0 J^{3/4}}{v^{5/4}}\frac{M_p}{\Gamma(p-\al)} .
+ \end{aligned}                                                     \tag{1}
+\]
+其中 $c_0=F(0)>0$，$F''=\xi^2 F$，在负无穷有
+$F(\xi)\sim|\xi|^{-1/2}\exp(-\xi^2/2)$。记 $t_j(g),v(g)$ 为使用初值 $g$ 的该次中心时刻和速度，省略自变量时用 $f$。
+
+\lead{\note{定理 A}设 $0<\eps\le E_0$，$E_0$ 为任意固定常数。以各阶一致范数的最大值定义 $C^p$ 范数。对
+\[
+ h\in C_c^\infty((a-\delta,a)),\quad \norm{h}_{C^p}\le\eps,
+ \qquad v(f+h)=v
+\]
+取上确界。当 $\delta\downarrow0$ 时，对两个符号分别有
+\[
+ \sup_h\,\pm\big(t_j(f+h)-t_j\big)
+           =(K_{j,p}+o(1))\,\eps\,\delta^{p-\al}.                  \tag{2}
+\]
+$K_{j,p}>0$，误差对上述 $\eps$ 一致。对每个 $0<\eta<K_{j,p}$，充分小时，绝对值至多为 $(K_{j,p}-\eta)\eps\delta^{p-\al}$ 的每个改变量都可精确实现。}
+
+若不限制速度，只需在式 (1) 中固定 $d=0$。所得距离记作 $M_p^0$。第 24 页证明 $M_p/M_p^0\sim1/(4p)$。这里及式 (2) 中的改动均可取为保持初值正分支和支集不变。
+
+\p{04}{定理 B}{对整个初值球一致的两个主项}
+写 $n=\delta^{-1}$，它是实尺度参数，空间维数始终为一。令
+\[
+ h(x)=\eps n^{-p}H(n(a-x)),\qquad H\in C_c^\infty((0,1)),\qquad
+                    \norm{H^{(p)}}_\infty\le1 .                     \tag{3}
+\]
+对 $n\ge1$，这恰好给出第 3 页在固定速度以前的全部允许改动。事实上各低阶导数从端点积分即有 $\norm{H^{(i)}}_\infty\le1/(p-i)!$。
+
+置 $c_1=F'(0)>0$，令
+\[
+ A_0=(-1)^{j+1} C_j c_0 J^{3/4}v^{-5/4},\qquad
+ A_1=(-1)^j C_j c_1 J^{1/4}v^{1/4}.
+\]
+对 $0<\sigma<1$ 定义
+\[
+ L_\sigma(H)=\frac1{\Gamma(-\sigma)}
+     \int_0^\infty\frac{H(u)-H(0)}{u^{1+\sigma}}\dd u .
+\]
+式 (3) 的 $H$ 按零延拓。分部积分 $p$ 次得
+\[
+ L_\sigma(H)=\frac{(-1)^p}{\Gamma(p-\sigma)}
+                    \int_0^1 H^{(p)}(u)u^{p-1-\sigma}\dd u .         \tag{4}
+\]
+\lead{\note{定理 B}设 $p\ge j+1$，则一致地有
+\[
+ \begin{aligned}
+ \frac{t_j(f+h)-t_j}{\eps n^{\al-p}}&=A_0 L_\al(H)+o(1),\\
+ \frac{v(f+h)-v}{\eps n^{\be-p}}&=A_1 L_\be(H)+o(1).
+ \end{aligned}                                                     \tag{5}
+\]
+允许 $H$ 和 $0<\eps\le E_0$ 同时随 $n$ 变化。}
+
+第 18 页证明此定理。要点在于 $H$ 的第 $p+1$ 阶及以上导数没有共同上界。仅对每个固定形状求出展开，不能证明式 (2) 的上界。
+
+\p{05}{证明准备}{线性响应和非线性比较的分工}
+对任意 $r\ge0$ 将目标输出排列为
+\[
+ \cO_{2k}=\gamma_j^{(k)}(0),\quad \cO_{2k+1}=v_j^{(k)}(0)
+ \quad(0\le k\le r),\qquad \al_i=\tfrac14+\tfrac i2 .
+\]
+沿初始位移 $h$ 的微分记为 $\delta_h$。由\src{wave_1d_response}{第 41 稿第 3 至 7 页}，若
+\[
+ w_{tt}-U^2w_{xx}=2UU_{xx}w,\qquad w(x,0)=h(x),\quad w_t(x,0)=0,
+                                                                    \tag{6}
+\]
+则 $\delta_h\gamma_j=(-1)^{j+1}w/v_j$，$\delta_h v_j=(-1)^j w_t$，右侧在背景图上取值。该稿定理 B 给出
+\[
+ n^{-\al_i}\delta_{\chi(x)\exp(n(x-a))}\cO_i\longrightarrow A_i,
+ \qquad A_{2k}=A_0 J^{-k},\quad A_{2k+1}=A_1 J^{-k},                \tag{7}
+\]
+$\chi$ 为支集充分靠近 $a$ 且在其附近为一的光滑截断。只在这里使用指数初值的渐近分析。
+
+\sect{本稿需要的新估计}
+用 $b/n$ 表示脉冲的振幅尺度。要处理的是 $b$ 很小但可能与 $n$ 无关的情形。第 41 稿第 5 页的高阶范数余项在这里会随 $n$ 增长。以下把真解之差放在随背景特征移动的窄带上，直接证明
+\[
+ |\Delta\cO_i|\le Cb\, n^{\al_i-1},\qquad
+ |\Delta\cO_i-\delta_h\cO_i|\le Cb^2 n^{\al_i-1}                  \tag{8}
+\]
+对有足够多阶缩放导数界的脉冲成立。这里 $\Delta$ 表示新旧真值相减。
+
+对式 (3)，$b=\eps n^{1-p}$。我们只用 $j+1$ 阶初值界控制真解，再用少一阶的估计同有限组光滑线性解比较。这样便能让式 (5) 的误差对整个球一致。
+
+\p{06}{比较域}{把计算限制在一条窄带里}
+取 $t_j<S<\gamma_{j+1}(0)$，略大于 $t_j$。\src{wave_1d_certificate}{第 40 稿第 13 页}给出一个包含中心线的闭比较域，底边紧含于 $I$，两侧向内的速度严格大于 $c$，全域在 $t<\gamma_{j+1}(x)$ 内。可把 $S$ 再缩短，使 $X(a,t)$ 全程在内部。用 $y=Y(x,t)$ 表示 $X$ 的逆标签，有 $Y_t=cY_x$，$Y_x$ 有共同正下界和上界。
+
+令 $d(t)=\min(1,\min_i|t-s_i|)$，$\ell=n^{-1/2}$，$\mu=d+\ell$。考虑
+\[
+ y_L=a-\frac{\log^2 n}{n},\qquad
+ y_R(t)=a+\frac1n\left(2-\kappa\int_0^t\mu(s)^{-1/2}\dd s\right),
+ \qquad y_L\le Y(x,t)\le y_R(t).                                  \tag{9}
+\]
+$\int_0^S\mu^{-1/2}$ 一致有界，固定 $\kappa>0$ 充分小，使 $y_R\ge a+1/n$。两边在物理坐标下均向左移动，右边的向左速度为
+\[
+                 c+ X_y(y_R,t)\,\kappa/(n\sqrt\mu).
+\]
+由于 $X(a,t_j)=X_t(a,t_j)=0$，有 $|X(a,t)|\le C|t-t_j|^2$。故存在固定的 $d_*>0$，使
+\[
+        |x|\le d_*/n,\quad |t-t_j|\le d_*\ell                       \tag{10}
+\]
+在带内。原点到此小矩形以前也始终位于右边界左侧。
+
+\sect{权重}
+在带内令 $E=\exp(n(Y-a)/2)$，则 $E\le e$，$\partial_x\log E\ge c_* n$，其中 $c_*>0$。积分得到 $\int_{X(y_L,t)}^x E(z,t)\dd z\le C E(x,t)/n$。带宽含有对数，估计常数不带这个对数。
+
+\p{07}{初始条件和因果性}{为什么能从左边取零边值}
+以下 $C$ 可随背景、编号和所用阶数而变，但与 $n,b$ 无关。设 $m\ge j$。对足够大的 $n$，取光滑改动 $h$，在比较域底边上满足
+\[
+ \begin{gathered}
+ h=0\quad(x\le y_L\text{ 及其一个右邻域}),\\
+ |n^{-k}h^{(k)}(x)|\le (b/n) E(x,0)
+       \quad(y_L\le x\le a+2/n,\ 0\le k\le m+1).                  \tag{11}
+ \end{gathered}
+\]
+$0<b\le b_*$，其中 $b_*$ 依赖背景及 $m$。只用截至 $a+2/n$ 的初值。将新解记作 $\wt U$，令 $D=\wt U-U$。在缩放变量 $u=n(a-x)$ 的任意固定紧区间内，普通的导数界只使 $b$ 多一个固定因子。
+
+\sect{先处理窄带以左}
+在原比较域左侧边至 $X(y_L,t)$ 之间，连同右边一点小余量，任一点的背景反向特征区域仍在这部分内。左侧边严格向内，右侧边是背景特征。底边初值相同。两解都存在时，差满足
+\[
+       D_{tt}-U^2D_{xx}=(\wt U+U)\wt U_{xx}D .
+\]
+由\src{wave_1d_geometric}{第 15 稿第 19 节}的局部唯一性，这部分上 $D=0$。
+
+若这部分先有一点不能覆盖，则在闭区域内取时间最早的这样一点。可取到是因为逐段解定义域相对开，底边在新初值的正分支内。这一点向过去的竖线始终留在区域内，所以此前整条竖线都与背景相同，穿零数有限。这与第 16 稿的累积刻画矛盾。于是左边界上的一切差和导数为零。式 (6) 也有相同的零边值。
+
+由第 2 页的严格分离，充分大的 $n$ 使指定的较早中心历史落在这部分。带内新解的存在用第 14 页的估计保证，尚未假定存在到 $S$。
+
+\p{08}{外区之一}{加权的两个特征分量}
+在 $d(t)\ge\ell$ 的每个区间，沿中心特征的 $c$ 与 $d$ 同阶。带宽为 $o(\ell)$，所以全带 $c\asymp\mu$。暂设 $D$ 小到 $\wt U$ 同号且 $q=|\wt U|\asymp\mu$，右边向左速度严格大于 $q$。对 $k$ 不超过当前阶数 $m'$，置
+\[
+ \begin{gathered}
+ w_k=n^{-k}\dX^kD,\quad D_\pm=\dT\pm q\dX,\qquad
+ P_k=\frac{D_+w_k}{E\sqrt q},\qquad Q_k=\frac{D_-w_k}{E\sqrt q}.
+ \end{gathered}
+\]
+以 $M(t)$ 表示该截面上所有 $|P_k|,|Q_k|$ 的最大值。于是
+\[
+ |w_{k,t}|\le CM E\sqrt\mu,\qquad
+ |w_{k,x}|\le CM E/\sqrt\mu,\qquad
+ |w_k|\le CM E/(n\sqrt\mu).                                      \tag{12}
+\]
+末式对 $k\ge1$ 用 $w_{k-1,x}=n w_k$，对 $k=0$ 从左边积分。
+
+\sect{差方程}
+记 $T_i=n^{-i}\dX^i$。从
+$D_{tt}-q^2 D_{xx}=(\wt U+U)U_{xx} D$ 得
+\[
+ \begin{aligned}
+ w_{k,tt}-q^2 w_{k,xx}&=2kq q_x w_{k,x}+F_k,\\
+ F_k&=n^2\sum_{i=2}^k\binom ki T_i(\wt U^2)w_{k-i+2}
+                      +T_k((\wt U+U)U_{xx}D).
+ \end{aligned}                                                     \tag{13}
+\]
+暂设 $M\le1$。对 $1\le i\le m'$，$|T_i\wt U|\le C/(n\sqrt\mu)$，而 $|\wt U|\le C\mu$。故
+\[
+ |T_i(\wt U^2)|\le C\big(\sqrt\mu/n+1/(n^2\mu)\big).
+\]
+由 $n\mu^2\ge1$ 和式 (12)，$|F_k|/(E\sqrt q)\le CM/\sqrt\mu$。此外 $|q_x|\le C/\sqrt\mu,\ |q_t|\le C$，不需要最高阶以外的控制。
+
+\p{09}{外区之二}{如何控制不可直接积分的耦合项}
+设 $z=q_t/q$。将式 (13) 因式分解，再对权重求导，得
+\[
+ \begin{aligned}
+ D_-P_k={}&\big(kq_x-\tfrac n2(c-q)Y_x\big)P_k
+       -\tfrac12(z+(2k-1)q_x)Q_k+F_k/(E\sqrt q),\\
+ D_+Q_k={}&\big(-kq_x-\tfrac n2(c+q)Y_x\big)Q_k
+       -\tfrac12(z-(2k-1)q_x)P_k+F_k/(E\sqrt q).
+ \end{aligned}                                                     \tag{14}
+\]
+由 $|c-q|\le |D|$，第一式对角项上界为 $C/\sqrt\mu$，第二式有额外的 $-\omega n\mu$，$\omega>0$。耦合项系数至多 $C/\mu$。
+
+\sect{两条标量上界}
+取 $A=C/\sqrt\mu,\ B=C/\mu$。若另有源项使归一化后的右端多出绝对值至多 $g(t)$ 的量，用非负解
+\[
+ R'=A(R+S_1)+BS_1+g,\quad
+ S_1'=-\omega n\mu S_1+A(R+S_1)+BR+g
+\]
+分别控制全部 $|P_k|,|Q_k|$。在入口取相应上界。先将初值和右端加任意小正数，首次接触时沿相应特征向过去求导即矛盾，再令加项趋零。左边取零值，右边向过去只能进入带内。
+
+令 $N^2=R^2+S_1^2$，用 $2BRS_1\le \omega n\mu S_1^2+B^2R^2/(\omega n\mu)$ 得
+\[
+ N'\le C\big(\mu^{-1/2}+1/(n\mu^3)\big)N+2g .
+\]
+每个相遇时刻一侧 $\int_\ell^1(n s^3)^{-1}\dd s\le1/2$。故整个外区段内 $M\le C(M_{\rm in}+\int g)$。特别地，式 (11) 给第一个外区 $O(b)$ 的界。线性方程 (6) 同理，取 $q=c$ 即可。
+
+\p{10}{内区之一}{在每次相遇点换尺度}
+在 $|t-s_i|\le\ell$ 取
+\[
+ x_i=X(a,s_i),\quad \xi=n(x-x_i),\quad \tau=\sqrt n(t-s_i),\quad
+ V=\sqrt n U,\quad W=\sqrt n\,\wt U,\,Z=W-V .
+\]
+在 $-1\le\tau\le1$ 有 $|\xi|\le C(1+\log^2 n)$。方程恰好保持形式
+\[
+       W_{\tau\tau}=W^2 W_{\xi\xi},\qquad
+ Z_{\tau\tau}-W^2 Z_{\xi\xi}=(W+V)V_{\xi\xi} Z .                  \tag{15}
+\]
+$V$ 的任意固定阶导数一致有界，且
+\[
+       V=U_t(x_i,s_i)\tau+o(1),\quad V_\tau=U_t(x_i,s_i)+o(1)
+\]
+一致成立。暂设 $|Z|+|Z_\tau|$ 足够小，故 $W_\tau$ 同号且远离零。由于
+\[
+ \px\log E=Y_x/2,\qquad \pt\log E=\sqrt n\,cY_x/2,
+\]
+沿两族特征及竖线，$\log E$ 的变化率均有界。
+
+\sect{入口和出口}
+写 $w_k=\px^k Z,\ \mathcal D_\pm=\pt\pm W\px$，用有符号的速度。令
+\[
+ B_k^\pm=\mathcal D_\pm w_k,\qquad
+ X_q=\max_{0\le k\le q}(|w_k|,|B_k^+|,|B_k^-|).
+\]
+内外两套 $w_k$ 相差因子 $\sqrt n$。由式 (12)，入口 $\tau=-1$ 处若外区 $M\le Cb$，则
+\[
+                      X_q\le C b\, n^{-1/4} E .                    \tag{16}
+\]
+出口处若有同阶的界，因 $|W|\asymp1$，便得到下一外区的 $M\le C'b$，阶数按实际保留的阶数取。注意 $\mathcal D_\pm$ 对应的方向可能交换。
+
+\p{11}{内区之二}{从入口走到实际零点}
+记 $q$ 为内区入口的控制阶数，令 $\lambda=b n^{-1/4}$。先在从入口至 $W=0$ 的一侧比较。写
+\[
+ \begin{aligned}
+ w_{k,\tau\tau}-W^2w_{k,\xi\xi}&=2kWW_\xi w_{k,\xi}+G_k,\\
+ G_k&=\sum_{l=2}^k\binom kl\px^l(W^2) w_{k-l+2}
+                     +\px^k((W+V)V_{\xi\xi}Z).
+ \end{aligned}                                                     \tag{17}
+\]
+在 $X_q\le1$ 时，对 $k\le q$ 有 $|G_k|+|\pt G_k|\le C X_q$。只需用 $w_{l,\tau}=(B_l^++B_l^-)/2$。对 $q\ge1$，$|W_\xi|\le C$。若把 (17) 用于线性方程，则主系数及其一阶导数由背景提供。
+
+令 $\zeta=W_\tau/W$，则
+\[
+ \mathcal D_\mp B_k^\pm
+    =\tfrac12(\zeta\pm(2k-1)W_\xi)(B_k^\pm-B_k^\mp)+G_k.            \tag{18}
+\]
+入射侧 $\zeta<0$。在 $|B_k^\pm|$ 首次达到共同上界时，乘该分量的符号后，带 $\zeta$ 的一项非正。对 $w_k$ 直接用竖直导数。取 $C_1,C_2$ 依次充分大，用 $C_1\lambda E\exp(C_2(\tau+1))$ 作共同上界，得
+\[
+                         X_q\le C\lambda E                        \tag{19}
+\]
+直到实际零点，包括图上所有迹。
+
+若要避开 $\zeta$ 未定义处，先截在 $|W|\ge d>0$ 的入射侧。充分小的 $d$ 使沿两族特征 $\mathcal D_\pm W$ 与 $W_\tau$ 同号，因而截面是到达边界，最后令 $d\downarrow0$。估计也适用于只存在到内区中途的解。若 $q=0$ 且 $W_\xi$ 已另有界，入射估计仍成立。
+
+\p{12}{内区之三}{离开零点前减去两个共同项}
+设 $q\ge1$。在出射侧每点沿竖线向过去都能遇到图 $\tau=\theta(\xi)$。若经过带的左边，继续在 $Z=0$ 处向过去走。内区中沿竖线最多需向左补出有界的 $\xi$ 长度，背景的各项估计仍成立。右边界向左移动，不会妨碍回溯。由 $|W_\xi|\le C$ 和横截性，$|\theta'|\le C$。
+
+令 $s=\tau-\theta(\xi)$，用 $G^\circ$ 表示在该图上取值。对 $k\le q-1$ 置
+\[
+ H_k=w_{k,\tau}^\circ+sG_k^\circ,\qquad
+ \widehat B_k^\pm=B_k^\pm-H_k .
+\]
+图上有 $w_{k,\tau\tau}^\circ=G_k^\circ$。所以
+\[
+ \px H_k=w_{k,\xi\tau}^\circ
+                  +s\big((\px G_k)^\circ+\theta'(\pt G_k)^\circ\big).
+\]
+右侧至多用到入射侧的第 $q$ 阶，式 (19) 给出
+\[
+ |H_k|+|\px H_k|\le C\lambda E,\qquad
+ \lim_{s\downarrow0}\widehat B_k^\pm/s
+                   =\pm W_\tau^\circ w_{k,\xi}^\circ .              \tag{20}
+\]
+极限的绝对值至多 $C\lambda E^\circ$。这里用到了权重沿竖线可比。
+
+\sect{出射侧的奇异系数}
+暂设 $|\widehat B_0^\pm|\le s$。由横截性 $|W|\asymp s$。用两分量之差除以 $2W$ 得 $|Z_\xi|\le C$。由两分量之和及式 (20) 有 $|W_\tau-W_\tau^\circ|\le Cs$。沿竖线积分得 $W=s W_\tau^\circ+O(s^2)$，故
+\[
+          \zeta=1/s+O(1),\qquad
+          \mathcal D_\pm\log s\ge 1/s-C .                         \tag{21}
+\]
+这在 $q=1$ 时也有效，无需假设出射侧的二阶导数有界。
+
+\p{13}{内区之四}{从零点出发只损失一阶}
+在出射侧对 $k\le q-1$ 比较
+\[
+          |\widehat B_k^\pm|\le sY_*,\qquad
+          Y_*=C_3\lambda E\exp(C_4(\tau+1)).
+\]
+由式 (20) 先取 $C_3$ 充分大即可启动。对固定光滑解，商在图上连续延拓，在紧区域可用首次接触。若左边界上的竖线回溯到初始截面时经过保护区，则该点及其竖直过去皆在保护区，修正项也为零。
+
+\sect{接触前的控制}
+取 $C_4$ 足够大，$Y_*$ 沿竖线不减。接触前 $|w_{k,\tau}|\le C\lambda E+sY_*$，沿竖线积分给出 $X_{q-1}\le C Y_*$。这里和下面的常数不依赖 $C_4$。由式 (17) 的时间导数估计及式 (20)，
+\[
+ |G_k-G_k^\circ|\le CsY_*,\qquad
+ |W\px H_k|\le CsY_* .
+\]
+这些估计在 $X_{q-1}\le1$ 和 $|\widehat B_0^\pm|\le s$ 内使用，最后取 $\lambda$ 充分小，右侧上界同时严格改进这两个条件。
+
+若某个修正分量首次接触，由式 (18) 和
+$\mathcal D_\mp H_k=G_k^\circ\mp W\px H_k$ 得
+\[
+ \mathcal D_\mp|\widehat B_k^\pm|
+       \le (1/s+C)sY_*,\qquad
+ \mathcal D_\mp\log(sY_*)\ge1/s+C_4-C .
+\]
+再增大 $C_4$ 即矛盾。左边无输入，右边和入射区一样可以向过去取导数。于是全出射侧
+\[
+                  X_{q-1}\le C\lambda E,\qquad
+                  |Z_\xi|\le C\lambda E .                          \tag{22}
+\]
+第二式用修正分量之差及 $|W|\asymp s$。在入射侧它已由 $q\ge1$ 保证。式 (19)、(22) 对每段取一次，从入口的 $q$ 阶传到出口的 $q-1$ 阶。
+
+\p{14}{合成估计}{没有预先假定新解的寿命}
+从入口 $m$ 阶开始，第 $i$ 个内区用 $q=m-i+1\ge1$。每段均可在任意较早的水平截面停下。第 9、10、13 页的入口和出口估计归纳给出
+\[
+ \begin{array}{ll}
+ d\ge\ell: & M\le Cb,\quad |D|\le CbE/(n\sqrt\mu),\\[2pt]
+ d\le\ell: & |Z|+|Z_\tau|+|Z_\xi|\le Cb n^{-1/4} E .
+ \end{array}                                                       \tag{23}
+\]
+内区仍有相应各阶的式 (19)、(22)。因 $\mu\asymp\ell$ 在内区，故在整个带上
+\[
+        |D|\le Cb E/(n\sqrt\mu),\qquad
+        |D_x|\le Cb E/\sqrt\mu,\qquad |D_t|\le Cb E\sqrt\mu .         \tag{24}
+\]
+
+\sect{去掉暂时假设}
+固定分段的常数后，取 $b_*$ 充分小，再取 $n$ 充分大。式 (24) 使 $|D|$ 严格小于第 6 页右边界速度余量。外区 $|D|/\mu\le Cb/(n\mu^{3/2})=o(1)$。内区 $|Z|+|Z_\tau|=o(1)$。各首次接触估计严格改进其小量条件，故没有一个条件能先失效。各段入口的判断用前一段的出口，第一次入口直接用初值。
+
+若带内有最早未覆盖点，沿其竖线向过去或在带内，或已进入左方的保护区。后者的零点数有界。带内外区无零点，每个内区中 $W_\tau$ 固定符号，至多一次穿零。于是该竖线不能有有限累积，与第 7 页同样矛盾。由此得到整个带的覆盖。
+
+在式 (10) 内，存在唯一的相邻新零点图。它仍是第 $j$ 张。事实上固定 $|x|\le d_*/n$，从时间零至末区，$D,D_t$ 一致趋零，背景各零点横截且分离，逐一取小邻域即得编号。\finish
+
+\p{15}{比较线性解}{光滑近似的高阶导数只乘在二次项上}
+令 $h_0$ 也满足左边零条件，它在式 (11) 的任意所需有限阶上有界，预算为 $C_0 b$。设 $h-h_0$ 至 $l+1$ 阶的预算为 $\eta b$，$j-1\le l\le m$。令 $w$ 为式 (6) 取 $h_0$ 的解，$e_1=D-w$。则
+\[
+ \begin{aligned}
+ (e_1)_{tt}-\wt U^2(e_1)_{xx}&=2UU_{xx}e_1+R,\\
+ R&=D^2 U_{xx}+(2UD+D^2)w_{xx}.
+ \end{aligned}                                                     \tag{25}
+\]
+把高阶导数放在已选的 $w$ 上。对 $w$ 的齐次估计可按前述证明取任意有限阶，主系数取背景，线性时无需小量假设。
+
+\sect{外区的源项}
+每跨过一张图，$e_1$ 的当前阶数从 $l$ 减一。至当前阶数，式 (12) 及其线性版给出
+\[
+ |T_k R|\le C(C_0)b^2 E^2 .
+\]
+例如 $T_i(2UD+D^2)$ 的界为 $CbE(\sqrt\mu/n+1/(n^2\mu))$，$T_i w_{xx}$ 的界为 $C(C_0)bnE/\sqrt\mu$，且 $n\mu^{3/2}\ge1$。故第 9 页的额外 $g$ 可取 $C(C_0)b^2/\sqrt\mu$。
+
+\sect{内区的源项}
+记 $W_0=\sqrt n\,w$，则 $\sqrt n\,e_1$ 方程中的额外源项是
+\[
+                  Z^2V_{\xi\xi}+(2VZ+Z^2)(W_0)_{\xi\xi}.
+\]
+它和一次 $\tau$ 导数取至相应的 $\xi$ 阶都有界 $C(C_0)b^2 n^{-1/2}E^2$。入射用式 (19) 所给阶数，出射少一阶，图上用入射阶数。可例如要求 $h_0$ 有 $m+5$ 阶的缩放界，$W_0$ 的导数便足够。
+
+\p{16}{读出真解}{时刻与速度相差半个幂次}
+对式 (25) 用第 8 至 13 页的比较。系数 $\wt U$ 及其导数已有相应界。式 (17) 的低阶项改为 $\px^k(2VV_{\xi\xi}\sqrt n\,e_1)$ 并加上第 15 页的源项。其界和一次时间导数界均为相应未知量的常数倍加源项界，式 (20) 仍只多用一阶。若 $l=j-1$，末内区入口只有零阶，按第 11 页比较到真实图即可。$W_\xi$ 已由式 (23) 控制。
+
+在最后一张真实图上，令 $\theta$ 为新图、$\theta_0$ 为背景图，均用 $(\xi,\tau)$ 表示。上述比较给出
+\[
+ |\sqrt n\,e_1|+|\pt(\sqrt n\,e_1)|
+       \le (C\eta+C(C_0)b)b n^{-1/4}.                              \tag{26}
+\]
+其中 $C$ 与 $C_0$ 无关。由式 (23)，$|\theta-\theta_0|\le Cb n^{-1/4}$。将 $V,W_0$ 在 $\theta_0$ 展开，利用 $V_{\tau\tau}^\circ=0$ 得
+\[
+ \begin{aligned}
+ \theta-\theta_0&=-W_0(\xi,\theta_0)/V_\tau(\xi,\theta_0)+R_0,\\
+ \wt v_j(\xi/n)-v_j(\xi/n)&=(-1)^j\pt W_0(\xi,\theta_0)+R_1 ,
+ \end{aligned}                                                     \tag{27}
+\]
+$|R_0|+|R_1|$ 仍由式 (26) 的右端控制。这里最后的 $x_j=0$，时刻差还需除以 $\sqrt n$。
+
+若 $m=l=j+r+5$，则也可在式 (10) 上用出射估计，得到相同的 $C^r_\xi$ 余项界。具体地，先用方程递推混合导数，式 (25) 的源项用乘积法则，至总阶 $r+2$ 仍有各自的界。再对 $W(\xi,\theta)=0$ 逐阶求导得 $\norm{\theta-\theta_0}_{C^r}\le Cb n^{-1/4}$，按积分余项展开即得。取 $h=h_0$，每次换回 $x$ 导数乘 $n$，即证明式 (8)，此时取初值缩放界到 $j+r+10$ 阶足够。
+
+\p{17}{从指数到任意形状}{线性主项是单侧分数阶导数}
+设 $H$ 为实光滑紧支函数，$H_n(x)=H(n(a-x))$。对 $\sigma>0$ 非整数，把第 4 页的 $L_\sigma$ 推广为
+\[
+ L_\sigma(H)=\frac1{\Gamma(-\sigma)}
+ \int_0^\infty
+ \left(H(u)-\sum_{k=0}^{\lfloor\sigma\rfloor}
+               H^{(k)}(0)u^k/k!\right)\frac{\dd u}{u^{1+\sigma}} .
+\]
+在零附近用 Taylor 余项，在无穷远用 $\lfloor\sigma\rfloor<\sigma$，两端均可积。分部积分 $\lfloor\sigma\rfloor+1$ 次得 $L_\sigma(\exp(-l u))=l^\sigma$，$l>0$。下面证明
+\[
+             n^{-\al_i}\delta_{H_n}\cO_i\ \longrightarrow\
+                             A_i L_{\al_i}(H).                      \tag{28}
+\]
+
+\sect{带权逼近}
+取 $K=j+r+10$。对 $u\ge-2$，置 $z=e^{-u}$。函数 $H(-\log z)/z$ 在 $[0,e^2]$ 上光滑，在零附近恒为零。用多项式在 $C^K$ 中逼近它，可先逼近最高阶导数再逐次积分。因此可用有限和 $P_*(u)=\sum_{l\ge1} d_l e^{-lu}$ 使
+\[
+ \max_{k\le K}\sup_{u\ge-2} e^{u/2}|(H-P_*)^{(k)}(u)|<\eta .
+\]
+这同时使 $L_{\al_i}$ 的误差至多 $C\eta$。
+
+以 $\chi(x)P_*(n(a-x))$ 为初值方向，用式 (7) 分项取极限。为与 $H_n$ 比较，将和式在 $u>\frac12\log^2 n$ 后光滑截去，至 $\frac34\log^2 n$ 变零。舍去部分在任意固定阶范数下快于一切负幂趋零，由第 41 稿式 (2) 的线性版可略去。剩下的差在式 (11) 中满足 $b/n\le C\eta$，线性估计可任意齐次放大。由第 16 页的线性界，归一化后的误差至多 $C\eta$。令 $\eta\downarrow0$ 即证。\finish
+
+\p{18}{定理 B 的证明}{把对固定形状的极限变成一致极限}
+将式 (3) 的全部 $H$ 按零延拓。它们在 $C^j$ 中相对紧，因为 $p\ge j+1$，支集一致有界，至第 $j$ 阶导数都有共同 Lipschitz 常数。对每个 $\eta>0$ 取其中有限个 $H_0$ 构成 $C^j$ 的 $\eta$ 网。
+
+令 $b=\eps n^{1-p}$，$h_0=(b/n)H_0(n(a-x))$。对真初值差 $h$ 取第 7 页 $m=j$。在式 (25) 中取 $l=j-1$。由于 $E(x,0)\ge e^{-1/2}$ 在脉冲支集上，式 (11) 中预算只需乘固定常数。式 (26)、(27) 在 $\xi=0$ 给出
+\[
+ \left|\frac{\Delta\cO_i}{b n^{\al_i-1}}
+     -n^{-\al_i}\delta_{H_0(n(a-\cdot))}\cO_i\right|
+                 \le C\eta+C_\eta b,\qquad i=0,1 .                  \tag{29}
+\]
+对 $C_\eta$ 只需取有限个近似函数相应常数的最大值。因此先固定 $\eta$，令 $n\to\infty$，即使 $\eps$ 随 $n$ 变化，$C_\eta b$ 也一致趋零。
+
+由式 (28)，有限网的线性主项全部收敛。$L_\al,L_\be$ 在这里对 $C^1$ 连续。故式 (5) 两个误差的绝对值上极限至多 $C'\eta$，再令 $\eta\downarrow0$ 即得定理 B。\finish
+
+\sect{对符号的一个检验}
+若固定非零 $H\ge0$，紧支在 $(0,1)$ 内，则 $L_\al(H)$ 和 $L_\be(H)$ 都为负。第一次穿零时，这样的正脉冲使时刻提前、速度增大。第 41 稿式 (1) 所用的正指数在落点本身达到一，两种变化的符号都与这里相反。式 (28) 中减去端点值的那一项说明了这个差异。
+
+\p{19}{定理 A 的证明之一}{把精确的速度条件化为一个矩条件}
+写 $g=H^{(p)}$，$w_\sigma(u)=u^{p-1-\sigma}$。则 $|g|\le1$，对所有 $P\in\PiPol$ 有 $\int_0^1gP=0$。若真速度不变，式 (4)、(5) 给出 $\int_0^1g w_\be=o(1)$。减去式 (1) 的固定最佳逼近，即得
+\[
+                 \left|\int_0^1g w_\al\right|\le M_p+o(1).
+\]
+有限维子空间闭，最佳逼近存在，且不同实幂线性无关，$M_p>0$。这证明式 (2) 的上界。
+
+\sect{将最优符号光滑化}
+第 20 至 22 页构造 $g_*$，使 $|g_*|\le1$，对 $\PiPol$ 和 $w_\be$ 的矩都为零，且 $|\int g_* w_\al|=M_p$。先乘 $1-\rho$ 留出余量，再以光滑紧支函数在 $L^1(0,1)$ 中逼近，保持一致范数至多 $1-\rho$。可先剪去端点再用非负核卷积。
+
+用 $p+1$ 个固定的光滑紧支函数将上述各矩修正为严格的零。这样的函数存在，因为若矩映射不满，则某个非零的幂函数线性组合对全部测试函数积分为零。修正系数随逼近误差趋零。取误差足够小，仍留下 $\rho/2$ 的余量。从零积分 $p$ 次，前 $p$ 个多项式矩使原函数 $H_*$ 在右端附近也恒为零。
+
+\sect{同时命中两个真值}
+取两个固定光滑紧支方向，使 $(L_\al,L_\be)$ 的矩阵可逆，理由同上。将 $H_*$ 乘 $[-1,1]$ 内的数，再加两方向的小参数组合。由式 (5)，归一化输出与可逆仿射映射一致相差 $o(1)$。对目标取相应的仿射中心，参数取线性部分的逆作用于负误差，连续地把小闭球映入自身。连续性由\src{wave_1d_response}{第 41 稿第 4 至 6 页}在各固定光滑初值处给出。由 Brouwer 定理，能精确达到该目标。令 $\rho$ 足够小即有式 (2) 的内侧区间。无速度条件时删去相应的矩和方向即可。\finish
+
+\p{20}{最优系数之一}{用变号次数判定最优}
+以下只需在 $(0,1)$ 上计算。设某个只取 $\pm1$ 的分段常数函数 $g_*$ 与
+\[
+                  1,u,\ldots,u^{p-1},u^{p-1-\be}
+\]
+全部正交，并且恰有 $p+1$ 个变号点。则
+\[
+                        M_p=\left|\int_0^1 g_* w_\al\dd u\right| . \tag{30}
+\]
+
+\sect{穿过变号点的插值}
+任意 $m$ 个不同实幂的非零线性组合在正半轴至多有 $m-1$ 个零点，计重数。除以最低幂后求导，项数至少减一，归纳使用 Rolle 定理即得。因此在给定的 $p+1$ 个点有唯一的 $P+d w_\be$ 插值 $w_\al$。余差恰在这些点有单零点，其他地方不为零。其符号等于 $g_*$ 或 $-g_*$。于是插值误差的 $L^1$ 范数等于式 (30) 右侧，且对任何别的逼近，用 $g_*$ 积分均给出同一个下界。
+
+\sect{一族自动消去多项式矩的符号}
+置 $u=(1+\cos\theta)/2,\ 0<\theta<\pi$。对 $0\le z_0<1$，取
+\[
+ B_{z_0}(z)=z^{p+1}\frac{z+z_0}{1+z_0 z},\qquad
+           g_{z_0}(u)=\sgn\,\Im B_{z_0}(e^{i\theta}).               \tag{31}
+\]
+在上半圆，辐角从零严格增加到 $(p+2)\pi$，其导数为
+\[
+                  p+1+\frac{1-z_0^2}{1+2z_0\cos\theta+z_0^2}>0 .
+\]
+所以有 $p+1$ 个变号点。另记 $B_1=z^{p+1}$，此时恰有 $p$ 个变号点，适用于只消去多项式矩的 $M_p^0$。下页验证正交性。
+
+\p{21}{最优系数之二}{用一个积分计算全部所需的矩}
+在单位圆上，$g_{z_0}((1+\cos\theta)/2)$ 是下式在 $s\uparrow1$ 时几乎处处的极限
+\[
+        \frac4\pi\Im\tr\big(s B_{z_0}(e^{i\theta})\big).
+\]
+这里 $\tr w=\tfrac12\log((1+w)/(1-w))$。分式的实部为正，故绝对值在乘 $4/\pi$ 并取虚部后至多为一。极限由圆上辐角直接得到。固定 $s<1$，该解析函数有实 Taylor 系数，最低幂至少为 $p+1$。故上述虚部与 $\sin k\theta$ 对 $1\le k\le p$ 正交，极限亦然。
+
+由于 $u^l\dd u$ 换元后只涉及 $\sin\theta$ 乘以 $l$ 次余弦多项式，这证明 $g_{z_0}$ 消去全部 $\PiPol$ 的矩。
+
+\sect{另一个核}
+对 $0<r<1$ 令 $t=(1-r)^2/(4r)$。由几何级数
+\[
+ \frac{\sin\theta}{2(t+u)}
+  =\frac{2r\sin\theta}{1+2r\cos\theta+r^2}
+  =2\sum_{k\ge1}(-1)^{k-1}r^k\sin k\theta .
+\]
+先固定 $s$，利用正弦正交性逐项积分，再令 $s\uparrow1$，得
+\[
+ \begin{aligned}
+ \int_0^1\frac{g_{z_0}(u)}{t+u}\dd u
+ &=-4\tr B_{z_0}(-r)\\
+ &=4(-1)^p\tr\left(r^{p+1}\frac{z_0-r}{1-z_0r}\right).
+ \end{aligned}                                                     \tag{32}
+\]
+特别地 $z_0=1$ 时分式取一。下一页由此确定使速度矩为零的唯一参数。
+
+\p{22}{最优系数之三}{严格单调的一个标量方程}
+写 $I_\sigma(z)=\int_0^1g_z(u)w_\sigma(u)\dd u$。对 $\sigma=\al,\be$，由
+\[
+ u^{-\sigma}=\frac{\sin\pi\sigma}{\pi}
+                   \int_0^\infty\frac{t^{-\sigma}}{t+u}\dd t
+\]
+计算 $I_\sigma$。该式令 $t=us$ 后即为 Euler 的 Beta 积分。乘 $u^{p-1}$ 可绝对积分。对每个 $t$ 将 $u^{p-1}$ 除以 $t+u$，多项式部分被消去，余项的分子为 $(-t)^{p-1}$。用式 (32) 换元得
+\[
+ \begin{aligned}
+ I_\sigma(z)&=-D_{\sigma,p}\int_0^1 r^\sigma(1-r)^{2p-1-2\sigma}
+                   (1+r)\Phi_p(r,z)\dd r,\\
+ D_{\sigma,p}&=4^{1+\sigma-p}\sin(\pi\sigma)/\pi,\qquad
+ \Phi_p(r,z)=r^{-p-1}\tr\left(r^{p+1}\frac{z-r}{1-zr}\right).
+ \end{aligned}                                                     \tag{33}
+\]
+对每个 $0<r<1$，$\Phi_p$ 随 $z$ 严格增加。其绝对值至多为 $\tr(r)/r$，在一附近至多对数增长。所以 $I_\sigma$ 连续严格递减，且 $I_\sigma(0)>0>I_\sigma(1)$。
+
+\lead{令 $z_p$ 为 $I_\be(z_p)=0$ 的唯一解，则
+\[
+                M_p=-I_\al(z_p),\qquad M_p^0=-I_\al(1).            \tag{34}
+\]
+这完成了第 19 页所需的符号构造。}
+
+事实上 $\Phi_p(r,z_p)$ 在 $r<z_p$ 为正，其后为负。把式 (33) 中 $\be$ 的权重改为 $\al$ 的权重，须乘 $(r/(1-r)^2)^{\al-\be}$，它严格递减。在其变号点减去该乘数的值，便知 $I_\al(z_p)<0$。再用第 20 页的插值证明即可。
+
+\p{23}{轮数增大之一}{确定变号参数和两个距离}
+设 $N=2p$，将式 (33) 的积分记为 $B_{\sigma,p}(z)$，即 $I_\sigma=-D_{\sigma,p}B_{\sigma,p}$。对每个固定的 $x\ge0$，有
+\[
+ \begin{aligned}
+ N^{1+\sigma} B_{\sigma,p}(1)&\longrightarrow \Gamma(1+\sigma),\\
+ N^{2+\sigma} B_{\sigma,p}(x/N)&\longrightarrow
+                   \Gamma(1+\sigma)(x-1-\sigma).
+ \end{aligned} \tag{35}
+\]
+第二式对 $x$ 的有界区间一致。事实上在 $r\le1/2$ 令 $y=Nr$，则 $(1-r)^{N-1-2\sigma}\to e^{-y}$，且对大 $N$ 由 $e^{-y/2}$ 控制。对每个固定 $y$，
+\[
+     \Phi_p(y/N,1)\to1,\qquad N\Phi_p(y/N,x/N)\to x-y .
+\]
+在所给区间，第一项有界，第二项至多 $C(1+y)$，常数可依赖 $x$ 的上界。$r>1/2$ 部分由第 22 页的对数界知指数小。用支配收敛即得式 (35)。
+
+\sect{夹住根}
+在 $x=1+\be\pm\eta$ 分别用第二式。由严格单调性，$N z_p\to1+\be$。将这个参数代回 $\al$ 的式子，得到
+\[
+ \begin{aligned}
+ M_p^0&\sim D_{\al,p}\Gamma(1+\al)(2p)^{-1-\al},\\
+ M_p&\sim D_{\al,p}\Gamma(1+\al)(\be-\al)(2p)^{-2-\al}.
+ \end{aligned}                                                     \tag{36}
+\]
+其中 $\be-\al=1/2$。最优积分在高阶时极小，直接用浮点数对变号区间积分再相减容易丢失有效位数。第 25 页用整数运算包住所有相减项。
+
+\p{24}{轮数增大之二}{扣除初值的导数代价}
+定理 A 的系数有两种清晰的比较。第一种不涉及任何背景解。由式 (36)，
+\[
+                   \frac{M_p}{M_p^0}\sim\frac{1}{4p}.
+\]
+第二种取嵌套构造给出的 $p=j+1$。恢复下标 $a_j,J_j,v_j(0)$，将背景量单独提出。由式 (1)、(36) 和
+$\Gamma(p)/\Gamma(p-\al)\sim p^\al$，有
+\[
+ \boxed{\displaystyle
+  \frac{K_{j,j+1}v_j(0)^{5/4}}{\sqrt{f(a_j)}\,J_j^{3/4}}
+  \ \sim\
+  \frac{c_0\Gamma(5/4)}{2^{19/4}\pi}\,
+       \frac{2^{-3j/2}}{j!\,(j+1)^2}.}                             \tag{37}
+\]
+为核对常数，$C_j$ 中的幂为 $2^{j/2-3/2}$，$D_{\al,p}$ 中的 $4^{1+\al-p}$ 为 $2^{1/2-2j}$。其余还有 $\sin(\pi/4)=2^{-1/2}$、$\be-\al=1/2$ 和 $2^{-2-\al}$。分母的 $\pi$ 来自式 (33)。
+
+\sect{两个极限不能交换}
+式 (37) 对第 3 页的最优系数取极限。定义这个系数时，先固定编号，令脉冲宽度趋零。尚未得到一个随编号变化的显式宽度范围，使第 3 页的相对误差在其中一致很小。还要控制
+\[
+                        \sqrt{f(a_j)}\,J_j^{3/4}v_j(0)^{-5/4}.
+\]
+若速度很小或特征伸长很大，这一因素可能抵消上式中的衰减。以下还将放宽支集限制，检验这种代价有多大一部分来自要求脉冲在落点以前就完全消失。
+
+\p{25}{数值复核}{用有理区间包住每个变号点}
+下表的 $p$ 可取为 $j+1$。例如第一次穿零，速度固定时的最优提前量约为速度自由时的 $19.26\%$，第七次约为 $3.50\%$。这里比较的是宽度趋零时两个系数的比值。
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$p$ & $z_p$ & $M_p$ & $M_p/M_p^0$ & $4p M_p/M_p^0$\\
+\midrule
+2 & 0.477202630 & $3.53358078\cdot10^{-3}$ & 0.192553850 & 1.54043080 \\
+3 & 0.312598834 & $2.73136619\cdot10^{-4}$ & 0.110569396 & 1.32683275 \\
+4 & 0.231962755 & $3.15217565\cdot10^{-5}$ & 0.0774813251 & 1.23970120 \\
+5 & 0.184133925 & $4.42003904\cdot10^{-6}$ & 0.0595435797 & 1.19087159 \\
+6 & 0.152528007 & $6.96226507\cdot10^{-7}$ & 0.0482957022 & 1.15909685 \\
+8 & 0.113415189 & $2.13195746\cdot10^{-8}$ & 0.0349939123 & 1.11980519 \\
+12 & 0.0748505755 & $3.12338172\cdot10^{-11}$ & 0.0225116636 & 1.08055985 \\
+16 & 0.0558183918 & $6.16546304\cdot10^{-14}$ & 0.0165749486 & 1.06079671 \\
+24 & 0.0369815540 & $3.64428300\cdot10^{-19}$ & 0.0108421005 & 1.04084164 \\
+32 & 0.0276441992 & $2.85781468\cdot10^{-24}$ & 0.00805285764 & 1.03076578 \\
+64 & 0.0137494075 & $3.16670222\cdot10^{-44}$ & 0.00396678140 & 1.01549604 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\sect{为何表中舍入可核实}
+记 $U_k^*(\cos\theta)=\sin((k+1)\theta)/\sin\theta$。将式 (31) 分母实化可知，变号点是下式的全部根，变量为 $2u-1$，
+\[
+                U_{p+1}^*+2z U_p^*+z^2 U_{p-1}^* .
+\]
+当 $z=1$ 直接用 $U_p^*$。从右至左记各根对应的 $u^{1/4}$ 为 $x_i$。在最右一段符号为正，故
+\[
+           (p-\sigma) I_\sigma(z)=1+2\sum_i(-1)^i x_i^{4p-4\sigma}.
+\]
+程序先近似定位，再对有理 $z$ 用整数递推验证每个 $x_i$ 的不交包围区间两端异号。次数保证没有遗漏。两种指数均为整数，因此可用分数包住各矩，再用 $I_\be$ 的异号和 $I_\al$ 的单调性夹出式 (34)。表中每个所算区间的两端都舍入到相同的九位有效数字。
+
+\p{26}{定理 C}{保留过去的整个反向特征区间}
+从 $(0,t)$ 反推的初始区间记为 $[a_-(t),a_+(t)]$。令 $a_\pm=a_\pm(t_j)$。第 2 页的 $a,J$ 记为 $a_+,J_+$。对 $f(-x)$ 作同样的构造，得到落点 $-a_-$ 和伸缩 $J_-$。左右均取正的伸缩。记
+\[
+  d_\pm=\frac{v}{2J_\pm},\quad
+  A_{i,\pm}=A_i\ \text{按相应一侧计算}\quad(i=0,1),\qquad
+  B_\pm=|A_{0,\pm}|d_\pm^{p-\al}.
+\]
+设 $T=t_j-h_*$，$h_*>0$ 很小。允许任意光滑紧支改动 $h$，唯一的限制为
+\[
+  \norm h_{C^p}\le\eps,\qquad
+  h=0\ \text{于 }[a_-(T),a_+(T)],\qquad v(f+h)=v .              \tag{38}
+\]
+前两项已保证新旧解在 $(0,T)$ 的整个背景反向区域相同。它们允许两个端点外同时改动，并允许越过 $a_\pm$ 继续延伸。
+
+\lead{\note{定理 C}在 $p\ge j+1,\ 0<\eps\le E_0$ 下，令 $h_*\downarrow0$。对两个符号分别有
+\[
+ \begin{aligned}
+ \sup_h\,\pm(t_j(f+h)-t_j)
+   &=(K^{\rm past}_{j,p}+o(1))\,\eps h_*^{\,2p-1/2},\\
+ K^{\rm past}_{j,p}
+   &=\frac{B_++B_-}{\Gamma(p-\al)}
+           \frac{1-2^{-(\be-\al)/(p-\be)}}{p-\al}.
+ \end{aligned}                                                     \tag{39}
+\]
+误差对 $\eps$ 一致。仍可精确实现任意固定比例的内侧区间。若仅许右侧改动，去掉 $B_-$ 即可。若速度自由，把分子 $1-2^{-(\be-\al)/(p-\be)}$ 换成一。}
+
+这里只对式 (38) 规定的初值类取最优。没有假设只知道中心点的过去取值便能恢复整个反向区间上的初值。
+
+\p{27}{定理 C 的证明之一}{时间差的平方给出可用的空间宽度}
+令 $n=h_*^{-2}$，$\delta_\pm=|a_\pm-a_\pm(T)|$。沿右侧曲线，
+\[
+ X(a_+,T)=\int_T^{t_j} c(X(a_+,s),s)\dd s
+                       =\tfrac12 v h_*^2+O(h_*^3).
+\]
+这里先用 $X(a_+,s)=O((t_j-s)^2)$，再在顶点展开 $U$。由 $X(a_+(T),T)=0$ 及 $X_y$ 连续，左侧经反射同理，故
+\[
+                        n\delta_\pm\longrightarrow d_\pm .          \tag{40}
+\]
+
+\sect{两个缩放形状}
+分别用向内为正的变量，定义
+\[
+ H_\pm(u)=\frac{h(a_\pm\mp\delta_\pm u)}{\eps\delta_\pm^p},
+             \qquad g_\pm=H_\pm^{(p)}\big|_{(0,1)} .
+\]
+在 $u=1$ 各阶导数为零，$|g_\pm|\le1$。只用 $u\ge0$ 至一的部分计算 $L_\sigma$，在一之后按零延拓。即使 $H_\pm(0)\ne0$，式 (4) 仍成立。第一次分部积分用 $H_\pm-H_\pm(0)$，边界项在无穷远也消失。其余各次的零端边界含 $u^{k-\sigma}$，$k\ge1$。
+
+对任意固定 $R$，两形状在 $[-R,1]$ 上有共同的 $C^p$ 上界，因为可从一开始积分。因此只需在固定负端以外截断，便可照第 18 页取有限网。物理坐标的尺度是 $n$，而 $\delta_\pm^{-1}$ 与 $n$ 之比有正的有限极限，可以直接在各自尺度上用式 (28)。关键只剩下两侧真扰动在末端相遇时的误差。
+
+\p{28}{定理 C 的证明之二}{两侧相遇以前分别估计}
+在第 6 页的固定比较域内，左右分别用第 6 页的标签。此处把每侧的 $y_L$ 改为 $a^{\rm ref}-L/n$，其中 $a^{\rm ref}$ 是朝该侧取正坐标时的落点，$L>2+\max d_\pm$ 固定。使用 $y_R$ 如式 (9)。将两条外侧的 $y_R$ 曲线之间作为整个比较域。它向前收缩。底边在新初值正分支内，因为相对于 $[a_-(T),a_+(T)]$ 只多出两小段，那里 $|h|\le C\eps n^{-p}$。
+
+\sect{中部的初值未变}
+取固定的 $K>1$ 充分大。截至 $t=t_j-K\ell$，两条内侧 $y_L$ 曲线之间仍留有开区间。事实上背景两条中心特征之间的距离为 $v(t_j-t)^2+O(|t_j-t|^3)$，在更早的紧时段上有正下界，而每条内侧曲线只偏移 $O(L/n)$。在各内侧曲线之间，底边的扰动恒为零，反向区域留在此处。由第 7 页的论证，整个中部及少量余边都与背景一致。
+
+因此左右两条带在这段时间内可分别使用第 8 至 15 页。取 $b=\eps n^{1-p}$，入口真差用 $m=j$，线性比较差用 $l=j-1$。左带通过反射使用同一证明。每侧当前的落点之前还有 $j-1$ 张图。若两侧的相遇时刻不同，分别分段即可。
+
+\sect{最后一段的入口}
+在 $t_j-K\ell$，整个截面的 $|x|\le C_K/n$。用第 10 页在 $x_j=0$ 的缩放，入口上 $X_1\le C_K b n^{-1/4}$，中部恒为零。线性解取两侧有限网初值之和，两部分在中部均为零，另一侧也无输入。对比较差入口的 $X_0$ 保留式 (26) 的界。两侧标签的权重均有上界，这里可以全部去掉。
+
+\p{29}{定理 C 的证明之三}{相遇以后只穿过最后一张图}
+在 $-K\le\tau\le d_*$ 使用第 10 至 14 页的证明。两条外边界向内收缩，改用权重一，左右都以严格的速度余量排除输入。整个区域 $|\xi|\le C_K$，所以 $V_\tau$ 仍固定符号、有正下界。区间长度至多 $K+1$，比较常数可依赖 $K$。入射真差有一阶，出射只需零阶。取 $b$ 充分小，边界余量仍由式 (24) 保证。
+
+线性比较差只需从入口比较至真实图，源项如式 (25)。有限网的线性解可取足够多阶，两个方向在此处相加也保持相应界。因而式 (29) 在这里仍成立，主项是两侧的和。此前的中心历史由背景反向区域唯一性保持，特别是第 $j$ 次穿零的编号没有改变。
+
+\sect{归一化以后两侧比例相同}
+由式 (28)、(40) 和有限网论证，对 $i=0,1$ 一致有
+\[
+   \frac{\Delta\cO_i}{\eps n^{\al_i-p}}
+    =\sum_{\pm} A_{i,\pm} d_\pm^{p-\al_i}
+              \frac{(-1)^p}{\Gamma(p-\al_i)}\int_0^1 g_\pm w_{\al_i}\dd u
+          +o(1).                                                   \tag{41}
+\]
+对于两侧分别成立
+\[
+   \frac{A_{1,\pm}d_\pm^{p-\be}}{A_{0,\pm}d_\pm^{p-\al}}
+      =-\frac{c_1}{c_0}J_\pm^{-1/2}v^{3/2}d_\pm^{-1/2}
+      =-\sqrt2\,v\,\frac{c_1}{c_0}.
+\]
+所以两行用的是同一个平均
+\[
+                      g=\frac{B_+g_++B_-g_-}{B_++B_-}.
+\]
+它满足 $|g|\le1$。真速度固定推出 $\int g w_\be=o(1)$。此处没有要求 $g$ 的多项式矩为零，因为允许初值穿过落点向外延伸。
+
+\p{30}{定理 C 的证明之四}{只有一个变号点}
+取 $u_0=2^{-1/(p-\be)}$。函数 $g_*(u)=\sgn(u-u_0)$ 满足 $\int_0^1g_*w_\be=0$。从 $w_\al$ 中减去 $u_0^{\be-\al}w_\be$，余差的符号就是 $g_*$，故最优值为
+\[
+ M_p^+=\int_0^1g_*w_\al\dd u
+       =\frac{1-2^{-(\be-\al)/(p-\be)}}{p-\al}.                     \tag{42}
+\]
+真约束的 $o(1)$ 只在上界增加 $o(1)$。若不固定速度，取 $g_*=1$ 得 $1/(p-\al)$。
+
+\sect{为何能实现没有多项式矩限制的选择}
+如第 19 页在 $(0,1)$ 内光滑逼近并留出余量，两侧取相同的 $g$。对速度矩作微小修正。为使 $p$ 重原函数紧支，在负半轴补上 $p$ 个矩。选固定 $\psi_k\in C_c^\infty((-2,-1))$，使
+$\int u^l\psi_k(u)\dd u=\mathbf1_{l=k}$，$0\le k,l<p$。写 $m_k=\int_0^1u^k g(u)\dd u$，把 $g$ 延拓为
+\[
+          g(u)-\sum_{k=0}^{p-1}m_k R^{-k-1}\psi_k(u/R)
+\]
+（第一项在区间外为零）。全部所需多项式矩消失。固定足够大的 $R$，所补部分的一致范数任意小。积分 $p$ 次得光滑紧支形状，补出的部分不进入式 (41)。
+
+在物理坐标下，两侧支集不交。最高阶界仍有余量，所有低阶导数比 $\eps$ 小一个趋零因子。对两个调节方向也作同样延拓，再用第 19 页的闭球不动点论证，便能精确命中所需真值。可先选取 $(0,1)$ 内紧支的 $g$ 及方向，因此初值在旧区间两端还多保留一个小邻域。仅动一侧的结论同理。\finish
+
+\p{31}{过去能确定什么之一}{从中心线上恢复初值}
+\lead{\note{定理 D}固定 $0<T<\Theta^f(0)$。另一份光滑紧支初值 $\wt f$ 的逐段解在中心线上定义至 $T$。以下两条件等价。
+\[
+ \begin{aligned}
+ &\wt U(0,t)=U(0,t),\quad \wt U_x(0,t)=U_x(0,t)
+                                 &&(0\le t\le T),\\
+ &\wt f(x)=f(x)                  &&(a_-(T)\le x\le a_+(T)).
+ \end{aligned}                                                     \tag{43}
+\]
+故定理 C 的最优值对保持第一行的全部光滑改动也成立。若两初值均为偶函数，只需中心函数值相同。}
+
+第二行推第一行用第 7 页的背景反向区域唯一性和最早未覆盖点论证。内点相等，边界的导数取连续极限。以下证明逆向。由零初速度，可将两解关于时间零偶延拓，所有奇数阶时间导数在初始时刻都由方程递推为零。
+
+\sect{沿空间向右推进}
+设 $b(x)$ 是右边界特征 $x=X(a_+(T),t)$ 的反函数，$b(0)=T$，$b(a_+(T))=0$。特征在相遇零点以外严格递减，各次相遇横截，且只有有限次。因此 $b$ 连续，分段光滑，并有
+\[
+                b'=-1/|U(x,b(x))|\quad\text{几乎处处}.
+\]
+每个相遇处，沿线的速度与时间差的绝对值同阶，故逆函数导数至多有反平方根奇性。特别地 $b$ 绝对连续。
+
+取任意 $0<x_1<a_+(T)$，考察 $0\le x\le x_1,\ |t|\le b(x)$。这里每条竖线都含有以零为中心的公共非空小区间，其上 $|U|$ 有正下界。两解都存在的紧部分内，令 $D=\wt U-U$，$q=U$，$A=\wt U_{xx}$。差满足
+\[
+               D_{tt}=q^2D_{xx}+A(2qD+D^2).
+\]
+
+\p{32}{过去能确定什么之二}{让空间能量通过退化点}
+记 $P=D_t,\ Q=D_x,\ F=A(2qD+D^2)$。在 $q=0$ 附近，$q_t$ 不为零。取光滑函数 $\omega$，在那里等于 $q_x/q_t$，在稍大邻域以外为零，并使 $|\omega q|\le1/2$。取
+\[
+ \begin{aligned}
+ e_0&=P^2+q^2 Q^2+2\omega q^2 P Q,&
+ \mathcal F&=2P Q+\omega(P^2+q^2 Q^2),\\
+ e&=e_0+q^2D^2+\tfrac23 A D^3 .
+ \end{aligned}
+\]
+则 $e_0\ge(P^2+q^2Q^2)/2$，且 $e_0\pm q\mathcal F=(1\pm\omega q)(P\pm qQ)^2\ge0$。直接用 $P_x=Q_t,\ P_t=q^2 Q_x+F$ 得
+\[
+ \begin{aligned}
+ \partial_x e-\partial_t\mathcal F
+   ={}&\big((q^2)_x-(\omega q^2)_t\big)Q^2+
+             2(\omega q^2)_xP Q-\omega_t P^2\\
+     &-4AqD Q-2\omega P F
+             +(q^2)_x D^2+2q^2D Q+\tfrac23 A_xD^3 .
+ \end{aligned} \tag{44}
+\]
+第一项的系数是 $2q(q_x-\omega q_t)-\omega_t q^2=O(q^2)$，混合项系数是 $O(|q|)$。加入三次项正好消去 $-2AD^2 Q$。故右侧绝对值不超过 $C(P^2+q^2 Q^2+D^2)$。
+
+\sect{积分后保持正性}
+设 $\mathcal E(x)=\int_{-b(x)}^{b(x)}e\,\dd t$。从上一页的公共小区间取一点再积分 $P$，或先对出发点平均，可得
+\[
+      \sup_{|t|\le b(x)} |D|^2
+                \le C\int_{-b(x)}^{b(x)}(P^2+q^2D^2)\dd t .
+\]
+所以在 $D$ 一致充分小时，三次项的积分可以吸收，$\mathcal E$ 控制 $P^2+q^2Q^2+D^2$ 的积分和 $D^2$ 的上确界。只在两解刚刚相等的位置附近使用这个小量条件。
+
+\p{33}{过去能确定什么之三}{处理特征端点并完成唯一性}
+对几乎处处的 $x$，积分式 (44)。因 $q$ 关于时间为偶函数，上下两端有相同的 $|q|$，所以
+\[
+ \mathcal E'(x)=\int_{-b}^{b}(\partial_x e-\partial_t\mathcal F)\dd t
+           +(\mathcal F+b'e)(x,b)+(-\mathcal F+b'e)(x,-b).
+\]
+在这两个端点，$\pm\mathcal F+b'e_0\le0$，且 $b'q^2D^2\le0$。余下三次项的绝对值至多为 $C|b'|\mathcal E$。由此
+\[
+                      \mathcal E'\le C(1+|b'|)\mathcal E .
+\]
+能量绝对连续，系数可积。由式 (43) 第一行，$x=0$ 时 $P,Q,D$ 全为零。故可从零向右得到 $D=0$，而且在任意已相等的截面仍可重新使用这一估计。
+
+\sect{若新解的定义域先结束}
+设相等截面向右只能推进至 $x_*\le x_1$。连续性给出 $\wt f(x_*)=f(x_*)>0$。在 $x_*$ 的竖线上，只要新解存在且 $|t|<b(x_*)$，由左方取极限可知它与背景相同。若在 $b(x_*)$ 或更早累积，背景在此闭区间也有无限次穿零，矛盾。故整条截面连同邻域都由光滑解覆盖，可从相等截面继续比较。令 $x_1\uparrow a_+(T)$，再将空间反射，即得式 (43)。\finish
+
+\sect{适用范围}
+要求在中心某个任意窄的邻域直至 $T$ 保持旧解，也得到式 (39) 的最优值。上界用定理 D，下界用第 30 页在旧区间两端多保留的余量。对偶初值和偶改动，$B_+=B_-$ 且 $\delta_+=\delta_-$，选相同的两侧形状和修正即可保持偶性。对一般初值，若删去空间导数，式 (43) 的逆向结论不再成立。取 $f'(0)\ne0$ 和 $\wt f(x)=f(-x)$，中心函数值完全相同，两个初值在零的任意邻域里都不同。
+
+\p{34}{嵌套初值}{给下一步留下多少余量}
+取\src{wave_1d_certificate}{第 40 稿第 16 至 18 页}通过 $m=j-1\ge1$ 步的初值球，内点为 $g_*$，初值为 $f=\chi_*g_*$。仅考虑 $a_\pm$ 均严格在 $(-1,1)$ 内的情形，在那里 $\chi_*=1$。取 $p=j+1$，令
+\[
+       0<\eps<\delta_m-\norm{g_*-p_m}_{C^p([-2,2])}.
+\]
+在 $T=t_j-h_*>\gamma_m(0)$ 保留此前的中心历史。第 30 页的改动在 $h_*$ 充分小时都支撑在 $(-1,1)$ 内，可直接加在 $g_*$ 上。旧球至少还留下右侧余量减去 $\eps$。
+
+\sect{与时限之间的差}
+给定 $0<\eta<K^{\rm past}_{j,p}$。对该背景，$h_*$ 充分小时，若
+\[
+        0\le t_j-1<
+           (K^{\rm past}_{j,p}-\eta)\eps h_*^{\,2j+3/2},             \tag{45}
+\]
+则可以保持速度不变，将第 $j$ 次穿零严格移到一以前。新反向区间仍紧含于 $(-1,1)$，因为第 28、29 页的两条外边界收缩得比新波速快，底边仍有余量。故可取略晚于新穿零且小于一的有理终点。由第 40 稿的严格逼近取得下一步材料，旧窗可以缩短，下一球半径可再取小以满足严格嵌套。
+
+若 $t_j-1>(K^{\rm past}_{j,p}+\eta)\eps h_*^{\,2j+3/2}$，则在同样的历史、速度和预算条件下不能完成这次提前。对固定的 $t_j>1$，让 $h_*$ 趋零最终必落入后一情形。式 (45) 是给定余量下的局部比较，未给出不同背景通用的有效宽度。
+
+\lead{即使不要求保持速度，最大提前量除以 $t_j-T$ 仍趋于零。固定一轮，越接近预定穿零才允许改变中心演化，就越难削去剩余时间的一个固定比例。}
+
+\p{35}{定理 E}{小的临界扰动可以任意改变斜率}
+\lead{\note{定理 E}固定 $r\ge1$ 和 $2\le i<2r+2$。对任意实数 $b_0$、任意 $\eta>0$，可用光滑改动 $h$ 满足
+\[
+ \norm h_{C^{\al_i}}<\eta,\qquad
+ \Delta\cO_i=b_0,\qquad \Delta\cO_l=0\quad(0\le l<2r+2,\ l\ne i).
+\]
+其中 $\al_i=1/4+i/2$，非整数阶范数用最高整阶导数的 Hölder 半范数加上各低阶一致范数。支集可以紧含于任意指定的 $(a-\delta,a+\delta)$，并保留第 2 页指定的中心历史。}
+
+特别地，取 $i=2$，可以在 $C^{1,1/4}$ 中任意接近原初值，同时固定第 $j$ 次时刻和速度，令 $\gamma'_j(0)$ 等于任何给定值。因 $U_x(0,t_j)=(-1)^{j+1}v\gamma'_j(0)$，也能任意指定这个空间导数。
+
+\sect{一组共用的形状}
+取固定的非零 $H\ge0$，光滑紧支在 $(1,2)$ 内。置 $d=2r+2$，$H_l(u)=H(l^2u)$，$1\le l\le d$。对第 $k$ 行有
+\[
+ L_{\al_k}(H_l)=l^{2\al_k}L_{\al_k}(H),\qquad
+ L_{\al_k}(H)=\frac{\int_1^2 H(u)u^{-1-\al_k}\dd u}{\Gamma(-\al_k)}
+                    \ne0 .
+\]
+由式 (28)，初值方向 $H_l(n(a-x))$ 的线性响应第 $k$ 行除以 $n^{\al_k}$ 后，极限矩阵为
+\[
+                    \big(A_k L_{\al_k}(H)\sqrt l\,l^k\big)_{k,l}.    \tag{46}
+\]
+它是可逆的 Vandermonde 矩阵乘以两个可逆对角矩阵。下一页说明，重复改动以后仍能使这些行因子保持在固定的范围内。
+
+\p{36}{定理 E 的证明之一}{控制落点和特征伸缩}
+在当前背景上取
+\[
+             h(x)=\frac b n\sum_{l=1}^d c_l H_l(n(a-x)),\qquad
+             |c_l|\le1,\qquad b=\lambda n^{1-\al_i},
+                                                                    \tag{47}
+\]
+$\lambda>0$ 固定。因 $\al_i>1$，$b\to0$。先只考虑保持 $t_j$ 的选择。从 $(0,t_j)$ 反推新右侧特征 $\wt X(t)$，它向过去不能越过第 6 页右边界。由式 (24)、背景波速的 Lipschitz 界和 $\int\mu^{-1/2}\le C$，
+\[
+     \sup_t|\wt X(t)-X(a,t)|\le Cb/n,\qquad
+                         |\wt a-a|\le Cb/n .                        \tag{48}
+\]
+在左方保护区可将 $D$ 取作零，故比较不需要预先知道新特征是否留在带内。
+
+\sect{伸缩也连续}
+由式 (24)，沿新曲线 $\int |D_x|\dd t\le C b$。在每个远离 $s_1,\ldots,s_j$ 的时刻，式 (48) 和 (24) 保证新旧函数沿各自曲线的符号最终相同。背景的 $U_x$ 有界且连续，因而
+\[
+ \int_0^{t_j}
+  \big|\partial_x|\wt U|(\wt X(t),t)-\partial_x|U|(X(a,t),t)\big|\dd t
+                           \longrightarrow0.
+\]
+这里先分离 $D_x$ 项，其余用支配收敛。故 $\wt J/J\to1$。由式 (48) 及形状支集，充分大的 $n$ 还使新落点严格位于本次支集右侧，且 $(f+h)(\wt a)\to f(a)$。
+
+每次选新尺度时都可让 $\log J$ 和 $\log f(a)$ 的改变量分别小于 $2^{-s}$，$s$ 为本次步数。以后的 $v$ 固定，故式 (46) 及其逆的范数有共同上界。尺度下限可以随每步的光滑背景任意增大。
+
+\p{37}{定理 E 的证明之二}{用有限个分开的尺度达到指定值}
+在式 (47) 的参数球上，对第 $k$ 个输出除以 $b n^{\al_k-1}$。由式 (8)、(28)，所得映射与式 (46) 的线性映射一致相差 $o(1)+O(b)$。固定当前背景后，这两项都可以任意小。由第 36 页的逆矩阵界和第 19 页的不动点论证，存在不依赖步数的 $c_*>0$，使每次都可精确完成
+\[
+              |\Delta\cO_i|\le c_*\lambda,\qquad
+              \Delta\cO_k=0\quad(k\ne i).
+\]
+确实，$b n^{\al_i-1}=\lambda$。特别地每次都可固定时刻和速度，故第 36 页的控制可以归纳使用。
+
+\sect{初始区间和尺度的选择}
+各形状的支集落在 $d^{-2}\le u\le2$。由式 (48)，第 $s$ 步可取 $n_s$ 足够大，使落点移动小于 $1/(8d^2 n_s)$。再要求 $n_{s+1}\ge 16d^2 n_s$，则以后各次支集全在本次支集右侧，且总移动可任意小。每一步的支集在当时落点的左侧。由于式 (48) 未规定移动方向，总支集只要求留在原落点的双侧邻域。第一步起就可取在第 2 页所用旧反向区间的严格右侧，从而保留指定历史。
+
+\sect{临界范数的求和}
+写 $\al_i=k_0+\nu$，$0<\nu<1$。各次低阶导数按几何级数求和。相距 $z>0$ 的两点，最高阶导数总差至多
+\[
+              C\lambda\sum_s n_s^{-\nu}\min(1,n_s z)
+                              \le C'\lambda z^\nu .
+\]
+最后一项在 $n_s z=1$ 处分组。故任意有限和的临界范数至多 $C''\lambda$。先取 $\lambda$ 充分小，再把目标分成有限多个上述大小的改变量，便可准确达到 $b_0$。\finish
+
+\p{38}{把系数用于多轮估计}{若每轮都要削去固定比例}
+取 $p=j+1$。把式 (39) 展开，得到
+\[
+ K^{\rm past}_{j,j+1}=
+ \frac{c_0\,2^{-j/2-9/4}M_{j+1}^+}{\Gamma(j+3/4)}
+       \sum_{\pm}\sqrt{\frac{f(a_\pm)}v}
+                         \left(\frac{v}{J_\pm}\right)^j .           \tag{49}
+\]
+这里 $M_p^+\sim(\log 2)/(2p^2)$。与第 24 页不同，允许向落点之外延伸时，决定逐次幂的几何量为 $v/J_\pm$，恰好是第 27 页两个宽度系数的两倍。
+
+\sect{一条有范围限制的必要条件}
+允许各轮背景不同。记 $s=t_j-T$，假设 $s\le1$，两侧 $f(a_\pm)\le F_0$，且本轮同时满足
+\[
+ \begin{gathered}
+  |a_\pm-a_\pm(T)|\le D_0/2,\qquad d_\pm s^2\le2|a_\pm-a_\pm(T)|,\\
+  \sup_h |t_j(f+h)-t_j|\le2 K^{\rm past}_{j,j+1}\eps s^{\,2j+3/2},
+ \end{gathered}                                                     \tag{50}
+\]
+上确界用式 (38)。对每个固定背景和编号，任意给定的 $D_0>0$ 都可在充分小的 $s$ 上满足。若真能提前至少 $\rho s$，其中 $\rho>0$ 固定，则必有
+\[
+ \boxed{\displaystyle
+ v\le C(F_0,\rho)\eps^2 s\,
+                  \frac{(2D_0^2)^j}{(j!)^2(j+1)^{7/2}} .}           \tag{51}
+\]
+事实上把式 (49) 代入式 (50)，用 $v s^2/J_\pm\le2D_0$ 以及
+$M_{j+1}^+/\Gamma(j+3/4)\le C/(j!(j+1)^{7/4})$，除以 $s$ 再平方即得。
+
+这里第二行只要求一个上界。逐轮使用时，仍需核实各轮的尺度均在有效范围内。式 (51) 排除的是在这些局部估计有效且速度没有相应衰减时，靠保留历史的末段改动逐轮削去固定比例的办法。
+
+\p{39}{方向研判}{下一步优先检验跨轮估计}
+\lead{\note{判断}优先研究光滑延拓所需的跨轮控制。反例方向保留能同时影响多个后续间隔的初值改动。若每轮都等到很晚才改动，保留此前的整个中心历史，就要面对式 (39) 和式 (51) 给出的时间代价。}
+
+\sect{一个具体的检验}
+对同一份初值，记 $a_\pm(t)$ 为两侧足点。由逆标签方程，
+\[
+ |a_\pm'(t)|=\frac{|U(0,t)|}{J_\pm(t)},\qquad
+ \lim_{t\to t_j}\frac{|a_\pm'(t)|}{|t-t_j|}
+                             =\frac{v_j(0)}{J_\pm(t_j)} .
+\]
+其中 $J_\pm(t)$ 在相应到达曲线上计算。有限时间内，足点的总移动有界。若存在累积，还需查明这些导数在每个零点附近有多长时间与右端给出的线性函数同阶。在前一间隔的一定比例内若保持同阶，便能对式 (49) 的几何项给出约束。若同阶的区间极短，则要直接估计特征伸缩变化得有多快。
+
+\sect{为什么还没有解出一维原题}
+第 35 页说明，仅使穿零图的斜率很大完全可以不动这一次的时刻和速度。第 38 页的必要条件依赖式 (50)，也未排除原解自身产生很短的间隔。较早就改变整个后续演化的构造仍值得检验，例如\src{wave_1d_resonance}{第 38 稿}的周期解附近扰动。现阶段既没有得到有限时间无限穿零的光滑紧支初值，也没有证明每份一维初值都可整体光滑延拓。
+
+\tinyref{配套程序 verify\_wave\_1d\_pulse.py 检查方程、能量恒等式、矩和尺度因子，并用整数及分数复算第 25 页。程序不承担偏微分方程估计或极限证明。}
+\label{last}
+\end{document}
