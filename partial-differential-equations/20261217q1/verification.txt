@@ -139,3 +139,8 @@ OK  overlap, dyadic length classes and counting constant
 OK  annulus error, time fractions and location on a zero graph
 OK  series powers, inversion of the tail and graph growth thresholds
 PASS  59 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_review31.py.out ===
+OK  differentiated equation, cutoff flux and time integration
+OK  shell weights and variance bound
+OK  secant refinement, nesting tolerance and sample bound
+PASS  44 exact checks (SymPy 1.14.0)
