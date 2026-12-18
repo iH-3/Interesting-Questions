@@ -592,4 +592,31 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
           G(T-\tau)\ge\exp\!\big(\exp(c\,\tau^{-1/(q-1)})\big)
 \]
 对所有充分小的 $\tau>0$ 成立。一般固定初值下的累计方差上界仍待证明，一维原题尚未解决。
+
+\newpage
+\paragraph{穿零振幅与累计方差}
+第 34 稿考察 $g(t)=U(x_0,t)$ 在相邻零点 $t_i<t_{i+1}$ 之间的峰值 $A_i=\max_{[t_i,t_{i+1}]}|g|$，这里 $f(x_0)\ne0$。若 $t_i\uparrow T<\infty$，并且存在固定的 $q>0$ 使充分晚的 $i$ 都有 $A_{i+1}\ge q A_i$，则
+\[
+                  \limsup_{K=2^j\to\infty}\frac{S_K}{K^2\log K}=+\infty .
+\]
+不要求振幅单调。若 $S_K=O(K^p\log K)$，$5/3<p\le2$，仍有累积，则 $A_i\to0$，并且
+\[
+             \limsup_{i\to\infty}
+             \frac{\log(A_i/A_{i+1})}{(1+\log(1/A_i))^{3(2-p)/7}}=+\infty .
+\]
+证明把每个不低于其后所有峰值的峰记下来。对数振幅在 $[N,2N)$ 的记录每四个分为一组。用局部下界求和，便能限制记录的数目。
+
+\paragraph{四个交替取值}
+对任一光滑时段 $I$，记 $h=|I|$，$M=\max_I|g|$。若四个递增时刻上的值正负交替，且绝对值都至少为 $\eta M$，$\eta>0$ 固定，令
+\[
+ n=\max\{0,\lceil\log_2(R_0/(hM))\rceil\},\qquad
+ K_*=n+\lceil\log_2(2+n)\rceil+4 .
+\]
+则存在只依赖于 $\eta$ 的 $c_\eta>0$，使
+\[
+                h\sum_{k=0}^{K_*}\int_I v_{r_k}^2\,\mathrm dt\ge c_\eta .
+\]
+这里无需预设 $S_K$ 的增长率。若左端趋零，空间斜率的投影只在一个短时段内可能经过零。可在中心两侧各选一点，在整个时段至多穿零一次。再从四个截面中选出两个，两个截面沿同一侧通到该点都不经过零，但中心在其间至少穿零两次。这与时间零点的横截性矛盾。
+
+一般初值下，累计方差的上界与振幅骤降的排除仍待证明。一维整体光滑性尚未判定。
 \end{problemnote}

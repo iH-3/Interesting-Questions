@@ -156,3 +156,10 @@ OK  kernel derivatives, residual powers, variable window and moving mean
 OK  zero passage, derivative splitting, averaging and continuity exponents
 OK  physical scaling, mixed series and terminal graph estimates
 PASS  61 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_peaks.py.out ===
+OK  projection, reflection, pairing, amplitude and time scales
+OK  small parameters, temporal slab and gap powers
+OK  572 choices of temporal parities and orientations
+OK  16384 finite amplitude words, ties, skipped levels and remainders
+OK  series and record gap exponents
+PASS  17073 exact checks (SymPy 1.14.0)
