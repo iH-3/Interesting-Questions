@@ -1,0 +1,601 @@
+% !TeX program = xelatex
+% 独立研究稿 33。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程的外层斜率与累计方差判据},pdfsubject={20261217q1，空间方差的累计下界}}
+\newcommand{\rev}{0fa9e05c0cc2622119a592df798bd0ed85eeedbb}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\other}[2]{\href{\repo/blob/\rev/\pde/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.53}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 外层斜率与累计方差}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 18 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 0fa9e05}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Lone}{\mathcal P_1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[2]{\left\langle #2\right\rangle_{#1}}
+\newcommand{\ddx}{\,\dd x}
+\newcommand{\ddy}{\,\dd y}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\dds}{\,\dd s}
+\newcommand{\ddu}{\,\dd\tau}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zt}{\mathcal Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\G}{\mathcal G}
+\newcommand{\wt}{\widetilde}
+\newcommand{\logp}{\log^+}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ol}{\overline}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\wtw}{\widetilde W}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wh}{\widehat}
+\newcommand{\fl}{\varphi}
+\newcommand{\la}{\lambda}
+\begin{document}
+\ptitle{01}{20261217q1\quad 研究稿 33}{外层斜率与累计方差判据}
+对实值 $f\in C_c^\infty(\R)$ 考虑
+\[
+      U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .
+\]
+设解在 $[0,T)$ 光滑，$0<T<\infty$。固定 $f(x_0)\ne0$。取 $R_0$ 使初值支集在 $B_{R_0}$ 内部，其中 $B_r=[x_0-r,x_0+r]$。令 $r_k=2^{-k}R_0$，用尖括号表示区间平均。记
+\[
+ b_k=\av{B_{r_k}}{U_x},\qquad v_k^2=\av{B_{r_k}}{|U_x-b_k|^2},\qquad
+ S_K=\sum_{k=0}^K\int_0^T v_k^2\ddt .
+\]
+
+\lead{\note{定理 A}若 $U(x_0,\cdot)$ 的零点累积于 $T$，则
+\[
+ \boxed{\displaystyle\limsup_{\substack{K\to\infty\\K=2^j}}
+                   \frac{S_K}{K^{5/3}\log K}=+\infty .}      \tag{1}
+\]
+因此，只要每个 $f(x_0)\ne0$ 的中心都满足 $S_K=O(K^{5/3}\log K)$，解就能光滑延拓过 $T$。上界中的常数可依赖于中心。}
+
+逐个半径检验时，只需对每个可能累积的点证明
+\[
+                     \int_0^T v_k^2\ddt=O(k^{2/3}\log k).
+\]
+这里的大 $k$ 可依赖于中心。下一页说明如何由各点的条件补足有限个起始积分，这也适用于前两稿的逐半径条件。
+
+\sect{证明的两个变化}
+拟合空间直线时，截距取自内层，斜率取自较大的区间。于是斜率接近零时，方程也限制了它的加速度。另一个变化是让平均核的参数依赖待估时间段的长度。这样能从短时间开始，逐步控制截距的一阶时间导数。
+
+\tinyref{延拓使用\src{wave_1d_return}{第 16 稿第 24 节}。本文给出更宽的充分条件。一般初值下的上界仍待证明。}
+
+\p{02}{判据的范围}{先区分小半径和固定的外层}
+设在每个发生穿零累积的中心都有第 1 页的逐半径条件。在每个这样的中心取一个固定开区间 $V$，使 $U_x$ 在 $V$ 上的方差时间可积。其余各点由\src{wave_1d_return}{第 16 稿第 17、23、24 节}的局部光滑延拓也有这种邻域，包括初始零点。
+
+对严格包含初值支集的大闭区间取有限子覆盖，加入一个在该闭区间内、支集外的开区间。可取各区间均与大闭区间相交，故交叠图连通。写 $m_V$ 为 $U_x$ 在 $V$ 上的平均。若 $V,W$ 相交，则
+\[
+ |m_V-m_W|^2\le\frac{2}{|V\cap W|}
+ \left(\int_V |U_x-m_V|^2\ddx+\int_W |U_x-m_W|^2\ddx\right). \tag{2}
+\]
+外部平均恒为零。沿交叠图相加，得 $m_V\in L^2(0,T)$。分区间积分得到 $U_x\in L^2(\R\times(0,T))$。这就补足各中心的外层。只在单个中心使用定理 A 时，仍按 $S_K$ 的定义保留外层。
+
+\sect{混合范数}
+对 $I\subset[0,T)$ 和 $1\le p\le\infty$，记
+\[
+ \begin{aligned}
+ A_{K,p}(I)&=\int_I\norm{(v_k^2)_{k=0}^K}_{\ell^p}\ddt,&
+ P_K(I)&=\int_I\max_{0\le k\le K}|b_k|^2\ddt,\\
+ S_K(I)&=A_{K,1}(I),& Z_K(I)&=A_{K,\infty}(I).
+ \end{aligned}
+\]
+省略 $I$ 表示整个 $[0,T)$。定义
+\[
+            \mc_K(I)= S_K(I)+\big(S_K(I)Z_K(I)P_K(I)\big)^{1/3}.
+\]
+\lead{\note{定理 B}若中心零点累积于 $T$，且 $S_K$ 至多按多项式增长，则
+\[
+ \sum_{K=2^j}\frac{K^2}{\mc_K}<\infty,\qquad
+ \sum_{K=2^j}\frac{K^{1+2/(3p)}}{A_{K,p}}<\infty .           \tag{3}
+\]
+略去有限个起始项，约定 $1/\infty=0$。}
+
+\src{wave_1d_moving}{第 32 稿}的第二个幂次为 $1+5/(8p)$。本稿对每个有限 $p$ 都有改进。只用逐时最大方差时，幂次仍为一。
+
+\p{03}{局部问题}{将斜率误差放宽到一次幂}
+考察定义于 $\R\times[0,1]$ 的一列有界光滑解，不要求整列一致有界。令 $\eps\downarrow0$，并设
+\[
+ u_{ss}=\la^2u^2u_{yy},\qquad |u(0,s)|\le1,\qquad
+                              \la\ge\eps^{-2}.
+\]
+对 $j\ge0$ 置
+\[
+ u_j(y,s)=2^{-j}u(2^j y,s),\qquad
+ q_j=\av{[-2,2]}{(u_j)_y},\qquad
+ e_j^2=\av{[-2,2]}{|(u_j)_y-q_j|^2}.
+\]
+各层解满足同一方程。以下无下标区间的范数均取时间段 $[0,1]$。令
+\[
+              \rho=\sup_j e_j,\qquad D^2=\sum_{j\ge0}\norm{e_j}_2^2 .
+\]
+
+\lead{\note{局部引理}若
+\[
+ \sup_j\norm{q_j}_2=o(1),\qquad
+ \la^2\norm\rho_2=o(\eps^{-1}),\qquad
+ \la D=o(\eps),                                           \tag{4}
+\]
+则 $u(0,\cdot)$ 与某条时间直线的最大距离趋于零。}
+
+\src{wave_1d_moving}{第 32 稿第 3 页}要求 $\la D=o(\eps^{3/2})$ 以及 $\la\ge\eps^{-5/2}$。此处 (4) 只给出
+\[
+          \norm\rho_2=o(\eps^3),\qquad \la^2 D^2=o(\eps^2).
+\]
+为补回精度，第 4 至 8 页估计空间误差，第 9 至 12 页分解平均核产生的时间导数，第 13、14 页用短时间上的估计完成证明。
+
+\tinyref{文中 $C$ 表示绝对常数或只依赖固定核的常数，可逐行改变。各处小量均与所选空间层和时间段无关。}
+
+\p{04}{两个空间矩}{调整前稿的下降归纳}
+固定光滑非负偶核 $\fl$，紧支于 $(-1,1)$，积分为一。记 $\psi=y\fl/\int y^2\fl\ddy$，定义截距与斜率投影
+\[
+            a_j=\int\fl u_j\ddy,\qquad c_j=\int\psi u_j\ddy .
+\]
+由空间积分基本定理，$\sup_{|y|\le2}|u_j-a_j-c_jy|+|c_j-q_j|\le Ce_j$，且 $|c_j-c_{j+1}|\le C(e_j+e_{j+1})$。对 $m=a_j,c_j$ 和相应的核 $\omega$，置 $w_j=(u_j)_y-q_j$，有
+\[
+ m''=-\la^2\int(\omega'u_j^2+2\omega u_jq_j)w_j\ddy
+       -2\la^2\int\omega u_j w_j^2\ddy=:g_m+h_m .         \tag{5}
+\]
+
+\sect{相邻层估计}
+若从第 $i$ 层起均在 $|y|\le2$ 有 $|u_j|\le8$，则 $|q_j|\le4$。由 (5) 得 $|g_m|\le C\la^2 e_j$、$|h_m|\le C\la^2 e_j^2$。\src{wave_1d_moving}{第 32 稿第 5、6 页式 (8)、(9)} 给出仿射函数 $\beta_i$，使
+\[
+ \norm{\beta_i}_\infty+|\beta_i'|=o(1),\qquad
+ \norm{c_i-\beta_i}_\infty+\norm{c_i'-\beta_i'}_2\le C\la D=o(\eps). \tag{6}
+\]
+为核对假设，取 $L=\lceil\la^2\rceil$，在随后 $L$ 层内选 $J$ 使 $\norm{c_J''}_1\le C(\la D+\la^2D^2)$。用连接 $c_J$ 两端值的直线作 $\beta_i$，其系数由 $\norm{c_J}_2=o(1)$ 和上式控制。用前稿的反射延长与截断 $\chi$，对 $Y=\max_{i\le j\le J}\norm{\chi(c_j'-\beta_i')}_2$，相邻层分部积分给出
+\[
+                 Y^2\le C(\la^2D^2+Y\sqrt L D).
+\]
+这里 $\chi'$ 产生第二项。所用条件只有 $\la\ge1$、$\la D=o(1)$ 和上述外层有界性。结合 $\norm{c_i-c_J}_2\le C\sqrt L D$ 即得 (6)。
+
+\p{05}{选择外层}{利用小斜率时的加速度估计}
+\sect{先撤去有界性假设}
+仍在上页的暂时假设下，任取长 $1/\la$ 的时段，左端为 $s_0$。对 $v(y,\tau)=u_i(y,s_0+\tau/\la)/2$ 应用\src{wave_1d_variance}{第 30 稿第 4 至 6 页}的矩形引理。此时 $|v|\le4$，$v_{\tau\tau}=4v^2 v_{yy}$，引理中的参数至多为
+\[
+ C\big(\sqrt\la\norm\rho_2+\la\norm\rho_2^2\big)=o(\eps^2).
+\]
+引理给出在 $|y|\le1$ 上的空间仿射逼近，误差为参数平方根的常数倍。取两个矩重建直线，覆盖全部时刻，得
+\[
+              \sup_{|y|\le1,\,0\le s\le1}|u_i-a_i-c_iy|=o(\eps). \tag{7}
+\]
+每个解有界，故充分大的层在 $|y|\le1$ 上满足 $|u_j|\le4$。若所有 $j>i$ 都满足此界，由 $u_j(y)=2u_{j+1}(y/2)$，则所有 $j\ge i$ 都满足外矩形的界八。用 (6)、(7) 和 $|u_i(0,s)|\le1$ 得第 $i$ 层的内矩形界 $1+o(1)<4$。这样 (5) 至 (7) 对全部层成立。
+
+\sect{固定斜率所用的区间}
+取 $m=\lceil\log_2(1/\eps)\rceil$。以下局部证明记
+\[
+ a=a_0,\quad b=c_m,\quad\beta=\beta_m,\quad
+ P=(\eps^2+\beta^2)^{1/2},\quad F=b'-\beta'.
+\]
+在相邻两层公共区间上用 (7) 比较斜率，得 $|c_{m+1}-c_m|=o(\eps)$。因 $|u_{m+1}(0,s)|\le\eps$，由 (6)、(7) 知 $|u_m|\le CP$ 于 $|y|\le2$，故 $|q_m|\le CP$。代入 (5)，得到
+\[
+          |g_b|\le C\la^2P^2\rho,\qquad |h_b|\le C\la^2P\rho^2 . \tag{8}
+\]
+这正是将斜率移到外层的好处。截距 $a$ 仍取自中心附近。
+
+\p{06}{空间误差}{比较两个相距多层的斜率}
+\sect{导数的初始估计}
+由 (5)、(6)、(8) 及 $P\le1$，有
+\[
+ \begin{gathered}
+ \norm{g_a}_2+\norm{g_b}_2=o(\eps^{-1}),\qquad
+ \norm{h_a}_1+\norm{h_b}_1=o(\eps^2),\\
+ \norm{a'}_\infty=o(\eps^{-1}),\qquad
+ \norm F_2=o(\eps),\qquad \norm{b'}_\infty=o(1).          \tag{9}
+ \end{gathered}
+\]
+对 $a'$，平均值有界且振荡不超过 $\norm{a''}_1$。对 $F$，在任一点附近取包含它的长 $\eps^2$ 的区间。该区间上平均绝对值至多为 $\norm F_2/\eps$，振荡至多为 $\eps\norm{g_b}_2+\norm{h_b}_1$，都为 $o(1)$。再用 $|\beta'|=o(1)$。
+
+\sect{避免对数损失}
+令 $j\ge0$，$L=1+|j-m|$，以下只需 $L\le C(1+|\log\eps|)$。设 $H_j=c_j-b$。由相邻差和 (6)，
+\[
+ |H_j|\le CL\rho,\qquad \norm{H_j}_2\le CL\norm\rho_2,\qquad
+ \norm{H_j'}_2=o(\eps).
+\]
+最后一式需比较 $\beta_j'$ 与 $\beta_m'$。由于 $\beta_j-\beta_m$ 仿射，其斜率由自身的 $L^2$ 范数乘绝对常数控制。此范数至多为 $\norm{H_j}_2+C\la D=o(\eps)$。
+
+由某点 $|H_j|^2\le\norm{H_j}_2^2$ 出发，积分 $(H_j^2)'$，得
+\[
+ \norm{H_j}_\infty^2\le\norm{H_j}_2^2+2\norm{H_j}_2\norm{H_j'}_2
+          =o(\eps^4 L),\qquad |H_j|^2\le C\eps\rho .     \tag{10}
+\]
+后式把一致估计乘上逐时界 $CL\rho$，用到 $\eps L^{3/2}$ 有界。这比逐层相加 (7) 所给的 $o(L\eps)$ 更强。
+
+\p{07}{平均核}{给时间段长度保留一个可调参数}
+对任意常数 $\eps\le d\le\sqrt\eps$，令
+\[
+ B=(d^2+b^2)^{1/2},\qquad z=-ab/B^2,\qquad w=d^2/B^3,\qquad
+ \Phi=\frac1w\fl\left(\frac{y-z}{w}\right).
+\]
+由 (6)，$P\le CB$ 且 $B\le1$。在核的支集上有 $|y|\le C/B$ 和 $|a+by|\le Cd^2/B^2$。每个时刻选 $2^j$ 与 $1/B$ 相差至多固定倍数，且支集在 $|y|\le2^j$ 内。只做逐时估计，不对 $j$ 求导。置 $q=q_j$、$R=u-a-by$。有
+\[
+ \int_{\supp\Phi}|u_y-q|^2\ddy\le C\rho^2/B,\qquad
+ |q-b|\le CL\rho,\qquad L=1+|j-m|\le C B/\eps.           \tag{11}
+\]
+最后用到 $L\le C(1+\log(B/\eps))$。
+
+\sect{将误差拆开再平方}
+写 $R=[u(y)-u(0)-c_jy]+[u(0)-a]+H_j y$。前两个方括号之和由 (7) 控制为 $o(\eps)/B$，由第 4 页投影误差控制为 $C\rho/B$。最后一项用 (10)。在核的支集上统一得到
+\[
+ \sup|R|=o(1),\qquad \sup|R|\le C\rho/\eps,\qquad
+                  \sup|R|^2\le C\eps\rho/B^2.             \tag{12}
+\]
+最后一式先分别估计平方。若对整个误差直接使用 $CL\rho/B$，会在此处多出层数因子。
+
+因而 $M=\sup_{\supp\Phi}|u|\le C$ 且
+\[
+ M^2\le C(d^4/B^4+\eps\rho/B^2),\qquad
+ M|q|\le C(d^2/B+L\rho).
+\]
+后一式对 $M B$ 用 $|R|\le CL\rho/B$，对 $M|q-b|$ 用 $M\le C$。
+
+\p{08}{方程项}{核内的加速度与时间长度}
+写 $J=\int\Phi u_{ss}\ddy$。按 (5) 用 $q$ 作空间常数，利用 (11) 和
+\[
+ \norm\Phi_{L^2_y}\le Cw^{-1/2},\quad
+ \norm{\Phi_y}_{L^2_y}\le Cw^{-3/2},\quad
+                 (Bw)^{-1/2}=B/d
+\]
+得到
+\[
+ \begin{split}
+ |J|&\le C\la^2\left[
+ \frac B d\left(\frac{M^2}{w}+M|q|\right)\rho+
+                                  \frac{B^2}{d^2}M\rho^2\right]\\
+ &\le C\la^2(d\rho+\eps^{-2}\rho^2).
+ \end{split}                         \tag{13}
+\]
+确实，$M^2$ 的两项先乘 $B^4/d^3$，分别给出 $Cd$ 和 $C\eps B^2\rho/d^3$，后者不超过 $C\eps^{-2}\rho$。$M|q|$ 的第二项所带因子为 $BL/d\le C\eps^{-1}$。
+
+\sect{对不同长度选不同的核}
+取 $I=[0,\ell]$，$\eps\le\ell\le1$。在该段上选取固定参数
+\[
+                      d=\eps/\sqrt\ell .
+\]
+每次对时间求导时 $\ell$ 均保持不动。由 (4)、(13)，
+\[
+      \norm J_{1,I}\le C\la^2(d\sqrt\ell\norm\rho_2+
+                                      \eps^{-2}\norm\rho_2^2)=o(1). \tag{14}
+\]
+这里 $\norm{\cdot}_{p,I}$ 表示时间区间 $I$ 上的 $L^p$ 范数。
+
+短时段允许较大的 $d$。后面的移动误差中含有 $d^{-3}$，这个选择使该项多出 $\ell^{3/2}$。第 14 页将用它控制 $\ell^{3/4}\norm{a'}_{4,I}$。
+
+\p{09}{核的运动}{分开处理速度与加速度}
+置 $\xi=(y-z)/w$，在核的支集上令
+\[
+ V=z'+w'\xi,\quad A=z''+w''\xi,\qquad V_*=|z'|+|w'|.
+\]
+用 $y=z+w\xi$ 换元后，对固定试探函数的积分求导，得
+\[
+ \Phi_s=-\partial_y(\Phi V),\qquad
+ \Phi_{ss}=\partial_{yy}(\Phi V^2)-\partial_y(\Phi A).
+\]
+定义 $D_i=\int(\partial_s^i\Phi)R\ddy$，$i=0,1,2$。由 (11)、(12) 得
+\[
+ \norm{D_0}_\infty=o(1),\quad \norm{D_0}_2=o(\eps^2),\qquad
+ \int\Phi|R_y|\ddy\le C(B/d+L)\rho\le C(B/\eps)\rho .    \tag{15}
+\]
+时间一阶导数满足 $D_1=\int\Phi V R_y\ddy$，又
+\[
+ V_*\le C(|a'|/B+|b'|/B^2),\qquad
+ \norm{D_1}_2\le C\eps^{-2}\norm\rho_2=o(\eps).            \tag{16}
+\]
+这里用 (9)，保留 (15) 中的 $B$ 才能抵消一部分分母。
+
+\sect{加速度中的两类项}
+按 (5)，将 $A$ 中含 $h_a,h_b$ 的项记为 $A_h$，其余为 $A_g$。以 $A_{*,h}$ 和 $A_{*,g}$ 分别表示相应的常数项及 $\xi$ 项的系数绝对值之和。链式法则给出
+\[
+ \begin{split}
+ A_{*,h}&\le C(|h_a|/B+|h_b|/B^2),\\
+ A_{*,g}&\le C\left(\frac{|g_a|}{B}+\frac{|g_b|+|a'b'|}{B^2}
+                                          +\frac{|b'|^2}{B^3}\right).
+ \end{split}
+\]
+由 (8)、(9) 和 $P\le CB$，
+\[
+         \norm{B^2 A_{*,h}}_1=o(\eps^2),\qquad
+         \norm{B A_{*,g}}_2=O(\eps^{-2}).                \tag{17}
+\]
+
+\p{10}{核的二阶导数}{只留一个待估的四次积分}
+对 $D_2$ 空间分部积分。因为 $\partial_y(\Phi V^2)$ 积分为零，可从 $u_y$ 减去 $q$。有
+\[
+ D_2=-\int\partial_y(\Phi V^2)(u_y-q)\ddy
+       +\int\Phi A_g R_y\ddy-\int\partial_y(\Phi A_h)R\ddy .
+\]
+第一项用 $|V_y|\le V_*/w$ 和 (11)，绝对值至多为
+\[
+ C w^{-3/2}V_*^2\rho/\sqrt B
+       =C d^{-3} B^4 V_*^2\rho
+       \le C d^{-3}(|a'|^2+1)\rho .
+\]
+最后用到 $B\le1$ 和 (9)。第二项由 (15) 得 $C\eps^{-1}B A_{*,g}\rho$。第三项用 $\sup|R|\le C$，得到 $Cw^{-1}A_{*,h}\le C\eps^{-2}B^2 A_{*,h}$。后二项的时间积分由 (17) 和 $\norm\rho_2=o(\eps^3)$ 得到 $o(1)$。因此
+\[
+                \norm{D_2}_{1,I}
+      \le o(1)\big(1+\ell^{3/2}\norm{a'}_{4,I}^2\big).     \tag{18}
+\]
+
+\sect{平均值的二阶导数}
+由于 $\int\Phi u\ddy=a+zb+D_0$，对两边求导两次。注意
+\[
+ \int\Phi_s u_s\ddy=z'b'+D_1'-D_2,\qquad
+ \int\Phi_{ss}u\ddy=z''b+D_2 .
+\]
+于是 $z''b$ 和 $2z'b'$ 同时消去，留下
+\[
+                  (a+D_0)''=J-z b''+2D_1'-D_2 .          \tag{19}
+\]
+这是\src{wave_1d_moving}{第 32 稿式 (20)}，在本稿中 $b$ 取自外层。即使 (6) 已成立，直接用 $\norm{z'}_2\norm F_2$ 仍可能损失 $\eps^{-1/2}$，下面利用 (8)。
+
+\p{11}{斜率经过零时}{确定应当直接估计的时段}
+置 $v=|\beta'|$，取光滑函数 $0\le\chi\le1$ 满足 $|\xi|\le1$ 时为零、$|\xi|\ge2$ 时为一。定义
+\[
+ \alpha=\max\{\eps,(\eps^2 v)^{1/3}\},\qquad
+ \eta(s)=\begin{cases}
+       1,&v\le\eps,\\
+       \chi(\beta(s)/\alpha),&v>\eps .
+          \end{cases}
+\]
+\sect{靠近零值的一段}
+当 $v>\eps$ 时，$1-\eta$ 的支集长度至多为 $4\alpha/v$，在其上 $P\le C\alpha$。因为 $|z|\le C/P$，由 (8) 得
+\[
+ \norm{(1-\eta)zb''}_1\le C\la^2\left(
+          \frac{\alpha^{3/2}}{\sqrt v}\norm\rho_2+\norm\rho_2^2\right)
+       =o(1).                                             \tag{20}
+\]
+正好有 $\alpha^3=\eps^2 v$。若 $v\le\eps$，该项为零。
+
+\sect{在其余时刻加强对 $F$ 的估计}
+若 $\eta(s)\ne0$，则 $P(s)^3\ge\eps^2 v$。取包含 $s$、长度为 $r=(\eps/P(s))^2\le1$ 的区间 $H\subset[0,1]$。因 $vr\le P(s)$，其上 $P(t)\le2P(s)$。利用 $F'=b''$，有
+\[
+ \begin{split}
+ |F(s)|&\le r^{-1/2}\norm F_2+\int_H |b''|\ddt\\
+ &\le r^{-1/2}\norm F_2+
+    C\la^2\left(P(s)^2\sqrt r\norm\rho_2+P(s)\norm\rho_2^2\right)
+          =o(P(s)).
+ \end{split}                         \tag{21}
+\]
+因此 $\norm{\eta zF}_\infty=o(1)$。区间 $H$ 只需包含 $s$，所以端点也满足这个结论。
+
+\p{12}{离开零值后}{将一项写成全导数}
+因 $F'=b''$，写
+\[
+ zb''=E'+W,\qquad
+ E=\eta zF,\qquad W=(1-\eta)zb''-\eta' z F-\eta z' F .
+\]
+以下证明
+\[
+        \norm E_\infty=o(1),\qquad
+        \norm W_{1,I}\le o(1)\big(1+\norm{a'}_{2,I}\big). \tag{22}
+\]
+前一式和 $W$ 中第一项分别见 (21)、(20)。
+
+\sect{估计截断的导数和仿射部分}
+有
+\[
+           \norm{\eta'/P}_2+\norm{\eta v/P^2}_2\le C/\eps .
+\]
+当 $v\le\eps$ 时这是逐点上界。当 $v>\eps$ 时，第一项的平方至多为 $C(v/\alpha^2)^2\alpha/v$。第二项的平方用 $x=\beta(s)$ 换元，至多为
+\[
+            v\int_{|x|\ge\alpha}|x|^{-4}\dd x
+             =\frac{2v}{3\alpha^3}=\frac{2}{3\eps^2}.
+\]
+两者乘上 $\norm F_2=o(\eps)$ 即得到所需小量。
+
+\sect{其余部分}
+由 $b'=\beta'+F$ 和 $P\le CB$，
+\[
+ |\eta z'F|\le C\left(\eps^{-1}|a'F|+
+                   \eta v P^{-2}|F|+\eps^{-2}|F|^2\right).
+\]
+对 $I$ 积分即得 (22)。其中与 $a'$ 相乘的系数只含 $\norm F_2/\eps=o(1)$。外层选择和截断的作用都在 (20) 至 (22) 中，未要求 $\beta'$ 远离零。
+
+\p{13}{从积分到导数}{在端点也能使用的时间平均}
+在 $I=[0,\ell]$ 上将 (19) 积分一次。有常数 $c_I$ 使
+\[
+ a'=c_I+H+2D_1-D_0',\qquad
+ H(s)=-E(s)+\int_0^s(J-W-D_2)(t)\,\dd t.                           \tag{23}
+\]
+记 $Y(\ell)=\ell^{3/4}\norm{a'}_{4,I}$。由 (14)、(18)、(22)，
+\[
+ \begin{split}
+ \ell\norm H_{\infty,I}
+ &\le o(1)\big(1+\ell\norm{a'}_{2,I}+\ell^{5/2}\norm{a'}_{4,I}^2\big)\\
+ &\le o(1)\big(1+Y(\ell)+Y(\ell)^2\big).
+ \end{split}                                             \tag{24}
+\]
+将 (23) 在 $I$ 上积分，用 $a$ 有界和 (15)、(16)，得 $\ell|c_I|\le C+\ell\norm H_{\infty,I}$。但对 $D_0'$ 没有直接的四次积分界。
+
+\sect{用单侧光滑平均代替 $a'$}
+令 $r=\eps^{3/2}<\ell/2$，取非负 $\kappa\in C_c^\infty((0,1))$，积分为一，写 $\kappa_r(t)=\kappa(t/r)/r$。对 $I$ 的左半段用
+\[
+                     Mf(s)=\int_0^r\kappa_r(t)f(s+t)\ddt ,
+\]
+右半段改用 $s-t$。两边均只调用 $I$ 内的值。因为 $a''=g_a+h_a$，
+\[
+ \norm{a'-Ma'}_{4,I}\le C r^{3/4}\norm{g_a}_2+\norm{h_a}_1=o(1).
+                                                               \tag{25}
+\]
+事实上，含 $g_a$ 的差被长 $r$ 区间上 $|g_a|$ 的积分控制，分别对两半段使用卷积不等式 $L^{4/3}*L^2\to L^4$。区间示性函数的 $L^{4/3}$ 范数是 $r^{3/4}$。含 $h_a$ 的差逐点不超过 $\norm{h_a}_1$。
+
+\p{14}{时间段逐渐增长}{排除四次积分的过快增长}
+由 (15)、(16)，同一卷积不等式给出
+\[
+ \norm{MD_1}_{4,I}\le C r^{-1/4}\norm{D_1}_2=o(1),\qquad
+ \norm{MD_0'}_{4,I}\le C r^{-5/4}\norm{D_0}_2=o(1).         \tag{26}
+\]
+后一项把导数移到核上，核在两端消失。式 (25)、(26) 中的幂次依次为
+\[
+ r^{3/4}\eps^{-1}=\eps^{1/8},\qquad
+ r^{-1/4}\eps=\eps^{5/8},\qquad r^{-5/4}\eps^2=\eps^{1/8}.
+\]
+对 (23) 应用 $M$，取四次积分范数后乘 $\ell^{3/4}$。由 (24) 至 (26) 以及 $c_I$ 的界，得
+\[
+ Y(\ell)\le C+o(1)\big(1+Y(\ell)+Y(\ell)^2\big)
+                      \qquad(\eps\le\ell\le1).             \tag{27}
+\]
+
+\sect{为什么不会落到很大的根上}
+由 (9)，$Y(\eps)\le\eps\norm{a'}_\infty=o(1)$。取固定 $M_0>C+1$，序列充分靠后时，(27) 的右边在 $Y=M_0$ 处小于 $M_0$。由于 $Y$ 连续，它不能首次达到 $M_0$。特别地 $\norm{a'}_4=Y(1)$ 一致有界。虽然平均核随 $\ell$ 改变，但 $a$ 始终是同一个空间矩。
+
+\sect{回到中心}
+令 $\ell=1$，(24) 给出 $\norm H_\infty=o(1)$。将 (23) 从零积分至任意 $s$，用 (15)、(16)，得
+\[
+                  \max_s|a(s)-a(0)-c_{[0,1]}s|=o(1).
+\]
+由 (7) 在第零层的结论，$u(0,s)$ 满足同样的估计。第 3 页局部引理得证。\finish
+
+\p{15}{调整空间尺度}{从三项乘积到局部引理}
+假设中心在 $T$ 处穿零累积，$S_K$ 至多按多项式增长。沿用\src{wave_1d_moving}{第 32 稿第 13 页}的振幅分层。设 $g(t)=U(x_0,t)$，以 $s_n$ 表示 $|g|$ 最后达到 $2^{-n}$ 的时刻，$\ell_n$ 表示从这里首次减半所需的时间。取 $N=2^j$，$K=3N$，在 $N\le n<2N$ 中保留 $I_n=[s_n,s_n+5\ell_n]\subset[s_N,s_{2N})$ 的下标。共有 $N-O(\log N)$ 个，且
+\[
+ \ell_n\ge c n^{-P_0},\quad \ell_n\le s_{n+1}-s_n,\quad
+ \max_{I_n}|g|=2^{-n},\quad
+ \inf_{l\ {\rm affine}}\max_{I_n}|g-l|\ge 2^{-n}/20.       \tag{28}
+\]
+前两式的证明见\src{wave_1d_levels}{第 31 稿第 4 至 8 页}。最后一式只需把首值和减半值连线外推到末端。
+
+\lead{对全部充分大的 $N$ 和所有保留时段，有 $|I_n|\mc_K(I_n)\ge c>0$。}
+
+反设沿某列左端趋零。简记 $I=I_n$，$h=|I|$，置
+\[
+ X=hS_K(I),\quad Z=hZ_K(I),\quad Q=hP_K(I),\qquad
+                    X+(XZQ)^{1/3}=o(1).
+\]
+由 $b_0=0$ 和 $|b_k-b_{k-1}|\le\sqrt2 v_{k-1}$，有 $Z\le X$、$Q\le2KX$。令
+\[
+ X_0=\max(X,K^{-1}),\quad \delta=(X_0+(X_0ZQ)^{1/3})^{1/6},
+ \quad\eps=\sqrt{X_0}/\delta,\quad \la_*=\eps^{-2}+\delta^{-1}\sqrt Q .
+\]
+若 $X<K^{-1}$ 则 $ZQ\le2/K$。故 $\delta\to0$，$\eps\le\delta^2$，且
+\[
+ \sqrt X\le\delta\eps,\quad
+ \sqrt Q/\la_*\le\delta,\quad
+ \eps\la_*\sqrt Z\le\delta+\delta^{-2}\sqrt{X_0ZQ}
+                                   \le\delta+\delta^7 .    \tag{29}
+\]
+
+\p{16}{缩放与求和}{由局部下界推出两个级数判据}
+由于 $\delta\ge K^{-1/6}$、$\eps\ge K^{-1/2}$、$Q\le2KX$，$\la_*$ 至多按 $K$ 的固定幂增长。选 $r_k$ 使 $\la=h2^{-n}/r_k\in[\la_*,2\la_*)$。由 (28)，$k=n+O(\log N)$，故 $0\le k\le K$。令
+\[
+                 u(y,s)=2^nU(x_0+r_k y,s_n+hs).
+\]
+逐个解有界，满足第 3 页的方程和中心条件。外层 $j$ 调用半径 $r_{k-j-1}$，平均斜率与标准差均乘 $h/\la$。若下标 $i\le0$，由固定支集知 $b_i=0$、$v_i^2=2^i v_0^2$。换元后有
+\[
+ \sup_j\norm{q_j}_2\le \sqrt Q/\la,\quad
+ \la^2\norm\rho_2\le\la\sqrt Z,\quad \la D\le\sqrt{2X}.
+\]
+由 (29) 满足 (4)。局部引理与 (28) 的最后一式矛盾，证得上页下界。
+
+\sect{按时段长度分组}
+记 $J_N=[s_N,s_{2N}]$，$L_N=|J_N|$。因 $\sum\ell_n\le L_N$，至少一半保留下标满足 $\ell_n\le 4L_N/N$。按 $a/2<\ell_n\le a$ 分组，$a$ 从此上限逐次减半。同组 $I_n$ 重叠至多十一次，由 Hölder 不等式，$\sum\mc_K(I_n)\le11\mc_K(J_N)$。故同组个数至多为 $Ca\mc_K(J_N)$。求和得
+\[
+                    N^2\le C L_N\mc_{3N}(J_N).            \tag{30}
+\]
+由 $\sum L_N<\infty$ 及 $3N\le4N$ 得 (3) 第一式。由 $P_K\le2K S_K$、$Z_K\le A_{K,p}$、$S_K\le(K+1)^{1-1/p}A_{K,p}$ 得
+\[
+             \mc_K\le C(K+1)^{1-2/(3p)}A_{K,p},
+\]
+故 (3) 第二式也成立。若 (1) 不成立，由单调性得到多项式增长，(3) 取 $p=1$ 时却至少含调和级数的常数倍，矛盾。\finish
+
+\p{17}{零点图斜率}{新的双重指数下界}
+设 $B_{r_*}\subset\{f\ne0\}$，以 $G(t)$ 表示该区间中截至 $t$ 的零点图斜率绝对值的最大值加一，无图时取一。由于穿零横截，图的斜率为 $-U_x/U_t$。仍设中心在 $T$ 穿零累积且 $S_K$ 至多按多项式增长。置
+\[
+                  Q_N=1+\log N+\log G(s_{2N}).
+\]
+由\src{wave_1d_levels}{第 31 稿定理 C}在 $p=1$ 的估计，结合 (30) 中 $\mc_K\le C K^{1/3}S_K$，有
+\[
+      N^2\le C L_N S_{3N}\min\{N^{1/3},\sqrt{Q_N}\}.       \tag{31}
+\]
+
+\lead{若 $S_K=O(K^{5/3}\log^q K)$，$q>1$，则对所有充分小的 $\tau>0$，
+\[
+            G(T-\tau)\ge\exp\!\left(\exp(c\,\tau^{-1/(q-1)})\right).
+                                                               \tag{32}
+\]
+当 $q\le1$ 时，定理 A 已排除这种累积。}
+
+取 $N=2^j$，由 (31) 和 $L_N\le T$ 得
+\[
+             L_N\ge c j^{-q},\qquad Q_N\ge c 2^{2j/3}j^{-2q}.
+\]
+于是 $T-s_{2N}=\sum_{i>j}L_{2^i}\ge c_0 j^{1-q}$，且 $\log\log G(s_{2N})\ge c_1 j$。给定充分小的 $\tau$，取 $j=\lfloor(c_0/\tau)^{1/(q-1)}\rfloor$，则 $s_{2N}\le T-\tau$。利用 $G$ 的单调性即得 (32)。\finish
+
+\sect{与前稿的区别}
+在 $S_K=O(K^{5/3})$ 下，\src{wave_1d_moving}{第 32 稿第 18 页}推出 $\tau^{16}\log G(T-\tau)\to\infty$。现在同一方差上界已经可以排除穿零累积。
+
+\p{18}{幂次较大时}{零点图的加权积分限制}
+若 $S_K=O(K^{5/3+\sigma})$，其中 $0<\sigma<1/3$，令 $\nu=1/(3\sigma)-1$。在中心穿零累积的假设下，对充分小的 $\tau_*>0$ 有
+\[
+ \tau^{2\nu}\log G(T-\tau)\longrightarrow+\infty,\qquad
+ \int_0^{\tau_*}\frac{\tau^{-\nu}}{\sqrt{\log G(T-\tau)}}\,
+                          \frac{\dd\tau}{\tau}<\infty .    \tag{33}
+\]
+确实，由 (31)
+\[
+          L_N\ge c N^{-\sigma},\qquad
+          Q_N\ge c N^{2/3-2\sigma}L_N^{-2}.
+\]
+由于 $T-s_{2N}\ge L_{2N}\ge c_2N^{-\sigma}$，取 $\tau_j=c_2 2^{-j\sigma}$，得
+\[
+             \log G(T-\tau_j)\ge c_3\,2^{2j\sigma\nu}L_{2^j}^{-2}
+\]
+于充分大的 $j$ 成立。将积分分段到 $[\tau_{j+1},\tau_j]$，由单调性，每段至多为 $C L_{2^j}$。极限式也由同一比较和 $L_{2^j}\to0$ 得到。\finish
+
+例如，$S_K=O(K^{7/4})$ 对应 $\sigma=1/12$、$\nu=3$。此时若 $\log G(T-\tau)=O(\tau^{-6})$，累积便不可能发生。
+
+\sect{下一步应估计什么}
+定理 B 保留了 $P_K$ 和 $Z_K$。只从 $S_K$ 出发时，用 $P_K\le2K S_K$ 和 $Z_K\le S_K$ 同时估计，造成 $K^{1/3}$ 的损失。若能利用方程限制平均斜率的逐层累加，或直接控制 $S_K$，就能加强结论。图的斜率也可能因穿零时 $|U_t|$ 很小而增大，不能把 (32) 当成 $|U_x|$ 的下界。
+
+一维整体光滑性尚未判定。配套程序 verify\_wave\_1d\_outer.py 核验有限恒等式与幂次，局部估计、连续性论证和无限求和见正文。
+\label{last}
+\end{document}

@@ -150,3 +150,9 @@ OK  regularized center, width and powers in the acceleration estimate
 OK  kernel transport, moving mean and affine slope integral
 OK  normalization, mixed-norm exponents and terminal estimates
 PASS  60 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_outer.py.out ===
+OK  overlaps, outer moments, short rectangles and slope differences
+OK  kernel derivatives, residual powers, variable window and moving mean
+OK  zero passage, derivative splitting, averaging and continuity exponents
+OK  physical scaling, mixed series and terminal graph estimates
+PASS  61 exact checks (SymPy 1.14.0)

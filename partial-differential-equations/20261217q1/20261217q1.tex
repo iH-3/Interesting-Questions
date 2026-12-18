@@ -562,4 +562,34 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
 
 \paragraph{对零点图的限制}
 若 $S_K=O(K^{13/8}\log^2 K)$ 且仍有穿零累积，则上页的零点图斜率满足 $G(T-\tau)\ge\exp(\exp(c/\tau))$。若 $S_K=O(K^{5/3})$，则 $\tau^{16}\log G(T-\tau)\to\infty$。一般固定初值下仍缺少相应的上界，一维整体光滑性尚未判定。
+
+\newpage
+\paragraph{外层斜率与累计方差的 $5/3$ 次幂}
+第 33 稿沿用前两页的记号。在 $f(x_0)\ne0$ 处，若 $U(x_0,\cdot)$ 的零点累积于有限时刻 $T$，则
+\[
+             \limsup_{K=2^j\to\infty}\frac{S_K}{K^{5/3}\log K}=+\infty .
+\]
+因此，在每个可能累积的点只需对充分大的 $k$ 证明
+\[
+                    \int_0^T v_{r_k}^2\,\mathrm dt=O(k^{2/3}\log k).
+\]
+为补足大半径的积分，在各累积点取一个方差时间可积的固定小区间。其余各点由第 16 稿的局部光滑延拓也有这种邻域。取有限覆盖，沿相交的区间比较平均斜率，从支集外的零斜率出发得到 $U_x\in L^2(\mathbb R\times(0,T))$。
+
+\paragraph{改进来自哪里}
+在上一页的归一化方程中，截距 $a$ 取自单位尺度，斜率 $b$ 从半径约为 $1/\varepsilon$ 的区间拟合。若 $b$ 接近零，外层的归一化位移也小，这时直接估计 $b''$。离开这个区域后再分部积分。对长 $\ell\in[\varepsilon,1]$ 的时间段，在上一页的核公式中将参数 $\varepsilon$ 换为 $d=\varepsilon/\sqrt\ell$。通过单侧时间平均和连续性论证，得到
+\[
+        \ell^{3/4}\|a'\|_{L^4(0,\ell)}\le C.
+\]
+若穿零累积且 $S_K$ 至多按多项式增长，则对 $1\le p\le\infty$ 有
+\[
+                   \sum_{K=2^j}\frac{K^{1+2/(3p)}}{A_{K,p}}<\infty ,
+\]
+略去有限个起始项。
+
+\paragraph{对零点图的限制}
+若 $S_K=O(K^{5/3}\log^q K)$，$q>1$，且仍有穿零累积，则
+\[
+          G(T-\tau)\ge\exp\!\big(\exp(c\,\tau^{-1/(q-1)})\big)
+\]
+对所有充分小的 $\tau>0$ 成立。一般固定初值下的累计方差上界仍待证明，一维原题尚未解决。
 \end{problemnote}
