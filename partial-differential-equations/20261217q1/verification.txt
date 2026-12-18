@@ -119,3 +119,9 @@ OK  linear transports, beta moments of degrees 0..10 and both phases
 OK  explicit nonlinear example U=t*(1+x)
 OK  integral powers, contraction and multi-step scaling
 PASS  99 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_endpoint.py.out ===
+OK  spatial and temporal rescaling, K and oscillation quotient
+OK  both characteristic families, ratio, averaging and cancellation
+OK  incoming wave packets, linear energy and local averages
+OK  dyadic sums, endpoint powers and amplitude threshold
+PASS  62 exact checks (SymPy 1.14.0)

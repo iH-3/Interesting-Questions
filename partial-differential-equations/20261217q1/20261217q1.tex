@@ -441,4 +441,36 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
  \min(E_N^+,E_N^-)\ge c\,\frac{N^4}{(t_{2N}-t_N)^3}.
 \]
 取 $N=2^k$，每组任选一侧。若所选积分对充分大的 $k$ 均不超过 $C_f N^4\log^3(2+N)$，则 $t_{2N}-t_N\ge c_f/(1+k)$。求和得到 $T_{\max}=\infty$。尚未从一般固定光滑初值推出这个上界，一维原题仍未判定。
+
+\newpage
+\paragraph{位移的 Osgood 连续模与时间一次积分}
+第 29 稿将第 24、25 稿的时间条件减弱到可积。设解在 $[0,T)$ 上光滑，$T<\infty$。在每个空间点的某个固定邻域中，若对几乎所有充分晚的时刻和充分近的任意两点有
+\[
+  |U(x,t)-U(y,t)|\le k(t)\omega(|x-y|),\qquad
+  \int^T k(t)\,\mathrm dt<\infty,\qquad
+  \int_{0+}\frac{\mathrm dr}{\omega(r)}=\infty ,
+\]
+则解能光滑延拓过 $T$。这里 $k\ge0$，$\omega$ 连续非降，在零处为零，在正尺度上为正。例如可取 $\omega(r)=rL(r)\log(\mathrm e L(r))$，其中 $L(r)=\log(\mathrm e/r)$。
+
+\paragraph{如何从位移读出最大斜率}
+取第 24、25 稿的实际反向区间 $I_t$，记 $m(t)=\max_{I_t}|U_x|$，$F(t)=\int_b^t m(s)\,\mathrm ds$。对长 $d$ 的区间 $J\subset I_t$，置
+\[
+ K_J=\max_J|U|+\sqrt{d\max_J|U_t|}+d\max_J|U_x|,\qquad
+ E(t)=\sup_J\frac{\sqrt{K_J}\operatorname{osc}_J U_x+
+                    \operatorname{osc}_J U_t/\sqrt{K_J}}{d^{5/8}} .
+\]
+在累计斜率增加不超过一个小常数的时段上，$E$ 至多乘一个绝对常数。于是
+\[
+ [U_x(\cdot,t)]_{1/12;I_t}\le 2^{1/3} E(t)^{2/3}\le C\exp(CF(t)).
+\]
+若中心是奇点，反向区间长度还有 $c\exp(-CF(t))$ 的下界。故对 $0<r\le\exp(-C(1+F(t)))$，可从最大斜率点沿一侧取长 $r$ 的区间，全段上 $|U_x|\ge m(t)-1/2$。记 $A_t(r)$ 为 $I_t$ 中横距至多 $r$ 的两点间位移差绝对值的上确界。由上式有 $m(t)\le1+2A_t(r)/r$。代入连续模并对累计斜率积分即得判据。
+
+\paragraph{可能反例的必要条件}
+把上述估计积到 $C(1+F(t))=\log(1/r)$ 时，得到
+\[
+ \liminf_{r\downarrow0}\frac{\int_b^T A_t(r)\,\mathrm dt}{r\log(1/r)}>0,\qquad
+ \liminf_{p\to\infty}\frac1p\int_b^T
+                  \|U_x(\cdot,t)\|_{L^{p,\infty}(I_t)}\,\mathrm dt>0 .
+\]
+第二式取 $r=\exp(-p)$。第一式改进了第 25 稿的平方根对数下界。尚未从任意初值排除上述增长，一维整体存在性仍未判定。
 \end{problemnote}
