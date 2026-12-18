@@ -221,3 +221,18 @@ Exactly 3 crossings by t=1, gamma_4 > 1
 Certified exactly 0 crossing(s) up to 1/16, gamma_1 > 1/16; eps=1/64
 OK  rational boxes, acceptance, rejection, sign windows and nesting
 PASS  11580 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_response.py.out ===
+OK  coordinates, one-sided propagation and quadratic residual
+OK  strip system, scalar equation, inner scaling and response product
+OK  powers, derivative budgets, finite differences and determinants
+OK  optical mode, time matrices, recurrence and asymptotic coefficient
+PASS  12247 exact checks (SymPy 1.14.0)
+Numerical comparison only, sigma=2; j, value factor [lo,hi], velocity factor [lo,hi]
+  3   0.509676696704  0.513647297878  0.509607176177  0.513577235756
+  6   0.667861934266  0.668019734838  0.667861131178  0.668018931561
+ 12   0.705095402301  0.705103519186  0.705095392154  0.70510350904
+ 24   0.713775923223  0.713776386888  0.713775923082  0.713776386747
+ 48   0.715855907953  0.715855935705  0.715855907951  0.715855935703
+ 96   0.716364164061  0.716364165759  0.716364164061  0.716364165759
+Limit 0.71653131057379
+OK  two precisions (55, 80 digits); positive spatial series checked for j=3,6,12
