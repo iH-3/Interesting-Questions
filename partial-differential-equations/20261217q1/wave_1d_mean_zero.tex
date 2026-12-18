@@ -1,0 +1,554 @@
+% !TeX program = xelatex
+% 独立研究稿 37。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，移动平均的零点与方差判据},pdfsubject={20261217q1，同心区间、移动平均与跨尺度计数}}
+\newcommand{\rev}{8f22bbd46bb5e9effb3991f13a966164fa1cecbd}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\other}[2]{\href{\repo/blob/\rev/\pde/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.53}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 移动平均的零点与方差判据}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 18 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 8f22bbd}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Lone}{\mathcal P_1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[2]{\left\langle #2\right\rangle_{#1}}
+\newcommand{\ddx}{\,\dd x}
+\newcommand{\ddy}{\,\dd y}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\dds}{\,\dd s}
+\newcommand{\ddu}{\,\dd\tau}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zt}{\mathcal Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\G}{\mathcal G}
+\newcommand{\wt}{\widetilde}
+\newcommand{\logp}{\log^+}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ol}{\overline}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\wtw}{\widetilde W}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wh}{\widehat}
+\newcommand{\fl}{\varphi}
+\newcommand{\la}{\lambda}
+\begin{document}
+\newcommand{\Aff}{\mathcal P_1}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ZK}{Z_{K,\theta}}
+\newcommand{\zn}{Z_{3N,\theta}}
+\newcommand{\Xn}{\mathcal D_N}
+\newcommand{\XK}{\mathcal M_{K,\theta}}
+\newcommand{\Lan}{\mathcal L_N}
+\newcommand{\hp}{\widehat p}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\ptitle{01}{20261217q1\quad 研究稿 37}{移动平均的零点与方差判据}
+设 $f\in C_c^\infty(\R)$ 实值，解在 $[0,T)$ 上光滑，$0<T<\infty$，且
+\[
+        U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\quad U_t(x,0)=0.
+\]
+固定 $f(x_0)\ne0$。令 $B_r(x)=[x-r,x+r]$，$r_k=2^{-k}R_0$，初值支集落在 $B_{R_0}(x_0)$ 内部。尖括号表示区间平均，置
+\[
+ b_k=\av{B_{r_k}(x_0)}{U_x},\quad
+ v_k^2=\av{B_{r_k}(x_0)}{|U_x-b_k|^2},\qquad
+ \begin{aligned}
+ S_K&=\sum_{k=0}^K\int_0^T v_k^2\ddt,\\
+ Z_K&=\int_0^T\max_{0\le k\le K}v_k^2\ddt .
+ \end{aligned}
+\]
+$S_K$ 对各尺度相加，$Z_K$ 在每一时刻只取最大的方差。
+
+\lead{\note{定理 A}若下列任一行的两项估计成立，则 $g(t)=U(x_0,t)$ 的零点不会在 $T$ 累积。
+\[
+\begin{array}{ll}
+ S_K=O(K^{7/4}\log K),& Z_K=O(K^{13/8}\log K),\\[3pt]
+ S_K=O(K^{7/4}),& Z_K=O(K^{13/8}(\log K)^{3/2}),\\[3pt]
+ S_K=O(K^2/\log K),& Z_K=O(K^{3/2}(\log K)^2) .
+\end{array}                                                   \tag{1}
+\]
+这些条件都只用同心区间，不要求相邻振幅可比，也不要求零点图斜率有上界。}
+
+在第二行的 $S_K$ 假设下，\src{wave_1d_outer}{第 33 稿定理 B}用一般的平均斜率估计给出的 $Z_K$ 幂次是 $3/2$。本稿将其提高至 $13/8$。若所有可能累积的点都能排除累积，由\src{wave_1d_return}{第 16 稿定理 A}可光滑延拓过 $T$。
+
+\tinyref{一般初值能否给出这些上界仍未解决。第 2 页给出另一种检验。第 14 至 17 页给出幂次、混合范数、检验办法及研究方向。}
+
+\p{02}{允许平移区间}{给小区间多大的移动范围}
+令 $v_k(x,t)$ 表示 $U_x(\cdot,t)$ 在 $B_{r_k}(x)$ 上的标准差。固定 $0<\theta\le1/2$，定义
+\[
+ Z_{K,\theta}=\int_0^T\max_{0\le k\le K}
+       \sup_{|x-x_0|\le (1+k)^\theta r_k} v_k(x,t)^2\ddt .
+\]
+约定 $\theta=0$ 时只取中心，即 $Z_{K,0}=Z_K$。将区间扩大一倍再取中心处的方差，便可控制移动不超过一个半径的情形。记
+\[
+ P_K=\int_0^T\max_{0\le k\le K}|b_k|^2\ddt,\qquad
+ \XK=\log^2(\e+K)S_K+\ZK+
+              K^{-2\theta/3}P_K^{1/3}\ZK^{2/3}.
+\]
+
+\lead{\note{定理 B}若中心的时间零点在 $T$ 累积，且 $S_K$ 至多按多项式增长，则对 $0\le\theta\le1/2$，
+\[
+                \sum_{K=2^j}\frac{K^2}{\XK}<\infty .           \tag{2}
+\]
+级数省略有限个起始项。从而 $\XK=O(K^2\log K)$ 可排除累积。}
+
+由 $b_0=0$ 及 $|b_k-b_{k-1}|\le\sqrt2 v_{k-1}$ 有 $P_K\le2K S_K$。取 $\theta=1/2$，下列两项合用已经足够，
+\[
+             S_K=O(K^2/\log K),\qquad Z_{K,1/2}=O(K^2\log K).
+\]
+取 $\theta=1/8$，则 $S_K$ 和 $Z_{K,1/8}$ 均为 $O(K^{7/4}\log K)$ 即可。
+
+\sect{证明路线}
+先在一个空间平均值为零的位置跟踪两个一阶导数的乘积。再证明若方差很小而中心位移无法用时间直线逼近，平均斜率就必须明显变化。对于振幅下标接近的两个时段，若它们时长相当却相距很远，便能推出方差下界。按时长及中心振幅分组即可求和。
+
+\p{03}{局部引理}{空间平均为零的位置怎样移动}
+考虑一列光滑解
+\[
+          u_{ss}=\la^2 u^2u_{yy},\qquad 0\le s\le1,\quad\la\to\infty .
+\]
+设 $|u(0,s)|\le1$。设 $\beta$ 是固定的仿射函数，$\min_{[0,1]}|\beta|>0$。反射空间坐标后可令 $\beta>0$。对每个固定的 $C\ge1$ 假设
+\[
+ \begin{split}
+ \sup_{|y|\le C,\,s\in[0,1]}|u(y,s)-u(0,s)-\beta(s)y|&\longrightarrow0,\\
+ \rho_C(s)=\sup_{\substack{|y|\le C\\1/\la\le r\le2}}
+     \sd_{[y-r,y+r]}u_y(\cdot,s),\qquad
+                    \la\norm{\rho_C}_2&\longrightarrow0 .
+ \end{split}                                                  \tag{3}
+\]
+范数取时间区间 $[0,1]$，标准差用概率平均。
+
+\lead{\note{引理 1}在 (3) 下，$u(0,\cdot)$ 到时间仿射函数全体 $\Aff$ 的一致距离趋于零。}
+
+固定偶的非负光滑核 $\fl$，紧支于 $(-1,1)$ 且积分为一。写
+\[
+ \fl_r(z)=r^{-1}\fl(z/r),\quad
+ \bar u_r(y,s)=\int\fl_r(z)u(y+z,s)\,\dd z,\quad q_r=\partial_y\bar u_r .
+\]
+取 $w=1/\la$。先要证明
+\[
+             q_w(y,s)=\beta(s)+o(1)\quad (|y|\le C) .          \tag{4}
+\]
+(3) 第一式直接给出固定半径的结论。若直接在半径 $w$ 上对平均求导，误差会乘上 $\la$。下一页用方程来比较相邻两个半径。
+
+\sect{为什么要取这个半径}
+在 $\bar u_w=0$ 的位置，$u$ 在核支集上的大小可以用 $w$ 乘局部斜率来估计。取 $w=1/\la$，方程中 $\la^2 u^2$ 的这一估计就不再含 $\la$ 的正幂。第 5 页给出不需要逐时标准差上界的估计。
+
+\p{04}{比较相邻尺度}{小区间上的平均斜率也一致接近直线}
+固定 $|y|\le C$。下文以 $\rho$ 表示 $\rho_C$，常数可依赖于 $C$ 及核。由 (3) 第一式，$|u|$ 在 $|y|\le C+2$ 上一致有界。取 $w\le r\le1$，置 $F=q_r-q_{2r}$。有
+\[
+     |F|\le C_1\rho,\quad F''=G+H,\qquad
+     |G|\le C_1\la^2\rho/r^2,\quad |H|\le C_1\la^2\rho^2/r.   \tag{5}
+\]
+第一项由两个平均同时减去大区间上 $u_y$ 的均值得到。为证其余各项，对 $q_r$ 取核 $\omega=-\fl_r'$，令 $b$ 为半径 $r$ 时 $u_y$ 的普通平均，$v=u_y-b$。由 $|u|\le C_2$ 得 $|b|\le C_2/r$。空间分部积分给出
+\[
+ q_r''=-\la^2\int(\omega'u^2+2\omega u b)v\,\dd z
+                  -2\la^2\int\omega u v^2\,\dd z .
+\]
+这里 $u,v$ 取在 $y+z$。用 $\norm\omega_\infty\le C_3/r^2$、$\norm{\omega'}_\infty\le C_3/r^3$，再对 $2r$ 作同样估计即得 (5)。
+
+\sect{允许紧贴时间端点}
+取任意包含 $s$、长度为 $d=r/\la$ 的时间区间。由一次 Taylor 公式及仿射函数在单位区间上满足 $\norm l_\infty\le2\norm l_2$，
+\[
+       |F(s)|\le C_4\big(d^{-1/2}\norm F_2+
+                            d^{3/2}\norm G_2+d\norm H_1\big).
+\]
+事实上在该区间左端展开，余项的一致范数至多为后两项之和。置 $\eta=\la\norm\rho_2$，代入 (5) 得
+\[
+               |q_r-q_{2r}|\le C_5\left(
+                      \frac{\eta}{\sqrt{\la r}}+\frac{\eta^2}{\la}\right).
+\]
+从 $w$ 开始倍增，直到半径落在 $[1,2)$。第一项按几何级数求和，第二项共 $O(1+\log\la)$ 项。末层由 (3) 第一式及分部积分得 $q_r=\beta+o(1)$。这就证明了 (4)。
+
+\p{05}{一个乘积的导数}{沿平均值的零点消掉混合导数}
+取定 $C>3/\min\beta+2$，记 $F=\bar u_w$。由 (3)、(4)，充分靠后时在 $[-C,C]$ 中 $F_y$ 有一致正下界，且两端异号。故存在唯一光滑函数 $z(s)$ 使 $F(z(s),s)=0$。在该曲线上写
+\[
+               p=F_s,\qquad q=F_y,\qquad R=pq .
+\]
+因 $z'=-p/q$，有
+\[
+ \boxed{\displaystyle z'=-R/q^2,\qquad
+       R'=q F_{ss}-\frac{p^2}{q}F_{yy}.}                       \tag{6}
+\]
+确实，乘积求导中含 $F_{ys}$ 的系数正好是 $qz'+p=0$。
+
+\sect{只在零点附近估计方程}
+记 $\rho=\rho_C$，令 $M$ 为以 $z(s)$ 为中心、半径 $w$ 的区间上 $|u|$ 的最大值，$b$ 为 $u_y$ 在其上的普通平均。则
+\[
+ |b-q|\le C_1\rho,\quad |F_{yy}|\le C_1\rho/w,\quad
+                 M\le C_1\min\{1,w(1+\rho)\}.
+\]
+第二式利用核的导数积分为零。第三式同时使用 (3) 及核内有真实零点这一事实，从零点积分 $|u_y|$ 即可。
+
+在上页分部积分公式中用 $\fl_w$ 代替 $\omega$，得
+\[
+ |F_{ss}|\le C_2\la^2\big((M^2/w+M|b|)\rho+M\rho^2\big)
+                  \le C_3(\la\rho+\la^2\rho^2).
+\]
+后一式用 $M^2/w\le C_1 M(1+\rho)$，其中 $M\le C_1 w(1+\rho)$ 用于一次项，$M\le C_1$ 用于二次项。这里不需要 $\rho$ 的三次积分。
+
+\p{06}{完成局部引理}{由有界的移动范围控制速度}
+由于 $q=\beta+o(1)$ 一致成立，$q$ 及 $1/q$ 均有界。式 (6) 给出
+\[
+  |(\arctan R)'|
+    \le C\big(|F_{ss}|+|F_{yy}|\big),\qquad
+  \int_0^1|(\arctan R)'|\dds\le C(\eta+\eta^2)=o(1).
+\]
+因 $|z|\le C$，由中值定理有一点满足 $|z'|\le2C$，故该处 $|R|$ 有界。于是 $\arctan R$ 在全段与 $\pm\pi/2$ 保持一致正距离。取正切得
+\[
+                    R(s)=R(0)+o(1)\quad\text{一致成立}.
+\]
+
+\sect{斜率可以随时间变化}
+对 $z'$ 积分，用 $q=\beta+o(1)$ 以及 $R(0)$ 有界，得到
+\[
+ z(s)=z(0)-R(0)\int_0^s\beta(v)^{-2}\,\dd v+o(1).
+\]
+由于核为偶函数，(3) 给出 $0=u(0,s)+\beta(s)z(s)+o(1)$。而对任意不经过零点的仿射函数 $\beta$ 都有
+\[
+                       \beta(s)\int_0^s\beta(v)^{-2}\,\dd v
+                                =\frac{s}{\beta(0)} .
+\]
+可直接将 $s/(\beta(0)\beta(s))$ 求导。因此
+\[
+                  u(0,s)=-z(0)\beta(s)+R(0)s/\beta(0)+o(1).
+\]
+前两项之和属于 $\Aff$。引理 1 得证。\finish
+
+\lead{\note{还缺的情形}若 $\beta$ 经过零点，(6) 中的除法就没有统一控制。以下只在平均斜率近于常数且远离零时使用引理 1。其余时段通过比较两个振幅等级来计数。}
+
+\tinyref{式 (6) 中的 $z$ 是固定宽度的空间平均值的零点。第 36 稿用的是原解的最近空间零点。两种零点无需重合。}
+
+\p{07}{选取时段}{中心最后达到给定振幅以后}
+以下假设中心零点累积于 $T$，且 $S_K\le C(1+K)^b$，$b$ 有限。由\src{wave_1d_levels}{第 31 稿第 5 至 7 页}，$g(T-)=0$。写 $M_n=2^{-n}$，定义
+\[
+ s_n=\max\{t<T:|g(t)|=M_n\},\quad
+ h_n=5\min\{t-s_n:t>s_n,\ |g(t)|=M_n/2\}.
+\]
+充分大的 $n$ 都有定义，$s_n\uparrow T$，并且对某个有限的 $b_1>0$ 有
+\[
+       c n^{-b_1}\le h_n\le5(s_{n+1}-s_n),\qquad
+                        |g|\le M_n\quad\text{于 }[s_n,T).
+\]
+取 $N=2^j$，记 $J_N=[s_N,s_{2N}]$、$L_N=|J_N|$。在 $N\le n<2N$ 中只留 $I_n=[s_n,s_n+h_n]\subset J_N$ 的下标。每舍弃一次，$s_{2N}-s_n$ 到下一步至少减少五分之一，因此只舍去 $O(\log N)$ 项。保留的时段满足
+\[
+            \inf_{l\in\Aff}\norm{g-l}_{\infty,I_n}\ge M_n/20.  \tag{7}
+\]
+事实上，连接起点与五分之一处的中心值，外推到末端得到绝对值 $3M_n/2$。若直线的最大误差为 $E$，则 $M_n/2\le(4+5+1)E$。
+
+\sect{时间区间上的量}
+给 $S_K,P_K,\ZK$ 加上自变量 $I$ 表示只在 $I$ 积分。定义
+\[
+ \Xn(I)=\zn(I)+N^{-2\theta/3}P_{3N}(I)^{1/3}\zn(I)^{2/3},
+ \qquad X_n=h_n S_{3N}(I_n).
+\]
+取 $k_n$ 使 $h_nM_n/2<r_{k_n}\le h_nM_n$。则 $k_n=n+O(\log N)$。记
+\[
+  a_n(s)=h_n b_{k_n}(s_n+h_ns),\quad B_n=\norm{a_n}_{L^2(0,1)}.
+\]
+有 $B_n^2\le h_nP_{3N}(I_n)\le6N X_n$。当 $X_n\to0$ 时，由\src{wave_1d_peaks}{第 34 稿引理 2}及 (7) 得 $X_n(1+B_n)\ge c>0$，因而 $B_n\to\infty$。
+
+\p{08}{空间斜率的投影}{跨时段比较所需的仿射逼近}
+先记录\src{wave_1d_peaks}{第 34 稿引理 1}的一个推论。取 $I=[s_m,s_m+A]\subset J_N$，其中 $N\le m<2N$，$A\ge h_m$。取 $k$ 使 $AM_m/2<r_k\le AM_m$。写
+\[
+ X=A S_{3N}(I),\quad a(s)=A b_k(s_m+As),\quad B=\norm a_2 .
+\]
+设沿某列 $N\to\infty$，$X\to0$、$B\to\infty$。取 $\lambda=2B$，$R=AM_m/\lambda$，置
+\[
+        u(y,s)=M_m^{-1}U(x_0+Ry,s_m+As),\qquad 0\le s\le1 .
+\]
+则 $u_{ss}=\lambda^2u^2u_{yy}$ 且 $|u(0,s)|\le1$。取子列后存在仿射函数 $\beta$，使
+\[
+ \begin{split}
+   a/\lambda&\longrightarrow\beta\quad\text{于 } L^2(0,1),
+                 \qquad\norm\beta_2=1/2,\\
+ u(y,s)&=u(0,s)+\beta(s)y+o(1)
+          \quad\text{在每个固定有界空间区间及全时段上一致}.
+ \end{split}  \tag{8}
+\]
+此处允许 $\beta$ 变号。
+
+\sect{核对空间投影的条件}
+对 $j\ge0$，记 $q_j,e_j$ 为 $u_y$ 在 $[-2^{j+1},2^{j+1}]$ 上的平均和标准差。物理半径是 $2^{j+1}R$，斜率乘了 $A/\lambda$。因 $B^2\le6NX$，最小半径的二进下标为 $m+O(\log N)<3N$。把非二进半径扩大到至多两倍的二进半径，有
+\[
+       \lambda^2\sum_{j\ge0}\norm{e_j}_2^2\le C X,\qquad
+ \norm{q_j-a/\lambda}_2\le
+           \frac{C\sqrt{(1+j+\log\lambda)X}}{\lambda}.           \tag{9}
+\]
+第一式用方差的最小二乘性质，各扩大半径互异。对负下标 $i$，由固定支集知 $b_i=0$、$v_i^2=2^i v_0^2$。第二式先比较扩大前后的平均，再用相邻差估计及 Cauchy 不等式。
+
+\p{09}{平移区间的代价}{从方差积分到移动平均引理}
+对固定 $j$ 有 $\norm{q_j}_2\to1/2$。对 $2^{-j}u(2^j y,s)$ 调用第 34 稿引理 1。空间斜率投影 $c_j$ 有 $\norm{c_j-q_j}_2\le C\norm{e_j}_2$，其时间导数到常数的二次范数距离趋零。因此该投影与某个仿射函数一致相差 $o(1)$。先对 $j=0$ 取子列使这条直线收敛至 $\beta$。由 (9)，其他任一固定层的直线都在二次范数下趋于同一 $\beta$，因而一致收敛。该引理的空间逼近结论再乘 $2^j$ 即得 (8)。
+
+\lead{\note{引理 2}对保留下标，若沿某列有
+\[
+              X_n\to0,\qquad h_n\Xn(I_n)\to0,                \tag{10}
+\]
+则 $a_n/B_n$ 不可能在 $L^2(0,1)$ 中趋于常数 $1$ 或 $-1$。}
+
+事实上，令 $m=n$、$A=h_n$ 应用 (8)，由第 7 页 $B_n\to\infty$。若有上述收敛，则 $\beta$ 是常数 $1/2$ 或 $-1/2$。对 (3) 中的每个小区间，物理中心距 $x_0$ 至多为 $CR$，半径为 $Rr$，$1/\lambda\le r\le2$。
+
+\sect{用允许的半径覆盖小区间}
+当 $\theta>0$，取最小的二进半径 $r_l\ge R\max\{r,4(C+1)N^{-\theta}\}$。有 $l=n+O(\log N)$，故 $(1+l)^\theta r_l\ge CR$。当 $\theta=0$，改取以 $x_0$ 为中心、半径至少为 $(C+2)R$ 的最小二进区间。两种情形下大区间与小区间的长度比都至多为 $C'(1+\lambda N^{-\theta})$。由最小二乘性质及换元，
+\[
+ \lambda^2\norm{\rho_C}_2^2\le C'(1+\lambda N^{-\theta})h_n\zn(I_n)
+ \le C''\big[h_n\Xn(I_n)+(h_n\Xn(I_n))^{3/2}\big].
+\]
+最后用 $\lambda^2=4B_n^2\le4h_nP_{3N}(I_n)$。由引理 1，$u(0,\cdot)$ 一致接近时间直线，与 (7) 矛盾。\finish
+
+\p{10}{两个时段的比较}{方差很小时，两个时段能相隔多远}
+以下的 $N$ 均取充分大的二进整数。
+
+\lead{\note{引理 3}存在常数 $\delta>0$、$C_0>1$。设 $m<n$ 均保留，$a/2<h_m,h_n\le a$，$I_m,I_n$ 都在同一时间区间 $V\subset J_N$ 中。若
+\[
+ \begin{gathered}
+ |V| S_{3N}(V)\le\delta,\qquad (n-m)a S_{3N}(V)\le\delta,\\
+               h_i\Xn(I_i)\le\delta\quad(i=m,n),
+ \end{gathered}                                                \tag{11}
+\]
+则 $s_n-s_m\le C_0 a$。}
+
+若不成立，取一列 $N\to\infty$，使 (11) 的四个量都趋零，且 $(s_n-s_m)/a\to\infty$。取 $A=s_n+h_n-s_m$，$I=[s_m,s_m+A]\subset V$，用第 8 页的 $X,k,B$，将该页的平均函数 $a(s)$ 在此改记为 $a_I(s)$，以区别时长上界 $a$。有 $X\to0$、$A/a\to\infty$。
+
+\sect{换到同一个空间半径}
+对 $i=m,n$，令 $d_i=h_i/A$、$\sigma_i=(s_i-s_m)/A$。两次半径选择给出
+\[
+     |k_i-k|\le C+(n-m)+\log_2(A/a).
+\]
+由相邻平均之差的估计，
+\[
+ \begin{split}
+ &\norm{a_i-d_i\,a_I(\sigma_i+d_i\,\cdot)}_{L^2(0,1)}^2\\
+ &\qquad =h_i\int_{I_i}|b_{k_i}-b_k|^2\ddt\\
+ &\qquad \le C h_i S_{3N}(V)\big(1+n-m+\log(A/a)\big)=o(1).
+ \end{split}   \tag{12}
+\]
+末项用 $(a/A)\log(A/a)$ 有界及 (11)。第 7 页给出 $B_m,B_n\to\infty$，而 (12) 有 $B_i\le\sqrt{d_i}B+o(1)$，故 $B\to\infty$。
+
+\p{11}{限制到短时段}{为何二次范数收敛还需要空间投影}
+由 (8)，取 $\lambda=2B$ 得一条 $\norm\beta_2=1/2$ 的直线。至少一个端点 $e\in\{0,1\}$ 满足 $|\beta(e)|\ge1/2$。取该端对应的 $i$，左端取 $m$，右端取 $n$。记 $d=d_i$、$\sigma=\sigma_i$，则 $[\sigma,\sigma+d]$ 紧贴所选端点，$d\to0$。
+
+若直接将 (8) 第一行限制到这个区间再取平均，会出现 $d^{-1/2}$ 的因子。改用第 34 稿引理 1 的投影 $c_0$。第 9 页已知 $c_0\to\beta$ 一致，且由 (9)
+\[
+                \norm{a_I-\lambda c_0}_2
+                          \le C\sqrt{(1+\log\lambda)X}.          \tag{13}
+\]
+限制到短时段并乘 $d$，结合 (12)，得到
+\[
+ \norm{a_i-d\lambda c_0(\sigma+d\,\cdot)}_2
+                 \le o(1)+C\sqrt{d(1+\log\lambda)X}.
+\]
+
+\sect{误差与主项的两种大小}
+置 $D=d\lambda$。若 $D$ 沿子列有界，因 $(1+\log\lambda)/\lambda\to0$，上式右边趋零。左边第二项的范数有界，违反 $B_i\to\infty$。故 $D\to\infty$。此时将上式除以 $D$，误差至多为
+\[
+       o(1)/D+C\sqrt{\frac{(1+\log\lambda)X}{D\lambda}}
+                                      \longrightarrow0 .
+\]
+于是 $a_i/D\to\beta(e)$ 于 $L^2(0,1)$。同时 $B_i/D\to|\beta(e)|>0$，故 $a_i/B_i\to\sgn\beta(e)$。这与引理 2 矛盾，因为 $X_i\le |V|S_{3N}(V)\to0$，且 (11) 最后一行给出 (10) 的另一个条件。引理 3 得证。\finish
+
+\tinyref{两端只需要一端的斜率远离零。长时段中斜率经过零点的位置无须确定。}
+
+\p{12}{计数}{把跨越分点的时段单独计入}
+简写 $L=L_N$、$Y=S_{3N}(J_N)$。固定引理 3 的 $\delta,C_0$。先计数满足 $h_n\Xn(I_n)\le\delta$ 的保留下标，称它们组成的集合为 $\mathcal E$。
+
+取固定的 $0<\eps\le\delta$，把 $J_N$ 切成 $q$ 个相邻闭区间 $V$，使
+\[
+                 |V|S_{3N}(V)\le\eps,\qquad
+                 q\le1+\sqrt{LY/\eps}.                        \tag{14}
+\]
+从左向右每次取到乘积等于 $\eps$，不足则收尾。积分连续，且所有完整段的乘积平方根之和至多为 $\sqrt{LY}$，故过程有限。
+
+\sect{先固定时长范围}
+按 $a/2<h_n\le a$ 分类，$a$ 从 $L$ 开始逐次减半。由第 7 页只需 $O(\log N)$ 类。同类起点相距大于 $a/10$，故各 $I_n$ 重叠至多十一次。所有未能完整落入某个 $V$ 的时段，合计至多 $Cq\log N$ 个。
+
+对固定的 $V$，记 $Y_V=S_{3N}(V)$，用 $R_V$ 表示所有满足 $I_n\subset V$ 的保留下标的最大值与最小值之差，空集取零。按时间排序有 $\sum_V R_V\le N$。在该类中，数出满足 $I_n\subset V$ 的 $\mathcal E$ 中下标。按下标大小分组，每组内最大与最小下标之差不超过 $\delta/(aY_V)$。从最小未用下标开始尽量多取，则组数至多
+\[
+                    1+R_V aY_V/\delta .
+\]
+当 $Y_V=0$ 时取一组。每组由引理 3 可知起点跨度至多为 $C_0a$，由间距知每组个数有固定上界。
+
+\sect{对各类求和}
+只有 $a<2|V|$ 的类可能非空，故这些 $a$ 之和至多为 $4|V|$。加上跨越分点的时段，得到
+\[
+              \#\mathcal E\le Cq\log N+C\eps N/\delta.          \tag{15}
+\]
+这里的 $C$ 不依赖 $\eps$，因为引理 3 的两个常数已先固定。
+
+\p{13}{核心下界}{每一组振幅等级的方差代价}
+\lead{\note{定理 C}在第 7 页假设下，对充分大的 $N=2^j$，
+\[
+ \boxed{\displaystyle
+ N^2\le C L_N\left((\log N)^2 S_{3N}(J_N)+\Xn(J_N)\right).}     \tag{16}
+\]}
+
+在 (15) 中固定充分小的 $\eps$，使第二项至多为 $N/8$。若 $\#\mathcal E\ge N/2$，由 (14)、(15) 得 $N\le C(1+\sqrt{LY})\log N$，从而 $N^2\le C LY\log^2 N$。这就得到 (16) 的第一项。
+
+\sect{其余下标}
+否则，因只舍弃 $O(\log N)$ 个下标，至少 $N/3$ 个满足 $h_n\Xn(I_n)>\delta$。又 $\sum h_n\le5L$，故至少 $N/6$ 个同时满足 $h_n\le30L/N$。从此上限逐次减半，仍按 $a/2<h_n\le a$ 分类。
+
+同一类重叠至多十一次。由 Hölder 不等式，
+\[
+ \begin{split}
+ \sum_{n\text{ 同类}} P_{3N}(I_n)^{1/3}\zn(I_n)^{2/3}
+ \ \le\ &\left(\sum P_{3N}(I_n)\right)^{1/3}
+          \left(\sum\zn(I_n)\right)^{2/3}\\
+ \ \le\ &11 P_{3N}(J_N)^{1/3}\zn(J_N)^{2/3}.
+ \end{split}
+\]
+因此同类的 $\Xn(I_n)$ 之和至多为 $11\Xn(J_N)$。每项大于 $\delta/a$，把个数上界按 $a$ 求和得到 $N/6\le C(L/N)\Xn(J_N)$。这就得到 (16) 的第二项。\finish
+
+\sect{定理 B 的级数}
+(16) 括号内的量至多为 $C\mathcal M_{4N,\theta}$，包括负幂系数在内只相差固定倍数。由于各 $J_N$ 内部不交，$\sum L_N\le T$。将 $N^2/\mathcal M_{4N,\theta}$ 求和并改下标为 $K=4N$，即得 (2)。若 $\XK=O(K^2\log K)$，则 $S_K$ 有多项式上界，但 (2) 至少含有调和级数的常数倍，矛盾。\finish
+
+\p{14}{幂次比较}{同心区间的两项条件}
+由 $P_K\le2K S_K$，定理 B 中有
+\[
+ \XK\le\log^2(\e+K)S_K+\ZK+
+                     2^{1/3}K^{(1-2\theta)/3}S_K^{1/3}\ZK^{2/3}. \tag{17}
+\]
+若 $S_K=O(K^p\log^a K)$，$\ZK=O(K^q\log^b K)$，则右边最后一项的两个指数依次为
+\[
+                  \frac{1-2\theta+p+2q}{3},\qquad
+                  \frac{a+2b}{3}.
+\]
+因此以下三行同时满足即可排除累积，
+\[
+ \begin{array}{ll}
+ p<2 &\text{或 }p=2,\ a\le-1,\\
+ q<2 &\text{或 }q=2,\ b\le1,\\
+ p+2q<5+2\theta &\text{或 }p+2q=5+2\theta,\ a+2b\le3.
+ \end{array}                                                  \tag{18}
+\]
+取 $\theta=0$，第 1 页的三组参数都满足 (18)，定理 A 得证。\finish
+
+\sect{与第 33 稿的比较}
+取 $\theta=0$，第 33 稿定理 B 的乘积项为 $(S_K Z_K P_K)^{1/3}$，本稿为 $(Z_K^2 P_K)^{1/3}$。用同一个 $P_K\le2K S_K$ 后，幂次限制由 $2p+q\le5$ 变成 $p+2q\le5$。在 $5/3<p<2$ 下，允许的 $q$ 增加 $(3p-5)/2$。本稿第一项还带有 $\log^2(\e+K)$，因此要单独看 $p=2$ 的对数幂次。
+
+\lead{\note{一个必要条件}固定 $5/3<p<2$，若 $S_K=O(K^p)$ 仍有穿零累积，则
+\[
+             \limsup_{K=2^j\to\infty}
+             \frac{Z_K}{K^{(5-p)/2}(\log K)^{3/2}}=+\infty .    \tag{19}
+\]
+若上述上极限有限，单调性可将二进整数上的界补到全部下标，与 (18) 矛盾。}
+
+\p{15}{混合范数}{对逐时各尺度的方差取不同范数}
+对 $1\le r\le\infty$，记
+\[
+ A_{K,r}=\int_0^T\norm{(v_k^2)_{k=0}^K}_{\ell^r}\ddt .
+\]
+取 $1/\infty=0$，有 $A_{K,1}=S_K$、$A_{K,\infty}=Z_K$。用 $Z_K\le A_{K,r}$、$S_K\le(K+1)^{1-1/r}A_{K,r}$，由 (17) 得
+\[
+ \mathcal M_{K,0}\le C\left(
+ K^{1-1/r}\log^2(\e+K)+K^{2/3-1/(3r)}\right)A_{K,r}.
+\]
+因此下表中任一行都足以排除中心穿零累积。
+\par\begingroup\renewcommand{\arraystretch}{1.45}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+$r$ 的范围 & $A_{K,r}$ 的充分上界 & 第 33 稿的幂次\\
+\midrule
+$1\le r<2$ & $O(K^{4/3+1/(3r)}\log K)$ & $1+2/(3r)$\\
+$2\le r<\infty$ & $O(K^{1+1/r}/\log K)$ & $1+2/(3r)$\\
+$r=\infty$ & $O(K\log K)$ & $1$\\
+\bottomrule
+\end{tabular*}\par\endgroup
+最后一行直接保留\src{wave_1d_outer}{第 33 稿定理 B}。在 $r=1$ 时本稿恢复 $5/3$。对每个固定 $1<r<\infty$，幂次都有严格提高。
+
+\sect{平方和的例子}
+取 $r=2$。两个幂次在此相等，需保留第一项的对数。若有
+\[
+        \int_0^T\left(\sum_{k=0}^K v_k^4\right)^{1/2}\ddt
+                    =O\left(\frac{K^{3/2}}{\log K}\right),       \tag{20}
+\]
+即可排除累积。此前相应上界为 $O(K^{4/3}\log K)$。若各尺度的方差逐时相近，平方和开方可以比直接相加小约 $\sqrt K$ 倍。反之，若方差每时集中于少数尺度，则 $Z_K$ 与 $S_K$ 可相近，仍应另用第 33 稿的纯累计方差上界。
+
+\p{16}{回到方程}{半径随时间改变时怎样保留抵消}
+取光滑非负概率密度 $\chi$，支于 $[-2,2]$，在 $[-1,1]$ 上有正下界。以 $\chi_k=r_k^{-1}\chi((x-x_0)/r_k)$ 为权取空间平均 $[\,\cdot\,]_k$。令 $W=U_x$，$m_k=[W]_k$，$V_k=[(W-m_k)^2]_k$。有 $c v_k^2\le V_k\le C v_{k-1}^2$。由 $W_{tt}=(U^2W_x)_x$ 及两次空间分部积分，
+\[
+ \begin{aligned}
+ D_k=\tfrac12 V_k''&=[(W_t+U W_x)(W_t-U W_x)]_k-[W_t]_k^2\\
+     &\quad+\tfrac12\int(\chi_k' U^2)_x(W-m_k)^2\ddx .
+ \end{aligned}                                                 \tag{21}
+\]
+这沿用\src{20261217q1_review_31}{第 31 稿后研判第 3 页}。写 $V=(V_k)_{0\le k\le K}$，$D$ 同理。取 $s<T$，任取可测的非负向量 $a(t)$ 满足 $\norm{a(t)}_{\ell^2}\le1$，令
+\[
+             H_a(u)=2\int_u^s(t-u)a(t)\ddt .
+\]
+由 $V'(0)=0$，先积分两次再交换次序，有
+\[
+ \int_0^s a(t)\cdot V(t)\ddt=
+    \int_0^s a(t)\cdot V(0)\ddt+\int_0^s H_a(u)\cdot D(u)\,\dd u .
+\]
+因 $V_k(0)\le C_f r_k^2$，初值项一致有界。对左侧取上确界，有
+\[
+       \sup_a\int_0^s a(t)\cdot V(t)\ddt
+          =\int_0^s\norm{V(t)}_{\ell^2}\ddt .
+\]
+取 $a=V/\norm V_{\ell^2}$ 即可，在向量为零处取零。再用 $v_{-1}^2=v_0^2/2$ 比较两种方差。
+
+\lead{因此 (20) 等价于 $\sup_{s<T,\,a}\int_0^s H_a\cdot D\,\dd u=O(K^{3/2}/\log K)$。换用 $\ell^1$ 约束，则 $\sup_{s<T,\,a}\int_0^s a\cdot V\ddt$ 与 $Z_K$ 两向可比。}
+
+只对时间系数作两次反向积分，允许所选半径跳变。$H_a$ 的相应范数至多为 $(s-u)^2$。上式把带符号的抵消保留在积分中，尚未估出其大小。
+
+\p{17}{方向研判}{先估计方差集中在哪些空间尺度}
+\lead{\note{判断}继续优先证明一维整体光滑性。对同一初值，下一步应分别估计 $S_K$ 与 $Z_K$。只估计其中较大的 $S_K$，会把由少数尺度主导的时刻与很多尺度同时有贡献的时刻合在一起。}
+
+\sect{先从哪个估计入手}
+若能证明 $S_K=O(K^{5/3}\log K)$，第 33 稿已经足够。若只能得到 $S_K=O(K^{7/4})$，则 (19) 说明还须排除 $Z_K$ 超过 $K^{13/8}(\log K)^{3/2}$ 的无界倍数。可取第 16 页使 $V_k$ 最大的最小下标 $k(t)$，令 $a(t)$ 为对应的坐标向量。先保留 (21) 中两个特征导数的乘积与均值项，再研究对 $H_a$ 积分时它们与空间边界项的抵消。若直接研究第 15 页的 (20)，则可用同一公式将权重分给多个尺度。
+
+\sect{把两项必要条件放在一起}
+若 $S_K=O(K^{7/4})$ 仍有穿零累积，除了本稿的 (19)，\src{wave_1d_nearest}{第 36 稿定理 D}还要求在 $(0,T-\tau)$ 内至少有总长度为 $\tau$ 的时刻，向中心靠近的最近零点所在图的绝对斜率达到 $\exp(c\tau^{-12})$ 以上。两项检验可以同时用，但本稿尚未证明大方差与大斜率必定在相同时刻出现。
+
+\sect{何时优先构造反例}
+若能让\src{wave_1d_return}{第 16 稿定理 G}的固定支集初值在第 $N$ 次穿零早于时刻一的同时，对每一固定阶导数都有与 $N$ 无关的上界，就应优先完成反例构造。\src{wave_1d_lipschitz}{第 19 稿}已有的有限次构造只控制到初始斜率。\src{wave_1d_speed}{第 35 稿}还限制了穿零速度不衰减的方案。本稿没有排除累计方差超过一切多项式的可能，也没有从一般初值证明任一组充分上界。一维原题仍未判定。
+
+\tinyref{配套程序 verify\_wave\_1d\_mean\_zero.py 检查乘积公式、半径缩放、分组计数和各幂次。方程估计与极限过程见正文。}
+\label{last}
+\end{document}

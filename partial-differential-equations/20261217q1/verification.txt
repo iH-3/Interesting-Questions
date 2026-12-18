@@ -176,3 +176,10 @@ OK  21660 branch signs, 2460 ties, 734 side changes, 136 nearest horizontal segm
 OK  PDE and projection scaling, affine bounds, root location and speed
 OK  interval counts, harmonic endpoint, graph repetitions and tail powers
 PASS  1296 geometric tests and 171 exact checks (SymPy 1.14.0)
+=== verify_wave_1d_mean_zero.py.out ===
+OK  moving zero, product cancellation, angle and affine primitive
+OK  kernel identities, scaling, short windows and nested variances
+OK  4100 interval families, overlaps, cuts and index packing
+OK  moving aperture, polynomial and logarithmic powers, mixed norms
+OK  signed variance flux and time weights with jumps
+PASS  4100 interval families and 120 exact checks (SymPy 1.14.0)
