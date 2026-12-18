@@ -195,3 +195,17 @@ NUMERIC ONLY  60 digits, 48 Taylor steps of order 40, discrepancies < 1e-38
   C = 2.285849009294695
   d = -1.376348009794462
   rho = 2.322040266326774
+=== verify_wave_1d_analytic.py.out ===
+OK  transport, cubic forcing, convolution, mixed derivative grouping
+OK  Bernstein conversion, differences, scaled integer jets, nonsymmetric data
+Separable solution H=1: true 0, finite (n, C_n) [(4, 0), (6, 0), (8, 0)]
+Separable solution H=2: true 1, finite (n, C_n) [(4, 0), (6, 0), (8, 0)]
+Separable solution H=3: true 1, finite (n, C_n) [(4, 0), (6, 0), (8, 1)]
+Separable solution H=7: true 2, finite (n, C_n) [(4, 0), (6, 0), (8, 3)]
+Node d=0 m=1 n=6 P(0)=2
+D_k: 2, 0
+Signs: [1, 1, 1, 1, 1, -1] C_n = 1
+Conditions: {'center': True, 'derivatives': True, 'size': True, 'count': True}
+Accepted finite node: True
+Compact data 3E, H=1, n=7,8,12: finite counts [2, 1, 0]
+PASS  1143 exact checks (SymPy 1.14.0)

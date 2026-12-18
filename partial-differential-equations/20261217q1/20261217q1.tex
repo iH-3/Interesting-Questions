@@ -752,4 +752,32 @@ $\int_b^T K\log(\mathrm e+\delta D_T^2 K)\,\mathrm ds<\infty$
         I_j=\frac{\gamma_j''(0)\,v_j(0)^{5/4}}{(-v_j''(0))^{3/4}}
 \]
 满足 $I_{j+1}>2I_j>0$，排除了将这些解段逐轮精确缩放复制的做法。下一步优先检验固定初值离开小扰动区后，改变形状的穿零过程能否产生可求和的间隔。有限次加速尚不足以给出反例，一维原题仍未判定。
+\newpage
+\paragraph{穿零图的解析性与初值计数}
+第 39 稿先设 $f$ 在含 $x_0$ 的非零分支内部实解析。第 16 稿逐次构造的解在 $0\le t<\Theta(x)$ 上联合实解析，每一张穿零图 $\gamma_j$ 和速度图 $v_j$ 都在该分支上实解析。证明在相邻两图间取 $u=\pm U>0$，同时估计
+\[
+   (\partial_t\pm u\partial_x)\partial_x^k u,\qquad (k+1)\partial_x^k u .
+\]
+两个特征导数共用上界时，只需 $(u_t/u)_+$，接近返回图时这一项为零。空间阶乘界给出混合阶乘界，再由横截零点处的局部唯一性延到另一侧。由时间偶性和解析延拓可知，在同一点的任意两个正时刻 $t_1<t_2<\Theta(x_0)$，不可能对某个 $0<q<1$、$A\ne0$ 同时有 $q^k\partial_t^k U(x_0,t_2)=A\partial_t^k U(x_0,t_1)$ 对所有 $k\ge0$ 成立。
+
+\paragraph{只从初值取样}
+令 $a_0=f,\ a_1=0$，递推 $(k+2)(k+1)a_{k+2}=\sum_{i+j+l=k}a_i a_j a_l''$。固定时限 $H>0$，定义
+\[
+ p_n(z)=\frac{\sum_{k=1}^n z^k/k}{\sum_{k=1}^n 1/k},\qquad
+ S_n(z)=\left[\sum_{j=0}^{n^2}a_j(x_0)H^j p_n(z)^j\right]_{\deg\le n^2}.
+\]
+把 $S_n(i/n)$ 按 $0\le i<n$ 排列，删去绝对值不超过 $1/n$ 的项，数其余项的相邻异号次数 $C_n$。则 $C_n\to\#\{j:\gamma_j(x_0)<H\}$，允许无穷。有限时最终准确，单次计算可能多计或漏计。
+
+\paragraph{一般光滑初值的等价判据}
+在 $|x|<1$ 取 $g(x)=e^{-x^2/(1-x^2)}P(x)$，外部补零。$P$ 在 $(x+1)/2$ 的 $d$ 次 Bernstein 基下系数为正有理数 $b_i$，令
+\[
+ D_k=\frac{d!}{2^k(d-k)!}\max_i|\Delta^k b_i|\quad(0\le k\le d),
+ \qquad D_k=0\quad(k>d),
+\]
+其中 $\Delta$ 为向前差分。取 $H=1,x_0=0$。一维反例存在当且仅当有正整数 $B,B_0,B_1,\ldots$，使每个 $m\ge1$ 都可选 $d,b,n$ 通过
+\[
+ P(0)\ge1/B,\quad D_k\le B_k\ (0\le k\le m),\quad
+ n\ge\max\{m,2^{\lceil(d+1)^{2/3}\rceil}\},\quad C_n(g)\ge m .
+\]
+每步只涉及有限有理数运算。充分性借助光滑极限可延拓时的统一解析估计。保持各阶共同上界并使整列检验成立仍待解决。
 \end{problemnote}
