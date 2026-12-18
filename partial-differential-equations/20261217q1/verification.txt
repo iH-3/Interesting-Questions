@@ -271,3 +271,11 @@ PASS: energy, 174 exact checks
 PASS: scales, 2204 exact checks
 PASS: periodic, 244 exact checks
 PASS: 3910 checks in total
+=== verify_wave_1d_peak_flux.py.out ===
+PASS: one_form, 302 exact checks
+PASS: labels, 11 exact checks
+PASS: constants, 177 exact checks
+PASS: peak, 10 exact checks
+PASS: layers, 8 exact checks
+PASS: absolute_gap, 166 exact checks
+PASS: 674 checks in total

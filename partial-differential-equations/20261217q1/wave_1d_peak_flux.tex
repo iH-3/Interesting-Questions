@@ -1,0 +1,747 @@
+% !TeX program = xelatex
+% 独立研究稿 46。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,tikz,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，穿零图间的峰值比较与峰顶积分},pdfsubject={20261217q1，跨穿零图的带权积分与特征四边形内的振幅分层}}
+\newcommand{\rev}{992dd1ea71cdb029239967e654be3a87052f39e9}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.53}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 穿零图间的峰值比较与峰顶积分}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 992dd1e}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+
+\newcommand{\Qd}{\mathcal Q}
+
+\newcommand{\ddm}{\,\dd\mu}
+\newcommand{\Reg}{\mathcal S}
+\begin{document}
+\ptitle{01}{20261217q1\quad 研究稿 46}{穿零图间的峰值比较与峰顶积分}
+设 $f\in C_c^\infty(\R)$ 为实值函数。研究
+\[
+           U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\quad U_t(x,0)=0 .
+\]
+\src{wave_1d_return}{第 16 稿}证明，若光滑解在有限时间不能延拓，则必有一个 $f(x_0)\ne0$ 的固定点在该时刻以前无限次穿零。下文把相邻两次穿零之间的时段称为一轮。
+
+\lead{\note{两项进展}在同一份初值的反向特征区域内，可以同时比较所有允许路径在相邻两轮看到的峰值比。误差只用 $|U_t|<|U U_x|$ 的部分估计。
+\par\smallskip
+另有一个不需要任何附加假设的单轮结论。设 $H$ 为该轮特征四边形内 $|U|$ 的最大值，$0<\lambda\le1$，$0<h\le\lambda/8$。仅在
+\[
+       |U|> H e^{-h},\qquad U_t^2\le(1+\lambda)U^2 U_x^2
+\]
+的部分积分，$U_x^2/|U|$ 的积分就至少为 $10^{-4}\lambda h^2$。固定 $\lambda$ 后，$h$ 的幂次不能降低。}
+
+\sect{与前两稿的关系}
+第 44 稿的例子在中心附近出现时间导数平方的集中。第 45 稿限制单轮积分差很小时的横向放大。本稿先让路径跨越穿零图，再把积分限制到每轮的峰顶附近。两种估计分别给出路径之间的比较和同一轮必须付出的积分下界。
+
+第 17 至 20 页讨论多轮累积。第 21 至 24 页进一步去掉两个导数的绝对值相差太小的部分，并求出绝对差负幂可积的临界指数。尚未排除所有一维初值的有限时间穿零累积，也未给出这样的初值。
+
+\p{02}{同一初值的多条路径}{从同一个终点向过去观察}
+取 $f(x_0)\ne0$，设 $t_1<\dots<t_n$ 是中心 $x_0$ 的前 $n$ 次穿零时刻，$n\ge2$。解在 $[0,t_n]$ 光滑。记
+\[
+   \Omega_n=\{(x,t):0\le t\le t_n,\ (x,t)
+         \text{ 可沿允许路径到达 }(x_0,t_n)\}.
+\]
+允许路径指绝对连续的 $x=X(t)$，满足 $|X'|\le |U(X,t)|$。本文的路径从初始直线任一点出发，终点固定为 $(x_0,t_n)$。初始零点上 $U$ 恒为零，速度场局部 Lipschitz，故路径不能越过或接触这些竖线。
+
+记 $u=|U|$。在 $u>0$ 处置
+\[
+       p=u_t,\quad w=u_x,\quad z=p/u,\qquad
+       \Reg=\{z^2<w^2\},\qquad
+       \dd\mu=\frac{w^2}{u}\,\dd x\dd t .
+\]
+涉及 $u$ 的除法只在 $u>0$ 处使用。通过一张穿零图 $t=\gamma_j(x)$ 时，$t-\gamma_j(X(t))$ 在交点附近几乎处处以至少 $1/2$ 的速度增加。对前 $n$ 张图，这个差在起点为负、终点非负，故每张图恰好通过一次。穿零图的次序保证各交点按编号排列，最后一次在终点。第 $j$ 至 $j+1$ 张图之间的部分记为 $\Omega_{j,n}$，第一张图以下记为 $\Omega_{0,n}$。
+
+\sect{比较的对象}
+对一条路径 $X$，记其第 $j$ 次穿零时刻为 $\tau_j(X)$。定义
+\[
+ \begin{aligned}
+    A_j(X)&=\max_{\tau_j(X)\le t\le\tau_{j+1}(X)}u(X(t),t),\\
+    S_{j,n}&=\iint_{\Omega_{j,n}\cap\Reg}\ddm,\qquad
+    Z_{j,n}=\iint_{\Omega_{j,n}\cap\Reg}\frac{z^2}{u}\,\dd x\dd t .
+ \end{aligned}
+\]
+这里 $1\le j<n$。每块中的每个点都在某条完整路径上，过去一段可取竖线。所有积分在固定 $n$ 时有限，因为穿零处 $p$ 的单侧绝对值非零，$\Reg$ 避开穿零图。
+
+\p{03}{峰值比的振荡}{两个峰值可以来自不同的位置和时刻}
+令 $L_{j,n}=\osc_X\log A_j(X)$，即所有路径上该对数的上确界减下确界。记 $B_{j,n}=S_{j,n}-Z_{j,n}\ge0$。
+
+\lead{\note{定理 A}同一终点的任一完整轮次有
+\[
+       L_{j,n}^2\le B_{j,n}+2 Z_{j,n} L_{j,n},\qquad
+       L_{j,n}\le Z_{j,n}+\sqrt{Z_{j,n}^2+B_{j,n}} .                \tag{1}
+\]
+若 $S_{j,n}\le 1/4$，则 $L_{j,n}^2\le S_{j,n}$。常数不依赖 $n$ 和两张图的倾斜程度。}
+
+\sect{相邻两轮}
+任取同一终点的两条路径 $X,Y$。按各自的穿零编号相配，有
+\[
+ \left|\log\frac{A_{j+1}(X)/A_j(X)}{A_{j+1}(Y)/A_j(Y)}\right|
+                         \le L_{j,n}+L_{j+1,n}.                    \tag{2}
+\]
+因此若从 $j=m$ 起每个 $S_{j,n}\le1/4$，则
+\[
+  \sum_{j=m}^{n-2}\left(\osc_X\log\frac{A_{j+1}(X)}{A_j(X)}\right)^2
+                  \le 4\sum_{j=m}^{n-1} S_{j,n}.                   \tag{3}
+\]
+每个振荡都可以独立选择两条路径。第 8 页还给出只对两个时刻之间的累计变化作比较的公式。
+
+\sect{需要分清的两个量}
+即使式 (3) 的右边很小，两条路径的下一个峰值仍可能同时远小于本轮的峰值。式 (3) 限制的是下降比例随路径的变化。第 17 页将此结论用于同一初值、终点逐次趋于有限时限的情形。
+
+\p{04}{一个穿过零点仍能积分的微分形式}{把空间变化限制在一个区域}
+在 $u>0$ 处记 $b=u w$。定义
+\[
+ \begin{aligned}
+ \Phi&=\frac{|p+b|+|p-b|}{2}=\max(|p|,|b|),\\
+ \Psi&=\frac{|p+b|-|p-b|}{2u},\qquad
+ \beta=\Phi\,\dd t+\Psi\,\dd x .
+ \end{aligned}
+\]
+在 $|p|\ge|b|$ 且 $p\ne0$ 处，$\beta=\sgn(p)\,\dd u$。在 $\Reg$ 内，
+$\beta=\sgn(w)(u w\,\dd t+z\,\dd x)$。若 $p=b=0$ 则两系数都为零。
+
+\lead{\note{带权公式}取局部 Lipschitz 函数 $g$，在 $u>0$ 内有
+\[
+ \begin{aligned}
+  \dd(g(u)\beta)&=K_g\,\dd x\wedge\dd t,\\
+  K_g&=\mathbf1_{\Reg}\sgn(w)
+        \{g(u)(w^2+z^2)+u g'(u)(w^2-z^2)\}.
+ \end{aligned}\tag{4}
+\]}
+
+事实上 $z_t=u u_{xx}-z^2$，而 $(u w)_x=w^2+u u_{xx}$。在 $\Reg$ 中用乘积法则即得式 (4)。在另一部分上 $g(u)\beta$ 局部取原函数的全微分或其相反数。对于等号集，可用两个局部 Lipschitz 函数在相等集合上几乎处处导数相等这一性质。在 $p=b=0$ 处也可与零函数比较。于是没有额外的边界测度。对下文使用的分段光滑权重，在折点的水平集上 $\nabla u=0$ 几乎处处，导数的单点取值无关紧要。
+
+\sect{沿路径的读法}
+令 $y(t)=u(X(t),t)$。由 $|X'|\le u$，
+\[
+            \Phi+\Psi X'\ge |y'| .                                 \tag{5}
+\]
+在 $|p|\ge |b|$ 处有等号。在 $\Reg$ 内左边非负，平方差为 $(w^2-z^2)(u^2-X'^2)$。特别地，在两族特征线上总是等号。
+
+\p{05}{路径可以相交}{移动端点为什么没有额外贡献}
+先设 $g$ 在零附近恒为零。在 $\Omega_n$ 内，将第 $j$ 段之外的 $g(u)\beta$ 置零。沿一条路径记
+\[
+       J_j(X;g)=\int_{\tau_j(X)}^{\tau_{j+1}(X)}
+                        g(y)(\Phi+\Psi X')\,\dd t .
+\]
+对任意两条路径 $X,Y$，有
+\[
+    J_j(X;g)-J_j(Y;g)
+        =\int_0^{t_n}\int_{Y(t)}^{X(t)}
+                     \mathbf1_{\Omega_{j,n}} K_g(x,t)\,\dd x\dd t . \tag{6}
+\]
+内层按有向区间积分。若 $j=0$，下端取时间零。此时初始直线上 $p=0$，从而 $\Psi=0$，即使出发位置不同也不产生边界项。
+
+\sect{证明}
+把延拓后的 $\dd t,\dd x$ 系数记为 $F,G$。每个水平截面是区间。对
+$\int_{Y(t)}^{X(t)}G(x,t)\dd x$ 求导，用 $F_x-G_t=\mathbf1_{\Omega_{j,n}}K_g$，再从零积分到 $t_n$。终点相同，起点项也为零，得到式 (6)。可先对系数作光滑逼近。紧区域上系数连续，弱导数局部有界，曲线积分按一致收敛取极限，面积积分按 $L^1$ 收敛取极限。可在稍大的邻域内按相同的穿零编号定义系数。因此穿过两条路径的交点不需要把面积重复计入。
+
+\sect{权重在零处不为零时}
+例如 $g=1$。取离零距离在 $[\rho,2\rho]$ 之间过渡的截断。整个小振幅区靠近横截零点，$\Reg$ 在那里为空，所以式 (4) 右端不受截断影响。轨迹在每一端的一小段上 $y$ 单调，式 (5) 为等式，去掉的一段积分为 $O(\rho)$。故式 (6) 仍成立。几何上，在穿零图上 $\beta$ 的单侧极限沿切向的取值为零，因为 $p\,\gamma_j'+w=0$。
+
+\p{06}{定理 A 的证明}{在两个峰值之间截断对数}
+设 $A_j(X)>A_j(Y)$，记 $a=A_j(Y)$、$L=\log(A_j(X)/a)$。取
+\[
+        g(u)=\frac{F(\log(u/a))}{u},\qquad
+        F(r)=\min\{L,\max(r,0)\}.
+\]
+较低的路径上 $J_j(Y;g)=0$。较高的路径从零到达 $ae^L$ 后又回到零，由式 (5) 和原函数换元，
+\[
+          J_j(X;g)\ge 2\int_a^{ae^L}g(v)\,\dd v=L^2 .
+\]
+由式 (4) 得到
+\[
+    K_g=\frac{\mathbf1_{\Reg}\sgn(w)}u
+                \left(2F z^2+F'(w^2-z^2)\right).                   \tag{7}
+\]
+利用 $0\le F\le L,\ 0\le F'\le1$，式 (6) 给出
+$L^2\le2 L Z_{j,n}+B_{j,n}$。解这一二次不等式再取上确界，得到式 (1)。即使事先不知道最低峰值有正下界，这一步也已给出统一的对数差上界。
+
+\sect{常数较小时}
+略去下标，有 $L_{j,n}^2\le S+(2L_{j,n}-1) Z$。若 $S\le1/4$ 而 $L_{j,n}>1/2$，则 $L_{j,n}^2\le 2L_{j,n} S\le L_{j,n}/2$，矛盾。因此 $L_{j,n}^2\le S$。式 (2)、(3) 分别由三角不等式和 $(r+s)^2\le2r^2+2s^2$ 得到。\finish
+
+\sect{还可只看较高的部分}
+对特定两条路径，式 (7) 的第一项只需在 $u>a$ 处积分，第二项只需在 $a<u<ae^L$ 处积分。两项还可同时限制在两条路径之间。若只比较同一竖线上相邻穿零之间的路径，整个证明可在该轮特征四边形内进行，因为两端都固定。
+
+\p{07}{穿零图两侧的同一个公式}{对竖线积分再作空间微分}
+在一个紧空间区间内，设第 $j$ 和第 $j+1$ 张穿零图及其中间的解都光滑。令
+\[
+        F_j(x)=\int_{\gamma_j(x)}^{\gamma_{j+1}(x)}
+                         \max(|U_t|,|U U_x|)\ddt .
+\]
+由式 (4) 可得
+\[
+       F_j'(x)=\int_{\gamma_j(x)}^{\gamma_{j+1}(x)}
+                   \mathbf1_{\Reg}\sgn(w)(w^2+z^2)\ddt .           \tag{8}
+\]
+等式按局部绝对连续函数的几乎处处导数理解。若下端是初始直线，也有相同公式。按 $j$ 求和即可从初始时刻一直积分到任意已到达的穿零图。
+
+\sect{端点的直接计算}
+仍先截去小振幅部分，对两条竖线用 Green 公式。两张图不贡献线积分，令截断趋于零时，面积积分不变，竖线积分局部一致收敛。也可在任一端点直接计算，移动上限产生的系数与通量相加为
+\[
+         \Phi\,\gamma_j'+\Psi
+             = |p|\gamma_j'+\sgn(p)w=0 .
+\]
+在同一张图的两侧，$u$ 的一阶导数会改变符号，而上式在两侧分别为零。
+
+\sect{另一个可用的权重}
+若在 $F_j$ 中再乘 $u$，则式 (8) 右端换成
+\[
+                2\int_{\gamma_j}^{\gamma_{j+1}}
+                         \mathbf1_{\Reg}\sgn(w)\,u w^2\ddt .
+\]
+这里的符号来自实际空间方向。不同轮次不必在同一方向上增大，因此不能先把所有符号都删去，再从正负抵消推断上界。
+
+\p{08}{去掉零点处的对数发散}{带有额外振荡的峰值}
+在单轮路径上定义一个正数 $P_j(X)$，
+\[
+ \log P_j(X)=\lim_{\rho\downarrow0}\left[
+   \log\rho+\frac12\int_{\tau_j}^{\tau_{j+1}}
+     \mathbf1_{y>\rho}\frac{\Phi+\Psi X'}{y}\ddt\right] .           \tag{9}
+\]
+两端附近 $y$ 单调且 $\Phi+\Psi X'=|y'|$。其余闭段上 $y$ 有正下界。所以当 $\rho$ 充分小时括号内的量已经恒定。由式 (5) 有 $P_j(X)\ge A_j(X)$。若沿特征只上升和下降各一次，则恰有等号。
+
+\lead{\note{对数的可加估计}
+\[
+ \log\frac{P_j(X)}{P_j(Y)}
+  =\int_0^{t_n}\int_{Y(t)}^{X(t)}
+        \mathbf1_{\Omega_{j,n}\cap\Reg}\sgn(w)\frac{z^2}{u}\dd x\dd t ,
+ \quad
+ \sum_{j=1}^{n-1}\osc_X\log P_j(X)
+                   \le\sum_{j=1}^{n-1} Z_{j,n}.                    \tag{10}
+\]}
+取 $g$ 在小振幅区以外为 $1/u$，在零附近为零。过渡区内 $\Reg$ 为空，式 (7) 只剩 $2z^2/u$ 与方向符号。两条路径上过渡区的积分相同，故可用式 (9) 中的截断。式 (6) 即给出第一式。取绝对值及上确界后求和，得到第二式。
+
+\sect{从初始直线出发}
+第零段只有末端为零。在式 (9) 中把 $\log\rho$ 换为 $\tfrac12\log\rho$，下限换成零，得 $P_0$。由于出发点处 $\Psi=0$，式 (10) 可包括第零段。若该段沿特征先从 $|f(X(0))|$ 升到 $A_0$ 再降到零，则 $P_0=A_0/\sqrt{|f(X(0))|}$。这一读数把初始位移也包括在内。
+
+\p{09}{与上一稿的振幅放大比较}{放大需要多大的面积积分}
+令 $\Qd_j$ 为中心相邻穿零 $t_j,t_{j+1}$ 之间的特征四边形，$A_j$ 为中心峰值，$H_j=\max_{\Qd_j}u$。置
+\[
+   L=\log(H_j/A_j),\quad
+   S=\iint_{\Qd_j\cap\Reg}\ddm,\quad
+   Z=\iint_{\Qd_j\cap\Reg}z^2\,\frac{\dd x\dd t}{u}.
+\]
+取经过最大点的一条允许路径和中心竖线。第 6 页给出
+\[
+                      L^2\le S-Z+2L Z .                            \tag{11}
+\]
+特别地，若 $L\ge1$，则 $Z\ge L/4$ 或 $S-Z\ge L^2/2$。小比较量引起的振幅放大可以按两个被积函数分别检验。
+
+\sect{只穿过指定的振幅范围}
+取 $A_j\le a<b\le H_j$。在第 6 页的权重中用 $L_0=\log(b/a)$ 替换 $L$，以 $a$ 为截断起点。中心仍然没有贡献，经过最大点的路径贡献至少 $L_0^2$。于是
+\[
+ L_0^2\le
+ \iint_{\Qd_j\cap\Reg\cap\{a<u<b\}}\frac{w^2-z^2}{u}\dd x\dd t
+    +2L_0\iint_{\Qd_j\cap\Reg\cap\{u>a\}}\frac{z^2}{u}\dd x\dd t .
+\]
+与\src{wave_1d_excursions}{第 45 稿式 (2)、(33)}相比，这一式可以选定高度。上一稿已经证明单侧比较量很小时在低相对速度区有平方量级的积分下界。这里不必假设比较量小。
+
+\sect{两个峰值相等时}
+若 $H_j=A_j$，式 (11) 本身不给出正下界。接下来通过特征坐标中截断对数的二次矩证明，对所有轮次，在峰值附近均有只依赖窗口大小的正下界。
+
+\p{10}{峰顶的积分下界}{只看振幅很高且满足速度限制的部分}
+在同一个中心的相邻两次穿零之间，取完整特征四边形 $\Qd$，记 $H=\max_{\Qd}u$。取两个独立参数
+\[
+              0<\lambda\le1,\qquad 0<h\le\lambda/8 .
+\]
+设 $\Qd(h)=\Qd\cap\{u>H e^{-h}\}$，定义
+\[
+ S(h)=\iint_{\Qd(h)\cap\{z^2<w^2\}}\ddm,\qquad
+ J(h,\lambda)=\iint_{\Qd(h)\cap\{w^2\le z^2\le(1+\lambda) w^2\}}\ddm .
+\]
+\lead{\note{定理 B}每一个完整轮次都有
+\[
+       \boxed{\qquad S(h)+\lambda J(h,\lambda)
+                          \ \ge\ 10^{-4}\lambda h^2 .\qquad}        \tag{12}
+\]
+特别地，即使给第二部分再乘上 $\lambda$，仍有这一估计。令 $h=\eta/8$、$\lambda=\eta$，不加权的两部分之和至少为 $10^{-4}\eta^3/64$，其中 $0<\eta\le1$。}
+
+\sect{与第 7 稿比较}
+\src{wave_1d_diamonds}{第 7 稿第 1 至 6 页}给出整个四边形内 $\mu(\Qd)>1/72$。该证明以 $u^2$ 为未知量，其混合导数非正。若只看高振幅部分，直接限制积分区域会丢失边界信息。本稿改用
+\[
+              F=h^{-2}\big(h+\log(u/H)\big)_+^2 ,
+\]
+在 $u=0$ 处取零。此时混合导数可变号，但正负两部分的差由四个角决定。下一页先把两者一起估计，再证明 $F$ 不能从零升到一而只需要任意小的积分。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[teal!13] (0,0) rectangle (5.6,1.45);
+  \fill[link!14] (0,1.45) rectangle (5.6,2.42);
+  \draw[muted,dashed] (5.6,0)--(5.6,2.9);
+  \draw[muted,densely dotted] (0,1.45)--(7.3,1.45) (0,2.42)--(7.3,2.42);
+  \draw[ink,->] (0,0)--(7.75,0) node[right] {$\log(H/u)$};
+  \draw[ink,->] (0,0)--(0,3.05) node[above] {$z^2/w^2$};
+  \node[left] at (0,1.45) {$1$};
+  \node[left] at (0,2.42) {$1+\lambda$};
+  \node[below] at (5.6,0) {$h$};
+  \node[below left] at (0,0) {$0$};
+  \node[teal] at (2.8,.70) {$S(h)$\quad 权重一};
+  \node[link] at (2.8,1.94) {$J(h,\lambda)$\quad 权重 $\lambda$};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}横坐标越小，振幅越高。图中略去 $w=0$ 的点，它们的 $\mu$ 测度为零。}
+\end{center}
+
+\p{11}{特征坐标}{混合导数变号时怎样分别估计}
+平移中心至零。沿用\src{wave_1d_diamonds}{第 7 稿第 3 页}的标签坐标 $(a,b)\in[0,1]^2$。从下顶点沿左、右下边分别增大 $a,b$，从两边向内部延伸特征。标签图的四角 $(0,0),(1,0),(0,1),(1,1)$ 分别对应下、左、右、上顶点。记物理坐标为 $(X,t)$。有
+\[
+ \begin{gathered}
+     X_a=-P=-u t_a,\quad X_b=Q=u t_b,\quad P,Q>0,\qquad
+     \dd x\dd t=2u t_a t_b\,\dd a\dd b,\\
+     X(a,0)\le0\le X(a,1),\qquad X_{ab}=-u w t_a t_b .
+ \end{gathered}                                                     \tag{13}
+\]
+对于 $r=\log(u/H)$，
+\[
+  r_a=(z-w)t_a,\quad r_b=(z+w)t_b,\quad r_{ab}=-2z^2 t_a t_b .
+\]
+最后一式可由 $(u^2)_{ab}=-4u^2w^2t_a t_b$ 直接求出。
+
+\sect{截断高度}
+令 $d=(h+r)_+$。对 $F=d^2/h^2$ 有
+\[
+ D=-F_{ab}=\frac{2t_a t_b}{h^2}\mathbf1_{d>0}
+                   \{w^2-(1-2d)z^2\}.                             \tag{14}
+\]
+截断点一阶导数连续，故混合导数没有线测度。在两个退化顶点附近 $F$ 恒为零。对闭正方形积分可先去掉边缘再取极限。由式 (13)、(14) 和连续性，
+\[
+           \iint D\,\dd a\dd b=F(1,0)+F(0,1)\ge0 .
+\]
+故负部积分不超过正部积分。记 $D_\pm=\max(\pm D,0)$。下文涉及 $D$、$P$、$Q$ 和 $X_{ab}$ 的面积积分均用标签面积元。
+
+\p{12}{峰值附近的一个带状区域}{小积分的假设有什么后果}
+设 $\varepsilon=10^{-4}$。反设 $S(h)+\lambda J(h,\lambda)<\varepsilon\lambda h^2$。式 (14) 中的大括号在 $\Reg$ 上至多为 $w^2$，在 $J$ 的范围至多为 $2h w^2$。若 $z^2>(1+\lambda)w^2$，则大括号至多为 $-\lambda w^2/2$，因为
+\[
+           (1-2h)(1+\lambda)-1\ge\lambda/2 .
+\]
+换回物理面积元便得
+\[
+ \begin{gathered}
+      \iint D_-\le \iint D_+\le
+          h^{-2}\big(S(h)+2hJ(h,\lambda)\big)\le\varepsilon\lambda,\\
+     \mu(\Qd(h))\le S(h)+J(h,\lambda)
+                         +\frac{2h^2}{\lambda}\iint D_-
+                    \le3\varepsilon h^2 .                          \tag{15}
+ \end{gathered}
+\]
+第二行把速度更大的部分也估计了进去。随后使用的是这一整层的界。
+
+\sect{在正方形中寻找条带}
+记 $f_0(a)=F(a,0),\ g_0(b)=F(0,b)$。有
+\[
+   F(a,b)=f_0(a)+g_0(b)-\int_0^a\int_0^b D(s,t)\dd t\dd s .
+\]
+末项绝对值不超过 $2\varepsilon$，且
+$f_0(1)+g_0(1)\le\varepsilon$。因 $F$ 的最大值为一，必要时反射空间并交换标签，可设某 $a_1$ 使 $f_0(a_1)\ge0.49$。取 $a_1$ 以前最后一个 $f_0(a_0)=1/4$ 的点。
+
+在 $\mathcal B=[a_0,a_1]\times[0,1]$ 上 $F\ge1/4-2\varepsilon>0$。特别地，整个条带都在 $\Qd(h)$ 内。又
+\[
+     F(a_0,0),F(a_0,1)\le0.26,\qquad
+     F(a_1,0),F(a_1,1)\ge0.48 .                                   \tag{16}
+\]
+
+\p{13}{空间的二次矩}{控制从左边到右边的水平位移}
+在条带内记
+\[
+ \ell(a)=X(a,1)-X(a,0),\qquad L=\max_{[a_0,a_1]}\ell(a)>0 .
+\]
+由于 $X_b>0$，式 (13) 的两端符号给出 $|X|\le L$。这是需要上下顶点处于同一空间点的地方。置
+\[
+             I=\iint_{\mathcal B}|X_{ab}|,\qquad
+             K=\iint_{\mathcal B}P Q .
+\]
+由式 (13)，$X_{ab}^2/(P Q)=w^2t_a t_b$，故
+\[
+       I^2\le K\iint_{\mathcal B}\frac{X_{ab}^2}{P Q}
+               \le \tfrac12 K\,\mu(\Qd(h))
+               \le \tfrac32\varepsilon h^2 K .                    \tag{17}
+\]
+条带的像紧含于正值区域，标签边缘可用极限处理。具体地，$P Q\,\dd a\dd b=(u/2)\dd x\dd t$，而
+$|X_{ab}|\,\dd a\dd b=(|w|/2)\dd x\dd t$，二者皆可积。
+
+\sect{使用空间二次矩}
+对 $(X^2)_{ab}=2X X_{ab}-2P Q$ 积分。每个横截面两端平方差的绝对值至多为 $L^2$，故
+\[
+        K\le L^2+L I .
+\]
+令 $i=I/L$，则 $i^2\le(3/2)\varepsilon h^2(1+i)$。由于 $i^2/(1+i)$ 递增且在一处为 $1/2$，先得 $i<1$，再得
+\[
+      I/L\le\sqrt{3\varepsilon}\,h,\qquad
+             \ell(a_1)\ge L-I\ge0.98L .                           \tag{18}
+\]
+最后一行用 $\ell(a_1)-\ell(a)=\int_a^{a_1}\int_0^1 X_{ab}$。估计不需要给条带指定任何最小横距。
+
+\p{14}{空间的一次矩}{截断高度不能在整条带内一起抬升}
+取 $\nu=0.26$，对 $X(F-\nu)$ 求混合导数。式 (13) 和第 11 页的 $r_a,r_b$ 给出
+\[
+ \begin{aligned}
+       X_a F_b+X_b F_a &= (4d/h^2)X_{ab},\\
+       [X(F-\nu)]_{ab}&=-X D+(F-\nu+4d/h^2)X_{ab}.
+ \end{aligned}                                                     \tag{19}
+\]
+记 $G(a)=[X(F-\nu)]_{b=0}^{b=1}$。由式 (16) 和空间坐标的符号，
+\[
+       G(a_0)\le0,\qquad G(a_1)\ge0.22\ell(a_1) .
+\]
+另一方面，$0\le F\le1$、$0\le d\le h$。由式 (15)、(18)、(19)，
+\[
+ \begin{aligned}
+ 0.22\cdot0.98 L
+      &\le G(a_1)-G(a_0)
+       \le 2\varepsilon\lambda L+(1+4/h)I\\
+      &\le (2\varepsilon+5\sqrt{3\varepsilon})L<0.09 L .
+ \end{aligned}
+\]
+矛盾证明式 (12)。\finish
+
+\sect{把两个参数分开的用处}
+任取 $0<h\le1/8$，取 $\lambda=1$ 即得
+\[
+          \iint_{\Qd(h)\cap\{z^2\le2w^2\}}\ddm\ge10^{-4}h^2 .
+\]
+若 $S(h)<10^{-4}\lambda h^2/2$，式 (12) 还保证
+\[
+                   J(h,\lambda)\ge10^{-4}h^2/2 .                  \tag{20}
+\]
+后一式右边与 $\lambda$ 无关。也就是说，若相对速度更小的部分所占积分过少，就必须在接近 $|p|=u|w|$ 的另一侧得到同阶的量。两种情形都没有要求穿零图的斜率有界于某个预先给定的常数。
+
+\p{15}{内部的非退化峰点}{严格不等式一侧的精确主项}
+设 $(x_*,t_*)$ 是四边形内部一个孤立的非退化最大点，$u(x_*,t_*)=H$。取足够小的固定邻域 $V$，以下 $S_V(h),Z_V(h)$ 分别表示在 $V\cap\Qd(h)\cap\Reg$ 内对 $w^2/u,z^2/u$ 的积分。
+
+置 $\xi=(x-x_*)/H,\ \tau=t-t_*,\ g=-\log(u/H)$。峰点处一阶导数为零，方程给出 $g_{\tau\tau}=g_{\xi\xi}$。于是
+\[
+ D^2g(0)=\mat{a}{b}{b}{a},\quad a>|b|,\qquad
+ k_\pm=a\pm b,\quad Y_\pm=\sqrt{k_\pm}\,(\xi\pm\tau)/\sqrt2 .
+\]
+写 $A=\sqrt{k_+}Y_+,\ B=\sqrt{k_-}Y_-$，得到
+\[
+ \begin{aligned}
+ g&=|Y|^2/2+O(|Y|^3),\qquad
+ \frac{\dd x\dd t}{u}=\frac{e^g\dd Y_+\dd Y_-}{\sqrt{k_+k_-}},\\
+ w&=-(A+B)/\sqrt2+O(|Y|^2),\quad
+ z=-(A-B)/\sqrt2+O(|Y|^2).
+ \end{aligned}
+\]
+改用极坐标 $Y=\sqrt h\,R(\cos\theta,\sin\theta)$。缩放后的区域有界。其示性函数几乎处处收敛，极限区域由 $R<\sqrt2$ 及 $\cos\theta\sin\theta>0$ 给出。由控制收敛和 $\int_0^{\sqrt2}R^3\dd R=1$ 得
+\[
+ \begin{aligned}
+ \lim_{h\downarrow0}\frac{S_V(h)}{h^2}
+ &=\frac{\int_0^{\pi/2}(\sqrt{k_+}\cos\theta+\sqrt{k_-}\sin\theta)^2\dd\theta}
+            {\sqrt{k_+k_-}}
+   =\frac{\pi a}{2\sqrt{a^2-b^2}}+1 ,\\
+ \lim_{h\downarrow0}\frac{Z_V(h)}{h^2}
+ &=\frac{\pi a}{2\sqrt{a^2-b^2}}-1 .
+ \end{aligned}                                                       \tag{21}
+\]
+第二行把交叉项变号即可。特别地，差的主项恒为 $2h^2$。若所有最大点都在内部且非退化，则它们只有有限个，紧性保证充分小的 $h$ 只需对这些邻域求和。
+
+\p{16}{单轮估计的最优幂次}{一个能算出全部角积分的解}
+取局部可分离解 $U=Q(x)Y(t)$，其中
+\[
+ Q''=-1/Q,\quad Y''=-Y^3,\qquad Q(0)=Y(0)=1,\quad Q'(0)=Y'(0)=0 .
+\]
+代回即得原方程。若 $T_0$ 为 $Y$ 的首个正零点，则 $Y'^2=(1-Y^4)/2$，故
+\[
+            \int_0^{T_0}Y(t)\ddt
+           =\sqrt2\int_0^1\frac{y\,\dd y}{\sqrt{1-y^4}}
+           =\frac{\pi}{2\sqrt2}.
+\]
+令 $x=\int_0^s e^{-v^2/2}\dd v$，则 $Q=e^{-s^2/2}$，$Q'=-s$。特征满足 $|\dd s/\dd t|=|Y|$。所以从中心 $-T_0$ 到 $T_0$ 的完整四边形紧含于 $Q>0$ 的区间内，唯一最大点为 $(0,0)$，式 (21) 中 $a=1,\ b=0$。
+
+\sect{把等号另一侧也算进去}
+在 $(\xi,\tau)$ 平面用极角 $\theta$，记 $k=\sqrt{1+\lambda}$。同一缩放下，$z^2\le(1+\lambda)w^2$ 的极限区域为 $|\sin\theta|\le k|\cos\theta|$。故
+\[
+ \lim_{h\downarrow0}\frac{S(h)+J(h,\lambda)}{h^2}
+       =4\int_0^{\arctan k}\cos^2\theta\,\dd\theta
+       =2\arctan k+\frac{2k}{1+k^2}.                               \tag{22}
+\]
+取 $k=1$ 恰得 $1+\pi/2$。对固定 $\lambda$，即使不加权，积分也只有 $h^2$ 量级，故式 (12) 不能把 $h$ 的指数减小。
+
+\sect{紧支初值的局部实现}
+用 $Y$ 的半周期反号性，改取 $T_0$ 至 $3T_0$ 这一轮。令非负初值在 $|s|\le 10 T_0$ 上等于 $Q$，稍外光滑截断。按\src{wave_1d_periodic}{第 44 稿第 17 页}的反向唯一性，在 $0\le t\le3T_0,\ |s|\le10 T_0-2t$ 内逐段解相同。确实模型速度至多为一，最早未覆盖点的竖直过去只穿零有限次，违背第 16 稿。该区包含整个四边形。这里没有断言 $\lambda$ 的幂次最优。
+
+\p{17}{固定初值的无限多轮}{比较一列不断后移的终点}
+设某个初始非零点 $x_0$ 有 $t_n\uparrow T<\infty$，解在 $[0,T)$ 光滑。每条通向 $(x_0,t_n)$ 的路径都可沿竖线接到 $(x_0,t_{n+1})$。故 $\Omega_n$ 及固定 $j$ 的 $\Omega_{j,n}$ 递增。记
+\[
+   S_j^*=\sup_{n>j} S_{j,n},\quad Z_j^*=\sup_{n>j} Z_{j,n},\quad
+   L_j^*=\sup_{n>j} L_{j,n}.
+\]
+对峰值比的振荡记 $R_j^*=\sup_{n>j+1}\osc_X\log(A_{j+1}(X)/A_j(X))$。每次延长路径都保留原有的峰值。即使两条路径原先终点不同，也可先接到较晚的终点。
+
+\lead{\note{推论}若 $\sum_j S_j^*<\infty$，则对充分大的 $m$ 有
+\[
+ \begin{aligned}
+     \sum_{j\ge m}(L_j^*)^2 &\le \sum_{j\ge m} S_j^*,\qquad
+     \sum_{j\ge m}(R_j^*)^2 \le 4\sum_{j\ge m} S_j^*,\\
+     \sum_{j\ge m}\sup_{n>j}\osc_X\log P_j(X)
+                 &\le\sum_{j\ge m} Z_j^* .
+ \end{aligned}                                                      \tag{23}
+\]}
+这是式 (1)、(3)、(10) 的单调极限。假设中的和等于 $\sup_n\sum_{j=1}^{n-1}S_{j,n}$，因为每个固定的有限和可先令 $n$ 趋于无穷。
+
+\sect{与单侧比较量连用}
+由 $\Qd_j\subset\overline{\Omega_{j,j+1}}$ 和式 (11)，$\log(H_j/A_j)\le L_j^*\to0$。对每轮任取一侧，\src{wave_1d_excursions}{第 45 稿式 (2)} 给出
+\[
+       \delta_{\sigma,j}\ge c/(1+\log(H_j/A_j))\ge c/2
+\]
+对充分大的 $j$ 成立。这里 $\delta_{\sigma,j}$ 比较该侧特征线一次往返和中途返回再往返的斜率积分。故在上述假设下，单侧比较量的累计至少线性增长。
+
+\p{18}{把峰顶积分用于原问题}{窗口可随穿零编号逐次缩小}
+固定 $0<T<\infty$，设原解在 $[0,T)$ 光滑。给定数列
+\[
+  0<\lambda_j\le1,\quad 0<h_j\le\lambda_j/8,\qquad
+                       \sum_{j=1}^\infty \lambda_j h_j^2=\infty .
+\]
+对 $f(x_0)\ne0$，只取这个固定点满足 $t_{j+1}<T$ 的完整轮次。$S_j(h),J_j(h,\lambda)$ 表示在 $\Qd_j$ 内按第 10 页的定义计算，各自使用该轮的 $H_j$。
+
+\lead{\note{定理 C}原解能光滑延拓过 $T$，当且仅当每个这样的 $x_0$ 都满足
+\[
+        \sum_{t_{j+1}<T}
+             \big(S_j(h_j)+\lambda_j J_j(h_j,\lambda_j)\big)<\infty .
+                                                                    \tag{24}
+\]
+去掉 $J_j$ 前的因子 $\lambda_j$，判据仍然成立。不要求对 $x_0$ 一致。}
+
+若能延拓，每个固定点在该时限内只能有有限轮。否则穿零时刻累积处有 $U=U_t=0$，由固定点上方程 $U_{tt}=(U U_{xx})U$ 的常微分方程唯一性与 $f(x_0)\ne0$ 矛盾。每一项都在远离零值处积分，故有限。
+
+反过来，若不能延拓，则\src{wave_1d_return}{第 16 稿定理 A}保证至少一个固定点在该时限前有无限轮。式 (12) 逐轮相加，与式 (24) 矛盾。去掉因子只会使反向所用的下界增大。\finish
+
+\sect{一个具体选择}
+可取 $\lambda_j=(j\log(ej))^{-1/3},\ h_j=\lambda_j/8$，因为此时 $\lambda_j h_j^2=1/(64j\log(ej))$。因此只需在每轮最高振幅附近积分，且时间导数允许超出 $|U U_x|$ 的相对幅度也趋于零。
+
+\p{19}{两类积分必须怎样分配}{在等号的另一侧计算加权积分}
+记 $S_j=\mu(\Qd_j\cap\Reg)$。以下不再要求第 17 页的可求和假设。固定一轮，在 $u>0,\ w\ne0,\ z^2\ge w^2$ 处定义
+\[
+         d_j=\max\left\{8\log\frac{H_j}{u},\ \frac{z^2}{w^2}-1\right\}.
+\]
+令 $E_j(r)$ 为该定义域中满足 $d_j\le r$ 的部分，$M_j(r)=\mu(E_j(r))$。去掉 $w=0$ 的点不影响 $\mu$ 积分。取 $\kappa=10^{-4}/64$，在式 (12) 中代入 $\lambda=r,\ h=r/8$ 得
+\[
+       S_j(r/8)+r M_j(r)\ge\kappa r^3,\qquad 0<r\le1 .              \tag{25}
+\]
+若 $r^3\ge2S_j/\kappa$，则 $M_j(r)\ge\kappa r^2/2$。这个结论同时适用于满足条件的全部尺度。
+
+\sect{用同一积分记录这些尺度}
+对 $0<\rho\le1$，定义
+\[
+     W_j(\rho)=\iint_{E_j(1)}
+               \frac{1}{\max(d_j,\rho)^2}\ddm .
+\]
+固定 $\rho$ 后这是普通有限积分。对 $0\le d\le1$，有
+$\max(d,\rho)^{-2}=1+2\int_\rho^1\mathbf1_{d\le r}r^{-3}\dd r$。因此
+\[
+       W_j(\rho)=M_j(1)+2\int_\rho^1 M_j(r)\frac{\dd r}{r^3}.       \tag{26}
+\]
+若 $S_j$ 很小，式 (25) 代入此式便给出对数量级的下界。这里保留了 $z^2\ge w^2$ 的条件，因而没有把已经计入 $S_j$ 的点重复使用。
+
+\sect{等号集}
+在 $w\ne0$ 上，$z^2=w^2$ 的集合实际上是零测集。因为 $r_0=\log(u/H_j)$ 满足 $(r_0)_{ab}=-2z^2t_a t_b<0$ 于该集合，而 $(r_0)_a,(r_0)_b$ 至少有一个为零。各自零集在这些点附近是光滑曲线，边界也为零测集。
+
+\p{20}{一段连续轮次的下界}{平均积分趋于零时另一项必须发散}
+令 $\mathcal I$ 为任意 $N$ 个完整轮次，记 $s=\sum_{j\in\mathcal I}S_j$。对 $r\ge(2s/(\kappa N))^{1/3}$，把式 (25) 在该组内求和即得
+\[
+       \sum_{j\in\mathcal I} M_j(r)
+             \ge \kappa N r^2-s/r\ge\tfrac12\kappa N r^2 .
+\]
+对正数记 $\log_+x=\max(\log x,0)$。式 (26) 从 $\max\{\rho,(2s/(\kappa N))^{1/3}\}$ 积到一，若下限超过一则只用非负性。取 $\rho=N^{-1/3}$，得到
+
+\lead{\note{定理 D}每组 $N$ 轮都满足
+\[
+  \sum_{j\in\mathcal I}W_j(N^{-1/3})
+      \ \ge\ \frac{\kappa N}{3}
+             \log_+\!\frac{N}{\max\{1,\,2s/\kappa\}} .               \tag{27}
+\]
+当 $s=o(N)$ 时，左边除以 $N$ 趋于无穷。若 $s=O(N^{1-\alpha})$，其中 $0<\alpha\le1$，则对充分大的 $N$，左边至少为 $(\kappa\alpha/6)N\log N$。}
+
+\sect{反过来怎样用}
+若某些任意大的组满足 $\sum_{j\in\mathcal I} W_j(N^{-1/3})\le C N$，则这些组在充分大时必有
+\[
+                    \frac{s}{N}\ge \frac{\kappa}{2}e^{-3C/\kappa}.
+\]
+事实上由式 (27) 知 $\max\{1,2s/\kappa\}\ge N e^{-3C/\kappa}$，充分大时右边超过一。这一区分不要求 $s$ 有幂次衰减，也不要求预先找到哪一批轮次的峰点非退化。
+
+若取 $N\le j<2N$，而第 17 页的假设成立，则 $s\to0$，式 (27) 给出 $(\kappa/3)N\log N$。所以在峰值比随路径的变化趋于零的同时，靠近等号的加权积分仍须有这一增长。
+
+\p{21}{整个四边形上的估计}{两个导数的绝对值有多接近}
+式 (25) 测量的是比值。现在考虑绝对差的无量纲形式。在一轮的四边形内，记 $\Delta=t_{j+1}-t_j,\ H=H_j$，
+\[
+       D_*=\Delta\sqrt{H/u}\,\big||z|-|w|\big|
+           =\Delta\sqrt{H/u}\min\{|z-w|,|z+w|\} .
+\]
+所有集合都只取 $u>0$ 处。下列界不需要限制振幅，也没有 $\sup|U_x|$ 因子。
+
+\lead{\note{定理 E}对每个 $\delta>0$，有
+\[
+ \begin{aligned}
+       \iint_{\Qd\cap\{D_*\le\delta\}}\frac{z^2}{u}\dd x\dd t
+              &\le 2\delta,\\
+       \mu(\Qd\cap\{D_*\le\delta\})&\le 4\delta+\delta^2 .
+ \end{aligned}                                                      \tag{28}
+\]
+在 $z^2\ge w^2$ 部分，第二行右端可直接用 $2\delta$。}
+
+\sect{同时利用两个单调性}
+回到第 11 页的 $r=\log(u/H)$。由 $X_{ab}$ 的两个表示可得 $t_{ab}=-z t_a t_b$。因此
+\[
+ \begin{aligned}
+    (r_a)_b&=-2z^2t_a t_b\le0 ,\\
+    \partial_b\log(\sqrt{u/H}\,t_a)
+                   &=-\tfrac12(z-w)t_b=-\frac{t_b}{2t_a}r_a .
+ \end{aligned}                                                      \tag{29}
+\]
+固定 $0<a<1$，若某点 $r_a\ge0$，则从 $b=0$ 至该点一直有 $r_a\ge0$，故 $\sqrt{u/H}\,t_a\le t_a(a,0)$。若 $r_a\le0$，从 $b=1$ 倒推则有 $\sqrt{u/H}\,t_a\le t_a(a,1)$。这一步给出沿整条特征线的估计，同时允许 $t_a$ 在高低振幅之间变化。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[teal!11] (0,.64) rectangle (9.4,-.56);
+ \draw[teal,dashed] (0,.64)--(9.4,.64) (0,-.56)--(9.4,-.56);
+ \draw[ink,->] (0,0)--(9.9,0) node[right] {$b$};
+ \draw[ink,->] (0,-1.60)--(0,1.86) node[above] {$r_a$};
+ \draw[ink,thick] (0,1.51) .. controls (1.6,1.49) and (2.3,1.33) .. (3.5,.64)
+ .. controls (4.3,.18) and (4.8,-.36) .. (5.9,-.56)
+ .. controls (7,-.76) and (7.4,-1.3) .. (9.4,-1.42);
+ \draw[teal,very thick] (3.5,.64) .. controls (4.3,.18) and (4.8,-.36) .. (5.9,-.56);
+ \node[left] at (0,.64) {$c_0$};
+ \node[left] at (0,-.56) {$-c_1$};
+ \node[teal] at (7.4,1.18) {总下降量 $\le c_0+c_1$};
+ \node[muted,below] at (9.4,0) {$1$};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}固定 $a$ 后，取 $c_i=\delta\,t_a(a,i)/\Delta$。下页只需估计图中浅色带内的下降量。}
+\end{center}
+
+\p{22}{定理 E 的证明}{用四条边的时长控制面积积分}
+在 $\Delta\sqrt{H/u}|z-w|\le\delta$ 的点，式 (29) 给出
+\[
+          -\delta\,t_a(a,1)/\Delta
+                      \le r_a\le\delta\,t_a(a,0)/\Delta .
+\]
+因此固定 $a$ 时，$-r_{ab}$ 在这些点关于 $b$ 的积分至多为此区间的长度。即使这些点沿特征线分成许多段，单调函数经过指定区间的总下降量也不超过区间长度。
+
+交换 $a,b$，对 $\Delta\sqrt{H/u}|z+w|\le\delta$ 得到同样结论。标签面积元下 $z^2\dd x\dd t/u=-r_{ab}\dd a\dd b$，将上述两项相加，得
+\[
+ \begin{aligned}
+ \iint_{\Qd\cap\{D_*\le\delta\}}\frac{z^2}{u}\dd x\dd t
+ &\le\frac\delta\Delta
+     \left[\int_0^1\!\big(t_a(a,0)+t_a(a,1)\big)\dd a\right.\\[-1pt]
+ &\hspace{49pt}+\left.\int_0^1\!\big(t_b(0,b)+t_b(1,b)\big)\dd b\right]
+ =2\delta .
+ \end{aligned}
+\]
+每条边的时间导数积分等于两端时刻之差。事实上开边上交点横截，时间函数光滑单调，积分可由内段穷尽。两条从下顶点到上顶点的边界路径各用时 $\Delta$。
+
+\sect{回到空间导数}
+在同一集合有 $w^2\le2z^2+2\delta^2 u/(H\Delta^2)$。由于传播速度至多为 $H$，每个截面宽度至多为 $2H\min(t-t_j,t_{j+1}-t)$，故物理面积至多为 $H\Delta^2/2$。积分即得式 (28) 第二行。\finish
+
+在峰顶 $u>He^{-h}$ 上，若改用 $\Delta\big||z|-|w|\big|\le\delta$，只需将式 (28) 右边的 $\delta$ 换成 $e^{h/2}\delta$。引入平方根因子使同一估计可以一直用到两个零点附近。
+
+\p{23}{绝对差的负幂}{可积指数的端点恰为一}
+对任一完整轮次和 $0<p<1$，定理 E 给出
+\[
+  \iint_{\Qd\cap\{D_*\le1\}} D_*^{-p}\ddm\le \frac{5}{1-p}.         \tag{30}
+\]
+事实上 $D_*=0$ 的集合由式 (28) 知 $\mu$ 测度为零。对 $0<D_*\le1$ 写
+\[
+             D_*^{-p}=1+p\int_{D_*}^1 s^{-p-1}\dd s .
+\]
+交换积分次序，利用 $4s+s^2\le5s$ 得式 (30)。若只看 $z^2\ge w^2$ 的部分，常数五可换成二。
+
+\sect{峰顶附近也有相同的临界指数}
+由 $(u^2)_{ab}=-4u^2w^2 t_a t_b$ 在正方形上积分，
+\[
+          2\iint_{\Qd} u w^2\dd x\dd t\le2H^2,\qquad
+                        \mu(\Qd(h))\le e^{2h}.
+\]
+所以在整个 $\Qd(h)$ 上对 $D_*^{-p}$ 积分也至多为 $5/(1-p)+e^{2h}$。该界与峰点数目和退化程度无关。
+
+\sect{为什么不能取一}
+用第 16 页的例子，在峰点附近 $w=-\xi+O(|(\xi,\tau)|^2)$、$z=-\tau+O(|(\xi,\tau)|^2)$。方程 $z-w=0$ 给出一条穿过峰点的光滑曲线，切线为 $\xi=\tau$。对任意固定 $h>0$，可在 $\Qd(h)$ 内选取这条曲线的一小段，使得 $w$ 和 $z+w$ 均不为零，且 $\partial_\tau(z-w)$ 远离零。
+
+在该段的小邻域内取 $v=z-w$ 为横向坐标，$D_*$ 与 $|v|$ 相差有上下界的正因子，$\dd\mu$ 的密度有正下界。故 $p\ge1$ 时积分发散。只取曲线的 $z^2>w^2$ 一侧也发散。这也证明了式 (28) 的小量一次幂不能提高。
+
+\p{24}{缩小定理 C 中的积分区域}{同时限制相对速度和绝对差}
+再看任一轮，记 $b=10^{-4}\lambda h^2$。在 $S(h)$ 和 $J(h,\lambda)$ 中都增加条件 $D_*>b/10$，所得积分记为 $\widehat S(h)$ 和 $\widehat J(h,\lambda)$。
+
+\lead{由定理 B、E，仍有
+\[
+                 \widehat S(h)+\lambda\widehat J(h,\lambda)
+                         \ge b/2 .                                  \tag{31}
+\]
+因此定理 C 中可完全删去 $D_*\le10^{-5}\lambda_j h_j^2$ 的部分。}
+确实两块互不相交，权重都不超过一。由式 (28)，删掉的总量至多为 $4b/10+(b/10)^2\le b/2$。这给出式 (31)，再按第 18 页的证明逐轮求和即可。
+
+\sect{只用时间导数较大的一侧}
+若 $S(h)\le b/2$，则 $J(h,\lambda)\ge 10^{-4}h^2/2$。此时可以在 $J$ 中再删去 $D_*\le10^{-4}h^2/8$ 的部分，所余仍至少为 $10^{-4}h^2/4$，因为式 (28) 在此侧只需常数二。余下的每一点都满足
+\[
+ \frac{10^{-4} h^2}{8\Delta}\,e^{-h/2}
+       < |z|-|w|
+       \le(\sqrt{1+\lambda}-1)|w|
+       \le \frac{\lambda}{2}|w| .                                   \tag{32}
+\]
+可见在这些点即使速度比趋近于一，绝对差仍受到单轮时长的限制。
+
+\sect{累积时的一个直接后果}
+固定 $h=1/8,\lambda=1$。若 $\sum_j S_j^*<\infty$ 且有有限时间累积，则对所有充分晚的轮次，式 (32) 在一块 $\mu$ 测度有统一正下界的区域上成立。其中 $|U_x|$ 和 $\big||U_t/U|-|U_x|\big|$ 均至少按 $1/\Delta$ 增长。这里的区域限于 $|U|>H_j e^{-1/8}$。
+
+\p{25}{问题进度与方向}{下一步要控制的是同一初值的累计积分}
+\lead{\note{当前判断}一维整体光滑性仍未判定。建议优先研究光滑延拓。定理 B、E 联合给出了每轮都无法避开的区域，下一步可直接在一列相邻轮次上寻找上界。}
+
+\sect{足以完成证明的一项估计}
+取 $h=1/8,\lambda=1$，对第 $j$ 轮定义
+\[
+ \mathcal A_j=\Qd_j\cap\left\{u>H_j e^{-1/8},\
+    z^2\le2w^2,\ D_*>10^{-5}/64\right\}.
+\]
+只需对每份固定光滑初值、每个固定初始非零点和有限时限 $T$ 证明，若有任意多轮在 $T$ 前完成，则沿某列 $N\to\infty$ 有
+\[
+                  \frac1N\sum_{j=N}^{2N-1}
+                             \mu(\mathcal A_j)\longrightarrow0 .
+\]
+这将直接违反式 (31)。本稿没有得到这个上界。仅用每轮的面积上界 $\mu(\Qd_j(1/8))\le e^{1/4}$ 只能控制平均值有界。
+
+\sect{可以分别检验的两步}
+第一步是对穿零图之间的 $\Reg$ 积分求和。式 (6) 可跨越多张图，但其右边有 $\sgn(w)$，正负抵消可能掩盖实际积分。第二步是当这部分平均值趋于零时，在另一侧估计式 (27) 的 $W_j$。定理 E 只控制绝对差小的集合，在空间斜率很大时，速度比接近一仍可能伴随很大的绝对差。两种控制不能互相替代。
+
+\sect{反例需要保留什么}
+可分离解证实了单轮幂次的限制。若要给出反例，还要让同一个紧支光滑初值产生可求和的轮次时长，并在所有轮次维持式 (31)。为每个有限轮数分别选择截断位置，不能推出这样的初值存在。
+
+\tinyref{配套程序 \texttt{verify\_wave\_1d\_peak\_flux.py} 复核微分恒等式、几何常数、角积分、尺度权重及绝对差的估计。路径比较、反向唯一性、极限与延拓由正文及所引前稿证明。}
+\label{last}
+\end{document}
