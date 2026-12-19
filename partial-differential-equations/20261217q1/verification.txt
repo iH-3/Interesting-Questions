@@ -660,3 +660,37 @@ R transport PASS
 RJ transport PASS
 dF/db PASS
 logarithmic variation PASS
+=== verify_wave_1d_central_trace.py.out ===
+inverse physical PDE PASS
+compatibility PASS
+symmetrizer determinant PASS
+flux matrix 0,0 PASS
+flux matrix 0,1 PASS
+flux matrix 1,0 PASS
+flux matrix 1,1 PASS
+characteristic -1 PASS
+characteristic 1 PASS
+positive square PASS
+source weight PASS
+commutator coefficient PASS
+energy divergence PASS
+PDE scaling PASS
+time and kth derivative PASS
+first derivative PASS
+second derivative PASS
+node displacement PASS
+rational divided difference PASS
+optical exponent PASS
+higher derivative exponent PASS
+space = time x speed PASS
+graph measure PASS
+root velocity scale PASS
+outer measure exponent PASS
+Stokes density PASS
+corner leading term PASS
+corner inversion -1 PASS
+corner inversion 1 PASS
+two-arc time midpoint PASS
+moving endpoint PASS
+vertical flux sign PASS
+two-sided cancellation PASS

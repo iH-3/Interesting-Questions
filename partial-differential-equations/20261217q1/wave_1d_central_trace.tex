@@ -1,0 +1,490 @@
+% !TeX program = xelatex
+% 20261217q1, study 67. Compile twice with XeLaTeX.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}\definecolor{teal}{HTML}{006963}
+\definecolor{muted}{HTML}{52677B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={中心运动确定的初始区间与反例构造},pdfsubject={20261217q1，第 67 稿，中心运动确定的初始区间与反例构造}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.34}\emergencystretch=1.8em\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 67}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad 一维原问题尚未解决}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p#1}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\Id}{\mathcal I}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\EE}{\mathcal E}
+\begin{document}
+\newcommand{\prev}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/e4a3872a5dac69801592a83ec2493f182adff371/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\geo}{\prev{wave_1d_geometric}{第 15 稿}}
+\newcommand{\ret}{\prev{wave_1d_return}{第 16 稿}}
+\newcommand{\lip}{\prev{wave_1d_lipschitz}{第 19 稿}}
+\newcommand{\core}{\prev{wave_1d_phase_correction}{第 56 稿}}
+\newcommand{\cross}{\prev{wave_1d_ray_zero}{第 64 稿}}
+\newcommand{\bridge}{\prev{wave_1d_lobe_bridge}{第 65 稿}}
+\newcommand{\outerpaper}{\prev{wave_1d_outer_extension}{第 66 稿}}
+\newcommand{\rn}{R_n}
+\newcommand{\Rin}{R_\infty}
+\newcommand{\wt}{\widetilde}
+\newcommand{\pr}{\partial}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ms}{m}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\titlep{01\quad 20261217q1\quad 一维反例路线回顾}{中心运动确定的初始区间与反例构造}
+原题的一维情形为
+\[
+ U_{tt}=U^2U_{xx},\quad U(x,0)=f(x)\in C_c^\infty(\R),\quad U_t(x,0)=0 .
+\]
+\core 在收缩区域内构造了有限时间无限次穿零的光滑解。能否使同一份紧支初值产生这段运动？本稿从中心反求所需的初始位移。主要结果如下。
+
+\sect{一\quad 精确实现有限段时，能改动哪部分初值}
+给定中心的 $U(0,t)$ 和 $U_x(0,t)$，在完整的反向特征区域内，初始位移已由它们唯一确定。这里允许横截穿零。对于第 56 稿的空间偶解，第二个量恒为零。若同一中心运动的各个有限段都已在完整区域内实现，所得初始区间严格嵌套，位移逐点相同。见第 4 至 6、11 页。
+
+\sect{二\quad 增大第 56 稿的参数有多大代价}
+令 $N$ 为需实现的中心零点数，$D$ 为该稿的初始尺度参数。若二者都趋于无穷，把运动缩放到共同有限时限后，初始斜率必无界。若前 $N$ 次穿零的整个反向区域已在原收缩区域内，时间缩到一以内后还必须有
+\[
+ \boxed{\ \|f'\|_\infty\ge (P\pi/\sqrt 2-o(1))N^2,\qquad
+ \log(\|f\|_\infty\|f''\|_\infty)
+       \ge(\pi^2/4-o(1))N^2 .\ }
+\]
+$P$ 是第 3 页振子的相邻零点间隔。此处要求精确实现整个中心运动并保持 $U_x(0,t)=0$。只指定若干个时刻没有这个结论。
+
+\lead{固定一个 $D$，让反向区域穿过原侧边，仍是不同的问题。第 12 至 15 页说明初始区间端点与外侧穿零各缺什么。本文没有确定第 66 稿原边界的下一零点，一维原题未决。}
+
+\pp{02\quad 反例需要满足的量词}{有限次、局部无限次与同一份初值}
+\ret 定理 A 从任一非零初值逐次构造零点图 $\gamma_j$。设 $O=\{f\ne0\}$，在 $O$ 的补集上令 $\Theta=+\infty$。则
+\[
+ \Theta(x)=\lim_{j\to\infty}\gamma_j(x)\quad (x\in O),\qquad
+ T_{\max}(f)=\min_x\Theta(x).
+\]
+若一份紧支光滑初值在中心强制产生 $t_j\uparrow T<\infty$ 的零点，就已足够。即使另外某处先失去光滑性，原题的全称命题也被否定。
+
+\sect{已有三类构造}
+\textbf{有限段。} \geo 第 22 至 28 节给出相同的中心附近历史和不同的下一段。这说明给中心补下一轮时，外面的初始位移可能起决定作用。\prev{wave_1d_cascade}{第 18 稿}和\lip 可在共同时间内实现任意有限次穿零，甚至可以控制初始斜率。所取初值随次数改变。第 19 稿有一列初值趋于光滑极限，中心位移却不趋于相应解的位移。
+
+\textbf{局部无限段。} \prev{wave_1d_shrinking_domain}{第 55 稿}与\core 各自给出同一个局部解的无限次穿零。前者振幅有界，后者振幅无界。两者的反向特征都在到达初始线前从侧边离开。仅在初始线把已有位移乘以截断函数，尚未确定这些入射数据。
+
+\textbf{侧边以外。} 第 57 至 64 稿越过高斯端点，解出一条原入射线到它自己的零点。第 65、66 稿在穿零以后继续沿物理速度 $-|U|$ 推进。已解出的正值区域包含相邻两轮发出的特征的交点。若沿另一族退回发射零点，就离开了原物理边界。
+
+\sect{本文检验的两种做法}
+能否随 $N$ 增大 $D$，使更多轮落在原区域内，再抽取初值极限？若固定 $D$，延拓不同有限段所得的初值是否还要逐段调节？以下分别处理。
+
+\pp{03\quad 参考解与中心数据}{局部解中已知的时间和长度}
+用\core 第 1、2、11 页的记号。令 $Y''=-Y^3,\ Y(0)=1,\ Y'(0)=0$，$P$ 为相邻零点的间隔，$\tau_j=(j-1/2)P$ 为第 $j$ 个正根。记
+\[
+ \begin{gathered}
+ Q(z)=e^{-z^2/2},\quad X(z)=\int_0^z Q(w)\,\dd w,\quad
+ I=\int_0^P |Y|\,\dd s=\pi/\sqrt2,\\
+ H(s)^2=D^2+\left(\int_0^s B(w)\,\dd w\right)^2,\qquad
+ Z(H)^2=2\log H-\log\log H-C_0,\\
+ \lambda=D^2/H^2,\quad
+ \frac{A'}{A}=\frac{2Z(H)^2-3}{5}\frac{-\lambda'}{\lambda},\quad
+ A(0)=1,\qquad t'(s)=\lambda/A,\quad t(0)=0 .
+ \end{gathered}
+\]
+$B$ 为该稿选定的非负光滑偶周期函数，周期 $P$，均值一，在根附近为零。固定充分大的 $C_0$ 及这些辅助函数。令 $D$ 充分大。
+
+在 $|z|<Z(H(s))$ 有真解 $U_D$，
+\[
+ x=\lambda(s)X(z),\qquad U_D(x,t(s))=A(s)Q(z)V(z,s).
+\]
+此解空间、时间均为偶对称。中心零点为 $t_j=t(s_j)$，$s_j=\tau_j+O(\log H_j/H_j)$，$H_j=H(\tau_j)$。记 $A_j=A(\tau_j),\lambda_j=\lambda(\tau_j)$。有
+\[
+ U_{D,t}(0,t_j)=(-1)^j\frac{A_j^2}{\sqrt2\lambda_j},\quad
+ t_{j+1}-t_j\sim P\lambda_j/A_j,\quad T_D=t(\infty)<\infty .
+\]
+
+\sect{精确实现的含义}
+比较解 $u$ 的初速度为零，且在 $0\le t\le t_N$ 上满足
+\[
+          u(0,t)=U_D(0,t),\qquad u_x(0,t)=0 .\tag{1}
+\]
+在讨论缩放时先退回本页的坐标。允许对比较解的外部作任意光滑改动。第 7 至 10 页只需它在所比较的闭反向区域及其邻域内光滑。
+
+\pp{04\quad 从中心向外恢复}{横截穿零时也有侧向唯一性}
+设 $u$ 在右半侧的闭区域
+\[
+ \cK_b=\{(x,t): |t|\le b,\quad 0\le x\le R(|t|)\},\qquad
+ R'(t)=-|u(R(t),t)|,\quad R(b)=0\quad(0\le t\le b)
+ \tag{2}
+\]
+及其邻域内光滑，关于时间为偶函数，所有零点都满足 $u_t\ne0$。只在此节和下两页把 $u$ 记为参考解。若解只给到 $b$，可先缩短时间再取极限。由零初速度及方程递推，时间偶反射是光滑的。
+
+\sect{引理一}
+另一光滑解 $\wt u$ 若在中心线 $[-b,b]$ 上与 $u$ 有相同的值和空间导数，并在这个区域上有定义，则两解在 $\cK_b$ 上相同。
+
+\sect{为什么穿零处要换坐标}
+非零处把 $x$ 当作演化变量，差满足一个严格双曲方程。横截零点附近则将两份解各自反解为 $t=\phi(x,y)$，其中 $y=u$ 或 $y=\wt u$。在已经重合处两套反函数都存在于同一小邻域。记
+\[
+ p=\phi_y,\quad q=\phi_x,\qquad
+ (1-y^2q^2)p_y=y^2(p^2q_x-2pq p_x),\qquad p_x=q_y .
+\]
+这是\ret 第 16 节的反解公式，这里 $q$ 没有乘上 $y$。缩小邻域使 $|yq|<1/2,\ |p|\ge c>0$。对 $y\ne0$ 写为
+\[
+ \partial_x\binom p q=A_0\partial_y\binom p q,\qquad
+ A_0=\begin{pmatrix}0&1\\1/H_0&D_0\end{pmatrix},\quad
+ H_0=\frac{y^2p^2}{1-y^2q^2},\qquad D_0=\frac{2q}{p} . \tag{3}
+\]
+下两页的 $H_0,D_0$ 仅为局部系数。在 $y=0$ 上 $p_y=O(y^2)$。这使得对两份解取差时的非齐次项没有负幂损失。
+
+\pp{05\quad 零点附近的能量}{让通量的右下角恒为零}
+令 $P_1=p-\wt p,\ Q_1=q-\wt q,\ L=(P_1,Q_1)^t$。由式 (3)
+\[
+ L_x=A_0 L_y+\binom0g,\qquad
+ g=(H_0^{-1}-\wt H_0^{-1})\wt p_y+
+                       (D_0-\wt D_0)\wt q_y .
+\]
+因为 $H_0^{-1}=y^{-2}p^{-2}-q^2p^{-2}$ 且 $\wt p_y=O(y^2)$，有 $|g|\le C(|P_1|+|Q_1|)$。取
+\[
+ S=\begin{pmatrix}1+H_0D_0^2&-H_0D_0\\-H_0D_0&H_0\end{pmatrix},
+ \qquad S A_0=\begin{pmatrix}-D_0&1\\1&0\end{pmatrix}.
+\]
+于是
+\[
+ e=L^tSL=P_1^2+H_0(Q_1-D_0P_1)^2\asymp P_1^2+y^2Q_1^2,
+ \qquad J=L^tSA_0L=2P_1 Q_1-D_0 P_1^2 .
+\]
+通量对系数求 $y$ 导数只产生 $-(D_0)_yP_1^2$，没有需要用 $e$ 控制的 $yQ_1^2$。又 $(H_0)_x=O(y^2)$，故
+\[
+ \partial_x e-\partial_y J
+ = L^t\{S_x-(S A_0)_y\}L+2H_0(Q_1-D_0P_1)g
+ \le C e .\tag{4}
+\]
+两侧原本都是光滑量，式 (4) 连续通过 $y=0$。在跨零区间上积分，零点处的内部通量精确抵消。
+
+\sect{移动边界}
+两条特征作为 $y$ 对 $x$ 的曲线，其速度为
+\[
+           \frac{\pm 1/|y|-q}{p} .
+\]
+它们恰为 $-A_0$ 的特征值。取左端点速度为较大者，右端点为较小者，积分式 (4) 的边界贡献非正。即使 $p<0$，将端点按 $y$ 排序后也是这个选择。由零初能量得 $P_1=Q_1=0$，再由起始值相同得到 $\phi=\wt\phi$。
+
+\pp{06\quad 在完整区域中比较}{端点经过零时怎样继续}
+设已知等式直到 $x=x_0$。在该截面上的每个横截零点附近，两份解的反函数初值相同，因为 $\phi_y=1/u_t,\ \phi_x=-u_x/u_t$。除 $x_0=0$ 使用给定数据外，这些等式也可由已知部分取极限得到。
+
+\sect{边界的正则性}
+在参考解上，任一穿零特征 $x=x(t)$ 满足
+\[
+ \frac{\dd}{\dd t}u(x(t),t)\bigg|_{t=t_*}=u_t(x(t_*),t_*)\ne0.
+\]
+故 $|\dd x/\dd t|\asymp |t-t_*|$，逆函数在此绝对连续，斜率至多为 $C|x-x_*|^{-1/2}$。式 (4) 可以在穿零前后分别积分再取极限。特征零点孤立，在紧段内只有有限个。小邻域内部的辅助边界可从非零点起步，保持足够短，实际外边界则用参考解本身的特征。
+
+\sect{截面的覆盖}
+$0\le x_0<R(0)$ 时，截面为一个时间闭区间。每个内点取稍宽的小区间，以两条向内特征为边界向右推进。截面端点一侧用原边界，另一侧从区间内部起步。非零处用 $x$ 为时间的严格双曲能量，零附近用式 (4)。在反函数坐标内取两份反解都有定义的邻域，在物理坐标下得到同一特征区间上的相等。对端点可先在解的光滑邻域中取反解。所得区间的内部及相对端部包含稍小的覆盖，有限覆盖给出共同正的推进长度。
+
+等式由连续性在极限截面上保持，所以可一直推到 $R(0)$。这证明引理一。若另一解只在同形区域中已知，只要参考区域在其中，证明相同。若两顶点时间不同，如何确认包含关系见第 11 页。
+
+\lead{在时间方向，初始位移与零速度决定反向区域内的运动。在空间方向，中心位移与中心空间导数又确定这块区域内的初始位移。这两种唯一性都只在已有光滑解之间使用。}
+
+\pp{07\quad 随轮数放大初始尺度}{保持完整中心运动的代价}
+考虑一列 $D\to\infty,\ N\to\infty$，两者之间不作速率假设。取
+\[
+ m=\min\{N,\lfloor Z(D)/I\rfloor\},\qquad I=\pi/\sqrt2 .
+\]
+设每份比较解在全空间光滑至 $t_N$，初速度为零，并满足式 (1)。将其任意平移空间中心、反号及作方程允许的缩放。记缩放后初始位移为 $f$，第 $N$ 个中心零点时刻为 $L$。
+
+\sect{定理二}
+有
+\[
+ \begin{aligned}
+ \liminf \frac{L\|f'\|_\infty}{m^2}&\ge PI,\\
+ \liminf \frac{\log\big(L^k\|f\|_\infty^{k-1}
+               \|f^{(k)}\|_\infty\big)}{m^2}
+       &\ge (k-1)\frac{\pi^2}{4}\qquad(k\ge2).
+ \end{aligned}\tag{5}
+\]
+第二行对每个固定整数 $k$ 成立。若第 $N$ 个中心零点的反向特征区域全部留在第 56 稿的原构造域内，则 $m=N+O(1)$。因此在共同有界时限下，任意改变实际反向区域之外的初值都不能获得一致的一阶导数界。
+
+\sect{缩放}
+去掉平移及反号，变换为 $\wt u(x,t)=(b/a)u(ax,bt)$，其中 $a,b>0$。时间变为原来的 $1/b$，初始位移的 $k$ 阶导数乘 $ba^{k-1}$。式 (5) 中的两个分子都保持不变。以下仅在第 3 页原坐标中证明。
+
+\sect{证明的范围}
+只用前 $m-O(1)$ 个零点。它们全部可由原构造域的内部控制。因此后面的比较不需要对第 57 至 66 稿尚未到达的外部区域作任何假设。若比较解只给在包含这块较小区域的邻域上，证明依然成立。
+
+\pp{08\quad 找到起始位置}{前几轮的真实反向特征留在哪里}
+取固定大整数 $K$，令 $n=m-K$。对充分大的 $m$ 有 $n>0$。在
+$0\le s\le (Z(D)/I+2)P$ 上，
+\[
+ H/D=1+O(\log D/D^2),\quad
+ \log A=O((\log D)^2/D^2),\quad Z(H)=Z(D)+o(1).
+\]
+这些界由第 3 页公式直接积分得到。故 $t_n=(P+o(1))m$。从 $(0,t_n)$ 沿物理右侧反向特征走，记 $z(s_n)=0$，则
+\[
+ z_s=b_0 X(z)/Q(z)-|V(z,s)|,\qquad b_0=-\lambda'/\lambda .
+\]
+
+\sect{到达初始线之前的误差}
+在 $s=0$ 或首次到达侧边以前，按\core 第 12 页，$z$ 向过去单调增加，且
+\[
+ |b_0 X/Q|+\big||V|-|Y|\big|\le C M(z),\quad
+ M(z)=D^{-1}(1+z)e^{z^2/2}(1+Z(4D)^2-z^2).
+\]
+这里可用该稿 $H_0=D$ 的时间带。根附近 $b_0=0$，在 $B$ 的支集上 $|Y|$ 有固定正下界。故每个完整周期行程至少 $I/2$，每个单位 $z$ 区间内停留的 $s$ 时间有统一上界。由
+$M(z)\lesssim e^{-C_0/2}\exp(-(Z(4D)^2-z^2)/4)$，
+沿线误差积分为 $O(1)$，与 $m,D,N$ 无关。因此
+\[
+ z(s)=\int_s^{s_n}|Y(w)|\,\dd w+O(1).
+\]
+$K$ 足够大时右端至多 $Z(D)-2$，排除了中途出界。记
+\[
+ z_*=z(0)=Im+O(1),\qquad R(0)=X(z_*). \tag{6}
+\]
+若第 $N$ 个零点的整个反向区域原本就在构造域内，则由\core 第 12 页的同一行程估计 $N\le Z(H_N)/I+O(1)$。因 $H_N\lesssim D+N$，先得 $N=O(\sqrt{\log D})$，再得 $N\le Z(D)/I+O(1)$。
+
+\pp{09\quad 从时间线回到初始线}{高斯尾部强制出现的大斜率}
+第 8 页的反向区域含在第 56 稿构造域内。其零点横截，因为该区域的每条竖线在 $t=0$ 有严格正的初值，且沿竖线 $U_{tt}=(UU_{xx})U$。用时间偶反射和引理一（参考解为 $U_D$），比较解初值 $F$ 在 $[0,X(z_*)]$ 必等于 $U_D(\cdot,0)$。
+
+\sect{只需二阶余项}
+在\core 式 (7) 中取 $\eta=0$。奇偶性和 $\beta(0)=0$ 给出 $S(z,0)=0$，一次修正都消失。由该稿第 10 页式 (13) 后的逐点界，写 $h(z)=h(z,0)$，则
+\[
+ F(X(z))=Q(z)(1+h(z)),\qquad
+ (1+z)|h|+|h_z|+\frac{|h_{zz}|}{1+z}\lesssim M(z)^2 .
+\]
+对 $0\le z\le z_*$，利用 $X'=Q$ 得
+\[
+ \begin{aligned}
+ F'(X(z))&=-z(1+h)+h_z=-z+O(M(z)^2),\\
+ F''(X(z))&=e^{z^2/2}\{-1-h-zh_z+h_{zz}\}.
+ \end{aligned}\tag{7}
+\]
+于是 $\|F'\|_\infty\ge Im-O(1)$。由 $t_N\ge t_n$ 即得式 (5) 第一行。
+
+\sect{二阶常数的来源}
+取 $z_0=z_*-1$。在 $[z_0,z_0+1/2]$ 上，$(1+z)M(z)^2=o(1)$，因为距 $Z(4D)$ 至少还有固定余量。故
+\[
+ |F''(X(z_0))|=(1+o(1))e^{z_0^2/2},\qquad
+ z_0^2/2=(\pi^2/4)m^2+O(m).
+\]
+同时 $F(0)=1+o(1)$。在这个被确定的初始区间上，由式 (7) 也有 $|F''|\lesssim(1+z_*)e^{z_*^2/2}$。因而二阶对数主项在该区间已经确定，外部截断无法消除它。
+
+\pp{10\quad 更高阶的代价}{在同一短区间取有限差商}
+固定整数 $k\ge3$。只用式 (7) 的二阶信息。在第 9 页区间上取
+\[
+ z_l=z_0+l/z_0,\quad x_l=X(z_l),\quad
+ d=e^{-z_0^2/2}/z_0,\quad \xi_l=(x_l-x_0)/d,\quad
+ 0\le l\le k-2 .
+\]
+对充分大的 $m$，所有点都在所取区间内。换元 $z=z_0+w/z_0$ 得
+\[
+ \xi_l=\int_0^l e^{-w-w^2/(2z_0^2)}\,\dd w\to 1-e^{-l},
+ \qquad e^{-z_0^2/2} F''(x_l)\to -e^l .
+\]
+极限值在互异节点上正是 $-1/(1-\xi)$。它在这些极限节点上的 $k-2$ 阶差商为
+\[
+               -\prod_{l=0}^{k-2}(1-\xi_l^{\,\rm lim})^{-1}\ne0 .
+\]
+这是从一阶差商开始归纳的有理恒等式。用差商中值定理与缩放，得到
+\[
+ \|F^{(k)}\|_\infty\ \gtrsim_k\
+   e^{z_0^2/2}d^{-(k-2)}
+     =z_0^{k-2}e^{(k-1)z_0^2/2}.
+\]
+结合 $F(0)=1+o(1)$ 和 $t_N\ge t_n$，证明式 (5)。
+
+\sect{对初值极限的含义}
+只要 $D,N$ 同时趋于无穷，就有 $m\to\infty$。即使实际只用第 56 稿带内的前一小部分轮次，$L$ 有共同上界时 $\|f'\|_\infty$ 也趋于无穷。由此不能按\ret 定理 G 的办法得到光滑紧支极限。
+
+\lead{式 (5) 使用了式 (1) 的完整轨迹。第 19 稿仅指定穿零时刻及速度的构造不受此限制。若容许中心轨迹改变，或不再保持中心空间导数为零，引理一的输入就已改变。}
+
+\pp{11\quad 回到一个固定的参数}{不同有限段的初始位移自动相同}
+现在固定 $D$。先单独考虑如下尚待完成的工作。对每个 $n$，从中心数据式 (1) 得到时间偶、空间偶的光滑解 $u_n$，定义在直到 $t_n$ 的完整闭反向特征区域及其邻域上。只要求在各自的区域内有解。用 $R_n(t)$ 表示右边界，$r_n=R_n(0)$。要求区域内零点横截。这一要求对从正初始分支得到的区域自动成立。
+
+\sect{命题三\quad 嵌套}
+若有上述各段，则对 $m>n$，
+\[
+ R_m(t)>R_n(t)\quad (0\le t\le t_n),\qquad
+ u_m=u_n\quad\text{在第 $n$ 个区域内} .\tag{8}
+\]
+左右两侧关于 $x=0$ 对称。证明只看 $x\ge0$。当 $x=0$ 时，较大区域的上端时刻 $t_m$ 严格大于 $t_n$。以 $x$ 递增的次序找两条上端曲线的第一次接触。直至接触，包括接触截面，可在较小区域内用第 6 页的证明向外推进。故两解在那里已重合。
+
+若在 $t=t_c$ 接触，在 $[t_c,t_n]$ 上两条边界都满足同一个方程 $X'=-|u_m(X,t)|$，且在 $t_c$ 同点。由唯一性，$R_m(t_n)=0$。这与 $t_n<t_m$ 及 $R_m$ 严格递减矛盾。接触在 $t_c=0$ 时也一样。因此式 (8) 成立。
+
+\sect{初始线上的一个函数}
+令 $\Rin=\lim_n r_n$。得到唯一的光滑正函数
+\[
+ F(x)=u_n(x,0)\quad (|x|\le r_n),\qquad |x|<\Rin .
+\]
+正性由横截性、初速度为零及中心正值推出。故固定 $D$ 时，只要解出了每个完整区域，初值就已经在旧区间上逐点相同。新问题集中在两端新增加的部分。当前第 66 稿尚未解出所有这些完整区域。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\fill[paper] (0,0)--(9,0)..controls (6,1.1) and (0,2.05)..(0,3.1)--cycle;
+\fill[teal!17] (0,0)--(5.45,0)..controls (3.6,.72) and (0,1.1)..(0,1.85)--cycle;
+\draw[ink,->] (0,-.1)--(0,3.5) node[left] {$t$};
+\draw[ink,->] (-.12,0)--(10.85,0) node[below] {$x$};
+\draw[thick,teal] (9,0)..controls (6,1.1) and (0,2.05)..(0,3.1) node[left] {$t_m$};
+\draw[thick,ink] (5.45,0)..controls (3.6,.72) and (0,1.1)..(0,1.85) node[left] {$t_n$};
+\draw[ultra thick,ink] (0,0)--(5.45,0);
+\draw[ultra thick,teal] (5.45,0)--(9,0);
+\draw[ink] (5.45,.1)--(5.45,-.1) node[below] {$r_n$};
+\draw[teal] (9,.1)--(9,-.1) node[below] {$r_m$};
+\node[ink] at (1.54,.47) {已确定的初值};
+\node[teal] at (6.33,.34) {新增};
+\node[teal] at (5.25,1.72) {$R_m(t)$};
+\node[ink] at (3.65,1.07) {$R_n(t)$};
+\end{tikzpicture}
+
+{\small 右半区域示意。只表示边界的次序，省略时间反射的一半。}
+\end{center}
+
+\pp{12\quad 极限初始区间}{一个紧支初值还需要哪一步}
+沿用第 11 页的完整区域假设。若 $\Rin<\infty$ 且 $F$ 的各阶导数在 $\Rin$ 左侧有有限极限，则有一份偶的 $f\in C_c^\infty(\R)$ 实现全部初始区间。事实上用光滑延拓定理把端点各阶导数接到外侧，再作偶反射与截断即可。也可将各阶 Taylor 单项式各乘一个支集逐次缩小的光滑截断，使第 $k$ 项在所有 $l<k$ 阶范数下至多为 $2^{-k}$。
+
+若该初值有全局光滑解，由\geo 第 19 节的正向唯一性，它在每个反向区域上与 $u_n$ 相同。中心时间零点累积于 $T_D$，与 $f(0)>0$ 矛盾。因此这会给出反例。上述延拓不需要证明截断以后的外侧区域一直光滑到 $T_D$。
+
+\sect{端点值必须严格为正}
+还可推出 $F(\Rin-)>0$。反设延拓后 $f(\Rin)=0$。由\ret 第 17 节，在 $\Rin$ 附近有直到 $T_D$ 的光滑局部解 $w=fV$，其中 $V>0$。取 $\rho>0$ 充分小，则
+\[
+ 0<w(x,t)\le C(\Rin-x),\qquad
+       \Rin-\rho\le x<\Rin,\quad 0\le t\le T_D .
+\]
+从 $\Rin-\rho$ 向右、从 $r_n$ 向左，按速度 $\pm w$ 出发。两条线 $l(t),r(t)$ 满足
+\[
+ \Rin-l(t)\ge\rho e^{-CT_D},\qquad
+ \Rin-r(t)\le(\Rin-r_n)e^{CT_D}.
+\]
+大 $n$ 时它们在整段严格分开。两线间初值与 $u_n$ 相同，右线从 $R_n(0)$ 出发，因而应一直等于 $R_n$。具体地，先在 $u_n$ 已知的邻域内由正向唯一性比较，再由流唯一性保持右边重合。只要两线未相遇，闭区域仍在 $u_n$ 的定义域内，可继续比较。于是 $R_n(t_n)>0$，矛盾。
+
+故不能把全部初始区间的极限端点直接当作支集边界。若能光滑接回，须在外面另留一段再截断。
+
+\pp{13\quad 已知初始区间有多长}{整段高斯初始位移都不能另选}
+仍假定第 11 页的各个完整区域已构造。实际上
+\[
+       \Rin>X(Z(D)),\qquad F(X(z))=U_D(X(z),0)
+         \quad(0\le z\le Z(D)).\tag{8a}
+\]
+为此从 $z=Z(D)$、$s=0$ 出发，沿 $\dd x/\dd t=-|U_D|$ 向未来走。\core 第 11 页的构造略宽于闭区间。由第 8 页同一方程，$z$ 向未来非增，$Z(H(s))$ 非减，每个完整周期至少向中心推进 $I/2$。所以它在 $s=O(1+Z(D))$ 时到达中心，记物理到达时刻为 $b<T_D$。
+
+从 $(0,b)$ 反推恰好得到这条线。它和关于时间的反射之间的整个区域都在已知解内。任取 $t_n>b$，对这块区域和第 $n$ 个区域用第 11 页的比较，立即得式 (8a)。由于到达时刻严格早于某个有限的 $t_n$，这里第一式是严格不等式。
+
+\sect{从晚期重新取初始线的限制}
+取第 56 稿原区域中的充分晚的水平截面 $t=t_*$，其中
+$t_j<t_*<t_{j+1}$。假设从 $(0,t_{j+1})$ 到该截面的完整反向区域仍在原区域内。若底边整段 $U_{D,t}=0$，就在该截面作时间偶反射。反射所需较早时刻仍为正，且都在原区域内。事实上 $t_{j+1}-t_j\to0$，右端 $\lambda X(Z(H))$ 随时间不增，后者由对 $H$ 求导及 $H Q(Z)Z'(H)=o(1)$ 得到。
+
+由正向唯一性，反射后的中心轨迹与原轨迹相等。于是 $2t_*-t_{j+1}$ 必为紧邻的前一个零点 $t_j$，两点穿零速度的绝对值相同。可是
+\[
+             \frac{A_{j+1}^2}{\lambda_{j+1}}>
+             \frac{A_j^2}{\lambda_j} .
+\]
+这与第 3 页精确公式矛盾。故即使中心在某一峰顶静止，也不能将足以决定下一零点的整个截面当作零速度初始线。
+
+\pp{14\quad 第 66 稿的标号差距}{回到物理单位比较外侧所需的穿零速度}
+固定 $D$，取 $i=j-1$，$\eps=1/Z_i,\ \Lambda=\log(1/\eps)$，
+$\delta=\eps^{3/2}\Lambda,\ \nu=2/(\sqrt{10}-1)$。用\bridge 与\outerpaper 的 $B,C_\beta,C_\lambda,\Gamma$。以下 $r,t$ 是物理坐标，$x,\theta$ 是第 66 稿的放大坐标。
+\[
+ \begin{gathered}
+ r=\ell\lambda_i-L_x x,\quad t=t(\tau_i)+L_t\theta,\quad
+ (-1)^i U=L_u W,\\
+ L_x=\lambda_i\delta/H_i,\quad L_t=\lambda_i\sqrt\eps/A_i,\quad
+ L_u=A_i\eps\Lambda/H_i,\qquad L_x=L_tL_u .
+ \end{gathered}
+\]
+令 $v_i(r)$ 是前一轮零点图上的物理穿零速度绝对值。于是
+\[
+ \int_{r(B)}^{r} v_i(l)\,\dd l=L_u^2 b,\qquad
+ v_i(r(B))\asymp \frac{A_i^2}{\lambda_iH_i}\sqrt{\eps\Lambda}.
+ \tag{9}
+\]
+后一式由\cross 第 1 页及\outerpaper 第 14 页的换算得到，$W_\theta(B)\asymp\Lambda^{-1/2}$。
+
+\sect{若在这张图上到达下一零点}
+设 $A'$ 是 $\Gamma$ 向过去的下一零点，且 $B,C_\beta,A'$ 围成的整个区域已有光滑解，内部 $W>0$，底边沿这张图。对 $d=r(A')-r(B)$，记 $\bar v=d^{-1}\int_{r(B)}^{r(A')}v_i$。由第 66 稿式 (4)、第 65 稿式 (4)，
+\[
+ \boxed{\quad
+ \frac{d}{\lambda_i/H_i}\frac{\bar v}{v_i(r(B))}
+ \,\eps^{\,3\nu-3/2}\Lambda^{\,2\nu-3/2}\longrightarrow+\infty .\quad}\tag{10}
+\]
+由此可见两个比值的乘积必须发散。确实，$d\bar v\ge L_u^2 W(C_\beta)^2$，而 $\delta^\nu W(C_\beta)\to\infty$。式 (10) 展示两种可能的贡献，外侧区间的长度和穿零速度的平均值。不能只由标号发散认定物理位置发散。
+
+\sect{为何缩短出发时刻的间距会碰到另一种尺度}
+令 $q=P-\beta_\lambda=\lambda\Lambda^{-2/3}$。对固定 $\lambda>0$，第 66 稿的主项写成
+$\log(1/b_\lambda)\sim a q^2\Lambda/(2\eps)$，$a=1/\sqrt2$。若只形式上把此主项降到常数量级，就要取 $q\asymp\sqrt{\eps/\Lambda}$。可是第 65 稿式 (8) 的返回弧在共同竖线上的时刻已为
+\[
+             P-(\sqrt{3/a}+o(1))\sqrt{\eps\Lambda}.
+\]
+原构造用 $P-q+o(q)$ 严格早于这个时刻。把这两个表达式都沿用到形式尺度时，先后次序会颠倒，两个时间差的比值为 $\Lambda$ 量级。这里仅比较原公式，不能据此外推真实标号或排除其他延拓。
+
+\pp{15\quad 两侧怎样接到同一张图}{从一条边界转向它上下两侧的已知数据}
+对充分大的 $i$，在各轮都选同一个固定内部标号。记第 $i$ 轮的零点为 $B_i$。取相邻两对 $(B_{i-1},B_i)$ 和 $(B_i,B_{i+1})$，分别使用\bridge。由 $B_i$ 发出的两条已知弧，一条向未来，另一条向过去。两者都向物理大 $r$ 方向走，分别到达两对各自的交点。只使用两弧在各自已解区域上的迹，不预设共同的外侧解。
+
+\sect{以相同物理距离读出两弧}
+写 $l=r-r(B_i)$，沿两弧的时间为 $T_+(l),T_-(l)$，位移绝对值为 $h_+(l),h_-(l)$。各弧在到达交点之前除起点外严格为正，因而
+\[
+ T_\pm(l)=t(B_i)\ \pm\int_0^l\frac{\dd z}{h_\pm(z)},\qquad
+ h_\pm(l)^2=2v_i(r(B_i))\,l+O_i(l^{3/2}).
+ \tag{11}
+\]
+第二式由横截性得到，沿弧 $|U|=v_i(r(B_i))|t-t(B_i)|+O_i(|t-t(B_i)|^2)$，且 $l$ 为其时间积分。余项没有轮次一致性。
+
+\sect{两弧的中点一阶偏移}
+写 $v=v_i(r(B_i))$，$w=(-1)^i U_r(B_i)$。在两侧各取正向时长 $\tau=|t-t(B_i)|$。由 $U_{tt}(B_i)=0$ 和特征方程，
+\[
+ h_\pm=v\tau\pm wv\tau^2/2+O_i(\tau^3),\qquad
+ l=v\tau^2/2\pm wv\tau^3/6+O_i(\tau^4).
+\]
+反解第二式得 $\tau=\sqrt{2l/v}\mp wl/(3v)+O_i(l^{3/2})$。因 $\gamma'(r(B_i))=-w/v$，有
+\[
+ \frac{T_+(l)+T_-(l)}2=t(B_i)+\tfrac13\gamma'(r(B_i))l+O_i(l^{3/2}).
+\]
+故直接取两条外弧的时间中点，一般连零点图的切线也不能恢复。
+
+若在两弧之间已解出一张共同横截零点图 $t=\gamma(r)$，且到各弧之前没有其他零点，记
+\[
+ \begin{gathered}
+ r_l=r(B_i)+l,\quad M(l)=\int_{r(B_i)}^{r_l}v_i(r)\,\dd r,\qquad
+ I_\pm(l)=\left|\int_{\gamma(r_l)}^{T_\pm(l)}
+                           |U(r_l,t)|^3\,\dd t\right|,\\
+ E_\pm(l)=\iint_{\Omega_\pm(l)} |U|U_r^2\,\dd r\,\dd t .
+ \end{gathered}
+\]
+$\Omega_\pm(l)$ 为零点图、相应弧和 $r=r_l$ 的竖线所围区域。直接积分给出
+\[
+ \boxed{\quad I_\pm'(l)=\tfrac52 h_\pm(l)^2+6E_\pm(l)-3M(l) .\quad}\tag{12}
+\]
+这里两侧使用同一个 $M$。竖线上还留有三次矩的变化，不能由特征上的位移直接读出穿零速度。
+
+\pp{16\quad 物理坐标下的两侧积分}{已知弧能提供什么，仍缺什么}
+在每侧取 $\theta=\pm(t-t(B_i)),\ u=\pm(-1)^i U$，此处 $u>0$。沿上边 $\dd r/\dd\theta=u$，下边是 $u=0$ 的图，图上 $u_\theta=v_i$。对
+\[
+ \omega=u_\theta\,\dd r+u^2 u_r\,\dd\theta,\qquad
+ \dd\omega=2u u_r^2\,\dd r\wedge\dd\theta
+\]
+积分。沿图从左向右，再沿竖线向上，最后沿特征返回，得
+\[
+ M(l)+\int_{\text{竖线}} u^2u_r\,\dd\theta
+                     -\tfrac12 h_\pm(l)^2=2E_\pm(l).
+\]
+而 $I_\pm'(l)=h_\pm(l)^2+3\int_{\text{竖线}} u^2u_r\,\dd\theta$，因为移动上端的速度为 $1/h_\pm$，下端被积函数为零。消去竖线通量得到式 (12)。在两侧作差，
+\[
+ (I_+-I_-)'=\tfrac52(h_+^2-h_-^2)+6(E_+-E_-) .\tag{13}
+\]
+$E_\pm$ 各自非负，差没有已知的固定符号。即使两弧的位移绝对值接近，也尚不能用式 (13) 断言零点图接近水平。
+
+\sect{路线判断}
+第 64 稿的成功在于把零点前后的两个特征三角形放在同一张图上求解。第 66 稿增大的标号段仍满足 $b_\lambda\to0$，所需标号却至少为 $W(C_\beta)^2\to\infty$。该稿的估计对每个固定的 $\lambda>0$ 成立，不给出任意依轮次趋于零的 $\lambda$ 所需的余量。
+
+下一步宜固定 $D$，将第 15 页两段实际弧同时作为输入，从 $B_i$ 向外解两侧的时间反函数。要先到达两弧中较短一条的末端，再用相邻区域补足另一侧，追踪同一条物理边界。应同时记录新增初始区间上 $F$ 及其导数。仅有下一次穿零仍不足以证明第 11、12 页所需的全部延拓。
+
+\lead{本稿排除了增大 $D$ 后保持完整中心数据并抽取光滑极限的做法。固定参数下的外侧延拓、端点控制及一维原题仍未解决。}
+
+{\small \texttt{verify\_wave\_1d\_central\_trace.py} 核验代数、缩放和积分符号。区域上的唯一性、渐近估计及路线分析见正文。}
+\end{document}

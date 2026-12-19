@@ -8,6 +8,28 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 67 稿　中心运动确定的初始区间与反例构造
+
+[正文](wave_1d_central_trace.pdf)（16 页，[TeX](wave_1d_central_trace.tex)，[符号核验](verify_wave_1d_central_trace.py)）回顾反例路线，证明在零点横截的完整反向特征区域内，零初速度和中心两项数据 $U(0,t),U_x(0,t)$ 唯一确定初始位移。
+
+**增大第 56 稿的参数 $D$ 有不可消除的初值代价。** 要求精确实现其从初始时刻到第 $N$ 个中心零点的整段中心位移，并保留 $U_x(0,t)=0$。取 $I=\pi/\sqrt2$，$m=\min(N,\lfloor Z(D)/I\rfloor)$。将解任意缩放，记第 $N$ 次中心穿零时间为 $L$，初值为 $f$。当 $D,N$ 同时趋于无穷时，对固定 $k\ge2$ 有
+
+$$
+\begin{aligned}
+\liminf\frac{L\|f'\|_\infty}{m^2}&\ge PI,\\
+\liminf\frac{\log(L^k\|f\|_\infty^{k-1}\|f^{(k)}\|_\infty)}{m^2}
+ &\ge(k-1)\pi^2/4 .
+\end{aligned}
+$$
+
+前 $N$ 轮的反向区域全在原构造域内时，$m=N+O(1)$。这些界使用完整中心运动。第 18、19 稿只固定离散穿零数据，不受此结论限制。
+
+- 第 4 至 6 页证明横截穿零时从中心向外的唯一性。第 7 至 10 页用高斯尾部计算被迫出现的初始斜率与高阶导数。
+- 第 11 至 13 页固定 $D$。若每个有限段都解到完整反向区域，初始区间就严格嵌套，旧区间上的位移自动相同。若能在有限极限端点光滑接回，端点位移必须严格为正。
+- 第 14 至 16 页将第 66 稿的标号还原到物理单位，在同一个零点的上下两侧分别积分原方程，明确竖线上的剩余项。
+
+**固定 $D$ 的构造仍未完成。** 同一物理边界的下一次穿零和初始区间极限端点都尚未确定。一维原题未决。
+
 ## 第 66 稿　沿原物理边界越过相邻轮的交点
 
 [正文](wave_1d_outer_extension.pdf)（18 页，[TeX](wave_1d_outer_extension.tex)，[符号核验](verify_wave_1d_outer_extension.py)）从第 65 稿的 $C_\beta$ 继续沿同一条物理依赖边界 $\Gamma$ 向过去走。取前一轮 $i=j-1$ 的参数 $\varepsilon=1/Z_i$，$\Lambda=\log(1/\varepsilon)$。固定 $\lambda>0$，令出发时刻 $\beta_\lambda=P-\lambda\Lambda^{-2/3}$ 随轮次趋近 $P$。
@@ -1007,11 +1029,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[五十三页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[五十四页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 66 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 67 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1036,8 +1058,9 @@ $$
 | 原入射线自身在哪里穿零 | [第 64 稿](wave_1d_ray_zero.pdf)第 1、32、33 页给出相对实际交点的时间、位置和穿零速度。 |
 | 穿零后物理边界怎样接到前一轮 | [第 65 稿](wave_1d_lobe_bridge.pdf)第 10 页给出标号图，第 14 至 17 页给出外侧位置、通过时刻与导数。 |
 | 越过前一轮交点以后能解到哪里 | [第 66 稿](wave_1d_outer_extension.pdf)第 15 至 18 页给出实际交点、累计下降量及标号图。 |
+| 反例构造能否靠放大初始尺度取得光滑极限 | [第 67 稿](wave_1d_central_trace.pdf)第 4 至 13 页证明中心数据的唯一性、初始导数下界与固定参数时的区间嵌套。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十三页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十四页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1107,6 +1130,7 @@ $$
 | 64 | [原入射线的自身穿零位置](wave_1d_ray_zero.pdf)（33 页） | [TeX](wave_1d_ray_zero.tex) | [程序](verify_wave_1d_ray_zero.py) |
 | 65 | [相邻两轮的外侧衔接](wave_1d_lobe_bridge.pdf)（18 页） | [TeX](wave_1d_lobe_bridge.tex) | [程序](verify_wave_1d_lobe_bridge.py) |
 | 66 | [沿原物理边界越过相邻轮的交点](wave_1d_outer_extension.pdf)（18 页） | [TeX](wave_1d_outer_extension.tex) | [程序](verify_wave_1d_outer_extension.py) |
+| 67 | [中心运动确定的初始区间与反例构造](wave_1d_central_trace.pdf)（16 页） | [TeX](wave_1d_central_trace.tex) | [程序](verify_wave_1d_central_trace.py) |
 
 ## 编译与复核
 
@@ -1533,7 +1557,17 @@ python3 verify_wave_1d_outer_extension.py
 
 程序核验 31 项代数关系，包括移动标号的尺度、特征输运、连续模、边界积分与流导数。长区间延拓和极限由正文论证。
 
-[五十八组核验输出](verification.txt)
+第 67 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_central_trace.tex
+xelatex -halt-on-error wave_1d_central_trace.tex
+python3 verify_wave_1d_central_trace.py
+```
+
+程序核验 33 项代数关系，涉及反函数方程、能量与特征速度、初值缩放、高斯尾部和两侧的积分符号。唯一性、区间嵌套和渐近估计由正文证明。
+
+[五十九组核验输出](verification.txt)
 
 ## 一维数值试验
 
