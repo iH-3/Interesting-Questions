@@ -489,3 +489,45 @@ lower compression rate PASS
 moving ray expansion PASS
 limiting spacing exponent PASS
 slope coefficient PASS
+=== verify_wave_1d_past_ray.py.out ===
+r_xi PASS
+Z_xi PASS
+Z_theta PASS
+moving affine profile PASS
+F_xi PASS
+F_xixi PASS
+F_thetatheta PASS
+exact cancellation PASS
+first commutator PASS
+inverse graph PASS
+graph compatibility PASS
+symmetric determinant PASS
+flux matrix 00 PASS
+flux matrix 01 PASS
+flux matrix 10 PASS
+flux matrix 11 PASS
+weighted P derivative PASS
+unweighted Q derivative PASS
+slow speed PASS
+fast speed PASS
+side transport 1 PASS
+side transport -1 PASS
+boundary squares PASS
+slow density PASS
+fast density PASS
+fixed-z time PASS
+fixed-z space PASS
+edge sign -1 PASS
+edge sign 1 PASS
+Hardy derivative PASS
+pure derivative xi PASS
+pure derivative theta PASS
+physical slope PASS
+captured ray PASS
+label derivative PASS
+spacing exponent PASS
+endpoint equivalent PASS
+time reversal PASS
+weighted slope transport PASS
+small multiplier error PASS
+intersection time Jacobian PASS

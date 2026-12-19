@@ -8,6 +8,29 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 62 稿　穿零图的延长与原入射线上的时间差
+
+[正文](wave_1d_past_ray.pdf)（20 页，[TeX](wave_1d_past_ray.tex)，[符号核验](verify_wave_1d_past_ray.py)）沿第 61 稿的 $Y_\alpha$ 向过去继续走。**在新延长的整段上都保持 $y'=V/\varepsilon$，未换向。**
+
+从 $\xi=c/d$ 处的真实零点发出 $Z_d$，以它和 $Y_\alpha$ 的交点时间 $\tau_j(d)$ 给原线标记位置。存在固定小数 $\sigma>0$，使穿零图和交点都可以取到 $1\le d\le D_j=\Lambda^\sigma$。令
+
+$$
+ I(d)=\int_1^d u^{-2}e^{au^2/2}\,\mathrm du,\qquad
+ L_j=\frac{\tau_j(1)-\tau_j(2)}{I(2)} .
+$$
+
+在整个标号范围内一致有
+
+$$
+ -\tau_j'(d)=L_j d^{-2} e^{ad^2/2}(1+o(1)),\qquad
+ \Delta_j=\tau_j(1)-\tau_j(D_j)\sim\frac{L_j}{aD_j^3}e^{aD_j^2/2}.
+$$
+
+- 第 3 至 14 页以缩放后的位移作坐标，控制零点及其两侧的特征。误差随移动坐标 $r=a(c/\xi)^2/2$ 至多按固定次幂增长。
+- 第 15 至 20 页把零点标号的间距传到原入射线上。新段比两个固定标号之间的时间差长得多，但 $\Delta_j\to0$。沿线的 $\sqrt E$ 只减小了 $(a\sqrt c+o(1))\Delta_j/\sqrt\mu=o(1)$。
+
+**原入射线在这整段上仍为正。** 若它继续向过去首次遇零，该零点的时间严格小于 $\tau_j(D_j)$。尚未证明它自身的零点存在，也未确定位置。
+
 ## 第 61 稿　转折处两族真实特征的相遇
 
 [正文](wave_1d_turning_meeting.pdf)（19 页，[TeX](wave_1d_turning_meeting.tex)，[符号核验](verify_wave_1d_turning_meeting.py)）在第 56 稿的同一局部解上，把第 58 稿的入射线 $Y_\alpha$ 与从第 59 稿的真实零点发出的反向射线 $Z_d$ 延长到相遇。**交点处解严格为正。**
@@ -908,11 +931,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[四十八页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[四十九页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 61 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 62 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -932,8 +955,9 @@ $$
 | 穿零时两条特征如何分开 | [第 59 稿](wave_1d_edge_crossing.pdf)计算穿零极限、有符号特征的通过公式和依赖边界的实际走向。 |
 | 固定时刻出发的入射特征能追溯多远 | [第 60 稿](wave_1d_turning_scale.pdf)得到转折尺度上方的位置、斜率与两射线间距的渐近公式。 |
 | 从零点发出的射线与固定时刻的入射线怎样相遇 | [第 61 稿](wave_1d_turning_meeting.pdf)证明正值相遇，给出两种间距以及转折极限的斜率渐近。 |
+| 保持原入射线方向向过去还能走多远 | [第 62 稿](wave_1d_past_ray.pdf)给出随轮数增长的穿零图标号范围及原线上的相对时间差，新段上仍为正。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十八页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十九页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -998,6 +1022,7 @@ $$
 | 59 | [高斯端点附近的穿零极限与特征通过公式](wave_1d_edge_crossing.pdf)（13 页） | [TeX](wave_1d_edge_crossing.tex) | [程序](verify_wave_1d_edge_crossing.py) |
 | 60 | [入射特征的转折尺度与压缩率](wave_1d_turning_scale.pdf)（12 页） | [TeX](wave_1d_turning_scale.tex) | [程序](verify_wave_1d_turning_scale.py) |
 | 61 | [转折处两族真实特征的相遇](wave_1d_turning_meeting.pdf)（19 页） | [TeX](wave_1d_turning_meeting.tex) | [程序](verify_wave_1d_turning_meeting.py) |
+| 62 | [穿零图的延长与原入射线上的时间差](wave_1d_past_ray.pdf)（20 页） | [TeX](wave_1d_past_ray.tex) | [程序](verify_wave_1d_past_ray.py) |
 
 ## 编译与复核
 
@@ -1374,7 +1399,17 @@ python3 verify_wave_1d_turning_meeting.py
 
 程序核对 37 项恒等式，包括对数位移、特征坐标、平方通量和压缩率常数。特征矩形上的延拓、各尺度的误差界和极限的存在性由正文论证。
 
-[五十三组核验输出](verification.txt)
+第 62 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_past_ray.tex
+xelatex -halt-on-error wave_1d_past_ray.tex
+python3 verify_wave_1d_past_ray.py
+```
+
+程序核对 41 项恒等式，包括移动坐标、对称化与通量、两端特征密度和时间差公式。区间长度、延拓和相对误差的证明见正文。
+
+[五十四组核验输出](verification.txt)
 
 ## 一维数值试验
 
