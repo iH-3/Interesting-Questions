@@ -1,0 +1,399 @@
+% !TeX program = xelatex
+% 20261217q1, study 59. Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}\definecolor{teal}{HTML}{006963}
+\definecolor{muted}{HTML}{52677B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={高斯端点附近的穿零极限与特征通过公式},pdfsubject={20261217q1，第 59 稿，穿零尺度与两族特征}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 59}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad 一维原问题尚未解决}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p#1}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\Id}{\mathcal I}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\EE}{\mathcal E}
+\begin{document}
+\newcommand{\refold}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/9a80e220b1c8a3e8d2049123581ee374ce7a4738/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\E}{\mathcal E}\newcommand{\LL}{\mathcal L}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\newcommand{\cH}{\mathcal H}\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\old}{\refold{wave_1d_phase_correction}{第 56 稿}}
+\newcommand{\prevnote}{\refold{wave_1d_incoming_strip}{第 58 稿}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathfrak H}
+
+\newcommand{\uin}{u_{\rm i}}
+\newcommand{\wh}{\widehat\nu}
+\newcommand{\oo}{o(1)}
+\titlep{01\quad 直接求解穿零区域}{高斯端点附近的穿零极限与特征通过公式}
+考虑 $U_{tt}=U^2 U_{xx}$，$U(x,0)=f(x)\in C_c^\infty(\R)$，$U_t(x,0)=0$。\old 在收缩区域内构造了一个零初速度的光滑解，初始位移可作非负紧支延拓。本文继续求解同一个局部解，使用\prevnote 的物理坐标
+\[
+ x=\lambda_j(\ell-y/H_j),\quad t=t(\tau_j)+(\lambda_j/A_j)s,\quad
+ V=\frac{(-1)^j H_j}{A_j Z_j}U,\quad \eps=Z_j^{-1},\quad
+ \Lambda=\log(1/\eps).
+\]
+这里 $\ell=\sqrt{\pi/2}$，$H_j\asymp j,\ Z_j\sim\sqrt{2\log j}$，$\tau_j$ 为第 $j$ 个参考根。$s$ 是换算后的物理时间，不是第 56 稿的原时间参数。令
+\[
+ a=1/\sqrt2,\qquad C=\frac P{\int_0^P Y(w)^2\,\dd w},\qquad c=12\ell C ,
+\]
+其中 $Y''=-Y^3,\ Y(0)=1,\ Y'(0)=0$，$P$ 是相邻零点的间隔。
+
+\sect{定理一\quad 穿零尺度上的真解}
+取
+\[
+ y=\eps^{3/2}\Lambda\,\xi,\qquad s=\sqrt\eps\,\theta,\qquad
+ F_j(\xi,\theta)=\frac{V(y,s)}{\eps^2\Lambda}.
+\]
+则 $(F_j)_{\theta\theta}=F_j^2(F_j)_{\xi\xi}$。记
+\[
+ X_c(\theta)=-ac\,e^{a\theta^2/2}\int_{-\infty}^{\theta} e^{-a r^2/2}\,\dd r.
+\]
+\lead{在开集 $\xi>X_c(\theta)$ 的任意预先固定的紧子集上，充分大的 $j$ 有同一局部解的光滑延拓，且
+\[
+             F_j(\xi,\theta)\longrightarrow a(\xi\theta-c)
+                          \qquad\text{于 } C^1 .\tag{1}
+\]
+对每个固定 $\xi>0$，在 $\theta=c/\xi$ 附近有唯一的真实零点，穿零速度 $(F_j)_\theta$ 趋于 $a\xi$。}
+特别地，在高斯参考端点 $\xi=0$ 和参考时刻 $\theta=0$，放大位移趋于 $-ac$。常数项来自相位修正，若只保留上一稿的首项，便会漏掉它。
+
+\pp{02\quad 两种特征}{从同一个根出发的两种走向}
+固定 $t_0>0$，取定理一在 $\xi_0=c/t_0$ 处的真实根 $\theta_{0,j}\to t_0$。考虑两条方程
+\[
+ \frac{\dd X}{\dd\theta}=F_j(X,\theta),\qquad
+ \frac{\dd X}{\dd\theta}=|F_j(X,\theta)|,\qquad
+ X(\theta_{0,j})=\xi_0 .\tag{2}
+\]
+第一条是原方程的一条有符号特征。第二条向过去走时给出物理空间右侧的依赖边界，因为 $x$ 随 $\xi$ 减小而增加。
+
+\sect{定理二\quad 有符号特征的通过公式}
+在第一条线上，取充分大的固定 $y_{\rm b}>0$，记它在根的两边第一次到达 $y=y_{\rm b}$ 的时刻为 $s_{+,j},s_{-,j}$，前者为正，后者为负。定义
+\[
+ K_+(t_0)=\frac{c}{t_0}e^{-a t_0^2/2}-ac\int_{t_0}^{+\infty}e^{-a r^2/2}\,\dd r,\qquad
+ K_-(t_0)=K_+(t_0)+c\sqrt{2\pi a}.
+\]
+\lead{两个到达时刻都存在，并且
+\[
+ \frac{y_{\rm b}}{\eps^{3/2}\Lambda}
+ \exp\!\left(-\frac{a s_{\pm,j}^2}{2\eps}\right)\longrightarrow K_\pm(t_0)>0.
+ \tag{3}
+\]
+因此 $|s_{\pm,j}|\sim\sqrt{3\eps\Lambda/a}$，且
+\[
+ \frac{a}{2\eps}(s_{+,j}^2-s_{-,j}^2)\longrightarrow
+                         \log\frac{K_-(t_0)}{K_+(t_0)} .
+\]}
+这将同一真解上的穿零前后两段接到了一起。第 12 页还说明如何由正端常数反求穿零点。
+
+\sect{依赖边界}
+第二条线向过去走时，在穿零后仍向外走。其放大极限将在有限时间遇到 $X_c$。第 13 页计算它在此之前的轨道，包括越过高斯参考端点的部分。本文没有把第 58 稿中出发时间远离根的所有射线接过来，也未闭合原题的初值依赖区域。
+
+\pp{03\quad 对数项的来源}{重新放大第 56 稿的时间图}
+记 $\tau_j=(j-\tfrac12)P$，沿用\old 第 2 页的 $H,\lambda,A,t$。下标 $j$ 表示取在 $\tau_j$。因为旧时钟中的 $B$ 在各根的固定邻域内为零，$H,\lambda,A$ 在此为常数，旧时间参数正好等于 $\tau_j+s$。设
+\[
+ Q=e^{-z^2/2},\quad X(z)=\int_0^z Q,\quad r=X/Q,\quad T_0(z)=\int_0^z r,
+ \qquad z=Z_j+\eps u .
+\]
+于是 $y=H_j(\ell-X(z))$。置 $a_0=e^{C_0/2}/\sqrt2$。在 $|u|\le 13\Lambda$ 上，
+\[
+ \begin{aligned}
+ y&=a_0 e^{-u}\big(1+O(\eps^2\Lambda^2)\big),\\
+ D(u)&=\frac{H_j Q(z)}{Z_j y}=1+O(\eps^2\Lambda),\qquad
+                         (\log\xi)_u=-D(u).
+ \end{aligned}\tag{4}
+\]
+用 $Z_j^2=2\log H_j-\log\log H_j-C_0$ 及高斯尾积分即可。固定 $x_*>0$，令 $u_*$ 是 $\xi=x_*$ 对应的值，则
+\[
+ u_*=\tfrac32\Lambda-\log\Lambda+\log(a_0/x_*)+o(1).
+\]
+
+\sect{相位}
+为避免与第 58 稿的坐标混淆，写 $\beta=2v_{\rm old}(\tau_j)/H_j^2$，其中 $v_{\rm old}(s)=\int_0^s B$，故 $\beta H_j=2+O(H_j^{-2})$。第 56 稿式 (5) 的相位在新时间尺度下为
+\[
+ f(u)=\frac{2C\beta}{\sqrt\eps}\big((Z_j^2+1)T_0(z)-zr\big),\qquad
+ m=\beta zr,\quad d=\eps^{3/2}e^u .
+\]
+由 $r'=1+zr$，有 $T_0=(r/z)(1+z^{-2}+O(z^{-4}))$。代入得
+\[
+ f(u)=\frac{8\ell C}{a_0}\,d\big(1-u+O(\eps^2(1+\Lambda)^3)\big).
+ \tag{5}
+\]
+这些展开可作任意固定阶 $u$ 微分。对 $T_0$ 可把 $X(z)$ 换成 $\ell$，所引入的积分误差仅 $O(1+\log z)$，再对 $\int e^{z^2/2}\,\dd z$ 分部积分足够多次。故在 $\xi$ 的任意固定正紧区间上 $f\to-c/\xi$，各阶导数也收敛。
+
+\pp{04\quad 只在根附近演化}{保留原来的相容数据}
+用 $\eta$ 记旧时间图参数减去 $\tau_j$ 后再除以 $\sqrt\eps$。设
+\[
+ \varphi(\eta)=(-1)^jY(\tau_j+\sqrt\eps\,\eta)/\sqrt\eps,\qquad
+ \phi(\eta)=-C\eps^{3/2}\int_0^\eta\varphi(w)^2\,\dd w .
+\]
+则 $\varphi'(0)=a,\ \varphi''=-\eps^2\varphi^3$，$\phi$ 恰为旧稿的 $\Phi$ 在这个邻域的值。定义
+\[
+ W(u,\eta)=\varphi(1+m\phi),\qquad
+ \theta=S(u,\eta)=\eta-f(u)+h(u,\eta),\qquad
+ F_j(\xi,S)=D(u)\xi W(u,\eta).\tag{6}
+\]
+在重合处这正是旧稿式 (7)。旧符号中的时间修正 $L(k_*+\bar h)$ 除以 $\sqrt\eps$ 后整体记为 $h$。根附近旧 $L$ 恒为正一或负一，旧 $k_*$ 与 $z$ 无关，各固定阶时间导数至多为 $O((1+\log H_j)/H_j)$。
+
+\sect{精确的方程}
+令 $\widetilde W(u,S)=W(u,\eta)$，取旧稿同一批正则化解，记 $\wh=\nu/\eps$。由旧稿式 (2)，在当前的根邻域内
+\[
+ \widetilde W_{\theta\theta}=(\widetilde W^2+\wh)
+       (\MM\widetilde W-\eps^2\widetilde W),\qquad
+ \MM=\partial_{uu}-b\partial_u,\quad b=1+\eps^2u .
+\]
+当 $\nu=0$ 时正是原方程在这些坐标中的写法。记
+\[
+ E=W^2+\wh,\quad \rho=\varphi^2+\wh,\quad \omega=S_\eta^{-1},
+ \quad p=\omega W_\eta,\quad q=\omega S_u,\quad \HH=\omega^2-Eq^2 .
+\]
+代入式 (6)，逐项求导得
+\[
+ E(h_{uu}-b h_u-2q h_{u\eta})-\HH h_{\eta\eta}=\mathcal R,\tag{7}
+\]
+\[
+ -p\mathcal R=\HH W_{\eta\eta}+2Eq W_{u\eta}
+                  -E(\MM W+p\MM f)+\eps^2 E W .
+\]
+$\mathcal R$ 只通过 $h_u,h_\eta$ 依赖未知量。求解时不除以 $W$。在 $u=\uin=-12\Lambda$ 上，取原来正则化解的 $h,h_u$ 为数据。其余初始导数也来自原解。
+
+\pp{05\quad 估计的范围}{在变宽的时间区间上控制误差}
+给定要达到的最小正空间坐标 $x_*>0$ 和任意固定时间宽度。以 $R\ge 2$、$K>0$ 为足够大的固定常数，置
+\[
+        T(u)=R+K(u_*-u),\qquad |\eta|\le T(u),\quad \uin\le u\le u_* .
+\]
+$R$ 给最终时间范围和相位偏移留出余量，$K$ 控制两侧通量，具体见第 8、9 页。$T=O(1+\Lambda)$，故 $\sqrt\eps T=o(1)$，可一直使用根附近的公式。先取充分大的固定 $L>x_*$，记 $\xi=L$ 对应 $u=u_L$，有
+\[
+              d\Lambda\asymp 1/\xi,\qquad
+ \sup_{\uin\le u\le u_L} T(u)^N d\Lambda
+       \le C_{N,R,K,x_*}(1+\log L)^N/L
+ \tag{8}
+\]
+对任意固定 $N$ 成立。第 6 至 8 页只在 $u\le u_L$ 工作。各处 $N$ 表示可增大的固定整数，不随 $j,L$ 改变。
+
+\sect{恢复缩放后的初始量}
+旧稿中 $Z_0^2-Z_j^2=O(1)$，其式 (6) 前的权 $M$ 在 $u=\uin$ 上为 $O(\eps^{12}(1+\Lambda))$。由该稿第 8 页和式 (13)，$0\le i\le5$ 时在初始区间有
+\[
+ \begin{aligned}
+ \|\partial_u^i h_\eta\|_2+
+ \|\sqrt\rho\,\partial_u^{i+1}h\|_2
+ &\lesssim\eps^{3/4} M^2+O(\eps^{100}),\\
+ \|h\|_\infty&\lesssim \eps^{1/2} M^2+O(\eps^{100}).
+ \end{aligned}\tag{9}
+\]
+每次 $u$ 微分带来 $\eps\partial_z$。新时间积分开平方带来 $\eps^{-1/4}$，而 $\sqrt\rho=\sqrt{Y^2+\nu}/\sqrt\eps$，故两项得到相同指数。$k_*$ 项可用任意固定幂控制。旧稿第 10 页的上确界还给出初始 $\partial_u^i(h_u,h_\eta)$ 在 $0\le i\le4$ 时均为 $O(M^2)+O(\eps^{100})$。
+
+\sect{基本量}
+由第 3、4 页，$|\varphi|\asymp|\eta|$，$\varphi'=a+O(\eps^2 T^4)$。记 $n=m\phi$，则 $n$ 及所需的固定阶导数为 $O(T^N d)$，$f$ 的固定阶导数为 $O(d\Lambda)$，而 $\MM f=O(d)+O(\eps^{100})$。最后一条是下一页所用的抵消。
+
+\pp{06\quad 零点处的消项}{保留一个对数因子就足够}
+记 $\mathcal R(0)$ 为 $h_u=h_\eta=0$ 的值。对 $0\le i\le5$ 证明
+\[
+ \frac{|\partial_u^i\mathcal R(0)|}{\sqrt\rho}
+       \lesssim T^N(\Lambda d^2+\eps^{90}).\tag{10}
+\]
+注意这里是 $\Lambda d^2$。若多出一个 $\Lambda$，到达固定 $\xi=L$ 时就不能由此证明误差随 $j$ 趋于零。
+
+\sect{逐项计算}
+记 $d_0=C\eps^{3/2}$。由 $\LL(zr)=2+2zr,\ \LL T_0=1$，其中 $\LL=\partial_{zz}-z\partial_z$，有
+\[
+ \begin{aligned}
+ \MM m&=2\eps^2(\beta+m),&
+ \MM f&=d_0\beta(2Z_j^2-2)-4d_0 m,\\
+ W_{\eta\eta}&=-\eps^2\varphi^3(1+n)-4d_0 m\varphi^2\varphi',&
+ \MM W&=2\eps^2\varphi\phi(\beta+m).
+ \end{aligned}
+\]
+先取 $\wh=0$。此时 $p=W_\eta,\ q=-f_u$。在 $-p\mathcal R(0)$ 中，先将 $\HH$ 换成一、暂不计混合项，除以 $\varphi^2$。因 $\beta$ 比 $\eps$ 的任意幂都小，留下
+\[
+ -\eps^2\varphi n^2(1+n)+
+        4d_0m\big((1+n)^2 W_\eta-\varphi'\big)+O(\eps^{100}).
+\]
+两项均为 $O(T^N d^2)$。恢复混合项会多出 $O(T^N\Lambda d^2)$，因为 $W_{u\eta}=O(T^N d)$。恢复 $\HH$ 的误差至多为
+\[
+ CT^N(d\Lambda)^2(\eps^2+d)\lesssim T^N\Lambda d^2
+\]
+其中用了 $d\Lambda$ 有界。以上各项作固定阶 $u$ 微分仍成立，分母 $p$ 有一致正下界。
+
+\sect{恢复正则化}
+旧稿的 $\sqrt\nu\le H_0^{-2}$ 使 $\sqrt{\wh}$ 比 $\eps$ 的任意固定幂都小。未除权的分子改变 $O(T^N\wh)$。用 $\wh/\sqrt\rho\le\sqrt{\wh}$ 即得式 (10)。这些约分只在已知的参考函数上进行，约去 $\varphi^2$ 的表达式在根处光滑。
+
+\pp{07\quad 统一能量}{保留主增长率}
+在 $u\le u_L$，暂假定
+\[
+ T^N\left(\eps^2+d\Lambda+
+   \sum_{i=0}^4\|\partial_u^i(h_u,h_\eta)\|_\infty\right)\le\delta
+ \tag{11}
+\]
+其中 $\delta$ 充分小。以下各有限次乘积所需的 $N$ 取共同上界，再据此选取 $L$。此时 $\HH\asymp1$，$\A=E/\HH\asymp\rho$。令 $w_i=\partial_u^i h$，定义 $\F_i$ 使微分后的式 (7) 为
+\[
+ \A(w_{i,uu}-2q w_{i,u\eta})-w_{i,\eta\eta}=b\A w_{i,u}+\F_i.
+\]
+记 $D_i=w_{i,u}-2q w_{i,\eta}$，取
+\[
+ e_i=\tfrac12(\A D_i^2+w_{i,\eta}^2),\quad
+ l_i=(w_{i,u}-q w_{i,\eta})w_{i,\eta},\quad
+ \cH^2=\sum_{i=0}^5\int_{-T}^T e_i\,\dd\eta.
+\]
+这次方程不含未微分的 $h$，故能量也无需零阶项。逐项计算有
+\[
+ \partial_u e_i-\partial_\eta l_i=
+ (b\A w_{i,u}+\F_i-2\A q_u w_{i,\eta})D_i+
+ \tfrac12\A_uD_i^2+q_\eta w_{i,\eta}^2.\tag{12}
+\]
+$\cH$ 控制各 $\|\sqrt\rho\, w_{i,u}\|_2$ 和 $\|w_{i,\eta}\|_2$，常数不依赖 $T$。
+
+\sect{微分误差}
+由式 (7)、(10)、(11)，
+\[
+ \begin{aligned}
+ |\A_u|/\A+\sqrt\A(|q|+|q_u|)+|q_\eta|&\lesssim\delta,\\
+ \|\F_i/\sqrt\A\|_2&\lesssim
+           T^N(\Lambda d^2+\eps^{90})+\delta\cH .
+ \end{aligned}\tag{13}
+\]
+第一行中 $q_\eta=\omega h_{u\eta}-q\omega h_{\eta\eta}$，用式 (7) 解出 $h_{\eta\eta}$，只增加 $T$ 的固定幂。第二行中 $\mathcal R/(\HH\rho)$ 对 $(h_u,h_\eta)$ 的偏导数及所需的显含 $u$ 导数都为 $O(T^N(\eps^2+d\Lambda))$。这是因为 $W_{\eta\eta}$ 含因子 $\varphi^2$，其余项带 $E$，且 $\MM W,\MM f,W_{u\eta}$ 均带小因子。由式 (10) 处理常数项，余项按乘积法则留一个导数在 $L^2$ 中。下一页说明交换项。
+
+\pp{08\quad 传播到固定正位置}{不丢失最高阶导数}
+交换项除以 $\sqrt\A$ 后，含 $\partial_u^l(\A/\rho)$ 或 $\partial_u^l(\A q/\rho)$，$1\le l\le i$，分别乘以 $\sqrt\rho$ 与 $w_{i-l,uu}-b w_{i-l,u}$ 或 $w_{i-l,u\eta}$ 的积，另有 $b'=\eps^2$ 引起的低阶项。$l\le4$ 时系数导数有小因子，混合项多出的 $\sqrt\rho\lesssim T$ 由式 (11) 预留的幂吸收。当 $l=5$ 时，若出现 $\partial_u^5(h_u,h_\eta)$，将其与 $\sqrt\rho$ 一起放入 $L^2$，剩下的 $h_{uu},h_u,h_{u\eta}$ 由式 (11) 控制。这给出式 (13)。
+
+\sect{沿变动截面求积}
+在 $|\eta|=T$ 上，$|l_i|\le C(T^{-1}+|q|)e_i$。选 $K$ 充分大可使边界符号有利。式 (12) 的首项为 $b\A D_i^2+2b\A q w_{i,\eta}D_i$，故能量平方根的增长率至多是 $1+O(\delta+\eps^2|u|)$。将其放宽到 $3/2$，由式 (9)、(13) 得
+\[
+ \cH(u)\lesssim
+ e^{3(u-\uin)/2}\eps^{24+3/4}(1+\Lambda)^2+
+ \int_{\uin}^{u} e^{3(u-v)/2}T(v)^N(\Lambda d(v)^2+\eps^{90})\,\dd v
+ \lesssim \eps^4+T(u)^N\Lambda d(u)^2 .\tag{14}
+\]
+这里 $u-\uin\le(27/2)\Lambda$，$d(v)^2=e^{-2(u-v)}d(u)^2$，$T(v)=T(u)+K(u-v)$。
+
+\sect{闭合}
+对 $i\le4$，由微分方程估计 $\|w_{i,\eta\eta}\|_2$，右侧至多为 $C T^N(\cH+\Lambda d^2+\eps^{90})$。对 $w_{i,u}$ 用
+$\|g\|_\infty\lesssim\|\sqrt\rho\,g\|_2+\|g_\eta\|_2$，后者可在每个长度为一的小区间上取远离零点的部分作平均得到。再对 $w_{i,\eta}$ 作一维嵌入，并从初始线积分 $h_u$，得到
+\[
+ |h|+\sum_{i=0}^4|\partial_u^i(h_u,h_\eta)|
+       \lesssim \eps^3+T^N\Lambda d^2 .\tag{15}
+\]
+由式 (8)，含 $d^2$ 的项乘以任意固定次的 $T$ 仍为 $O_{L,R,K,x_*}(1/\Lambda)$。选定 $L$ 后增大 $j$，即严格改善式 (11)。
+
+\pp{09\quad 解到任意固定正坐标}{改变乘子，保留同一个方程}
+从 $u_L$ 到 $u_*$ 只有固定长度 $\log(L/x_*)+o(1)$。在此区域，式 (4)、(5) 及 $m\phi=O_{L,x_*}(1/\Lambda)$ 给出
+\[
+ W=a\eta+o(1),\qquad f=-c/\xi+o(1)
+\]
+并可对 $(u,\eta)$ 作固定阶微分。$W/\eta$ 在原点按连续值理解。式 (10) 的分子计算未除以 $\HH$，故在这段上仍有 $|\partial_u^i\mathcal R(0)|/\sqrt\rho=O_{L,x_*}(1/\Lambda)$。允许常数依赖已选的 $R,K$。
+
+\sect{零点与普通点分别处理}
+当 $h$ 的低阶导数较小时，$q$ 有只依赖 $x_*$ 的界，$p$ 与 $\omega$ 有正下界。取足够小的固定 $\eta_0$，在 $|\eta|\le2\eta_0$ 有 $\HH\ge1/2$，继续使用式 (12)。在 $|\eta|\ge\eta_0$ 直接将式 (7) 除以 $E$。对列向量 $(h_u,h_\eta)^t$，记 $d_*=\omega/\sqrt E$，系统的空间矩阵及对称化矩阵为
+\[
+ M_*=\begin{pmatrix}-2q&q^2-d_*^2\\-1&0\end{pmatrix},
+ \qquad
+ H_*=\begin{pmatrix}1&-q\\-q&q^2+d_*^2\end{pmatrix}.
+\]
+$H_*$ 正定，$H_*M_*$ 对称，不要求 $d_*^2>q^2$。两套能量在重合处用只依赖 $\eta$ 的光滑截断相加，截断导数处一切系数均有界。两侧边界传播速度至多为 $|q|+d_*$，在 $|\eta|=T\ge2$ 处由只依赖 $x_*$ 的常数控制。因而 $K$ 可先于 $L$ 选定。
+
+\sect{两种方向的微分}
+在根附近仍对 $u$ 微分至五阶。普通区域对上述一阶系统作 $\eta$ 微分至五阶。在截断过渡区有 $E,\HH\gtrsim1$，两种导数可以互相恢复。这样避免在 $\HH=0$ 处由纯 $u$ 导数反推时间导数。第 10 页说明这一操作的能量界。
+
+\pp{10\quad 取极限}{普通区域与根附近的衔接}
+令 $P_1=(h_u,h_\eta)^t$。在过渡区，$\partial_u P_1=-M_*\partial_\eta P_1+$ 低阶项，且 $M_*$ 可逆。反复代入可知 $\partial_u^i P_1$ 与 $(-M_*)^i\partial_\eta^i P_1$ 相差低阶项。这些项在低阶导数有界时由低阶能量和 $O_{L,x_*}(\Lambda^{-1})$ 控制。这里需要的参考余项的 $\eta$ 导数只在远离根处使用，直接由第 6 页的展开得到。
+
+取截断 $\chi=1$ 于 $|\eta|\le\eta_0$，$\chi=0$ 于 $|\eta|\ge2\eta_0$。合并 $\chi$ 乘式 (12) 的能量和 $1-\chi$ 乘普通区域的 $\partial_\eta^i P_1$ 能量。过渡区上述逐阶等价性保证，即使某个截断很小，截断导数项也由总能量及 $O_{L,x_*}(\Lambda^{-2})$ 控制。在根附近使用第 7 页的带权分配，只要求系数有界。在普通区按一阶系统作乘积估计，最高阶因子放入 $L^2$。故合并能量平方根满足
+\[
+ D^+\cH_*\le C_{L,x_*}(\cH_*+\Lambda^{-1}),\qquad
+                  \cH_*(u_L)\lesssim_{L,x_*}\Lambda^{-1}.
+\]
+初值由式 (14) 和 $u_L$ 处 $\HH$ 有正下界得到。用一维嵌入和上述过渡区的等价性恢复低阶小量，积分 $h_u$ 恢复 $h$。于是整个固定区间内 $h$ 和一阶导数均趋于零。
+
+\sect{正则化与同一个解}
+对固定 $\nu>0$，系统在 $u$ 方向严格双曲，初始约束由 $h_{\eta u}=h_{u\eta}$ 保持。两段低阶界使其在向内退让的区间上续至 $u_*$。固定 $j$ 后逐阶重复能量估计，常数可依赖 $j$ 和阶数。每个乘积至多一个最高阶因子，其余由前阶控制。近根由式 (7) 解出 $h_{\eta\eta}$，普通区域由一阶系统恢复 $u$ 导数。所有初始高阶界来自旧稿，故可沿原收敛子列再取子列令 $\nu\downarrow0$，得到光滑解。式 (6) 和 $S_\eta\to1$ 给出式 (1) 在 $\xi>0$ 的结论。
+
+同一初始线上的两份解，在重合处可用相同时间图。其差方程在根附近的低阶项含 $\rho$，由式 (12) 及普通区的对称能量得到有限传播和唯一性。因此可在计算前扩大时间宽度和空间区间再限制。重合处与第 56、57 稿的解相同。
+
+\pp{11\quad 越过高斯端点}{在负空间坐标处能达到的范围}
+令 $F_*=a(\xi\theta-c)$。对 $\theta<0$，由高斯尾积分的严格上界有 $X_c(\theta)>c/\theta$。故在 $X_c(\theta)<\xi\le0$ 上 $F_*<0$。计算得
+\[
+ X_c'=a(\theta X_c-c)=-|F_*(X_c,\theta)| .
+\]
+从任一点 $(x,t)$，$X_c(t)<x\le0$，沿模型的两条特征向增加 $\xi$ 方向走。向未来的那条满足 $X'=a(c-\theta X)$。当 $\theta<0,\ X\le0$ 时，$c-\theta X$ 沿该线非减，过了 $\theta=0$ 则至少为 $c$。因此在有限时间到达 $\xi=0$。
+
+向过去的那条满足 $X'=a(\theta X-c)$，有
+\[
+ X(\theta)e^{-a\theta^2/2}
+       =x e^{-a t^2/2}+ac\int_\theta^t e^{-a r^2/2}\,\dd r .
+\]
+右侧在 $\theta\to-\infty$ 时的极限严格为正，故也在有限时间到达 $\xi=0$。在此前 $X>X_c$，未遇到零点。两条射线都能再走到某个小的固定正坐标 $\xi=x_*$。
+
+\sect{由模型回到真解}
+在任意指定的紧子集上，可以用有限多个有余量的特征三角形覆盖上述负坐标部分，选各自的 $x_*>0$。每个三角形直至起始线都满足 $F_*\le-c_1<0$。在 $\xi$ 方向写成
+\[
+  (F_j)_{\xi\xi}-F_j^{-2}(F_j)_{\theta\theta}=0 .
+\]
+其一阶系统在这些区域严格双曲。第 10 页的能量还给出初始线上的 $F_j,(F_j)_\xi$ 在局部 $H^3$ 中收敛，这里时间图远离退化或可直接使用已证的混合导数界。标准连续依赖性在有限个短区间上迭代，取略宽的初始区间，即得三角形内的光滑解和 $C^1$ 收敛。各部分由唯一性一致。于是得到定理一所述的整个范围。
+
+\sect{真实零点}
+在 $\xi>0$ 的固定紧区间内，模型零点 $\theta=c/\xi$ 处 $\partial_\theta F_*=a\xi>0$。由 $C^1$ 收敛及隐函数定理，附近的真实零点图在 $C^1$ 中趋于 $c/\xi$。在物理时间坐标中根的偏移为 $(\lambda_j/A_j)\sqrt\eps\,(c/\xi+o(1))$。 
+
+\pp{12\quad 从根到固定位置}{验证通过公式中的两个常数}
+取式 (2) 第一条线。极限方程 $X'=a(\theta X-c)$ 从 $\xi_0=c/t_0$ 出发的解为
+\[
+ X(\theta)e^{-a\theta^2/2}
+    =\frac{c}{t_0}e^{-a t_0^2/2}-ac\int_{t_0}^{\theta}e^{-a r^2/2}\,\dd r .
+ \tag{16}
+\]
+右侧严格递减，两端极限分别为 $K_-,K_+$，且
+$K_+=c\int_{t_0}^\infty r^{-2} e^{-a r^2/2}\,\dd r>0$。故整条线在 $\xi>0$ 内。它在 $t_0$ 处有唯一极小值，穿零时 $F_*$ 沿线的导数为 $a\xi_0>0$。定理一给出任意固定长度上的真特征收敛。
+
+\sect{控制增长的时间区间}
+还须将真射线追到 $\xi=y_{\rm b}/(\eps^{3/2}\Lambda)$。当 $\xi\ge L$，$|u|\le13\Lambda$ 时，由式 (4) 至 (6)、(15) 有
+\[
+ \left|\frac{F_j(\xi,\theta)}{\xi}-a\theta\right|
+ \le C(1+|\theta|)^N\left(\xi^{-1}+\eps^2(1+\Lambda)^N\right).
+ \tag{17}
+\]
+这里在当前时间图范围内使用。事实上 $|f|\lesssim1/\xi$，$|m\phi|\lesssim(1+|\eta|)^3/(\xi\Lambda)$。式 (15) 含 $T^N$ 的项可用 $T^N\lesssim(1+\log\xi)^N$ 及 $\Lambda d^2\lesssim1/(\Lambda\xi^2)$ 吸收。再用 $\varphi=a\eta+O(\eps^2|\eta|^5)$ 和 $D=1+O(\eps^2\Lambda)$ 即得。
+
+取充分大的固定 $M$。在 $\theta=\pm M$ 处真射线由式 (16) 有 $X_j(\pm M)\ge c_2 e^{aM^2/2}$，其中 $c_2>0$ 可与 $M$ 无关。向各自远端用式 (17) 对 $\log X_j$ 积分。先暂取增长率沿 $|\theta|$ 至少为 $a|\theta|/2$，则 $X_j\ge c_2 e^{a\theta^2/4}$，代回即严格改善。到达所需的 $|\theta|=O(\sqrt\Lambda)$，且 $|\theta|\lesssim1+\sqrt{\log X_j}$，故第 5 页的线性时间余量足够。式 (17) 的累计误差至多为
+\[
+ C\int_M^\infty (1+r)^N e^{-a r^2/4}\,\dd r+o_j(1).
+\]
+先令 $j\to\infty$，再令 $M\to\infty$，得到式 (3)。因 $K_+'(t_0)=-c e^{-a t_0^2/2}/t_0^2<0$ 且值域为 $(0,\infty)$，正端的极限常数唯一确定 $t_0$。对紧含于 $(0,\infty)$ 的参数区间，以上收敛一致。
+
+\pp{13\quad 向过去的依赖边界}{另一条线在零点后继续向外}
+式 (2) 的第二条线在 $\theta\ge t_0$ 的极限也是式 (16)。在 $\theta<t_0$ 处，沿 $F_*<0$ 分支，
+\[
+ X_{\rm out}(\theta)=e^{-a\theta^2/2}
+ \left[\frac{c}{t_0} e^{a t_0^2/2}
+             +ac\int_{t_0}^{\theta} e^{a r^2/2}\,\dd r\right].\tag{18}
+\]
+直至第一次遇到 $X_c$ 为止，确有 $F_*<0$。当 $0<\theta<t_0$ 且 $X_{\rm out}\ge0$ 时，由 $X_{\rm out}$ 随时间非减即知 $\theta X_{\rm out}<c$。在 $\theta\le0$ 和 $X_{\rm out}>X_c$ 时则用第 11 页的严格不等式。
+
+\sect{交点在有限时间}
+为定位交点，先把式 (18) 右端作为普通函数延伸到负无穷。对 $\theta\to-\infty$ 分部积分给出
+\[
+ X_{\rm out}(\theta)=\frac c\theta+\frac{c}{a\theta^3}+O(|\theta|^{-5}),\qquad
+ X_c(\theta)=\frac c\theta-\frac{c}{a\theta^3}+O(|\theta|^{-5}).
+\]
+所以两者必相交。任一交点处差的导数是 $2a(c-\theta X_c)>0$，故交点唯一，记其时间为 $\theta_*(t_0)$。由定理一和特征方程的连续依赖性，在 $(\theta_*,t_0]$ 的每个紧子区间上，实际依赖边界趋于式 (18)。由于 $X_c<0$，它在到达交点之前已经通过 $\xi=0$。实际通过时刻也收敛，因为模型在此处的速度是 $ac>0$。
+
+\sect{与上一稿的衔接范围}
+这里接通了位于 $|s|\asymp\sqrt{\eps\Lambda}$ 的一族出发时刻。第 58 稿的射线以固定正时间 $\alpha$ 从靠近 $y=G(\alpha)$ 的曲线出发。把它们再追到固定 $y_{\rm b}$，原稿第 4 页的时间偏移是 $o(1)$，出发时刻仍远离零。因此本稿没有把那批射线全部延过零点。
+
+\lead{本稿证明真解的穿零极限，计算有符号特征的两端时刻，并沿真实依赖边界越过参考端点。式 (18) 与 $X_c$ 的交点仍是极限区域的边界。未证明实际解在该点奇异，也未证明所有晚期中心运动由同一条紧支初值直线决定。}
+\end{document}
