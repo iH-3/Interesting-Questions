@@ -352,3 +352,15 @@ Exact rational enclosure: 1.19712049 < kappa < 1.19712050.
 Disjoint packing and minimum removal: 4096 tables passed.
 Example lower bound 5/16, gaps and invalid inputs passed.
 PASS. Finite checks only. See note 54 for analytic arguments.
+=== verify_wave_1d_shrinking_domain.py.out ===
+physical coordinates (4) PASS
+moving time graph (8) PASS
+energy and flux (9) PASS
+one oscillation between zeros (3) PASS
+floating point only: collocation residual below 1e-10
+m     L        R(L)     u(0,L)    v(0,L)
+fit 4.94612 0.24439 -0.46298 -0.02080
+ 16 4.64865 0.21696 -0.08183 -0.14811
+ 32 4.64869 0.21696 -0.08183 -0.14811
+ 48 4.64869 0.21696 -0.08183 -0.14811
+Numerical mismatch reproduced. No PDE existence claim from the grid.

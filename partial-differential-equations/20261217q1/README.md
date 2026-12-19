@@ -8,9 +8,23 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 55 稿　收缩区域里的无限次穿零与反向特征
+
+[正文](wave_1d_shrinking_domain.pdf)（9 页，[TeX](wave_1d_shrinking_domain.tex)，[核验与独立复算](verify_wave_1d_shrinking_domain.py)）在同一个收缩区域内构造光滑解。初速度为零，位移有界，中心在有限时间内无限次穿零。初始位移可以作非负光滑紧支延拓。**尚未证明延拓后的 Cauchy 解在晚期仍与这个局部解相同。**
+
+固定充分大的 $D$，令 $Y''=-Y^3$、$Y(0)=1$、$Y'(0)=0$，以 $\tau_j$ 表示正时间零点。在 $x=\lambda(s)\int_0^z e^{-v^2/2}\,\mathrm dv$、$\mathrm dt=\lambda(s)\,\mathrm ds$ 下，$\lambda(s)\asymp D^2/(D+s)^2$。在 $|z|<\kappa\sqrt{\log(D+s)}$ 内，由第 $j$ 个中心零点向过去追溯，特征线出界前经历的完整中心间隔数为
+
+$$
+ N_j=\frac{\sqrt 2\,\kappa}{\pi}\sqrt{\log(D+\tau_j)}+O(1).
+$$
+
+- 第 1 至 4 页给出曲率非零的穿零图、时空换元及其相容数据。
+- 第 5 至 8 页证明统一能量估计、局部存在与粘合，并算出 $N_j\to\infty$ 和 $N_j/j\to0$。
+- 第 9 页试算以真实特征为侧边的完整缩放。配点结果经独立演化复核后出现约 $0.38$ 的中心位移偏差，未用于证明。
+
 ## 第 54 稿　特征线上的非负时间势与穿零计数
 
-[正文](wave_1d_positive_potential.pdf)（15 页，[TeX](wave_1d_positive_potential.tex)，[核验程序](verify_wave_1d_positive_potential.py)）沿同一条带符号速度的特征线重新计时，得到同时控制全部穿零的非负势。不需分别估计每个特征四边形。**首要待证目标是第 15 页式 (19)。**
+[正文](wave_1d_positive_potential.pdf)（15 页，[TeX](wave_1d_positive_potential.tex)，[核验程序](verify_wave_1d_positive_potential.py)）沿同一条带符号速度的特征线重新计时，得到同时控制全部穿零的非负势。不需分别估计每个特征四边形。该稿的待证上界见第 15 页式 (19)。
 
 固定一个符号 $\sigma=\pm1$，从 $f(\xi)\ne0$ 出发。取 $X'=\sigma U(X,t)$，$J=X_\xi$，$W=\sigma U_x(X,t)$，则 $J'=WJ$。在整段 $[0,b]$ 上作换元
 
@@ -765,11 +779,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[四十一页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[四十二页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 54 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 55 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -782,8 +796,9 @@ $$
 | 第 48 至 52 稿的假设和范围 | [第 48 稿](wave_1d_parabolic_limit.pdf)、[第 49 稿](wave_1d_zero_scattering.pdf)研究放大极限，[第 50 稿](wave_1d_ray_products.pdf)比较多轮相关性，[第 51 稿](wave_1d_ray_oscillation.pdf)、[第 52 稿](wave_1d_return_pairs.pdf)处理射线与往返乘积。 |
 | 时间势与扰动稳定性 | [第 53 稿](wave_1d_time_potential.pdf)检验上次研判的全时段量，给出分段求和上界的目标和反例方向的有限区间检验。 |
 | 直接估计同一条线的多轮穿零 | [第 54 稿](wave_1d_positive_potential.pdf)整段重新计时，得到只涉及流导数与一阶空间导数的计数上界。 |
+| 直接构造无限次穿零 | [第 55 稿](wave_1d_shrinking_domain.pdf)给出曲线穿零的局部解，说明晚期反向特征在哪里离开已知区域。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十一页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十二页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -841,6 +856,7 @@ $$
 | 52 | [一批往返特征线的伸缩乘积、方向研判](wave_1d_return_pairs.pdf)（22 页） | [TeX](wave_1d_return_pairs.tex) | [程序](verify_wave_1d_return_pairs.py) |
 | 53 | [时间势的分段估计与扰动稳定性](wave_1d_time_potential.pdf)（14 页） | [TeX](wave_1d_time_potential.tex) | [程序](verify_wave_1d_time_potential.py) |
 | 54 | [特征线上的非负时间势与穿零计数](wave_1d_positive_potential.pdf)（15 页） | [TeX](wave_1d_positive_potential.tex) | [程序](verify_wave_1d_positive_potential.py) |
+| 55 | [收缩区域里的无限次穿零与反向特征](wave_1d_shrinking_domain.pdf)（9 页） | [TeX](wave_1d_shrinking_domain.tex) | [程序](verify_wave_1d_shrinking_domain.py) |
 
 ## 编译与复核
 
@@ -1147,7 +1163,17 @@ python3 verify_wave_1d_positive_potential.py
 
 输出给出 $\mathcal R$ 的下界 $5/16$ 和从零起算的窗口首尾格编号。程序只允许整格组合。设 $P_j$ 为前 $j$ 格的质量下界之和，$V_j$ 为前 $j$ 格的最优值。可跳过第 $j$ 格，或用它作最后一格，取 $V_i+P_j-P_i-1/8$ 的最大值，要求第 $i+1$ 至第 $j$ 格的跨度不超过 $D$。**计算结果是超额的下界，不能代入式 (8) 充当穿零数上界。** 程序不验证偏微分方程的解或输入包围。
 
-[四十六组核验输出](verification.txt)
+第 55 稿使用 Python 3.9 及以上版本、SymPy、NumPy 与 SciPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_shrinking_domain.tex
+xelatex -halt-on-error wave_1d_shrinking_domain.tex
+python3 verify_wave_1d_shrinking_domain.py
+```
+
+程序先符号检查式 (4)、(8)、(9) 和一轮的积分。随后从保存的 5×8 配点向量恢复候选，在 16、32、48 个空间节点上分别独立演化到右边界第一次下穿零。后半段只核对浮点计算，不能验证解的存在或排除其他解。
+
+[四十七组核验输出](verification.txt)
 
 ## 一维数值试验
 

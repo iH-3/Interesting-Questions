@@ -1162,4 +1162,34 @@ $w_{k,t}+h w_{k,tt}$，其中两项的导数都先求出再限制到图上。余
 
 \paragraph{物理时间中的另一种估计}
 在相邻穿零段 $I$ 上，对任何非降函数 $k$ 都有 $|I|\int_I(W-k)^2\,\mathrm dt\ge\kappa_*$，其中 $\kappa_*=1.19712049\ldots$。这给出允许自由分割的跨轮拟合判据。若实际解在一段两端都满足 $W=W'=0$，则段内 $W$ 必须变号。沿线方程中逼近窗口下界的单号模型不满足这个空间相容条件。两条路线均缺一般初值下的上界，一维原问题仍未判定。
+\newpage
+\paragraph{在同一个收缩区域内构造无限次穿零}
+第 55 稿研究能否从有限时间内无限次穿零的局部解出发构造反例。取
+\[
+ Q(z)=e^{-z^2/2},\qquad X(z)=\int_0^z Q(v)\,\mathrm dv,\qquad
+ Y''=-Y^3,\quad Y(0)=1,\quad Y'(0)=0 .
+\]
+设 $P$ 为 $Y$ 的相邻零点距离，$\tau_j=(j-\tfrac12)P$。取充分大的固定 $D$，选光滑正函数 $\lambda(s)\asymp D^2/(D+s)^2$，在每个 $\tau_j$ 附近恒为 $\lambda_j$。作换元
+\[
+ x=\lambda(s) X(z),\qquad t=t(s)=\int_0^s\lambda(v)\,\mathrm dv,\qquad
+ U(x,t)=Q(z)V(z,s).
+\]
+在 $s\ge0,\ |z|<\kappa\sqrt{\log(D+s)}$ 内可构造一个关于 $x$ 偶对称的光滑真解，满足 $U_t(x,0)=0$ 及 $V(z,s)=Y(s)+O((D+s)^{-1/2})$。初始位移可延拓到整条直线成为非负紧支光滑函数。构造先在零点附近反解时间，再以 $z$ 为演化方向，利用保留二次退化因子的能量估计粘合各段。
+
+\paragraph{中心行为和特征行程}
+取 $t_j=t(\tau_j)$。在有限终时 $t(+\infty)$ 以前，中心值依次达到 $1,-1$，且
+\[
+ U(0,t_j)=0,\quad U_t(0,t_j)=\frac{(-1)^j}{\sqrt2\,\lambda_j},
+ \qquad \gamma_j''(0)=\frac1{(D+\tau_j)\lambda_j}.
+\]
+解有界，总传播距离有限。由 $(0,t_j)$ 沿右侧特征向过去走，在选定区域中有
+\[
+ \frac{\mathrm dz}{\mathrm ds}
+ =-\frac{\lambda'}{\lambda}\frac{X(z)}{Q(z)}-|V(z,s)|.
+\]
+每完整一轮在 $z$ 坐标下的行程趋于 $\int_0^P|Y|=\pi/\sqrt2$。沿反向特征留在该区域的完整中心间隔数为
+\[
+ N_j=\frac{\sqrt2\kappa}{\pi}\sqrt{\log(D+\tau_j)}+O(1).
+\]
+虽然 $N_j\to\infty$，但 $N_j/j\to0$。晚期特征先到侧边，故初始位移的紧支延拓不能据此保证产生上述中心运动。第 9 页另列出完整特征边界上的数值试验，独立演化未复现配点解的缩放关系。一维原问题仍未判定。
 \end{problemnote}
