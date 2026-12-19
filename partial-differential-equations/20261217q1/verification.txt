@@ -383,3 +383,14 @@ ray count coefficient (1) PASS
 edge affine profile PASS
 travel time near a root (15) PASS
 Symbolic checks only. No global Cauchy conclusion.
+=== verify_wave_1d_edge_extension.py.out ===
+physical scaling (1) PASS
+affine limit (3) PASS
+root factor (5) PASS
+time graph (6) PASS
+energy and flux (7) PASS
+interpolation exponent (10) PASS
+trace at the reference endpoint PASS
+trace beyond the reference endpoint PASS
+overlap of adjacent phases PASS
+Symbolic checks only. No uniform bound as the clearance goes to zero.

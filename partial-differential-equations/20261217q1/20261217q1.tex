@@ -1225,4 +1225,36 @@ $w_{k,t}+h w_{k,tt}$，其中两项的导数都先求出再限制到图上。余
  \sqrt{Z(H_j)}\,\delta_j\longrightarrow\sqrt{2\sqrt2\log(y_2/y_1)}.
 \]
 晚期反向特征仍然先到达侧边。没有证明侧边给出的入射数据来自同一份紧支初值，故一维原问题仍未解决。
+\newpage
+\paragraph{越过高斯剖面的参考端点}
+第 57 稿从第 56 稿同一个解的侧部数据继续向外求解。取 $A_j=A(\tau_j),\ H_j=H(\tau_j),\ Z_j=Z(H_j)$ 和 $\lambda_j=\lambda(\tau_j)$。在第 $j$ 个参考根附近用物理坐标
+\[
+ x=\lambda_j(\ell-y/H_j),\qquad t=t(\tau_j)+(\lambda_j/A_j)\sigma,\qquad
+ F_j(y,\sigma)=\frac{(-1)^j H_j}{A_jZ_j}U(x,t).
+\]
+令 $Y_*(\sigma)=(-1)^jY(\tau_j+\sigma)$，则 $Y_*'(0)=1/\sqrt2$，并设
+\[
+ G(\sigma)=2\ell C\int_0^\sigma Y_*(w)^2\,\mathrm dw.
+\]
+变换后原方程为 $Z_j^{-2}(F_j)_{\sigma\sigma}=F_j^2(F_j)_{yy}$。对任意预先固定的 $a>0$ 和充分大的固定 $L_0$，当 $j$ 充分大时，该解可以光滑延拓到
+\[
+ |\sigma|\le 2P/3,\qquad G(\sigma)+a\le y\le L_0 .
+\]
+在上述范围内一致有
+\[
+ \begin{aligned}
+ F_j(y,\sigma)&=(y-G(\sigma))Y_*(\sigma)+O_a(Z_j^{-5/4}),\\
+ (F_j)_y(y,\sigma)&=Y_*(\sigma)+O_a(Z_j^{-5/4}).
+ \end{aligned}
+\]
+证明保留了旧解穿零处的相容数据。将旧能量限制到 $y=L_0$ 后，以减小 $y$ 为演化方向，在固定区间上传播含有 $Z_j$ 的能量。
+
+\paragraph{端点以外}
+固定充分靠近零的 $\sigma<0$。此时 $\lambda=\lambda_j$，$G(\sigma)<0$，故 $x=\ell\lambda_j$ 落在新区域内部。甚至在
+\[
+ x=\ell\lambda_j+\tfrac12|G(\sigma)|\lambda_j/H_j
+\]
+也有 $F_j\to-G(\sigma)Y_*(\sigma)/2\ne0$。这是原方程在高斯参考端点外的光滑解。
+
+本稿中的 $a$ 必须先固定。特征线仍会越过固定正间距的侧边。尚未把全部晚期中心运动追溯到同一份紧支位移和零初速度，一维原问题仍未判定。
 \end{problemnote}
