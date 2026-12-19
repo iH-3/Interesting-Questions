@@ -8,6 +8,35 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 70 稿　外侧零点图的幂次延拓与特征导数的变号
+
+[正文](wave_1d_zero_graph.pdf)（27 页，[TeX](wave_1d_zero_graph.tex)，[符号核验](verify_wave_1d_zero_graph.py)）从第 69 稿的 $B_{\rm n}$ 向外解出一整段横截零点图，沿同一条物理反向依赖边界 $\Gamma$ 从 $C_{\rm n}$ 延至新交点 $C_{\rm f}$。**原边界在新增段上仍未穿零。**
+
+**到达的标号由小于任意固定幂推进到固定幂。** 取 $i=j-1$，$\varepsilon=1/Z_i$，$\Lambda=\log(1/\varepsilon)$。固定第 56 稿的构造参数及第 69 稿的 $\kappa$。用前一轮的单位 $\xi=-y_i/(\varepsilon^{3/2}\Lambda)$，$t=s_i/\sqrt\varepsilon$，$W=V_i/(\varepsilon^2\Lambda)$。下方图的标号 $b$ 是穿零速度 $W_t$ 从 $B$ 起沿空间的积分。第 69 稿的 $\log(1/b_{\rm n})\asymp_\kappa\Lambda^2$。本稿对每个充分大的固定 $N$ 求解至 $b_{\rm f}=\varepsilon^N$。
+
+令 $v_{\rm n}=W_t(B_{\rm n})$。对 $b_{\rm n}<b\le b_{\rm f}$，图上位置及速度一致满足
+
+$$
+\begin{aligned}
+ \xi(b)-\xi(B_{\rm n})&=(1+o(1))(b-b_{\rm n})/v_{\rm n},\\
+ |t(b)-t(B_{\rm n})|&=o(\sqrt{b-b_{\rm n}}/v_{\rm n}),\\
+ W_t(b)&=(1+o(1))v_{\rm n}.
+\end{aligned}
+$$
+
+- 第 3 至 12 页直接从已知正区取数据。沿第 $i$ 轮的 $Z_1$，交点处原为负的对数导数在随后一段内变号。式 (4) 给出其低于正下界的标号集合的长度上界。
+- 第 13 至 19 页处理变号以后两个方向的换元，求解零点图两侧。第 20、21 页将新图接回原边界。
+- 第 22 至 26 页对两侧局部时间取半差，得到 $t(B_{\rm n})-t(B_{\rm f})\gtrsim\Lambda^{3/2}\varepsilon^{3N/4}>0$。第 27 页给出标号图。
+
+从新端点 $B_{\rm f}$ 沿物理速度 $+|U|$ 向未来走，与 $\Gamma$ 交于 $C_{\rm f}$。在物理坐标中
+
+$$
+t_{\rm phys}(B_{\rm f})<t_{\rm phys}(C_{\rm f})<t_{\rm phys}(C_{\rm n}),
+\qquad r(C_{\rm f})>r(C_{\rm n}).
+$$
+
+新段上 $W^2$ 的累计下降量至多为 $\varepsilon^N-b_{\rm n}$。交点之间的距离按式 (28) 积分，不能套用零点图上的位置公式。若在同一张图上到达下一横截零点且中间正值区域完整，从 $B_{\rm f}$ 起仍需至少 $W(C_{\rm f})^2\to\infty$ 的标号。**一维原题未决。**
+
 ## 第 69 稿　空间反函数与原反向边界的进一步延拓
 
 [正文](wave_1d_outer_inverse.pdf)（25 页，[TeX](wave_1d_outer_inverse.tex)，[符号核验](verify_wave_1d_outer_inverse.py)）沿从 $A$ 以物理速度 $-|U|$ 向过去走的同一条 $\Gamma$ 越过 $C_\lambda$，到达新交点 $C_{\rm n}$。**新增段全程为正，尚未到达 $\Gamma$ 自身的下一零点。**
@@ -1075,11 +1104,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[五十六页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[五十七页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 69 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 70 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1107,8 +1136,9 @@ $$
 | 反例构造能否靠放大初始尺度取得光滑极限 | [第 67 稿](wave_1d_central_trace.pdf)第 4 至 13 页证明中心数据的唯一性、初始导数下界与固定参数时的区间嵌套。 |
 | 穿零附近的导数变化能否传到原物理边界 | [第 68 稿](wave_1d_lobe_derivatives.pdf)第 5 至 8 页计算变号位置，第 9 至 15 页给出两轮之间的增长段和累计下降量。 |
 | 怎样沿原边界越过旧交点 | [第 69 稿](wave_1d_outer_inverse.pdf)第 3、4 页用空间反函数，第 5 至 20 页从共同竖线求出新入边，第 21 至 25 页解出新增区域并给出交点次序。 |
+| 下方零点图能延多远 | [第 70 稿](wave_1d_zero_graph.pdf)第 3 至 12 页求交点以后的数据，第 13 至 19 页解到固定幂长度，第 20 至 27 页接回原边界并确定新发射零点的时间方向。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十六页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十七页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1181,6 +1211,7 @@ $$
 | 67 | [中心运动确定的初始区间与反例构造](wave_1d_central_trace.pdf)（16 页） | [TeX](wave_1d_central_trace.tex) | [程序](verify_wave_1d_central_trace.py) |
 | 68 | [穿零附近的导数变号与相邻两轮之间的增长](wave_1d_lobe_derivatives.pdf)（15 页） | [TeX](wave_1d_lobe_derivatives.tex) | [程序](verify_wave_1d_lobe_derivatives.py) |
 | 69 | [空间反函数与原反向边界的进一步延拓](wave_1d_outer_inverse.pdf)（25 页） | [TeX](wave_1d_outer_inverse.tex) | [程序](verify_wave_1d_outer_inverse.py) |
+| 70 | [外侧零点图的幂次延拓与特征导数的变号](wave_1d_zero_graph.pdf)（27 页） | [TeX](wave_1d_zero_graph.tex) | [程序](verify_wave_1d_zero_graph.py) |
 
 ## 编译与复核
 
@@ -1637,7 +1668,17 @@ python3 verify_wave_1d_outer_inverse.py
 
 程序核验 36 项代数恒等式，并检查两个指数不等式。内容涉及原方程、反函数系统、入射线上的通量、穿零图的标号与尺度。解的延拓及误差估计见正文。
 
-[六十一组核验输出](verification.txt)
+第 70 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_zero_graph.tex
+xelatex -halt-on-error wave_1d_zero_graph.tex
+python3 verify_wave_1d_zero_graph.py
+```
+
+程序核验 46 项恒等式，涉及两族特征的传递、带符号的平方量、混合导数、零点图的单位、时间半差的积分与换元。区域覆盖、例外集合的长度及延拓论证见正文。
+
+[六十二组核验输出](verification.txt)
 
 ## 一维数值试验
 

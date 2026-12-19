@@ -767,3 +767,51 @@ kernel integrability margin PASS
 power of eps in coordinate change PASS
 positive power margins PASS
 36 exact identities passed
+=== verify_wave_1d_zero_graph.py.out ===
+L log W PASS
+K log W PASS
+L B PASS
+K A PASS
+commutator xi PASS
+commutator time PASS
+transport of L A PASS
+t compatibility PASS
+xi compatibility PASS
+m along q PASS
+n along p PASS
+log W pq PASS
+log W qp PASS
+W squared pq PASS
+W squared qp PASS
+signed square along q PASS
+signed square along p PASS
+weighted time PASS
+flux and weighted time PASS
+original ray PASS
+terminal parameter PASS
+local wave speed PASS
+crossing velocity PASS
+zero label PASS
+time scale PASS
+space scale PASS
+incoming space factor PASS
+incoming time factor PASS
+W squared scale PASS
+local mixed s then t PASS
+local mixed t then s PASS
+log P in u PASS
+positive terminal slope PASS
+integral after w=z^2 PASS
+limiting integral PASS
+kernel margin PASS
+odd closed form PASS
+odd time kernel PASS
+odd integral on linear profile PASS
+odd power at the diagonal PASS
+first time variation PASS
+quadratic remainder power PASS
+source margin PASS
+new interval integral PASS
+label normalization PASS
+time displacement units PASS
+46 exact identities passed
