@@ -322,3 +322,12 @@ jensen: 27 exact checks
 example: 9 exact checks
 labels: 40 exact checks
 PASS: 188 exact checks. Analytic arguments are in note 52.
+=== verify_wave_1d_review52.py.out ===
+Moments: degrees 0 through 8, endpoint and Legendre identities passed.
+Space: 10 moments and 5 integrated product identities passed.
+Time: 36 signed primitive and Dirichlet Green kernel pairings passed.
+Drift: 729 weighted fits agree with all bracketing chords and energy loss.
+Grid: strict thresholds, interval bounds and input checks passed.
+Grid: 256 exhaustive binary width tables agree with direct enumeration.
+Moving bumps: longest chains = 1 2 4 6 8 10
+PASS. Finite algebra and sampled positions only. See review 52 for proofs.
