@@ -845,3 +845,50 @@ outward Gaussian exponent PASS
 two-layer Gaussian exponent PASS
 two-layer physical power PASS
 28 exact checks passed
+
+=== verify_wave_1d_two_layers.py.out ===
+space unit PASS
+graph mass PASS
+turning scale PASS
+small interval slope PASS
+turning derivative PASS
+positive edge value PASS
+positive parameter length integrand PASS
+parameter integral substitution PASS
+length primitive PASS
+full length PASS
+distance exponent PASS
+negative side transport -1 PASS
+negative side transport 1 PASS
+marked time PASS
+marked position PASS
+marked log partial PASS
+marked log total PASS
+limiting coefficient PASS
+fixed-time spatial variation PASS
+commute space PASS
+mixed log PASS
+mixed square PASS
+backward derivative PASS
+log transverse derivative PASS
+time density PASS
+lower graph flux PASS
+fixed time to fixed q PASS
+inward flux derivative PASS
+square identity PASS
+seed on the marked curve PASS
+outer mass unit PASS
+outer logarithmic power PASS
+pointwise compression unit PASS
+Gaussian difference PASS
+Gaussian power PASS
+Gaussian log reversal PASS
+phase slope PASS
+phase equation PASS
+nearby increment PASS
+phase speed conversion PASS
+upper root speed PASS
+upper mass unit PASS
+last graph density PASS
+endpoint primitive PASS
+44 exact checks passed

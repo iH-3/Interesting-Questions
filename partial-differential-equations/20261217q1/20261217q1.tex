@@ -1641,4 +1641,45 @@ $\log(1/b_{\rm n})\asymp_\kappa\Lambda^2$，故第 66 稿的 $b_\lambda=o(b_{\rm
  \qquad I_l=\int_{ld}^{(l+1)d}e^{-z^2}\,\dd z .
 \]
 合计增长与高斯延伸有差距，两层各自的增长和原边界的下一零点仍未知。
+\newpage
+\paragraph{第 71 稿\quad 相邻两层可以分开计算}
+沿用上页的 $k,m,\rho,i$，令
+\[
+ j=k+1,\qquad Z=Z_k,\qquad \Lambda=\log Z_j,\quad \nu=2/(\sqrt{10}-1),\quad L_*=\pi\sqrt6/4.
+\]
+第 59 稿在固定正坐标至共同竖线间给出第 $j$ 张图的穿零速度。第 64 稿从正边定标，可将积分补到 $R_{i+1}$ 自身的零点。因此在第 56 稿原有的局部解及其已解延拓中，有固定 $c_1>0$ 使
+\[
+ M_{j,i}=\frac{A_i^2}{\sqrt2} I_m(1+O(e^{-c_1Z})),\qquad
+ g_{j,i}=(2m-1)d^2+\log\frac m{m-1}+O(m^{-3}).
+\]
+取第 $k$ 轮固定参数 $\beta>\max\omega$ 的零点 $B$，从 $B$ 沿速度 $+|U|$ 向未来走，记与 $R_{i+1}$ 的交点为 $C$。令 $\eps=1/Z_j,\ \delta=\eps^{3/2}\Lambda,\ L_u=A_j\eps\Lambda/H_j$。
+
+\paragraph{交点的位置与位移}
+在第 $j$ 轮的负侧，以 $g$ 为同一截面上第 64 稿正边的值。在 $E=-b'g$ 的曲线上取固定的充分大 $b'$，用该稿参数 $\sigma$ 重标向过去的入射线。沿另一族特征得到
+\[
+ \partial_\sigma\log(|U|/L_u)
+       \ \ge\ \tfrac12(1-1/(b')^2)-o(1)
+\]
+直到从 $B$ 发出的外弧。参数区间长度除以 $\sqrt\Lambda$ 可任意接近 $L_*$。第 71 稿第 6 至 12 页证明
+\[
+ \liminf\frac{\log(\delta^\nu |U(C)|/L_u)}{\sqrt\Lambda}\ge L_*/2,\qquad
+ \liminf\frac{\log((r(C)-r(B))H_k/\lambda_k)}{\sqrt\Lambda}\ge L_*/4 .
+\]
+两式也适用于实际边界与第 70 稿最外侧弧的交点。两个交点处均未穿零。
+
+\paragraph{完整延拓会要求怎样的下图}
+若同一份解能填满完整的反向区域，$M_{k,i}\ge |U(C)|^2$，于是
+\[
+ g_{k,i}\le 2\rho Z+(3-3\nu)\log Z-(L_*-o(1))\sqrt\Lambda .
+\]
+相对高斯外推的损失落在第 $k$ 层。两张图之间，靠近 $R_i$ 的一束线把穿零速度积分放大，另一束线逐条收缩。前一束线占上图积分的份额趋于一，在下图所占份额却趋于零。见第 71 稿式 (16) 至 (19)。
+
+\paragraph{第 $j$ 张图外端的积分分布}
+令 $\mu=\Lambda^{-1/2},\ h=\sqrt{\eps/\mu},\ T=12^{1/4}$，取第 71 稿第 3 页的 $\mathcal B,c$。对任意固定 $0<u<T$，取 $r_j(u)=\lambda_j(\ell-h^3\mathcal B(u)/H_j)$。在已解区域内有
+\[
+ \frac{1}{\mu L_u^2}\int_{r_j(u)}^{x_{j,i+1}} v_j(r)\,\dd r
+     \longrightarrow \frac{c^2}{\sqrt2}\int_u^T
+                 \frac{(1-(s/T)^4)^{3/2}}{s^3}\,\dd s.
+\]
+尚未求出 $R_{i+1}$ 在下图的交点和 $M_{k,i}$ 的实际值，一维原题未决。
 \end{problemnote}
