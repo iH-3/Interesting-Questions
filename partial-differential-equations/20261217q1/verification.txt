@@ -531,3 +531,28 @@ time reversal PASS
 weighted slope transport PASS
 small multiplier error PASS
 intersection time Jacobian PASS
+=== verify_wave_1d_ray_matching.py.out ===
+time scale PASS
+position scale PASS
+transformed ray speed PASS
+shift and spatial derivative PASS
+g0 PASS
+launch coefficient squared PASS
+slope ratio squared PASS
+integrated slope derivative PASS
+integral endpoint PASS
+maximum launch parameter PASS
+exponent deficit PASS
+two-coordinate spatial increment PASS
+time derivative PASS
+position derivative PASS
+squared amplitude derivative PASS
+space to d PASS
+log compression coefficient PASS
+contact position coefficient PASS
+contact amplitude coefficient PASS
+release displacement PASS
+amplitude transport PASS
+opposite component transport PASS
+preceding coordinate expansion PASS
+one-lobe shift PASS
