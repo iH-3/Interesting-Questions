@@ -331,3 +331,18 @@ Grid: strict thresholds, interval bounds and input checks passed.
 Grid: 256 exhaustive binary width tables agree with direct enumeration.
 Moving bumps: longest chains = 1 2 4 6 8 10
 PASS. Finite algebra and sampled positions only. See review 52 for proofs.
+=== verify_wave_1d_time_potential.py.out ===
+Riccati, peak bound, pulse coefficients and toy integral passed.
+Nonincreasing fits: 3645 split comparisons passed.
+N=  1   floor(10^6 * lower bound) = 0
+N=  2   floor(10^6 * lower bound) = 123891
+N=  4   floor(10^6 * lower bound) = 296040
+N=  8   floor(10^6 * lower bound) = 412393
+N= 16   floor(10^6 * lower bound) = 477782
+N= 32   floor(10^6 * lower bound) = 512154
+N= 64   floor(10^6 * lower bound) = 529738
+N=128   floor(10^6 * lower bound) = 538626
+N=256   floor(10^6 * lower bound) = 543094
+Exact tent quotient between adjacent millionths: 547577 547578
+Cell arithmetic, two windows, signed sum and input checks passed.
+PASS. Finite identities only. Analytic proofs are in note 53.

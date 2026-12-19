@@ -1,0 +1,437 @@
+% !TeX program = xelatex
+% 独立研究稿 53。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,tikz,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，时间势的分段估计与扰动稳定性},pdfsubject={20261217q1，求和判据的失稳、修正与有限检验}}
+\newcommand{\rev}{314c6274260509d7c056022e763a82fe3477eb77}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.46}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 时间势的分段估计与扰动稳定性}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 314c627}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\where}[1]{\vfill\tinyref{#1}}
+\begin{document}
+\ptitle{01}{20261217q1\quad 研究稿 53}{时间势判据的失稳与修正}
+给定 $f\in C_c^\infty(\R)$ 和 $H>0$，考虑实值解
+\[
+       U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\quad U_t(x,0)=0.
+\]
+记全空间最大光滑时间为 $\Tm(f)$。怎样用时间势 $q=-UU_{xx}$ 研究能否光滑越过 $H$？对同一份初值作很小的改动，会不会产生很大的检验值？
+
+\lead{\note{判断}建议保留时间势方法，允许势的原函数在每次穿零时重新选择积分常数。原来的全时段量会受单个零点附近的扰动支配。分段以后仍可同时检验任意多次穿零，且可以证明扰动稳定性。优先从空间方程寻找跨越多轮的上界。一般一维问题仍未解决。}
+
+\sect{原判据的局限}
+\src{20261217q1_review_52}{第 52 稿后的研判}把 $q$ 从第 $m$ 次穿零起置零，取时间原函数，算它到非增函数的平方距离 $D_m$。本文证明，即便保持指定穿零的时刻和速度，在同一光滑时段上，任意小的 $C^{1,1/4}$ 初值改动仍能使相应的 $D_m$ 任意大。原来的多项式检验也有同样现象。这不影响对固定初值的逻辑判据。
+
+\sect{修正后能得到什么}
+在每个相邻穿零区间上分别取最好的非增近似，再把平方误差相加。每段有严格的定量代价。有限时间奇性仍要求一个级数收敛。在任意固定 $0<\alpha\le1$ 的共同 $C^{1,\alpha}$ 界和 $C^1$ 收敛条件下，在极限解的每个光滑闭时段上，新指标都稳定。
+
+反例方向可以改用若干不含零点的时间段，只需取得 $U_t/U$ 的可靠上下界。若同一逼近列能给出无界的一列有限下界，就可推出极限初值的最大时间不超过 $H$。单次有限计算不能作此结论。
+
+\where{第 2 至 4 页给出定义和求和判据。第 5 至 7 页证明稳定性。第 8 至 11 页构造原指标的失稳例。第 12 至 14 页讨论有限检验、上界的可行性和结论范围。}
+
+\p{02}{两个不同的观测量}{每次穿零时允许重新选择常数}
+固定 $f(x)\ne0$，简记 $u(t)=U(x,t)$。由\src{wave_1d_return}{第 16 稿第 23、24 节}，逐段解在 $0\le t<\Theta(x)$ 有定义，其时间零点
+\[
+          0<b_1<b_2<\cdots,\qquad b_j=\gamma_j(x),\quad
+          \Theta(x)=\lim_j b_j
+\]
+全是简单零点。$f\not\equiv0$ 时，$\Tm(f)=\min_{f(x)\ne0}\Theta(x)$。在其他点先失效后，较晚的值只按逐段解理解。记 $b_0=0$。
+
+\sect{定义}
+在 $[0,H]$ 上令 $q_m=q$ 于 $t<b_m$，其余处令 $q_m=0$，并置 $P_m(t)=\int_0^t q_m(s)\,\dd s$。对任一非退化区间 $I$ 及 $P\in L^2(I)$，定义
+\[
+ d_I(P)=\inf_{\substack{g\in L^2(I)\\g\ \text{非增}}}\int_I |P-g|^2\ddt .
+\]
+它不受加常数影响。把 $[0,H]$ 在所有 $0<b_i<H$、$i\le m$ 处分开，得到分割 $\cI_m$。在初始零点上以下各量均取零。
+\[
+       D_m(x;H)=d_{[0,H]}(P_m),\qquad
+       \boxed{\quad \cE_m(x;H)=\sum_{I\in\cI_m}d_I(P_m).\quad}       \tag{1}
+\]
+显然 $0\le\cE_m\le D_m$。在 $b_m<H$ 时最后的常值段对 $\cE_m$ 贡献为零。增加 $m$ 只会增加新段的贡献，所以 $\cE_m$ 随 $m$ 非降。用 $D_m$ 时，前后各段所选的非增近似必须相互衔接。
+
+\sect{只有选出的时间段参与检验}
+若 $J_i$ 是内部不交的若干子区间，各自落在同一个分割段内，则
+\[
+                \sum_i d_{J_i}(P_m)\le\cE_m(x;H).                  \tag{2}
+\]
+这是将每段所选的非增函数限制到各 $J_i$ 后取下确界。故即使不知道全部零点，只要能验证各 $J_i$ 内部没有穿零，且都在截断以前，仍可给出下界。
+
+\where{下文把 $x$ 省略时，各量仍在同一条竖线上计算。若 $f=0$，解为零，约定 $\Tm(f)=+\infty$。}
+
+\p{03}{对偶公式}{只用时间一阶导数和非负试验函数}
+若 $I=(a,b)$，$P'=q$ 连续，则
+\[
+ \sqrt{d_I(P)}
+  =\sup_{\substack{\varphi\in H^1_0(I),\ \varphi\ge0\\\norm{\varphi'}_2\le1}}
+           \int_I q\varphi\ddt .                                      \tag{3}
+\]
+对非增 $g$，有 $\int g\varphi'\ge0$。分部积分后用 Cauchy 不等式即得上界。可先对 $g$ 截断，再取 $L^2$ 极限。
+
+取 $F(t)=\int_a^t P(s)\,\dd s$，$C$ 为 $F$ 的最小凹上界。$C$ 在端点接触 $F$，在 $C>F$ 的各分支上都是弦。由两端支撑的仿射上界，$C$ 为 Lipschitz 函数。令 $g=C'$，$\psi=C-F$。因为 $-C''$ 仅支于接触集，$\int C'\psi'=0$。故 $\int q\psi=\int|\psi'|^2$。若 $\psi\ne0$ 取其归一化，若 $\psi=0$ 两边为零。详见\src{20261217q1_review_52}{上次研判第 10 页}。
+
+\sect{为什么需要零点处的约束}
+令 $\varphi\in H^1_0(0,H)$ 还满足 $\varphi(b_i)=0$ 于各分点。各段的导数平方积分相加。分别用式 (3)，再按各段最优值的平方根配权，有
+\[
+ \sqrt{\cE_m}=\sup_{\substack{\varphi\ge0,\ \norm{\varphi'}_2\le1\\
+                   \varphi\ \text{满足上述零条件}}}
+                 \int_0^H q_m\varphi\ddt .                            \tag{4}
+\]
+末尾若有常值段可直接取 $\varphi=0$。删除内部分点上的零条件，则右边等于 $\sqrt{D_m}$。
+
+\sect{从积分中去掉二阶导数}
+在任何无零区间内令 $r=u'/u$。因 $u''=-qu$，有
+\[
+      q=-r'-r^2,\qquad \int q\varphi\ddt
+                =\int(r\varphi'-r^2\varphi)\ddt .                     \tag{5}
+\]
+这里先取支集严格在区间内部的试验。这样的非负光滑试验在非负的 $H^1_0$ 函数中稠密。可先把函数向区间中部压缩并补零，再用非负光滑核卷积。故取上确界时只用式 (5) 即可。不要在零点上分别积分两个可能发散的项。
+
+\where{一个离散例子说明分段的作用。四个等长为一的格上，数据依次为 $0,0,2,2$。全段最好的非增拟合是常数一，平方误差为四。允许在中点分段，误差为零。这里仅比较拟合，未指定波方程解。}
+
+\p{04}{新指标的代价}{整批穿零的必要条件}
+取完整区间 $I=(b_i,b_{i+1})$，$i\ge1$，$b_{i+1}\le H$。记 $L=|I|$，$m\ge i+1$。令 $h=u/\norm{u'}_{L^2(I)}$。由时间方程，
+\[
+                  \int_I q_m h^2\ddt=1 .
+\]
+可以改进对 $\norm{(h^2)'}_2$ 的初步估计。令 $M=\max_I |h|$，从两端到达峰值，得
+\[
+ \int_I |h'|\sqrt{M^2-h^2}\ddt\ge
+             2\int_0^M\sqrt{M^2-y^2}\,\dd y=\frac{\pi M^2}2 .
+\]
+由 Cauchy 不等式和 $\norm{h'}_2=1$，
+\[
+ \norm{(h^2)'}_2^2\le 4M^2-\frac{\pi^2M^4}{L}
+                    \le\frac{4L}{\pi^2}.
+\]
+把 $h^2$ 用于式 (3)，得到 $d_I(P_m)\ge\pi^2/(4L)$。
+
+\lead{\note{定理 A}若 $\Tm(f)\le H$，存在同一 $x_*$ 使
+\[
+ \sum_{k\ge0}\frac{4^k}{\cE_{2^{k+1}}(x_*;H)-\cE_{2^k}(x_*;H)}
+          \le\frac4{\pi^2}\big(\Tm(f)-b_1\big).                       \tag{6}
+\]
+若 $\Tm(f)>H$，则 $\sup_{x,m}\cE_m(x;H)<\infty$。}
+
+取第 16 稿给出的累积点。对 $n\le i<2n$ 求和，得
+\[
+ \cE_{2n}-\cE_n
+     \ge\frac{\pi^2}4\sum_{i=n}^{2n-1}\frac1{b_{i+1}-b_i}
+     \ge\frac{\pi^2 n^2}{4(b_{2n}-b_n)} .                             \tag{7}
+\]
+令 $n=2^k$ 求和即得。光滑时 $q_m$ 有共同界，取 $g=0$ 即可。\finish
+
+因此对每个 $x$ 证明 $\cE_{2n}-\cE_n=O_{f,H,x}(n^2\log(2+n))$，沿二次幂成立即可。该上界尚未证明。
+
+\sect{允许丢掉代价最高的若干轮}
+更弱的目标也够。给定 $0<\theta<1$，每批只取代价最小的 $\lceil\theta n\rceil$ 段，记其代价之和为 $L_n^\theta$。对这些段重作式 (7)，右端末项只需再乘 $\theta^2$。故若在 $n=2^k$、$k\in K$ 上有 $L_n^\theta\le C n^2\log(2+n)$，且 $\sum_{k\in K}1/(k+1)=\infty$，就能排除该点在 $H$ 以内累积。只对 $b_{2n}\le H$ 的批次提出要求。
+
+\p{05}{稳定性之一}{光滑极限时能否排除虚假的大数值}
+以下设 $f_n,f\in C^\infty_c(\R)$，$f_n\to f$ 于 $C^1$，且有某个 $0<\alpha\le1$ 使 $\sup_n\norm{f_n}_{C^{1,\alpha}}<\infty$。有共同 Hölder 界时，只假设 $f_n$ 一致收敛也够，对导数用差商即可。上标表示所用初值。
+
+\lead{\note{定理 B}若 $H<\Tm(f)$，则 $n$ 充分大时 $\Tm(f_n)>H$，且
+\[
+  \sup_{x\in\R,\,m\ge1}
+    |\cE_m^{f_n}(x;H)-\cE_m^f(x;H)|\longrightarrow0 .                 \tag{8}
+\]
+若 $\alpha>1/4$，则 $P_m^{f_n}\to P_m^f$ 在 $\R\times\{1,2,\ldots\}\times[0,H]$ 上一致成立，因而原 $D_m$ 也一致收敛。}
+
+\sect{前置的稳定性输入}
+取 $H<S<\Tm(f)$。由\src{wave_1d_transmission}{第 12 稿定理 A、第 20 至 22 节}，大 $n$ 时新解覆盖 $[0,S]$，解和时间导数在整个时段上一致收敛。若 $x_n\to x$ 且 $f(x)\ne0$，取 $H<S'<S$ 使 $U^f(x,S')\ne0$。在 $[0,S']$ 的背景零点有限且横截，故扰动解在 $x_n$ 处的根逐个对应并收敛。
+
+对每一对相应的根，以下以 $z$ 统记当前根，以 $u$ 表示对应的竖线解。取
+\[
+       0<\lambda<\min\{\alpha,3/4\},\quad
+       \lambda\ne1/4,\qquad \nu=1/2+2\lambda .
+\]
+由第 12 稿第 10 至 13、21 节，在各根两侧的共同小邻域有
+\[
+     |u'(t)-u'(z)|\le C|t-z|^\nu,\qquad |u'(z)|\ge c>0 .            \tag{9}
+\]
+出射侧用第 11 至 13 节。入射侧低指数时第 10 节已给出竖线估计。高指数时，从距根时间 $h$ 的点沿特征前推至图，所需时间 $O(h)$，落点横距 $O(h^2)$。确实图的斜率有界且波速在根附近任意小，沿曲线 $t-\gamma(X(t))$ 的导数至少为 $1/2$，波速又是 $O(h)$。第 10 节的沿线速度误差为 $O(h^\nu)$，图上速度的 $\nu/2$ 阶 Hölder 界补上落点差。这些常数允许依赖背景及 $S$。这里不把它们用于尚待判定的奇异终时。
+
+\p{06}{稳定性之二}{在每个零点的左右分别作积分}
+记 $s=t-z$，由式 (9) 对时间积分可知 $u=u'(z)s+O(|s|^{1+\nu})$。置
+\[
+        r=u'/u,\qquad \rho(t)=r(t)-1/s .
+\]
+在 $0<|s|<h_0$ 有 $|\rho|\le C|s|^{\nu-1}$。式 (5) 给出
+\[
+                  q=-\rho'-2\rho/s-\rho^2 .                          \tag{10}
+\]
+固定当前段内部的参考时刻 $c$，用 $R(t)=\int_c^t q(v)\,\dd v$ 代表这一段的原函数。远离零点时
+\[
+       R(t)=-r(t)+r(c)-\int_c^t r(v)^2\,\dd v ,
+\]
+故只用解和时间导数就得到内部紧区间上的一致收敛。
+
+\sect{正指数已经足够}
+先取 $1/2<\nu<1$。从 $s=\pm h_0$ 向各自一侧的零点积分，$\rho^2$ 可积，而 $\int_{|s|}^{h_0}y^{\nu-2}\,\dd y\le C_\nu |s|^{\nu-1}$。因此
+\[
+    |R(t)|\le C(1+|s|^{\nu-1}),\qquad
+    \int_{0<|s|<d}|R(t)|^2\ddt\le C' d^{2\nu-1}\quad(0<d<h_0).
+                                                                    \tag{11}
+\]
+这里的积分只取当前段的一侧。两侧的积分常数可以不同。式 (11) 不约束它们之间的差，这正是需要分段的地方。
+
+\sect{高于四分之一阶时}
+若 $\alpha>1/4$，可选 $1<\nu<2$。此时 $\rho\to0$，且 $\rho/s$ 绝对可积。由式 (10)，在任一侧从零点到 $t$ 的势积分绝对值至多为 $C |s|^{\nu-1}$。这个界也适用于截断后的 $q_m$，因为截断点本身就是一个根。先缩小各根邻域，再用远离根的积分收敛，就得到 $P_m$ 的一致收敛。
+
+\where{式 (10) 直接消去 $s^{-2}$，不需要把含 $u^{-1}$ 的各项分别积分到零点。}
+
+\p{07}{稳定性之三}{端点移动、初始零集和统一性}
+在相应的两条竖线上用 $[0,S']$ 的所有根分段，最后将各段限制到 $[0,H]$。先考虑极限长度为正的一段。选取同一个严格内部时刻 $c$，令各段作仿射换元到 $[0,1]$。由内部收敛和式 (11) 的一致小尾部，换元后的 $R$ 在 $L^2(0,1)$ 中收敛。仿射变换保持非增性，换元时平方积分只需乘回段长。又有
+\[
+  \left|\sqrt{d_I(R)}-\sqrt{d_I(\wt R)}\right|
+             \le\norm{R-\wt R}_{L^2(I)} .
+\]
+所以这一段的贡献收敛。若背景在 $H$ 恰好穿零，可能有长度趋零的末段。先在较长的 $[0,S']$ 内选参考时刻，再限制回来，式 (11) 使其贡献趋零。截断以后各段的贡献为零。根数有共同上界，故结论对 $m$ 一致。
+
+\sect{当 $f_n(x_n)\to0$ 时}
+在第 12 稿第 20 节的小初值区域，非零点直到 $H$ 都没有新根。记 $r=U_t/U$，$w=U_x$。沿速度 $\mp U$ 的两族特征，$r\pm w$ 满足右端为 $-r(r\mp w)$ 的方程。该节先得到 $r,w$ 的共同界和 $|U|\le C|f_n|$。因而从 $x_n$ 反推，整个所需初始区间都位于 $|y-x_n|\le C'|f_n(x_n)|$。
+
+比较常数对 $(k,-k)$，$k=f_n'(x_n)$。共同 Hölder 界使底边误差为 $O(|f_n(x_n)|^\alpha)$，Grönwall 不等式给出 $|r|\le C|f_n(x_n)|^\alpha$。由 $r(0)=0$ 及 $P_m=-r-\int_0^t r^2$ 得 $P_m\to0$ 一致。初始零点直接有 $q_m=0$。同一论证适用于背景。
+
+\sect{统一结论}
+若式 (8) 或高指数时的原函数收敛失败，选取违例的 $x_n,m_n$。若 $|f(x_n)|$ 的下极限为零，取相应子列用小初值结论。否则因背景紧支，可取 $x_n\to x$ 且 $f(x)\ne0$。对新旧解都用第 5 至 7 页在 $x$ 处的比较即可。定理 B 得证。\finish
+
+\where{定理 B 比较的时限严格早于背景的最大光滑时间。若取一列趋向未知终点的时限，证明中的根数、速度下界和式 (9) 的常数都可能变化。不能通过令时限趋向终点直接得到式 (6) 的矛盾。}
+
+\p{08}{原指标的失稳之一}{保持穿零时刻和速度的临界扰动}
+平移并按需变号，设 $f(0)>0$。固定 $j\ge1$，设 $b_j=t_*<H<\Tm(f)$，取 $b_{j-1}<T_0<t_*$。下述结论使用实际的波方程解。
+
+\lead{\note{定理 C}存在与 $f$ 支集相同的 $f_N\in C^\infty_c(\R)$，趋于 $f$ 于 $C^{1,1/4}$，各解光滑覆盖 $[0,H]$。在原点附近保留直至 $T_0$ 的解，精确保留中心的第 $j$ 次穿零时刻与速度，但
+\[
+      D_j^{f_N}(0;H)\longrightarrow\infty,\qquad
+      \Lambda_j(f_N,H)\longrightarrow\infty .                       \tag{12}
+\]
+这里 $\Lambda_j$ 为\src{20261217q1_review_52}{上次研判第 6 页}的多项式上确界。}
+
+\sect{入射扰动的准备}
+用当前初值 $g$ 的解 $V$ 作背景。令 $X_t=-|V(X,t)|$、$X(0,y)=y$。由 $X(t_*,a)=0$ 确定初始位置 $a$。记
+\[
+ \begin{gathered}
+ v=(-1)^j V_t(0,t_*)>0,\qquad J=X_y(t_*,a)>0,\\
+ \beta=v/J,\qquad A=\tfrac12(\sqrt2)^{j-1}\sqrt{g(a)}\,J^{3/4}v^{-1/4}.
+ \end{gathered}
+\]
+令 $F''(z)=z^2 F(z)$，$F(z)\sim |z|^{-1/2}\exp(-z^2/2)$ 于负无穷。\src{wave_1d_response}{第 41 稿第 15 页}给出正积分表示，故
+\[
+                 \kappa=\int_0^\infty y F(-y)\,\dd y\in(0,\infty).
+\]
+对 $l=1,2,3$，令 $h_{n,l}$ 为 $\exp(l^2 n(x-a))$ 的光滑截断。按\src{wave_1d_paths}{第 43 稿第 27 页}，在 $n(a-x)\in[-2,\tfrac12\log^2n]$ 保持不变，在 $[-3,\tfrac34\log^2 n]$ 外取零。取
+\[
+     h=\frac{d}{n}\sum_{l=1}^3 c_l h_{n,l},\qquad
+     d=\eta n^{-1/4},\quad 0<\eta\le1 .
+\]
+以下固定当前背景及 $\eta$，再令 $n$ 充分大。所有渐近式对有界系数一致。记 $\Delta$ 为从 $g$ 到 $g+h$ 的实际增量。
+
+\p{09}{原指标的失稳之二}{入射端的缩放极限与尾部}
+写 $\tau=\sqrt n(t-t_*)\le0$，对中心增量置
+\[
+               Z_n(\tau)=\frac{\Delta V(0,t)}{d n^{-3/4}} .
+\]
+若 $c_l\to c_l^*$，则在每个固定 $[-M,0]$ 上一致地有
+\[
+        Z_n(\tau)\ \longrightarrow\
+             Z(\tau)= A\sum_{l=1}^3 c_l^* \sqrt l\,
+                                F(l\sqrt\beta\,\tau).                 \tag{13}
+\]
+
+\sect{式 (13) 所用的输入}
+对单个 $h_{n,l}$ 的线性响应 $w$，用\src{wave_1d_paths}{第 43 稿第 28 页}中求空间导数以前的表示。置 $\lambda=l^2 n$。在该页的标签坐标中，$\lambda(y-a)=-\beta l^2\tau^2/2+o(1)$，内区变量趋于 $l\sqrt\beta\,\tau$。主项 $\lambda^{-1/4} w$ 的两个指数因子相消，得到 $A F(l\sqrt\beta\,\tau)$。常数为该页的 $B$ 乘 $J$。该页写 $M=1$，同一证明对固定 $M$ 成立，因为\src{wave_1d_response}{第 41 稿第 14、17 至 20 页}的常微分方程收敛在任意固定紧区间成立，且 $y-a=O_M(n^{-1})$。
+
+用\src{wave_1d_pulse}{第 42 稿第 6 至 16 页}，其中的预算 $b$ 取 $C d$，入口阶数取 $j+6$，线性初值取 $h$。式 (25) 的余项在内区由式 (19)、(22) 控制，外区用第 15 页的源项界。因此在上述紧区间上，$\Delta V-w[h]=O_{g,M}(d^2 n^{-3/4})$。这给出真解的式 (13)。
+
+\sect{为什么可以积分到整个入射段}
+令 $Y$ 为 $X$ 的逆标签。中心在末次入射前有 $Y(0,t)-a\le-c(t-t_*)^2$。由第 42 稿式 (9) 及左侧唯一性，中心扰动只可能出现在 $|\tau|\le C\log n$。在带内，权重 $\exp(n(Y-a)/2)\le e^{-c'\tau^2}$。由该稿式 (12)、(19)、(22) 的第零阶和第二阶，以及 $\mu\asymp(1+|\tau|)/\sqrt n$，减小 $c'>0$ 后，
+\[
+          |\Delta V|+n^{-2}|\Delta V_{xx}|
+                         \le C_g d n^{-3/4} e^{-c'\tau^2} .           \tag{14}
+\]
+内区的两个空间导数各带回一个 $n$。带外的较早部分增量为零。
+
+\p{10}{原指标的失稳之三}{测出穿零以前积累的势}
+由\src{wave_1d_paths}{第 43 稿第 29 至 30 页}，有不随 $n$ 改变的非零常数 $A_0,A_1$，使
+\[
+ \frac{\Delta t_*}{d n^{-3/4}}=A_0\sum_l c_l\sqrt l+o(1),\qquad
+ \frac{\Delta v}{d n^{-1/4}}=A_1\sum_l c_l l^{3/2}+o(1).
+\]
+余项对有界系数一致。这两行在前两列可逆。取
+\[
+             (c_1^*,c_2^*,c_3^*)=(-1)^j(1,-2/\sqrt2,1/\sqrt3).
+\]
+前两行均为零。固定第三个系数，前两个系数调整 $o(1)$，由该稿第 30 页的闭圆盘不动点论证可使两项增量精确为零。整体变号不影响此论证。
+
+\sect{计算第三个量}
+两解的截断时刻都是 $t_*$。对任意固定的连续函数 $\chi$，有
+\[
+      \frac{\int_0^H\chi(t)\Delta q_j(0,t)\ddt}{d n^{1/4}}
+        \longrightarrow
+       (-1)^j\frac{A}{J}\kappa\,\chi(t_*)\sum_l c_l^* l^{5/2}
+       = 2\frac A J\kappa\,\chi(t_*) .                              \tag{15}
+\]
+先置 $Q_n(\tau)=\Delta q_j(0,t)/(d n^{3/4})$，在时间段外补零。由 $|V(0,t)|\le C|\tau|/\sqrt n$ 和式 (14)，直接展开 $-\Delta(V V_{xx})$，得 $|Q_n|\le C_g(1+|\tau|)e^{-c'\tau^2}$。此处也控制了二次项，因为 $d n^{-1/4}\le1$。
+
+在 $\tau<0$ 的任意紧区间上，两份时间方程相减恰给出
+\[
+      Z_n''+n^{-1}q_j(0,t)Z_n+
+                       \sqrt n\,\wt V(0,t) Q_n=0 ,
+\]
+其中 $\wt V=V+\Delta V$，$q_j$ 为旧势。由式 (13) 及 $\sqrt n\,\wt V\to(-1)^jv\tau$，在分布意义下 $Q_n\to -Z''/((-1)^jv\tau)$。上述可积控制使这一步对连续试验也成立，并可先截去零附近及负无穷处，再除去截断。全程无需在 $\tau=0$ 除以 $\tau$。
+
+最后 $F''(z)=z^2 F(z)$。逐项对 $-Z''/((-1)^jv\tau)$ 积分，换元 $y=-l\sqrt\beta\,\tau$，每项得到 $(-1)^j(A/J)\kappa c_l^* l^{5/2}$。又 $1-8+9=2$，即得式 (15)。\finish
+
+\p{11}{原指标的失稳之四}{同一光滑时段内的两项发散}
+取固定的非负光滑 $\chi$ 支于 $(T_0,H)$，在 $t_*$ 附近等于一。另取时间多项式 $h_*$，使 $h_*(H)=0$、$h_*(t_*)\ne0$ 且
+\[
+                     \int_0^H t^k h_*(t)\ddt=0\quad(0\le k<j-1).
+\]
+确实，可用 $(H-t)(t-t_*)^2t^i$，$0\le i<j-1$，校正 $H-t$ 的矩。所用 Gram 矩阵正定，$t_*$ 处的值不变。$j=1$ 无需校正。
+
+\sect{叠加的顺序}
+固定小的 $\eta$。每次以当前背景用第 8 至 10 页的扰动，令尺度 $n_s\ge16n_{s-1}$。\src{wave_1d_pulse}{第 42 稿第 36 页}式 (48) 及其后的伸缩估计，配合\src{wave_1d_paths}{第 43 稿第 30 页}，允许每步使 $a,\log J,\log g(a)$ 的改变量小于预先给出的可求和小量。$v$ 始终固定。因此 $A/J$ 有共同正下界。支集都落在原落点附近初值严格为正的区间，并可共同保留截至 $T_0$ 的中心邻域。对 $\chi$ 和 $h_*^2$ 同时用式 (15)，每步的两项积分各增加至少 $c\eta$。
+
+第 $s$ 步在第 $k$ 阶的一致范数至多 $C\eta n_s^{k-5/4}$，$k=0,1,2$。对任意距离 $r>0$，在 $n_s=1/r$ 处分开两列几何和，得
+\[
+              \sum_s n_s^{-1/4}\min(1,n_s r)\le C r^{1/4}.
+\]
+故任意有限和在 $C^{1,1/4}$ 中至多 $C'\eta$。第 12 稿定理 A 保证 $\eta$ 小时全部中间解都覆盖 $[0,H]$。取 $\eta\downarrow0$，每次从 $f$ 开始，步数取 $\lceil\eta^{-2}\rceil$，两项积分均趋于正无穷。
+
+\sect{为什么全时空多项式仍会检测到它}
+由式 (3)，第一项除以 $\norm{\chi'}_2$ 给出 $\sqrt{D_j}$ 的下界。上次研判的 $\Lambda_j$ 恰等于对 $x$ 及合格时间多项式 $h$ 取
+\[
+                       \sup_{x,h\ne0}\frac{\int q_j(x,t)h^2\ddt}{\int |h'|^2\ddt}.
+\]
+这里 $x$ 在原长方形的空间底边取值。上界由逐点积分得到。下界取可分离试验，用空间多项式逼近任意窄的连续截断，利用固定初值下截断势的连续性即可。故第二项除以 $\norm{h_*'}_2^2$ 给出 $\Lambda_j$ 的下界。定理 C 得证。\finish
+
+\p{12}{构造反例的可行性}{不用先数齐所有的穿零}
+对固定 $f,H$，允许取任意 $x$ 和有限多个闭区间 $J_i$，它们内部不交，位于 $0<t<\min(H,\Tm(f))$，各自满足 $U(x,\cdot)\ne0$。在各段取非负分段线性函数 $\varphi_i$，端点为零，总体非零。置 $r=U_t/U$ 和
+\[
+ \cB(f,H)=\sup_{x,J_i,\varphi_i}
+      \frac{\big[\sum_i\int_{J_i}(r\varphi_i'-r^2\varphi_i)\ddt\big]_+^2}
+           {\sum_i \int_{J_i}|\varphi_i'|^2\ddt} .                       \tag{16}
+\]
+无候选时取零。只取有理的区间端点、折点、函数值及空间点，上确界不变。所有测试都在无零紧集上，微调保持非零性，分段线性函数可以同时在一致范数和 $H^1$ 中逼近。
+
+\lead{\note{定理 D}在第 5 页的初值收敛条件下，有
+\[
+ \begin{aligned}
+ H<\Tm(f) &\ \Longrightarrow\ \cB(f_n,H)\to\cB(f,H)<\infty ,\\
+ H\ge\Tm(f)&\ \Longrightarrow\ \cB(f_n,H)\to+\infty .
+ \end{aligned}
+\]
+因此有无界的有限检验下界即可判定极限初值失效。若某个早期 $f_n$ 已经失效，不能只用该固定编号上的重复检验，必须令初值编号趋于无穷。}
+
+光滑越过 $H$ 时，$\cB(f,H)=\sup_{x,m}\cE_m^f(x;H)$。一向用式 (2) 至 (5)。另一向在每个分段的内部逼近式 (4) 的试验，再用非负折线逼近。故由式 (8) 得第一行。
+
+若 $H\ge\Tm(f)$，在累积点取任意多轮，其末端仍严格早于 $\Tm(f)$。式 (7) 给出任意大的下界。由式 (3) 至 (5)，在这些轮次的开区间内能选出超过任意预定阈值的一组固定试验。取 $S<\Tm(f)$ 覆盖各段。第 12 稿定理 A 给出大 $n$ 时共同存在至 $S$，且 $U,U_t$ 一致收敛。因此选定试验上的比值也收敛，严格下界被保留。阈值任意，得第二行。\finish
+
+\sect{截断编号也可随初值改变}
+若 $H\ge\Tm(f)$，则对累积点 $x_*$ 及任意 $m_n\to\infty$，有 $\cE_{m_n}^{f_n}(x_*;H)\to\infty$。事实上，对每一组固定试验，只要 $m_n$ 超过背景在 $[0,S]$ 上该点的零点数，取 $S$ 不为根，则大 $n$ 时截断不改变试验。再用式 (2) 至 (5) 即可。
+
+\p{13}{有限检验怎样核对}{有理区间下界与一个算例}
+把试验的各段分成小格。设某格长为 $L$，两端试验函数值为 $a,b\ge0$，斜率 $d=(b-a)/L$。若已有覆盖整格的可靠包围 $p\le r\le q$，则对 $y\ge0$ 置
+\[
+                  M(y)=\min\{pd-p^2 y,\ qd-q^2 y\}.
+\]
+由 $rd-r^2 y$ 关于 $r$ 的凹性，最小值在端点取得。$M$ 是两条仿射函数的最小值，仍是凹函数。故
+\[
+       \int_{\rm 格}(r\varphi'-r^2\varphi)\ddt
+           \ge L\,\frac{M(a)+M(b)}2,\qquad
+       \int_{\rm 格}|\varphi'|^2\ddt=L d^2 .
+\]
+必须把所有格的第一项下界相加以后再取正部。逐格取正部会错误地消去负贡献。
+
+\sect{一个可手算的例子}
+只检验上述积分算法。取时间函数 $u=t(1-t)$，在 $[1/4,3/4]$ 上取端点为零、中心高度为一的三角形。这里 $r=1/t-1/(1-t)$ 严格递减。对每半边各分成 $N$ 个小格，用有理端点值取得可靠包围。直接积分给出
+\[
+ \int (r\varphi'-r^2\varphi)\ddt
+     =\int \frac{2\varphi}{t(1-t)}\ddt
+     = 12\log(3/2)-4\log 2,\qquad \int|\varphi'|^2\ddt=8 .
+\]
+这里没有指定空间解。令 $z=(y-1)/(y+1)$，对 $\log y=2\sum_{j\ge0}z^{2j+1}/(2j+1)$ 取十二项，用几何级数估计余项。真实商介于 $0.547577$ 与 $0.547578$ 之间。
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$N$ & 2 & 4 & 16 & 64 & 256\\
+\midrule
+$\lfloor 10^6\cdot\text{商的下界}\rfloor$ & 123891 & 296040 & 477782 & 529738 & 543094\\
+\bottomrule
+\end{tabular}
+\end{center}
+配套程序用有理数核对各级下界、合并顺序和非增拟合，并检查第 4、6、10 页用到的代数恒等式。
+
+\sect{哪些信息仍需从方程取得}
+定理 D 中每个严格下界只涉及有限段。若各格包围的宽度一致趋于零，分割加细并保留所有折点，所得下界就趋向真实积分。仅凭若干采样值不能推出覆盖整格的包围。该程序不承担波方程的存在性或区间误差认证。
+
+\p{14}{研究判断}{两条路线各自需要的新信息}
+\sect{证明整体光滑性}
+建议先对同一份初值研究第 4 页的 $L_n^\theta$，例如允许丢掉一半的段。在式 (4) 里取非负试验且强制在分点消失，保留
+\[
+               q=|U_x|^2-\tfrac12\partial_{xx}(U^2)
+\]
+中两项的抵消。第 4 页的目标允许常数依赖 $f,H,x$。如果要在初值邻域内工作，可先取任意固定的正 Hölder 指数。定理 B 保证在光滑时段内分段量的稳定性。它没有给出靠近未知最大时间时的一致常数。
+
+\src{20261217q1_review_52}{上次研判第 9 页}的纯时间例子中，长度 $l_i$ 的段对新指标贡献恰为 $d_{(0,1)}(\int_0^\cdot p)/l_i$，由缩放即得，常数为正。故即便只取一半，$L_n^{1/2}$ 仍可与 $n^2\log^{1+\delta}(2+n)$ 同阶，$\delta>0$ 任意。只用时间方程无法完成目标。
+
+\sect{旧构造仍是必须通过的检验}
+\src{wave_1d_lipschitz}{第 19 稿定理 A}的每个 $f_{2n}$ 都满足式 (7)，共同的 $H=b_\infty$ 有 $b_{2n}-b_n\le C3^{-n}$。故即便分段，
+\[
+         \cE_{2n}^{f_{2n}}(0;H)-\cE_n^{f_{2n}}(0;H)
+                               \ge c n^2 3^n .
+\]
+该稿定理 B 另给出固定支集、共同斜率界和共同光滑时限下任意多次穿零。若整列有相同的 $n^2\log(2+n)$ 上界常数，对前 $N$ 次作有限求和就会违反式 (6) 的有限和版本。因而需要使用更高正则性或同一初值在各尺度间的关系。
+
+\sect{构造反例}
+可以把目标改为一列收敛到指定光滑函数的初值，要求共同的 $C^{1,\alpha}$ 界，$\alpha>0$，并令式 (16) 中选定试验的值无界。无需预设几何公比，也不必精确指定穿零速度。第 19 稿定理 B 的原光滑背景可以越过时限一，定理 D 排除了对它同时满足这些要求。
+
+\lead{\note{结论}在判别极限初值时，优先使用有扰动稳定性的分段量。原 $D_m$ 和 $\Lambda_m$ 对固定初值的判据仍成立。提高某个固定编号上的观测值，并未解决如何让同一光滑初值在有限时间内支持无限次穿零。}
+
+\where{前置结果固定至页脚所示提交。式 (13) 至 (15) 用第 41 至 43 稿的窄带分析检验旧指标。分段求和与有限试验公式的推导不使用单轮特征四边形估计。}
+\label{last}
+\end{document}
