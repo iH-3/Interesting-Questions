@@ -1,0 +1,327 @@
+% !TeX program = xelatex
+% 20261217q1, study 58. Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}\definecolor{teal}{HTML}{006963}
+\definecolor{muted}{HTML}{52677B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={入射特征上的延拓与梯度变化},pdfsubject={20261217q1，第 58 稿，入射特征与二阶导数增长}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 58}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad 一维原问题尚未解决}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p#1}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\Id}{\mathcal I}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\EE}{\mathcal E}
+\begin{document}
+\newcommand{\refold}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/1e9ead2c4671e1b5c9844d063d0da0e84c2c0022/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\E}{\mathcal E}\newcommand{\LL}{\mathcal L}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\newcommand{\cH}{\mathcal H}\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\old}{\refold{wave_1d_edge_extension}{第 57 稿}}
+\newcommand{\FY}{F^{\,0}}
+\newcommand{\Jt}{\mathcal J}
+\newcommand{\vt}{\vartheta}
+\newcommand{\Dpm}{D_\pm}
+\titlep{01\quad 真实入射特征}{入射特征上的延拓与梯度变化}
+对 $U_{tt}=U^2U_{xx}$，\refold{wave_1d_phase_correction}{第 56 稿}构造了零初速度、中心在有限终时前无限次穿零的局部解。\old 将这个解延到高斯参考端点外。本稿保留同一个解，研究相邻两次穿零之间的入射特征。
+
+用第 2 页的物理坐标，原方程化为
+\[
+             \eps^2 V_{ss}=V^2V_{yy},\qquad \eps=1/Z_j\downarrow0 .
+\]
+令 $v''=-v^3,\ v(0)=0,\ v'(0)=1/\sqrt2$，以 $P$ 为第一个正零点。记
+\[
+ g(s)=2\ell C_Y v(s)^2,\quad G(s)=\int_0^s g,\quad k=g/v,\quad
+ \ell=\sqrt{\pi/2},\quad C_Y=P/\int_0^P v^2 .
+\]
+\lead{任取 $[a,b]\Subset(0,P)$，置 $\delta=\eps^{1/8}$。从
+\[
+ y=m(\alpha)=G(\alpha)+(1+\delta)\eps k(\alpha)
+\]
+沿真特征 $\dd y/\dd s=V/\eps$ 向过去走。可将同一个解延拓到这些特征上。记它们为 $y=Y(s;\alpha)$。一致地对 $a\le s\le\alpha\le b$，
+\[
+ \begin{aligned}
+ Y(s;\alpha)&=G(s)+\eps k(s)+O(\eps\delta),\\
+ V(Y(s;\alpha),s)/\eps&=g(s)+O(\delta),\\
+ V_y(Y(s;\alpha),s)&=\frac{v(\alpha)^2}{v(s)}+O(\delta).
+ \end{aligned}\tag{1}
+\]}
+若 $a\le s_0<\alpha_1<\alpha_2\le b$，$v(\alpha_1)\ne v(\alpha_2)$，则在 $s=s_0$ 两条射线间有
+\[
+                 \sup |V_{yy}|\ge c_1\exp(c_2/\eps),\quad c_1,c_2>0 .
+\]
+这是放大后的真解上的二阶导数下界。以上常数依赖闭时段。证明没有覆盖 $s=0,P$，也没有获得从初始直线出发的反例。
+
+\pp{02\quad 初始数据}{固定一轮，直接保留物理时间}
+取\old 第 1 页的坐标。本稿用 $s$ 记该稿的物理时间变量 $\sigma$，一直取 $0<s<P$。精确地说，
+\[
+ x=\lambda_j(\ell-y/H_j),\quad t=t(\tau_j)+(\lambda_j/A_j)s,\quad
+ V(y,s)=\frac{(-1)^j H_j}{A_j Z_j}U(x,t).
+\]
+这里 $\tau_j=(j-\tfrac12)P$ 为参考根，$H_j\asymp j$，$Z_j^2=2\log H_j-\log\log H_j-C_0$。由物理方程直接得到第 1 页的方程。$V>0$ 时 $\dd y/\dd s=V/\eps$ 对应 $\dd x/\dd t=-|U|$。本稿的 $v$ 即上稿的 $Y_*$。记
+\[
+ r=y-G(s),\qquad V_0=v(s)r,\qquad w=V-V_0 .
+\]
+
+\sect{从已知解取出的两种精度}
+把 $[a,b]$ 放在稍大的闭时段 $[a_1,b_1]\Subset(0,P)$ 内，再向外预留固定余量。取充分大的固定 $L$。在 $y=L$ 的数据上有
+\[
+ \begin{aligned}
+ \|w\|_\infty+\|w_y\|_\infty+\eps\|w_s\|_\infty&\lesssim\eps^{5/4},\\
+ \|w\|_2+\|w_y\|_2+\eps\|w_s\|_2&\lesssim\eps^2 .
+ \end{aligned}\tag{2}
+\]
+第一行由上稿式 (11) 给出。第二行用该稿式 (4)，这里 $|Y_*|$ 有正下界，故
+\[
+ \|h\|_2+\|h_y\|_2=O(\eps^2),\qquad \|h_\eta\|_2=O(\eps).
+\]
+将该稿式 (2)、(3) 反解，$S_\eta$ 有上下界，$W_y-pS_y$ 只需 $h,h_y$ 及有界的 $p$，即得第二行。
+
+时段超过 $2P/3$ 的部分可用下一根的坐标。两套坐标间有仿射变换
+\[
+ s'=s-P+O((\log H_j)/H_j),\qquad y'=y-2\ell P+O(H_j^{-1}).
+\]
+振幅变号且比值的绝对值为 $1+O((\log H_j)/H_j)$。用 $G(s-P)=G(s)-2\ell P$、$v(s-P)=-v(s)$。取 $L$ 充分大，两套数据均在原有重合区域。上稿第 4 页的估计对落在该区域的固定竖线都成立，故式 (2) 不变。
+
+\sect{证明次序}
+先以 $y$ 减小为演化方向到达曲线 $m$，再在由 $m$ 发出的两族特征之间求解。第二步使用平方积分精度。只用式 (2) 第一行不足以完成文中对长特征的估计。
+
+\pp{03\quad 方程的恒等式}{两族特征的误差通量}
+令 $c=\eps/V$，$\Dpm=\partial_y\pm c\partial_s$。只在 $V>0$ 内计算。定义
+\[
+ p=D_+V,\quad q=D_-V,\qquad A=V D_-w,\quad B=V D_+w .
+\]
+于是 $p+q=2V_y$，$A+B=2Vw_y$。由 $V_{yy}=c^2V_{ss}$ 以及 $D_\pm c=-cD_\pm V/V$，
+\[
+ D_-p=\frac{q(q-p)}{2V},\qquad D_+q=\frac{p(p-q)}{2V},\qquad
+ D_+(\sqrt V q)=\frac{p^2}{2\sqrt V}.\tag{3}
+\]
+用 $(V_0)_{yy}=0$ 得
+\[
+ \begin{aligned}
+ D_+ A&=\frac{p}{2V}(A+B)+\frac{\eps^2}{V}(V_0)_{ss},\\
+ D_- B&=\frac{q}{2V}(A+B)+\frac{\eps^2}{V}(V_0)_{ss}.
+ \end{aligned}\tag{4}
+\]
+在 $p,q\ge0$ 的区域，向 $y$ 减小的方向积分时，齐次项不会增大 $\max(|A|,|B|)$ 的共同上界。例如首次在 $A$ 上取到正的上界时 $A+B\ge0$，负下界同理。
+
+\sect{不必要求两条特征导数都为正}
+置 $E=A^2+B^2,\ J=c(A^2-B^2)$。将式 (4) 乘 $2A,2B$ 后相加，还要加上 $c_s(A^2-B^2)$。由 $c_s=-(p-q)/(2V)$ 得
+\[
+ \boxed{\quad
+ \partial_y E+\partial_s J
+ =\frac{V_y}{V}(A+B)^2+\frac{2\eps^2}{V}(V_0)_{ss}(A+B).\quad}\tag{5}
+\]
+只要 $V_y\ge c_0>0$ 且 $V\asymp r$，由 $(V_0)_{ss}$ 在所用区域有界，
+\[
+ \partial_y E+\partial_s J
+ \ge \frac{c_0}{2V}(A+B)^2-C\eps^4/r .\tag{6}
+\]
+在边界 $y=Y(s)$ 上，以较大 $y$ 侧为内部，流出量取负号后为 $E-Y'J$。在 $Y'=V/\eps$ 处恰为 $2B^2$，在 $Y'=-V/\eps$ 处恰为 $2A^2$。这两个量在积分估计中都保留正确的符号。
+
+\pp{04\quad 接近特征的曲线}{从固定间距走到随轮数缩小的间距}
+在 $m(s)\le y\le L$ 先暂设
+\[
+ |w|/r+|w_y|+|w_s|\le\theta\delta
+\]
+且 $\theta>0$ 充分小，视固定时段而定。令 $d_\pm=D_\pm r=1\mp\eps g/V$。因 $r\ge(1+\delta)\eps k$，有
+\[
+ d_+\gtrsim\delta,\qquad d_-\ge1,\qquad
+ p=v d_++c v'r+w_y+c w_s,\qquad
+ q=v d_- -c v'r+w_y-c w_s .
+\]
+$c$ 有界且 $cr=O(\eps)$，故 $p\gtrsim\delta,\ q\gtrsim1$。也有 $1-|m'|c\gtrsim\delta$，因为 $m'=g+O(\eps)$。两族反向追到 $y=L$ 时均在曲线的大 $y$ 一侧。
+
+\sect{先用逐点估计得到到达性}
+令 $\Lambda=1+|\log\eps|$。沿任意一条由两族特征拼成的回溯路径，$r$ 随 $y$ 增加且导数至少为 $c_1\delta$。因此时间偏移至多为
+\[
+ \int c\,\dd y\lesssim\eps\Lambda/\delta=o(1).
+\]
+第 2 页的固定余量足够。由式 (2)、(4)，
+\[
+ |A|+|B|\lesssim\eps^{5/4}+\eps^2\Lambda/\delta\lesssim\eps^{5/4}.
+\]
+严格地说，可用共同上界 $C\eps^{5/4}+C'\eps^2\delta^{-1}\log(R/r)$ 作首次接触比较，$R$ 取大于全域最大 $r$。其沿 $D_\pm$ 的负导数压过非齐次项。由 $A,B$ 的定义再沿固定 $s$ 积分，
+\[
+ |w_y|\lesssim\eps^{5/4}/r,\quad |w_s|\lesssim\eps^{1/4},\qquad
+ |w|\lesssim\eps^{5/4}\Lambda .\tag{7}
+\]
+因 $\eps^{1/4}\Lambda=o(\delta)$，暂用界严格改善。可在两侧按 $r$ 由大到小留出 $C\eps\delta^{-1}\log(R/r)$ 的时间余量，使固定 $s$ 的积分线也在已知区域中。固定 $\eps>0$ 时 $V$ 有正下界且一阶导数有界。式 (3) 与 $V_y=(p+q)/2$ 构成光滑一阶双曲系统，继续求解即到 $m$。在曲线上得到
+\[
+ V/\eps=(1+\delta)g+O(\eps^{1/4}\Lambda),\qquad
+ p=O(\delta),\qquad q=2v+O(\delta).\tag{8}
+\]
+
+\pp{05\quad 真实特征的参数}{以两条射线的出发时刻标记交点}
+在 $[a_1,b_1]$ 上对式 (6) 积分，从 $y=L$ 到 $y=m(s)$，侧边沿两条特征向外回溯到 $L$。侧边的流出量取负后非负。$V_y\gtrsim1$ 由式 (7) 成立。由于 $\int r^{-1}\,\dd y\lesssim\Lambda$，由式 (2) 得到
+\[
+ \int_{a_1}^{b_1}(E-m'J)(m(s),s)\,\dd s+
+ \iint_{a_1\le s\le b_1,\ m(s)\le y\le L}
+      \frac{(A+B)^2}{V}\,\dd y\,\dd s\lesssim\eps^4\Lambda .\tag{9}
+\]
+特别地 $E-m'J\ge0$，故第一项可限于任一子区间。
+
+\sect{从曲线继续向外}
+用 $\alpha$ 记 $D_+$ 特征从 $m$ 出发的时间，$\beta$ 记 $D_-$ 特征的出发时间。向 $y$ 减小的方向，两者的 $s$ 分别减小、增大。以交点为 $(y(\alpha,\beta),s(\alpha,\beta))$，目标参数三角形为
+\[
+                  a_1\le\beta\le\alpha\le b_1 .
+\]
+对角线上 $y=m(s),\ s=\alpha=\beta$。由链式法则，
+\[
+ \begin{aligned}
+ s_\alpha=-c y_\alpha,\quad &s_\beta=c y_\beta,\quad
+ V_\alpha=q y_\alpha,\quad V_\beta=p y_\beta,\\
+ y_\alpha|_{\alpha=\beta}&=(m'-1/c)/2<0,\qquad
+ y_\beta|_{\alpha=\beta}=(m'+1/c)/2>0,\\
+ y_{\alpha\beta}&=\frac{V_y}{V}y_\alpha y_\beta .
+ \end{aligned}\tag{10}
+\]
+最后一式从 $s_{\alpha\beta}=s_{\beta\alpha}$ 求出。对角线非特征。先在 $\alpha-\beta$ 很小处求解，随后逐步增大 $\alpha-\beta$。当 $V_y>0$ 时，$-y_\alpha,y_\beta$ 沿各自离开对角线的方向只减不增。只要 $V$ 有正下界且 $p,q$ 有界，对固定 $\eps$ 这两个量也各有正下界，由最后一式积分即可。
+
+$s_\alpha,s_\beta$ 均为正，固定 $s$ 从任意交点向对角线移动时，$\alpha$ 减小、$\beta$ 增大而 $y$ 增大。这说明局部解的参数图无重叠，且到 $m(s)$ 的整条水平积分线在已构造的三角形内。
+
+\pp{06\quad 较窄区域中的估计}{先控制宽度，再控制其中一族导数}
+所有估计都可在参数三角形中 $\alpha-\beta\le d$ 的任一已构造部分进行。令
+\[
+ v_-=\min_{[a_1,b_1]}v>0,\quad v_+=\max_{[a_1,b_1]}v,\quad
+ q_-=2v_-^2/v_+,\quad q_+=2v_+^2/v_- .
+\]
+先暂时假设
+\[
+ \tfrac12 q_-\le q\le 2q_+,\qquad |p|\le q_-/4,\qquad
+                  g/2\le V/\eps\le 2g .\tag{11}
+\]
+起点满足严格界，且 $0<c_1\le V_y\le C_1$。沿固定 $\alpha$ 的特征写 $y=Y(s;\alpha)$，令 $d_0=m(s)-Y(s;\alpha)$。由式 (8)，
+\[
+ d_0'=\frac{\overline{V_y}}{\eps}d_0-\left(\frac{V(m(s),s)}{\eps}-m'(s)\right),
+ \qquad d_0(\alpha)=0 .
+\]
+横线表示固定 $s$ 的区间平均。括号内为 $\delta g+o(\delta)>0$。向过去积分，指数核的积分至多为 $\eps/c_1$，所以
+\[
+ 0\le d_0\lesssim\eps\delta,\qquad V/\eps=g+O(\delta),\qquad
+                 r=\eps k+O(\eps\delta).\tag{12}
+\]
+因此真正的特征在很长的时间范围内都落在这段窄区域中。这里有界的时间长度以 $s$ 计。
+
+\sect{横向穿过该区域的另一族}
+从 $(\alpha,\beta)$ 沿固定 $\beta$ 的射线回到曲线，经过的 $y$ 长度为 $m(\beta)-y$。因 $m$ 单调增加且 $\beta\le s$，它至多为 $d_0$。由式 (3)、(8) 和暂用界，
+\[
+ |p|\lesssim\delta+\int_y^{m(\beta)}\frac{\dd y'}{\eps}
+           \lesssim\delta,\qquad s-\beta=O(\eps\delta).\tag{13}
+\]
+这已经改善式 (11) 的后两项。但对第一项，式 (3) 要求估计 $\int p^2\,\dd s/\eps$。若在长度为常数的时间区间上直接代入 $|p|\lesssim\delta$，则 $\delta^2/\eps$ 发散。下面使用从初始线传过来的平方积分。
+
+\pp{07\quad 沿射线的积分}{时间积分中恢复缺少的小因子}
+固定一个已到达的交点 $(\alpha,\beta)$。以 $m|_{[\beta,\alpha]}$ 及两条射线围成三角形，在其中对式 (6) 积分。由式 (9)、(12) 及第 3 页的边界符号，记 $s_*=s(\alpha,\beta)$，则
+\[
+ \int_{s_*}^{\alpha} B(Y(s;\alpha),s)^2\,\dd s+
+ \iint_{\rm triangle}\frac{(A+B)^2}{V}\,\dd y\,\dd s
+ \lesssim\eps^4\Lambda .\tag{14}
+\]
+另一条边上的 $2A^2$ 已舍去。三角形里 $V\asymp r\asymp\eps$，故源项的积分也满足此界。对 $s_*\le s\le\alpha$，从曲线 $Y$ 到 $m$ 的水平线都在这个三角形内。再加上式 (9) 中的积分，利用 $w_y=(A+B)/(2V)$ 和 Cauchy 不等式，
+\[
+ \begin{aligned}
+ |w(Y,s)|^2
+ &\le 2|w(L,s)|^2+
+ \tfrac12\int_Y^L\frac{\dd y}{V}\int_Y^L\frac{(A+B)^2}{V}\,\dd y,\\
+ \|w(Y,\cdot)\|_{L^2[s_*,\alpha]}&\lesssim\eps^2\Lambda .
+ \end{aligned}\tag{15}
+\]
+此处 $\int_Y^L\dd y/V\lesssim\Lambda$。这一步只需 $w(L,\cdot)$ 的平方积分精度。
+
+\sect{射线位置的稳定方程}
+记 $u=Y-G-\eps k$，沿线精确地有
+\[
+ u'=\frac v\eps u+\frac{w(Y,s)}{\eps}-\eps k',\qquad
+ u(\alpha)=\eps\delta k(\alpha).
+\]
+反向积分的核受 $e^{-v_-(t-s)/\eps}$ 控制，$t\ge s$。其 $L^1$ 范数为 $O(\eps)$，初值项的指数衰减在 $L^2$ 中给出 $O(\sqrt\eps)$。由式 (15)，
+\[
+ \|u/\eps\|_2\lesssim \delta\sqrt\eps+\eps\Lambda .
+\]
+最后直接用 $B=V D_+w$，
+\[
+ p=v\frac{V-\eps g}{V}+\frac{\eps v' r}{V}+\frac BV,\qquad
+ V-\eps g=vu+w.
+\]
+由式 (12)、(14)、(15) 得
+\[
+              \frac1\eps\int_{s_*}^{\alpha}p^2\,\dd s
+                    \lesssim\delta^2+\eps\Lambda^2=o(1).\tag{16}
+\]
+
+\pp{08\quad 极限斜率}{保持另一族特征导数的正下界}
+沿固定 $\alpha$ 的射线，以 $s$ 为参数，式 (3) 给出
+\[
+ \frac{\dd}{\dd s}\left(\sqrt{V/\eps}\ q\right)
+                     =\sqrt{V/\eps}\,\frac{p^2}{2\eps}.
+\]
+由式 (8)、(12)、(16)，在全部已构造的交点上
+\[
+ q=2v(\alpha)\sqrt{\frac{g(\alpha)}{g(s)}}+O(\delta)
+  =\frac{2v(\alpha)^2}{v(s)}+O(\delta).\tag{17}
+\]
+主项位于 $[q_-,q_+]$。故式 (11) 的三个暂用界均严格改善。结合式 (13) 及 $V_y=(p+q)/2$ 即得到式 (1) 的斜率公式。
+
+\sect{把解延拓到整个参数三角形}
+对固定 $\eps>0$，有 $V\gtrsim\eps$。式 (10) 给出的参数导数有上界及正的绝对值下界，后者允许依赖 $\eps$。为说明这一点足以延拓，置 $l=y_\alpha,\ n=y_\beta$，把式 (3)、(10) 写成
+\[
+ \begin{aligned}
+ \partial_\alpha p&=\frac{q(q-p)}{2V}l,&
+ \partial_\beta q&=\frac{p(p-q)}{2V}n,\\
+ \partial_\beta l&=\frac{p+q}{2V}l\,n,&
+ \partial_\alpha n&=\frac{p+q}{2V}l\,n,\\
+ \partial_\alpha V&=ql,& \partial_\alpha y&=l,\qquad
+ \partial_\alpha s=-cl .
+ \end{aligned}
+\]
+这个系统沿坐标线积分即可局部求解。由直接微分，另一组约束 $V_\beta=pn,\ y_\beta=n,\ s_\beta=cn$ 从对角线保持。右侧在上述界内是光滑有界的局部 Lipschitz 函数。故局部步长对固定 $\eps$ 有正下界，逐阶微分或标准光滑依赖性给出光滑延拓。坐标映射的 Jacobian 为 $2c l n\ne0$。
+
+式 (13) 说明固定 $\alpha\in[a,b]$ 时，走到 $\beta=a_1$ 已有 $s\le a_1+O(\eps\delta)<a$，故所有要求的点都存在。对角线数据来自原解，且曲线非特征，局部唯一性保证两部分在曲线处光滑拼接。第 4 页与第 57 稿的重合部分也由相同数据和双曲唯一性一致。
+ 
+\pp{09\quad 梯度变化}{两条真实特征之间的二阶导数}
+固定 $a\le s_0<\alpha_1<\alpha_2\le b$。令 $Y_i(s)=Y(s;\alpha_i)$。由式 (10) 的次序或特征唯一性，在 $s_0\le s\le\alpha_1$ 有 $Y_1>Y_2$。以 $\overline{V_y}$ 记两点间的平均斜率，
+\[
+ (Y_1-Y_2)'=\frac{\overline{V_y}}{\eps}(Y_1-Y_2),\qquad
+ 0<Y_1(\alpha_1)-Y_2(\alpha_1)\lesssim\eps\delta .
+\]
+式 (11) 已给出 $V_y\ge c_1>0$。因此
+\[
+ 0<Y_1(s_0)-Y_2(s_0)
+ \lesssim\eps\delta\exp\!\left(-\frac{c_1(\alpha_1-s_0)}{\eps}\right).
+\]
+但式 (1) 在这两个点上给出
+\[
+ V_y(Y_1(s_0),s_0)-V_y(Y_2(s_0),s_0)
+   =\frac{v(\alpha_1)^2-v(\alpha_2)^2}{v(s_0)}+O(\delta).
+\]
+只要分子非零，中值定理即给出第 1 页的结论。在物理坐标中
+\[
+ |U_{xx}|=\frac{A_jZ_j H_j}{\lambda_j^2}|V_{yy}|.
+\]
+所以这里的指数增长还出现在除掉物理尺度之后的二阶导数上。各个有限的 $j$ 处解仍光滑。
+
+\sect{穿零处仍须另行处理}
+式 (1) 已沿真实入射特征取到任意固定的非零时段。这比只到达固定距离 $y-G\ge a$ 的区域多出一段随 $j$ 变窄的区域，也给出了其中斜率依赖出发时刻的公式。
+
+若令 $s$ 接近零，$g(s)$ 按 $s^2$ 消失，$v(s)$ 按 $s$ 消失。式 (17) 的主项沿固定出发射线增大，但其误差常数也取决于时段。尤其式 (11) 的正下界、式 (15) 的积分和第 7 页的衰减核都不能原样使用。本文没有把式 (17) 代入根上。
+
+\lead{本稿把同一个局部解推进到真实入射特征上，尚不能把这些特征跨越无限多个零点接回同一条初始直线。没有证明一维整体光滑性，也没有得到紧支初值反例。}
+\end{document}

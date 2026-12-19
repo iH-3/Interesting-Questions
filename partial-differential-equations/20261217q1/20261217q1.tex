@@ -1257,4 +1257,32 @@ $w_{k,t}+h w_{k,tt}$，其中两项的导数都先求出再限制到图上。余
 也有 $F_j\to-G(\sigma)Y_*(\sigma)/2\ne0$。这是原方程在高斯参考端点外的光滑解。
 
 本稿中的 $a$ 必须先固定。特征线仍会越过固定正间距的侧边。尚未把全部晚期中心运动追溯到同一份紧支位移和零初速度，一维原问题仍未判定。
+\newpage
+\paragraph{沿真实入射特征延拓}
+第 58 稿取第 57 稿的物理坐标，用 $s$ 表示其中的 $\sigma$，取 $V=F_j$、$\varepsilon=1/Z_j$。设 $v=Y_*$、$g=G'=2\ell C v^2$、$k=g/v$，取 $\delta=\varepsilon^{1/8}$。给定 $[a,b]\subset(0,P)$，在真实入射特征
+\[
+ \frac{\mathrm dY}{\mathrm ds}=\frac{V(Y,s)}{\varepsilon},\qquad
+ Y(\alpha;\alpha)=G(\alpha)+(1+\delta)\varepsilon k(\alpha)
+\]
+上，可将同一个解向过去延拓。对 $a\le s\le\alpha\le b$ 一致地有
+\[
+ \begin{aligned}
+ Y(s;\alpha)&=G(s)+\varepsilon k(s)+O(\varepsilon\delta),\\
+ V(Y(s;\alpha),s)/\varepsilon&=g(s)+O(\delta),\\
+ V_y(Y(s;\alpha),s)&=v(\alpha)^2/v(s)+O(\delta).
+ \end{aligned}
+\]
+第三式保留了出发时刻的影响。关键是把 $V_0=(y-G(s))v(s)$ 从真解中减去，令 $w=V-V_0$，沿两族特征分别取 $A=Vw_y-\varepsilon w_s$ 和 $B=Vw_y+\varepsilon w_s$。逐项微分有
+\[
+ \partial_y(A^2+B^2)+\partial_s\left(\frac{\varepsilon}{V}(A^2-B^2)\right)
+ =\frac{V_y}{V}(A+B)^2+\frac{2\varepsilon^2}{V}(V_0)_{ss}(A+B).
+\]
+在 $V_y$ 有正下界时，由此能控制入射特征上的误差积分，并反过来保持斜率下界。
+
+\paragraph{两条射线之间}
+取 $a\le s_0<\alpha_1<\alpha_2\le b$，使 $v(\alpha_1)\ne v(\alpha_2)$。在 $s=s_0$，两条特征的间距至多为 $C_1\varepsilon\delta e^{-c/\varepsilon}$，空间斜率之差却趋于非零值。故在这两点间
+\[
+                        \sup |V_{yy}|\ge c_1 e^{c_2 Z_j}.
+\]
+估计依赖于 $[a,b]$ 与两个零点的距离。尚未使入射特征穿过零点、逐轮接回同一份紧支初值。一维整体光滑性仍未解决。
 \end{problemnote}

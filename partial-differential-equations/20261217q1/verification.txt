@@ -394,3 +394,20 @@ trace at the reference endpoint PASS
 trace beyond the reference endpoint PASS
 overlap of adjacent phases PASS
 Symbolic checks only. No uniform bound as the clearance goes to zero.
+=== verify_wave_1d_incoming_strip.py.out ===
+D_minus p (3) PASS
+D_plus q (3) PASS
+square root transport (3) PASS
+D_plus A (4) PASS
+D_minus B (4) PASS
+divergence (5) PASS
+incoming boundary flux PASS
+opposite boundary flux PASS
+s compatibility (10) PASS
+V compatibility (10) PASS
+time on diagonal (10) PASS
+chart Jacobian PASS
+stable position equation PASS
+reconstruction of p PASS
+limit of half q (17) PASS
+Algebraic identities only. The time interval stays inside one lobe.
