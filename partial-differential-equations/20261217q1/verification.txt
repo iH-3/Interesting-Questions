@@ -364,3 +364,22 @@ fit 4.94612 0.24439 -0.46298 -0.02080
  32 4.64869 0.21696 -0.08183 -0.14811
  48 4.64869 0.21696 -0.08183 -0.14811
 Numerical mismatch reproduced. No PDE existence claim from the grid.
+=== verify_wave_1d_phase_correction.py.out ===
+physical coordinates (2) PASS
+frozen linear equation (3) PASS
+temporal particular solution PASS
+spatial first identity PASS
+spatial second identity PASS
+complete first variation (4) PASS
+periodic derivative for Y^6 PASS
+periodic derivative for B PASS
+periodic derivative for F PASS
+orthogonality after 5 C J = P PASS
+edge cancellation (5) PASS
+central second derivative PASS
+moving graph (8) PASS
+energy and flux (11) PASS
+ray count coefficient (1) PASS
+edge affine profile PASS
+travel time near a root (15) PASS
+Symbolic checks only. No global Cauchy conclusion.

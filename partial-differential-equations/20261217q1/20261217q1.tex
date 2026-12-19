@@ -1192,4 +1192,37 @@ $w_{k,t}+h w_{k,tt}$，其中两项的导数都先求出再限制到图上。余
  N_j=\frac{\sqrt2\kappa}{\pi}\sqrt{\log(D+\tau_j)}+O(1).
 \]
 虽然 $N_j\to\infty$，但 $N_j/j\to0$。晚期特征先到侧边，故初始位移的紧支延拓不能据此保证产生上述中心运动。第 9 页另列出完整特征边界上的数值试验，独立演化未复现配点解的缩放关系。一维原问题仍未判定。
+\newpage
+\paragraph{用相位修正延伸到高斯剖面的端点附近}
+第 56 稿继续直接构造。采用另一套中心数据和时钟，令 $Q,X,Y,P,\tau_j$ 如上一页。取非负光滑偶函数 $B$，周期为 $P$，均值为一，在各 $\tau_j$ 的固定邻域内恒为零。令
+\[
+ H^2=D^2+\Big(\int_0^s B(w)\,\mathrm dw\Big)^2,\quad
+ Z(H)^2=2\log H-\log\log H-C_0,\quad \lambda=D^2/H^2 ,
+\]
+先选 $C_0$ 大，再选 $D$ 大。取 $A(0)=1$ 及
+\[
+ \frac{A'}A=-\frac{2Z(H)^2-3}{5}\frac{\lambda'}{\lambda},\qquad
+ x=\lambda X(z),\quad t'=\lambda/A,\quad U=AQV .
+\]
+在 $s\ge0,\ |z|<Z(H)$ 上有一个初速度为零的光滑真解，初始位移可以作非负紧支光滑延拓。中心在有限终时以前无限次穿零，$U(0,t(jP))\sim(-1)^j A(jP)$，其中 $\log A\sim\frac45(\log H)^2$。该区域内 $\int\sup_x|U|\,\mathrm dt<\infty$。
+
+\paragraph{侧边与反向行程}
+令 $r=X/Q,\ \ell=X(+\infty),\ C=P/\int_0^P Y^2$。上述振幅的选择使一次相位修正满足
+\[
+ (f_1)_z=\frac{4C}{H^2}\left(\int_0^s B(w)\,\mathrm dw\right)
+           \big((Z(H)^2-z^2)r-z\big).
+\]
+在起作用的边缘区域，两部分相抵消。用能量估计控制非线性余项，得到真解的区域距参考端点为
+\[
+ \lambda(\ell-X(Z))\sim\frac{e^{C_0/2}}{\sqrt2}\frac{\lambda}{H}.
+\]
+它与一轮内参考端点的位移同阶。沿第 $j$ 个中心零点向过去的特征，在构造域内经历的完整中心间隔数为
+\[
+ N_j=\frac2\pi\sqrt{\log j}+O(1).
+\]
+在第 $j$ 个参考根处令 $y=H_j(\ell-x/\lambda_j)$，其中 $H_j=H(\tau_j)$，$\lambda_j=\lambda(\tau_j)$。从固定 $y_2$ 沿反向特征走到 $y_1$，若 $y_2>y_1>e^{C_0/2}/\sqrt2$，则在 $s$ 坐标中所用的时间 $\delta_j$ 满足
+\[
+ \sqrt{Z(H_j)}\,\delta_j\longrightarrow\sqrt{2\sqrt2\log(y_2/y_1)}.
+\]
+晚期反向特征仍然先到达侧边。没有证明侧边给出的入射数据来自同一份紧支初值，故一维原问题仍未解决。
 \end{problemnote}

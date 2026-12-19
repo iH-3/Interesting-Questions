@@ -8,6 +8,23 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 56 稿　相位修正与接近高斯剖面端点的穿零解
+
+[正文](wave_1d_phase_correction.pdf)（14 页，[TeX](wave_1d_phase_correction.tex)，[符号核验](verify_wave_1d_phase_correction.py)）改变第 55 稿的中心数据和时钟，构造一个振幅无界、总行程有限的局部光滑解。它在有限终时前无限次穿零。初速度为零，初始位移可以光滑紧支延拓。
+
+取 $H(s)\asymp D+s$，$\lambda=D^2/H^2$，$Q(z)=e^{-z^2/2}$，$X(z)=\int_0^z Q$，$\ell=X(+\infty)$，在 $x=\lambda X(z)$ 中构造到
+
+$$
+ |z|<Z(H)=\sqrt{2\log H-\log\log H-C_0}.
+$$
+
+- 第 2 至 4 页直接解出一次修正。调节振幅，使相位导数中增长最快的项在边缘抵消。
+- 第 5 至 11 页固定穿零图，保留空间能量的主增长系数，在扩大区域上得到同一个真解。
+- 第 12 页给出侧边距参考端点 $\ell\lambda$ 的渐近值 $e^{C_0/2}\lambda/(\sqrt2 H)$，与参考端点在一轮内的位移同阶。第 $j$ 个中心零点的反向特征出界前经历的完整中心间隔数为 $N_j=(2/\pi)\sqrt{\log j}+O(1)$。
+- 第 13、14 页在端点附近求得位移和斜率的放大极限。令 $y=H_j(\ell-x/\lambda_j)$。在参考根附近，从 $y_2$ 向过去走到 $y_1$ 的特征耗时满足 $\sqrt{Z(H_j)}\,\delta_j\to\sqrt{2\sqrt2\log(y_2/y_1)}$，其中 $y_2>y_1>e^{C_0/2}/\sqrt2$。
+
+**侧边仍有入射特征。** 未证明同一份初值能提供这些入射数据，因此本稿尚未构造原问题的反例。
+
 ## 第 55 稿　收缩区域里的无限次穿零与反向特征
 
 [正文](wave_1d_shrinking_domain.pdf)（9 页，[TeX](wave_1d_shrinking_domain.tex)，[核验与独立复算](verify_wave_1d_shrinking_domain.py)）在同一个收缩区域内构造光滑解。初速度为零，位移有界，中心在有限时间内无限次穿零。初始位移可以作非负光滑紧支延拓。**尚未证明延拓后的 Cauchy 解在晚期仍与这个局部解相同。**
@@ -779,11 +796,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[四十二页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[四十三页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 55 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 56 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -797,8 +814,9 @@ $$
 | 时间势与扰动稳定性 | [第 53 稿](wave_1d_time_potential.pdf)检验上次研判的全时段量，给出分段求和上界的目标和反例方向的有限区间检验。 |
 | 直接估计同一条线的多轮穿零 | [第 54 稿](wave_1d_positive_potential.pdf)整段重新计时，得到只涉及流导数与一阶空间导数的计数上界。 |
 | 直接构造无限次穿零 | [第 55 稿](wave_1d_shrinking_domain.pdf)给出曲线穿零的局部解，说明晚期反向特征在哪里离开已知区域。 |
+| 如何接近高斯剖面的空间端点 | [第 56 稿](wave_1d_phase_correction.pdf)显式求解一次修正，在另一组数据上把侧边距离缩小到每轮空间尺度的变化量级。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十二页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十三页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -857,6 +875,7 @@ $$
 | 53 | [时间势的分段估计与扰动稳定性](wave_1d_time_potential.pdf)（14 页） | [TeX](wave_1d_time_potential.tex) | [程序](verify_wave_1d_time_potential.py) |
 | 54 | [特征线上的非负时间势与穿零计数](wave_1d_positive_potential.pdf)（15 页） | [TeX](wave_1d_positive_potential.tex) | [程序](verify_wave_1d_positive_potential.py) |
 | 55 | [收缩区域里的无限次穿零与反向特征](wave_1d_shrinking_domain.pdf)（9 页） | [TeX](wave_1d_shrinking_domain.tex) | [程序](verify_wave_1d_shrinking_domain.py) |
+| 56 | [相位修正与接近高斯剖面端点的穿零解](wave_1d_phase_correction.pdf)（14 页） | [TeX](wave_1d_phase_correction.tex) | [程序](verify_wave_1d_phase_correction.py) |
 
 ## 编译与复核
 
@@ -1173,7 +1192,17 @@ python3 verify_wave_1d_shrinking_domain.py
 
 程序先符号检查式 (4)、(8)、(9) 和一轮的积分。随后从保存的 5×8 配点向量恢复候选，在 16、32、48 个空间节点上分别独立演化到右边界第一次下穿零。后半段只核对浮点计算，不能验证解的存在或排除其他解。
 
-[四十七组核验输出](verification.txt)
+第 56 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_phase_correction.tex
+xelatex -halt-on-error wave_1d_phase_correction.tex
+python3 verify_wave_1d_phase_correction.py
+```
+
+程序检查换元、一次修正、正交性、相位导数、能量恒等式、轮数主项和端点特征行程的代数计算。光滑存在性、余项估计和粘合见正文证明。
+
+[四十八组核验输出](verification.txt)
 
 ## 一维数值试验
 

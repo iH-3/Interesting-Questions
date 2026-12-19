@@ -1,0 +1,434 @@
+% !TeX program = xelatex
+% 20261217q1, study 56. Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}\definecolor{teal}{HTML}{006963}
+\definecolor{muted}{HTML}{52677B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={相位修正与接近高斯剖面端点的穿零解},pdfsubject={20261217q1，第 56 稿，向高斯剖面端点推进局部解}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 56}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad 一维原问题尚未解决}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p#1}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\Id}{\mathcal I}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\EE}{\mathcal E}
+\begin{document}
+\newcommand{\refold}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/18f3bc97d7f5cffc2c94ae3b0f58d93342230b80/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\E}{\mathcal E}\newcommand{\LL}{\mathcal L}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\newcommand{\cH}{\mathcal H}\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\titlep{01\quad 直接构造}{相位修正与接近高斯剖面端点的穿零解}
+考虑
+\[
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x)\in C_c^\infty(\R),\qquad U_t(x,0)=0 .
+\]
+\refold{wave_1d_shrinking_domain}{第 55 稿}在一个收缩区域内构造了无限次穿零的真解。要从初始直线决定晚期的中心运动，需要把解向两侧延伸。本文改变振幅和时钟，重新构造一个能更接近参考剖面端点的解。两份解的初始位移也随之不同。
+
+\sect{结论}
+沿用 $Q(z)=e^{-z^2/2}$，$X(z)=\int_0^z Q(w)\,\dd w$，记 $\ell=X(+\infty)=\sqrt{\pi/2}$。令 $Y''=-Y^3,\ Y(0)=1,\ Y'(0)=0$，相邻零点距离为 $P$。取充分大的常数 $C_0$，再取充分大的固定 $D$。下页给出 $H(s)\asymp D+s$、空间尺度 $\lambda=D^2/H^2$、振幅 $A(s)$ 和物理时间 $t(s)$。设
+\[
+ Z(H)=\sqrt{2\log H-\log\log H-C_0},\qquad
+ x=\lambda(s) X(z),\quad U=A(s)Q(z)V(z,s).
+\]
+\lead{在 $s\ge0,\ |z|< Z(H(s))$ 上有一个光滑真解。初速度为零，初始位移可延拓为非负紧支光滑函数。中心在 $T=t(+\infty)<\infty$ 以前无限次穿零，且振幅趋于无穷。总行程 $\int_0^T\sup_x|U(x,t)|\,\dd t$ 有限，其中上确界只取已构造的区域。
+
+该区域右端距参考点 $\ell\lambda$ 为
+\[
+ \lambda(\ell-X(Z))\sim \frac{e^{C_0/2}}{\sqrt2}\frac{\lambda}{H}.
+\]
+从第 $j$ 个中心零点沿反向特征出发，在区域内走完的中心间隔数满足
+\[
+                    N_j=\frac{2}{\pi}\sqrt{\log j}+O(1).\tag{1}
+\]}
+第 55 稿的光学宽度是小常数乘 $\sqrt{\log H}$。这里给出明确的主项和对数修正。系数 $\sqrt2$ 来自高斯尾部。没有证明它是可达到的最大值。实际特征仍会在到达初始线以前出界，未得到原题反例。
+
+\pp{02\quad 两种尺度}{分别调节空间收缩和振幅}
+以下把参数延到整个实轴。所有周期函数都取实值。选光滑、非负、偶、$P$ 周期、均值为一的 $B$，在 $Y$ 各根的固定邻域内恒为零。置
+\[
+ v(s)=\int_0^s B(\theta)\,\dd\theta,\quad H(s)=(D^2+v(s)^2)^{1/2},
+ \quad \beta(s)=\frac{2v(s)}{H(s)^2},\quad
+ \alpha(s)=\frac{2 Z(H(s))^2-3}{5}.
+\]
+则 $v=s+O(1)$。设
+\[
+ b=\beta B=-\lambda'/\lambda,\quad
+ c=\alpha b=A'/A,\quad A(0)=1,\quad
+ t(s)=\int_0^s\frac{\lambda(w)}{A(w)}\,\dd w .
+\]
+$b,c$ 为奇函数。对 $s\ge0$，$A$ 非降。因为 $b=2(\log H)'$，积分可得对固定 $D,C_0$，
+\[
+ \log A(s)=\tfrac45(\log H)^2+O(\log H\log\log H),\qquad
+ \int_0^\infty A(s)t'(s)\,\dd s=\int_0^\infty\lambda(s)\,\dd s<\infty.
+\]
+这次放弃第 55 稿的振幅有界性，保留有限总行程。
+
+\sect{变换后的原方程}
+记 $r=X/Q$，$\LL=\partial_{zz}-z\partial_z$，并置
+\[
+ d=br,\quad e=(b'+(2b+3c)b)r,\quad l=c'+bc+2c^2 .
+\]
+在固定物理位置上 $\partial_t=(A/\lambda)(\partial_s+d\partial_z)$。两次微分、用 $r'=1+zr$ 消项，得到精确方程
+\[
+ V_{ss}+2dV_{zs}+(b+3c-2dz)V_s+e(V_z-zV)+lV
+    =(V^2-d^2)(\LL V-V).\tag{2}
+\]
+当 $b=c=0$ 时 $V=Y$。一般情况下 $zr$ 随 $z$ 增长极快，不能在所取区域内直接把振幅修正和时间修正各自作粗估计。
+
+\sect{用到的前稿}
+\refold{wave_1d_geometric}{第 15 稿第 20、21 节}说明固定尺度比的周期变形有端点发散。本稿的尺度比 $\alpha$ 随 $H$ 增大。先求完整的一次修正，再以它为近似解求解非线性问题。第 7 至 10 页特别处理含有 $z\partial_z$ 的增长项。
+
+\pp{03\quad 消去一次误差}{一个可以显式求出的时间修正}
+在本页的线性计算中把 $\beta,\alpha$ 看作常数，保留 $B$ 对 $s$ 的依赖。将 $V=Y+\beta G$ 代入式 (2)。消去一次项所需的等式为
+\[
+ G_{ss}+3Y^2G-Y^2\LL G
+   =zr(2B Y'+B'Y)-(1+3\alpha)B Y'-\alpha B'Y .\tag{3}
+\]
+记 $\av{g}=\int_0^P g(s)\,\dd s$，并令
+\[
+ C=\frac P{\av{Y^2}},\qquad
+ \Phi(s)=\int_0^s (B-CY^2)\,\dd w,\qquad
+ F=Y\Phi-2C Y' .
+\]
+$\Phi$ 是奇的 $P$ 周期函数，并且 $\Phi(\tau)=0$ 对每个 $Y$ 的根成立。这里用到 $B$ 和 $Y^2$ 关于 $P/2$ 对称。直接求导有
+\[
+ F''+Y^2 F=2B Y'+B'Y,\qquad
+ \LL(zr)=2+2zr,\quad \LL T_0=1,\quad T_0(z)=\int_0^z r(w)\,\dd w.
+\]
+由此取
+\[
+ G=zrF+5C(1+\alpha)T_0Y'+K_\alpha(s),\tag{4}
+\]
+其中 $K_\alpha$ 满足
+\[
+ K_\alpha''+3Y^2 K_\alpha=
+ 2Y^2 F+5C(1+\alpha)Y^2Y'-(1+3\alpha)B Y'-\alpha B'Y .
+\]
+
+\sect{反周期解确实存在}
+齐次方程有两个独立解 $Y'$ 和 $Y+sY'$。仅前者满足函数与导数在 $0,P$ 处反号的边界条件。因此右边与 $Y'$ 正交即足够。令 $J_0=\av{Y^2(Y')^2}$。由 $(Y')^2=(1-Y^4)/2$ 及分部积分，
+\[
+ \av{Y^6}=3J_0,\quad 5J_0=\av{Y^2},\quad
+ 2\av{Y^2 F Y'}=-\tfrac12\av{B Y^4}-\tfrac52 C J_0 .
+\]
+另有 $\av{3B(Y')^2+B'Y Y'}=\av{B}=P$。代回得右边与 $Y'$ 的内积为 $-P-\alpha P+5C(1+\alpha)J_0=0$。在与 $Y'$ 正交的子空间内唯一求解。由对称性 $K_\alpha$ 为奇函数，反周期，依赖 $\alpha$ 仿射。特别地 $K'_\alpha(\tau)=0$。在根附近，右侧化为解析函数，故 $K_\alpha$ 在那里解析。
+
+\pp{04\quad 端点附近的抵消}{把相位导数控制在更小的尺度}
+现在恢复参数的变化，所有系数暂在同一个时间变量 $\eta$ 计算。写
+\[
+ m=\beta zr,\qquad
+ f_1=C\beta\{5(1+\alpha)T_0-2zr\},\qquad k=\beta K_\alpha .
+\]
+于是式 (4) 给出的修正为 $mY\Phi+f_1Y'+k$。关键抵消是
+\[
+ \boxed{\ (f_1)_z=2C\beta\{(Z(H)^2-z^2)r-z\}.\ }\tag{5}
+\]
+这正是第 2 页选取 $\alpha$ 的理由。分别估计两部分会在边缘多出约 $Z(H)^2$ 的因子。
+
+\sect{固定一个时间范围}
+用 $H_0=2^iD$，$i\ge0$，考察 $H_0\le H\le 2H_0$。把 $\beta$ 乘上 $H/H_0$ 的固定光滑截断，在 $[1/2,4]$ 等于一、在 $[1/4,8]$ 以外为零。将 $\alpha$ 在截断外平滑取为常数 $\alpha(H_0)$，在 $\beta$ 的支集上不改动。这里 $\alpha(H_0)$ 表示把第 2 页公式中的 $H$ 换成 $H_0$。截断后的系数仍在根的固定邻域内为常数或零。设
+\[
+ Z_0=Z(4H_0),\quad u=1+z,\quad
+ M(z)=H_0^{-1}u e^{z^2/2}(1+Z_0^2-z^2),\qquad 0\le z\le Z_0 .
+\]
+则 $\sup M\le C_1 e^{-C_0/2}$，因为 $(1+x)e^{-x/2}$ 有界。以下常数独立于 $C_0,H_0$，先选 $C_0$，再令 $D$ 充分大。
+
+\sect{导数的大小}
+以下固定有限阶，空间微分 $j$ 次时把界乘 $u^j$，任意固定阶的时间微分不增加右侧。式 (5) 中 $|Z(H)^2-Z_0^2|=O(1)$ 在截断支集上成立。由 $r'=1+zr$ 和式 (5) 得
+\[
+ |m|+|\LL m|+|\LL f_1|\lesssim M,\qquad
+ |f_1|+|k|+|b|+|c|\lesssim M/u^2,\qquad
+ |d|+|e|\lesssim M/u.\tag{6}
+\]
+其中 $f_1$ 本身的界由从零积分式 (5) 得到。具体地，$0\le w\le z$ 时，
+$\int_0^z e^{w^2/2}(1+Z_0^2-w^2)\,\dd w\lesssim e^{z^2/2}(1+Z_0^2-z^2)/u$，可用 $z^2-w^2\ge z(z-w)$ 验证。
+
+\pp{05\quad 固定零点}{在时间坐标中吸收相位}
+取光滑的 $2P$ 周期偶函数 $a$ 和奇函数 $L$。在各个根 $\tau$ 附近取
+$a=0,\ L=-\sg Y'(\tau)$，离开邻域后取 $a=1,\ L=0$，在 $|Y'|$ 有正下界的部分作凸组合。选取时留出余量，使 $L\ne0$ 的地方在 $B=0$ 的开集内部。于是 $J_*=a-LY'\ge c_*>0$。设
+\[
+ \begin{aligned}
+ k_*&=k/J_*,\\
+ s=S(z,\eta)&=\eta-f_1+L(k_*+h),\\
+ V(z,S(z,\eta))=W(z,\eta)&=Y+mY\Phi+a(k_*+h).
+ \end{aligned}\tag{7}
+\]
+带下标 $0$ 的 $S_0,W_0$ 表示 $h=0$。由于 $a k_*-Y'Lk_*=k$，在固定 $s$ 下展开式 (7) 所得一次修正恰为第 4 页的表达式。在根附近 $W=Y(1+m\Phi)$。若 $M$ 和 $h$ 的一阶范数充分小，则 $S_\eta>1/2$，且零点正好对应 $\eta=\tau$。
+
+\sect{原方程的等价形式}
+暂将式 (2) 右侧的系数换为 $E=W^2+\nu-d^2$，$0\le\sqrt\nu\le H_0^{-2}$。式 (2) 的各系数取在 $s=S$。记
+\[
+ \omega=S_\eta^{-1},\quad p=\omega W_\eta,\quad q=\omega S_z,\quad J=a-Lp,\quad
+ \rho=Y(\eta)^2+\nu ,
+\]
+\[
+ \mathfrak H=\omega^2-2d\omega q-Eq^2,\qquad
+ \A=E/\mathfrak H,\qquad R=q+d\omega/E .
+\]
+根附近 $d=0$，直接取 $R=q$。定义余项
+$N_z=W_z-p S_z-Jh_z$，
+$N_{ij}=W_{ij}-pS_{ij}-Jh_{ij}$，$i,j\in\{z,\eta\}$。这些下标指代相应的差，$N_{zz}$ 并非 $N_z$ 的导数。链式法则给出
+\[
+ \A(h_{zz}-zh_z-2R h_{z\eta})-h_{\eta\eta}=\mathcal F,\tag{8}
+\]
+\[
+ \begin{aligned}
+ \mathfrak H J\mathcal F={}&\mathfrak H N_{\eta\eta}+2(Eq+d\omega)N_{z\eta}
+                   -E(N_{zz}-zN_z)\\
+       &+(b+3c-2dz)p+e(W_z-p S_z)+(E+l-ez)W .
+ \end{aligned}
+\]
+这里 $\mathfrak H,J$ 一致为正，$\A\asymp\rho$。特别地，$z\A h_z$ 保留在主方程中，下一步将单独计算它引起的增长。
+
+\pp{06\quad 二次余项}{为什么穿零处仍可用一次修正}
+用 $[j]g=u^{-j}\partial_z^j g$，其中 $\partial_z$ 固定 $\eta$。以 $\mathcal F(0)$ 表示把 $h,h_z,h_\eta$ 全置零。对 $0\le j\le 6$，我们证明
+\[
+ \boxed{\quad |[j]\mathcal F(0)|\le C\sqrt\rho\,(M^2+\sqrt\nu).\quad}\tag{9}
+\]
+
+\sect{先取零正则化参数}
+把式 (8) 的右端按 $m,f_1,k$ 和 $b,c$ 展开。常数项为零。一次项是式 (3) 的两边之差乘以一个有界因子，这可由固定 $s$ 展开式 (7) 再代入式 (2) 看出。先冻结 $\beta,\alpha$，它就恒为零。实际求导时，有至少一次导数落在慢变系数上的额外项。在截断支集上对任意固定 $n\ge1$ 有
+\[
+ |\partial_\eta^n\beta|\lesssim H_0^{-2},\qquad
+ |\partial_\eta^n\alpha|\lesssim H_0^{-1}.
+\]
+因而在 $m,f_1,k$ 的时间导数中，相应余项至多为 $CM/H_0$。对 $f_1$ 可直接微分式 (5) 再积分。$b',c'$ 中的额外项即使乘 $zr$ 或按式 (2) 乘 $1$，也至多为 $CM/H_0$，而 $H_0^{-1}\le M$。
+
+式 (6) 还给出 $(W_0)_z,(W_0)_{z\eta}=O(uM)$，$(S_0)_z,(S_0)_{z\eta}=O(M/u)$。前两项总与 $e$ 或 $Eq+d\omega$ 相乘，在 $h=0$ 时这些乘子是 $O(M/u)$。二阶纯空间导数以 $\LL W_0,\LL S_0$ 的形式出现，均为 $O(M)$。时间复合的偏移 $S_0-\eta=O(M/u^2)$。故二次及更高项为 $O(M^2)$，逐项用乘积法则可得 $[j]$ 后同界。
+
+\sect{根附近和正则化}
+这里 $b,c,d,e,l$ 全为零，$\beta,\alpha$ 局部为常数。$\nu=0$ 时 $E=Y^2(1+m\Phi)^2$。又 $Y''$、$(Y\Phi)''$ 和 $k_*''$ 在根附近都可除以 $Y^2$，商光滑。最后一项用 $J_*=-LY'$、$Y''=-Y^3$、$Y'''=-3Y^2Y'$ 和第 3 页的方程。故上述计算对 $\mathcal F(0)/Y^2$ 也成立。恢复 $\nu$ 后，未除权的右端及其 $[j]$ 改变 $O(\nu)$，用 $\nu\le\sqrt\nu\sqrt\rho$ 即得式 (9)。并未要求 $\nu/\rho$ 一致趋零。
+
+\pp{07\quad 相容的中心数据}{在穿零曲线上指定速度}
+以 $z$ 为演化变量时，式 (8) 在 $\eta=\tau$ 有退化。我们直接为每个根造出光滑相容数据，并保持第 6 页的二次精度。令
+\[
+ g_\tau(z)=f_1(z,\tau)+k(\tau)/Y'(\tau).
+\]
+在 $z=0,\ s=\tau$ 附近，先独立求解
+\[
+ V_{ss}=(V^2+\nu)(\LL V-V),\qquad
+ V=0,\quad V_s=Y'(\tau)\quad\text{在 }s=\tau-g_\tau(z).\tag{10}
+\]
+因为 $L/J_*=-1/Y'$ 在根附近成立，这正是 $S_0(z,\tau)$ 对应的图。置 $\sigma=s-\tau+g_\tau(z)$，则初始图上 $\partial_{\sigma\sigma}$ 的系数是 $1-\nu(g_\tau')^2$。解析 Cauchy 定理给出局部偶解，这里的偶性指 $z\mapsto-z$。把
+\[
+ p_0=\beta(\tau),\qquad p_1=\beta(\tau)\alpha(\tau),\qquad \nu
+\]
+当作附加参数，$g_\tau$ 对前两者线性。根平移后只有两个符号，故可取固定邻域并保持参数解析性。
+
+\sect{为什么中心误差也从二次开始}
+在零参数处解为 $Y$。对 $p_0,p_1$ 求一阶变分，方程就是式 (3) 在 $B=0$ 邻域内的齐次式。变分沿 $s=\tau$ 的值和时间导数分别是 $Y'(\tau)\delta g_\tau$ 和零。第 4 页的 $mY\Phi+f_1Y'+k$ 恰给出这些变分，因为 $\Phi(\tau)=K_\alpha'(\tau)=Y''(\tau)=0$。由解析唯一性，在固定邻域内二者的一次项相同。
+
+用 $V(z,S)=Y(1+m\Phi)$ 反解 $S$ 并还原 $h^{\rm loc}$。于是任意固定阶的导数都满足
+\[
+ h^{\rm loc}=O\big((|p_0|+|p_1|)^2+\nu\big)=O(M(0)^2+\nu).
+\]
+以关于 $\eta-\tau$ 偶对称的光滑截断乘 $h^{\rm loc}(0,\eta)$，根附近取一，支集紧含于上述邻域。逐根求和作为 $h(0,\eta)$，另取 $h_z(0,\eta)=0$。根附近全部初始导数取自式 (10)。其余处 $\rho$ 有正下界，可用式 (8) 递推。第 6 页的估计在远离根处仍可作任意固定阶的时间微分，故这些初始导数也为 $O(M(0)^2+\nu)$。全部数据关于 $\eta$ 偶对称。
+
+\pp{08\quad 保留增长率}{逐阶能量与交换项}
+在 $z$ 的正半轴上先取 $\nu>0$。设 $w_j=\partial_z^j h$，记
+\[
+ \A(w_{j,zz}-2R w_{j,z\eta})-w_{j,\eta\eta}=z\A w_{j,z}+F_j .
+\]
+令 $G_j=w_{j,z}-2R w_{j,\eta}$，则
+\[
+ e_j=\tfrac12(\A G_j^2+w_{j,\eta}^2+\rho w_j^2),\qquad
+ l_j=(w_{j,z}-R w_{j,\eta})w_{j,\eta}.
+\]
+乘 $G_j$ 得到精确恒等式
+\[
+ \begin{aligned}
+ \partial_z e_j-\partial_\eta l_j
+   ={}&(z\A w_{j,z}+F_j-2\A R_z w_{j,\eta})G_j\\
+     &+\tfrac12\A_zG_j^2+R_\eta w_{j,\eta}^2+\rho w_j w_{j,z} .
+ \end{aligned}\tag{11}
+\]
+这避免对 $\A$ 取时间对数导数。取 $I_i=[2iP,(2i+2)P]$。非负光滑截断 $\chi_i$ 在 $I_i$ 上为一，支集向两边各扩 $P/4$，均由平移得到。置
+\[
+ \cH^2=\sup_i\sum_{j=0}^6 u^{-2j}\int\chi_i e_j\,\dd\eta .
+\]
+任一 $I_i$ 上有 $\|w\|_2\lesssim\|Yw\|_2+\|w_\eta\|_2$，在 $|Y|\ge1/2$ 处取平均再积分即可。因此在各 $I_i$ 上
+\[
+ u^{-j}\big(\|w_j\|_{H^1}+\|\sqrt\rho\, w_{j,z}\|_2\big)\lesssim\cH,\quad j\le6 .
+\]
+
+\sect{连续性论证中暂用的界}
+先令 $M\le\delta$，并假定 $|h|+\sum_{j=0}^5(|[j]h_z|+|[j]h_\eta|)\le\delta$。以下常数独立于充分小的 $\delta$。将式 (8) 用于 $h_{\eta\eta}$ 后有
+\[
+ |R|\lesssim\delta,\qquad |\A_z|/\A+|R_z|+|R_\eta|\lesssim 1+\delta u .
+\]
+事实上 $R=q$ 在根附近成立，$E/\rho=(Y^2(1+m\Phi)^2+\nu)/\rho$ 在此只需作 $z$ 微分。远离根各分母均有下界。一阶粗界中的 $h_{zz},h_{z\eta},(W_0)_z$ 各为 $O(\delta u)$，式 (8) 给出 $h_{\eta\eta}=O(1+\delta u)$。
+
+\pp{09\quad 最高阶控制}{把误差增长压到二次项以下}
+对 $0\le j\le6$，在每个 $I_i$ 上有
+\[
+ u^{-j}\|F_j/\sqrt\rho\|_2\lesssim
+ M^2+\sqrt\nu+(1+\delta u)\cH .\tag{12}
+\]
+下面说明微分分配。记 $\xi=(h,h_z,h_\eta)$，暂把 $\xi$ 视为独立变量。$\A/\rho,R$ 的任意所需阶 $\xi$ 偏导数有界，单独对显含的 $z$ 作 $[l]$ 微分，$1\le l\le6$ 时是 $O(M)$。这由式 (6)、(7) 得到，$q$ 只用 $(S_0)_z$，不含 $(W_0)_z$。对 $\mathcal F/\rho$ 的至少一次 $\xi$ 偏导数，作 $[l]$ 微分后为 $O(1+uM)$。此处用到
+\[
+ N_{zz}-zN_z=\LL W_0-p\LL S_0,\qquad
+ N_{z\eta}=(W_0)_{z\eta}-p(S_0)_{z\eta}+(a'-pL')h_z.
+\]
+根附近 $N_{\eta\eta}$ 仍有因子 $Y^2$。这些断言只在 $\nu>0$ 使用，常数一致。故以式 (9) 处理 $\mathcal F(0)$，其余项用
+$\int_0^1\mathcal F_\xi(\theta\xi)\xi\,\dd\theta$，每个乘积留一项在带 $\sqrt\rho$ 权的 $L^2$ 中，其余取上确界。
+
+\sect{交换项不增加主增长率}
+交换项包括 $j\A w_j$，其余各项是下列形式的常数倍，$1\le l\le j$，
+\[
+ \begin{aligned}
+ (\partial_z^l\A)(w_{j-l,zz}-z w_{j-l,z}-(j-l)w_{j-l}),\qquad
+ (\partial_z^l(\A R))w_{j-l,z\eta}.
+ \end{aligned}
+\]
+对系数抽出 $\rho u^l$，若 $l\le5$，余下的因子为 $O(\delta)$，而后一个因子乘 $\sqrt\rho\,u^{l-j}$ 的 $L^2$ 范数至多为 $Cu\cH$。若 $l=6$，把含 $[6]\xi$ 的项单取出来，用 $\|\sqrt\rho\,[6]\xi\|_2\le C\cH$，此时其搭配因子由第 8 页的暂用界控制在 $C\delta u$ 内。其余照旧。这就证明了式 (12)。
+
+式 (11) 中 $z\A w_{j,z}G_j=z\A G_j^2+2z\A R w_{j,\eta}G_j$，至多为 $(2z+C\delta z)e_j$。截断导数远离根，可用相邻区间的能量控制。权 $u^{-2j}$ 的导数非正，故对能量平方根的主增长系数可以保留为 $z$。
+
+\pp{10\quad 到达所需宽度}{一致估计与正则化极限}
+先在足够长的圆上工作。截断后的 $\beta$ 在两端为零，取 $2P$ 的整数倍作周期，接缝处保留整周期。第 7 页的中心数据也作相同的周期化。由第 8、9 页的估计，取有限个局部能量中最大的一个，得到上右导数不等式
+\[
+ D^+\cH\le [z+C(1+\delta u)]\cH+C(M^2+\sqrt\nu).
+\]
+平方根在零点的处理可先在平方能量中加任意小的正常数再取极限。选定 $\delta$ 充分小。由 $z-v\le\sqrt{z^2-v^2}$，传播因子在 $0\le v\le z$ 时至多为 $C\exp(3(z^2-v^2)/4)$。又
+\[
+ \frac{M(v)^2}{M(z)^2}\le e^{-(z^2-v^2)}(1+z^2-v^2)^2,\qquad
+ \sqrt\nu\le H_0^{-2}\le M(v)^2 .
+\]
+初值 $\cH(0)\lesssim M(0)^2$。代入积分不等式，用 $z^2-v^2\ge z(z-v)$ 得
+\[
+                  \cH(z)\lesssim M(z)^2/u.\tag{13}
+\]
+对 $j\le5$，微分后的式 (8) 和式 (12) 给出 $\|[j]h_{\eta\eta}\|_2\lesssim u\cH+M^2$。用一维 Sobolev 嵌入，有
+\[
+ |h|\lesssim M^2/u,\qquad
+ \sum_{j=0}^5 (|[j]h_z|+|[j]h_\eta|)\lesssim M^2 .
+\]
+先取 $C_0$ 大，再取 $D$ 大，第 8 页暂用的界均严格改善。
+
+\sect{在整个固定带上取极限}
+对每个 $\nu>0$，以 $(h_z,h_\eta)$ 为未知量，主部的两个矩阵为
+$\operatorname{diag}(\A,1)$ 和
+$\left(\begin{smallmatrix}-2\A R&-1\\-1&0\end{smallmatrix}\right)$。配上 $h_z$ 的定义即是对称双曲系统，初始约束保持。上述低阶界保证光滑解延拓至 $Z_0$。对 $j\ge7$ 用式 (11) 逐阶估计。乘积中含最高两阶导数的因子至多一个，按第 9 页保留其权并取 $L^2$，其余只用前阶上确界。所得线性增长常数可依赖 $j,Z_0$，与 $\nu$ 及圆长无关。由式 (8) 直接解出 $h_{\eta\eta}$ 递推所有时间导数。令圆长趋于无穷且 $\nu\downarrow0$，在紧集上取光滑收敛子列，得到所需解。关于 $z$ 的偶反射光滑，因方程有此对称性且数据 $h_z(0,\eta)=0$。
+
+\pp{11\quad 拼接时段}{局部唯一性及中心的真实运动}
+令 $\zeta(\eta)=\int_0^\eta |Y|$。对于 $\nu=0$ 时式 (8) 的两份小解，在系数一致处将方程相减。把第一份解的主部作用在差上，右侧受 $C_{Z_0}Y^2$ 乘差的绝对值及一阶导数绝对值之和控制。这是因为 $\A$ 与 $\mathcal F$ 的差都有因子 $Y^2$，另一个解的二阶导数有界。对差用式 (11)，由 $|Y|\,|l_0|\le C e_0$，在 $\zeta$ 坐标下以固定速度 $C$ 向内缩短区间，边界项符号有利。经过根时 $\zeta^{-1}$ 的导数局部可积，可分段积分再用连续性。这给出局部唯一性。
+
+$\zeta$ 是正斜率线性函数加有界量，故只须在 $\eta$ 两端留出 $O(1+Z_0)$。第 4 页的截断留下了更大的余量，因 $H$ 的导数有界、$|S-\eta|\ll1$ 且 $Z_0=o(H_0)$。各带可先扩至 $0.9H_0<H<2.1H_0$ 再在共同宽度上粘合，得到一个覆盖第 1 页区域且略宽的解。同一唯一性还把第 7 页的解析解识别为中心根附近的真解。
+
+\sect{初始直线与中心零点}
+由奇偶性 $S(z,-\eta)=-S(z,\eta)$、$W(z,-\eta)=W(z,\eta)$。因此 $U_t(x,0)=0$。初始位移在略宽区间上为正，乘以在所需闭区间上为一的非负光滑截断即可延拓。记 $\tau_j=(j-\tfrac12)P$，取
+\[
+ s_j=\tau_j-k(\tau_j)/Y'(\tau_j),\quad t_j=t(s_j),\quad
+ H_j=H(\tau_j),\quad \lambda_j=\lambda(\tau_j),\quad A_j=A(\tau_j).
+\]
+由式 (10)，零点图在中心附近是 $x=\lambda_j X(z)$，$\gamma_j(x)=t_j-(\lambda_j/A_j)f_1(z,\tau_j)$。于是
+\[
+ U_t(0,t_j)=\frac{(-1)^j A_j^2}{\sqrt2\,\lambda_j},\qquad
+ \gamma_j''(0)=-\frac{2C\beta(\tau_j)(Z(H_j)^2-1)}{A_j\lambda_j} .
+\]
+$S_\eta>0$ 保证没有遗漏。每段时间 $t_{j+1}-t_j\sim P\lambda_j/A_j$，而 $U(0,t(jP))\sim(-1)^j A(jP)$，因为 $k=O((\log H)/H)$。由 $|V|\lesssim1$ 和第 2 页的积分，物理时间及总行程均有限。
+
+\pp{12\quad 实际依赖区间}{侧边距离和反向特征的轮数}
+由高斯尾积分分部积分，$\ell-X(Z)\sim Q(Z)/Z$，而 $Q(Z)=e^{C_0/2}\sqrt{\log H}/H$。又 $v(\tau_{j+1})-v(\tau_j)=P$，故
+\[
+ \lambda_j-\lambda_{j+1}\sim 2P\,\lambda_j/H_j,\quad
+ \frac{\lambda_j(\ell-X(Z(H_j)))}{\ell(\lambda_j-\lambda_{j+1})}
+ \longrightarrow\frac{e^{C_0/2}}{2\sqrt2\,P\ell}.
+\]
+也就是说，离参考端点的距离与一轮内该端点的位移同阶。常数仍可很大。
+
+\sect{反向行程}
+从 $(0,t_j)$ 沿右侧反向特征走，由 $\dd x/\dd t=-|U|$ 得
+\[
+ \frac{\dd z}{\dd s}=b r-|V|,\qquad
+ |b r|+|V(z,s)-Y(s)|\lesssim M(z).\tag{14}
+\]
+最后一个界由式 (6)、(7)、(13) 及 $|S-\eta|\lesssim M$ 得到。只需在包含 $H_j$ 的一个扩大时间带上计算。$B$ 的支集远离根，在那里 $|V|$ 有正下界，而 $|b r|$ 可取足够小。其余处 $b=0$。故向过去 $z$ 单调增加，边界宽度不增加。每完整长度 $P$，特征在 $z$ 方向的行程至少为 $I/2$，其中
+\[
+ I=\int_0^P |Y|\,\dd s=2\sqrt2\int_0^1\frac{v\,\dd v}{\sqrt{1-v^4}}
+    =\pi/\sqrt2 .
+\]
+因此在 $O(Z(H_j)+1)$ 时间内出界，远早于走出这个扩大带。
+
+任意长度为一的空间区间内停留的 $s$ 时间一致有界。把 $[0,Z_0]$ 从右向左按单位长度分段，$M$ 在各段上的上确界之和有一致上界，因为
+$M(z)\lesssim e^{-C_0/2}\exp(-(Z_0^2-z^2)/4)$。故沿射线对式 (14) 的误差积分只给出 $O(1)$。出界时 $Z$ 的变化是 $o(1)$，$s_j-\tau_j=o(1)$。所经完整中心间隔数满足
+\[
+ N_j I=Z(H_j)+O(1),\qquad N_j=\frac{2}{\pi}\sqrt{\log j}+O(1).
+\]
+
+\lead{虽然穿零、振幅增长和行程都在同一个真解上实现，$N_j/j$ 仍趋于零。要成为原题反例，还须使侧边的入射数据由同一条初始直线上的紧支位移和零速度产生。这里没有完成这一步。}
+
+\pp{13\quad 空间端点的放大极限}{位移和斜率由同一个仿射函数描述}
+固定第 $j$ 个根的尺度。令 $Z_j=Z(H_j)$、$a_0=e^{C_0/2}/\sqrt2$，取
+\[
+ s=\tau_j+\sigma,\quad x=\lambda_j(\ell-y/H_j),\qquad
+ F_j(y,\sigma)=\frac{(-1)^j H_j}{A_j Z_j}U(x,t(s)).
+\]
+本页的 $F_j$ 表示放大后的解。令 $Y_*(\sigma)=(-1)^j Y(\tau_j+\sigma)$，它与 $j$ 无关，$Y_*'(0)=1/\sqrt2$。记
+\[
+ D_*(\sigma)=2\ell\int_0^\sigma B(\tau_j+w)\,\dd w,\qquad
+ G_*(\sigma)=2\ell C\int_0^\sigma Y_*(w)^2\,\dd w.
+\]
+\lead{在 $y-D_*(\sigma)>a_0$ 的任意紧子集上，当 $j\to\infty$ 时
+\[
+ F_j(y,\sigma)\longrightarrow (y-G_*(\sigma))Y_*(\sigma)
+               \qquad\text{于 }C^1 .
+\]
+函数 $G_*$ 是从构造域内部得到的仿射函数的截距位置。没有把极限延伸到 $y=G_*(\sigma)$。}
+
+\sect{空间尺度及时间修正}
+记 $w=H(s)(\ell-X(z))$。由 $\lambda_j/\lambda(s)=H(s)^2/H_j^2$，在上述紧集上一致有
+\[
+ w=y-D_*(\sigma)+O(H_j^{-1}),\qquad z/Z_j\to1,\qquad
+ H(s)Q(z)/Z_j=w+O(Z_j^{-2}).
+\]
+第一式在 $C^1$ 中成立，第二、三式用高斯尾积分，给出 $z^2-Z_j^2=O(1)$。第三式的 $C^1$ 收敛还可由 $\partial_w(HQ/Z_j)=z/Z_j$ 及固定 $w$ 时对 $H$ 求导得到。$z_y,z_\sigma=O(1/Z_j)$。此处 $M=O(1)$，$u\asymp Z_j$。
+
+由式 (13)，$h=O(1/Z_j)$、$h_z=O(1)$，而 $\|h_\eta\|_2=O(1/Z_j)$、$\|h_{\eta\eta}\|_2=O(1)$，插值得 $\|h_\eta\|_\infty=O(Z_j^{-1/2})$。因此式 (7) 反解出的 $\eta-s$ 在 $C^1$ 中趋于零，且其值为 $O(1/Z_j)$。在放大坐标中 $m\to 2\ell/(y-D_*)$ 于 $C^1$，用 $m=\beta zX/Q$ 即得。$A/A_j\to1$ 也在 $C^1$ 中成立。最后用 $2\ell\Phi(s)=D_*-G_*$ 即得所述极限，其零阶误差为 $O(1/Z_j)$。
+ 
+\pp{14\quad 侧边的真实特征}{穿零时跨过一段固定距离需要多久}
+在第 13 页的坐标中，取固定的 $a_0<y_1<y_2$。从 $(y_2,0)$ 沿物理特征 $\dd x/\dd t=-|U|$ 向过去走，记第一次到达 $y_1$ 时 $\sigma=-\delta_j$。由于 $\sigma=0$ 对应参考根 $\tau_j$，这里没有假定 $U$ 正好在出发点为零。
+
+\lead{这段反向特征完整地落在已构造的区域内，且
+\[
+ \lim_{j\to\infty}\sqrt{Z_j}\,\delta_j
+     =\sqrt{2\sqrt2\log(y_2/y_1)} .\tag{15}
+\]
+在穿零时刻附近，跨过这段宽度所需的时间在 $s$ 坐标中也趋于零。}
+
+\sect{在根的邻域内积分}
+在 $|\sigma|$ 充分小时 $B=0$，因此 $\lambda=\lambda_j,\ A=A_j$，而 $D_*=0$、$G_*(\sigma)=O(|\sigma|^3)$。物理特征方程精确变成
+\[
+                   \frac{\dd y}{\dd\sigma}=Z_j|F_j(y,\sigma)|.
+\]
+只在 $y_1\le y\le y_2$ 内估计。由第 13 页和 $Y_*(\sigma)=\sigma/\sqrt2+O(|\sigma|^5)$，
+\[
+ \frac{|F_j(y,\sigma)|}{y}
+    =\frac{|\sigma|}{\sqrt2}+O(|\sigma|^4+Z_j^{-1}) .
+\]
+取任意固定 $R>0$。若走到 $-r/\sqrt{Z_j}$ 尚未出此区间，$0\le r\le R$，由上式积分得到
+\[
+ \log\frac{y_2}{y(-r/\sqrt{Z_j})}
+ =\frac{r^2}{2\sqrt2}+O_R(Z_j^{-1/2}).
+\]
+取 $R$ 使主项超过 $\log(y_2/y_1)$，可知必先到达 $y_1$。在到达时使用同一公式即证式 (15)。将出发的 $\tau_j$ 换成真正的中心根 $s_j$ 也不影响极限，因为 $|s_j-\tau_j|=O((\log H_j)/H_j)$。
+
+\sect{这个计算对构造的含义}
+第 12 页把空间差距缩小到 $O(\lambda_j/H_j)$。式 (15) 说明，在已知的端点区域里，即使选在波速接近零时，特征也能在一轮的很小一部分时间内穿过固定比例的距离。要使反向特征一直留到初始线，还要解出更外面区域的实际运动。
+\end{document}
