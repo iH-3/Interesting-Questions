@@ -346,3 +346,9 @@ N=256   floor(10^6 * lower bound) = 543094
 Exact tent quotient between adjacent millionths: 547577 547578
 Cell arithmetic, two windows, signed sum and input checks passed.
 PASS. Finite identities only. Analytic proofs are in note 53.
+=== verify_wave_1d_positive_potential.py.out ===
+Ray transform, log clock, threshold, compatibility and levels passed.
+Exact rational enclosure: 1.19712049 < kappa < 1.19712050.
+Disjoint packing and minimum removal: 4096 tables passed.
+Example lower bound 5/16, gaps and invalid inputs passed.
+PASS. Finite checks only. See note 54 for analytic arguments.

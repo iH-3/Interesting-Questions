@@ -1,0 +1,494 @@
+% !TeX program = xelatex
+% 独立研究稿 54。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,tikz,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，特征线上的非负时间势与穿零计数},pdfsubject={20261217q1，重新计时、区间超额和非降拟合}}
+\newcommand{\rev}{ac6acda47d1dde28315fd7c928c486a24a31bd9f}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.46}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 特征线上的非负时间势与穿零计数}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace ac6acda}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tm}{T_{\max}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\where}[1]{\vfill\tinyref{#1}}
+\begin{document}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\du}{\,\dd\tau}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\kk}{\kappa_*}
+\ptitle{01}{20261217q1\quad 研究稿 54}{特征线上的非负时间势与穿零计数}
+给定实值 $f\in C_c^\infty(\R)$，考虑
+\[
+         U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\quad U_t(x,0)=0 .
+\]
+\src{wave_1d_time_potential}{第 53 稿}把竖线上的时间势 $-UU_{xx}$ 分段积分。若在空间上直接分部积分，二阶导数项可以在积分中消去，指定竖线上的值却仍然缺乏控制。这里改沿一族速度为 $\sigma U$ 的特征线，$\sigma=\pm1$ 固定。
+
+\lead{\note{关键变化}记 $J$ 为流对初始位置的导数。令 $\dd s=J^{-3}\ddt$，则特征线上的 $h=U/J^2$ 满足
+\[
+             h_{ss}+2(\partial_s\log J)^2 h=0 .
+\]
+势恒非负，跨越穿零点不用重置时间。一个区间上只用 $U_x$ 沿线的值，就能给出穿零数上界。}
+
+\sect{一个具体的跨轮目标}
+在整段上作第 3 页的对数换元，按新时间 $\tau$ 量取 $(\partial_\tau\log J)^2$ 的积分。任选有限多个内部不交、长度不超过 $2\log 3$ 的区间。每个区间的积分扣去 $1/8$ 后取正部，求和并取上确界，记为 $\cR$。若有 $N$ 次穿零，则
+\[
+                        N\le 1+4\cR .
+\]
+若最大光滑时间有限，同一个初始标签必能在该时间以前走完任意多轮。故只需对每个固定标签排除 $\cR$ 随穿零编号至少线性增长。第 6 页给出无需预知终时的确切表述。
+
+\sect{能证明到哪一步}
+第 7 至 9 页检验窗口常数和空间相容性。第 10 至 13 页给出保留斜率变化方向的另一种估计。第 14 页证明在已知光滑时段内的稳定性。第 15 页提出上界目标。本文未证明一维整体光滑性。
+
+\where{前置材料固定到页脚所示提交。主要计数论证用一条特征线的精确恒等式及实变量积分，不使用单轮特征四边形内的局部估计。}
+
+\p{02}{沿线方程}{用流导数消去二阶空间导数}
+固定 $f(\xi)\ne0$ 和 $\sigma\in\{-1,1\}$。从时间零出发，记
+\[
+ \begin{aligned}
+ X_t(t,\xi)&=\sigma U(X(t,\xi),t), & X(0,\xi)&=\xi,\\
+ J(t,\xi)&=\partial_\xi X(t,\xi), & W(t)&=\sigma U_x(X(t,\xi),t),\\
+ Y(t)&=U(X(t,\xi),t), & P(t)&=U_t(X(t,\xi),t).
+ \end{aligned}
+\]
+撇号表示沿线对物理时间求导。下文先在紧光滑时段上工作。$J'=WJ$，$J(0)=1$，故 $J>0$。速度使用带符号的 $U$，可以改变空间方向。
+
+\sect{不在零点处作除法}
+由原方程直接得到
+\[
+ Y'=P+WY,\qquad P'=YW',\qquad Y''=WY'+2W'Y .                \tag{1}
+\]
+这是\src{wave_1d_ray}{第 13 稿第 3 节}的沿线公式。若 $Y=0$，则 $Y'=P\ne0$，否则由式 (1) 的唯一性会有 $Y(0)=0$。置 $h=Y/J^2$，可得
+\[
+ J^3 h'=J(P-WY),\qquad (J^3 h')'=-2J^3W^2 h .              \tag{2}
+\]
+在任意 $I=[a,b]$ 上令
+\[
+ s(t)=\int_a^t J(v)^{-3}\,\dd v,\quad S=s(b),\quad L=\log J .
+\]
+由于 $h_s=J^3h'$，有
+\[
+              \boxed{\,h_{ss}+2 L_s^2 h=0,\qquad L_s=J^3 W.\,} \tag{3}
+\]
+这些等式在每个零点成立。$h$ 与 $Y$ 的零点一一对应。对初始区间 $a=0$，还有 $h(0)=f(\xi)$ 和 $h_s(0)=-\sigma f'(\xi)f(\xi)$。
+
+\sect{归一化的自由}
+把 $J$ 乘正常数 $C$，则 $s,S$ 同乘 $C^{-3}$，$h$ 乘 $C^{-2}$。式 (3) 保持原形。因而只需沿线积分 $W$，在任意一处把 $J$ 归一为一即可。
+
+\where{在初始零点上解恒为零，这种静止特征不计穿零。特征在紧光滑时段内不会越过静止特征，见\src{wave_1d_flux}{第 27 稿第 3 节}。}
+
+\p{03}{整段换元}{一个时间坐标容纳全部穿零}
+取第 2 页的整段 $I$，不按零点拆分。将 $0<s<S$ 映到实轴，置
+\[
+ \tau=\log\frac{s}{S-s},\qquad
+ \rho=\frac{\dd s}{\dd\tau}=\frac{s(S-s)}{S},\qquad
+ A=\frac{\dd L}{\dd\tau}=\rho J^3 W,\qquad v=\frac h{\sqrt\rho}.
+\]
+用点记号表示对 $\tau$ 求导。由 $d=\dot\rho/\rho=1-2s/S$ 以及
+$d^2/4-\dot d/2=1/4$，式 (3) 成为
+\[
+       -\ddot v+\tfrac14v=2A^2v,\qquad
+       \dd\mu_I=A^2\du=\rho J^3W^2\ddt .                         \tag{4}
+\]
+$J$ 的常数倍不影响 $\tau,A,\mu_I$。$\mu_I$ 是有限无原子的非负测度。
+
+\sect{量取一个窗口}
+对 $D>0$，定义
+\[
+ M_D(\mu)=\sup_{x\in\R}\mu([x,x+D]),\qquad
+ B_D=\tfrac12\tanh(D/4),\qquad C_D=\tfrac12+D/8 .
+\]
+使用实直线上的能量 $E(g)=\int_{\R}(|\dot g|^2+g^2/4)\du$。
+
+\lead{\note{定理 A}若 $I$ 内含两个不同零点，包括端点，则 $M_D(\mu_I)>B_D$。若 $I$ 的开区间内没有零点，则 $M_D(\mu_I)\le C_D$。两条结论可同时成立，窗口质量处于两界之间时不能直接确定是否穿零。}
+
+\sect{零点如何给出试验函数}
+对 $I$ 中任意一对相邻零点，在它们之间取 $v$，外面补零，记为 $g$。在有限的 $\tau$ 端点上 $v$ 为零。若零点位于 $a$ 或 $b$，则 $h$ 在对应 $s$ 端点线性消失，$v,\dot v=O(\e^{-|\tau|/2})$ 于相应无穷端。故 $g\in H^1(\R)$ 且
+\[
+                  E(g)=2\int_\R g^2\,\dd\mu_I>0 .                \tag{5}
+\]
+对不同的相邻段，$g$ 的非零集不交。这里所有的 $g$ 共用同一个 $\mu_I$。
+
+\where{同一个 $t$ 左右的两段 $s$ 长度分别为 $s$ 和 $S-s$。$\rho=(1/s+1/(S-s))^{-1}$ 同时反映这两个长度。式 (4) 中的权重由整段两端决定，内部穿零时不会自动消失。}
+
+\p{04}{窗口估计}{短区间上的质量怎样控制任意试验函数}
+对任意有限无原子非负测度 $\nu$ 和 $g\in H^1(\R)$，有
+\[
+      \int_\R g^2\,\dd\nu\ \le\
+        \frac{M_D(\nu)}{\tanh(D/4)} E(g).                         \tag{6}
+\]
+\sect{第一步，彼此相距至少 $D$ 的点}
+在 $[x-D/2,x+D/2]$ 上固定 $g(x)$，两端自由。在两半段上分别取
+\[
+       p(u)=g(x)\frac{\cosh((D/2-|u-x|)/2)}{\cosh(D/4)} .
+\]
+它解 $p''=p/4$，外端导数为零。将 $g=p+(g-p)$ 代入，交叉项分部积分为零，故此区间的能量至少为 $\tanh(D/4)\,g(x)^2$。对一组间距至少为 $D$ 的点求和即可。
+
+\sect{第二步，按质量等分}
+令 $M=M_D(\nu)>0$，以 $Q(r)$ 表示 $\nu$ 的分位点，$0<r<\nu(\R)$。对 $M'>M$，$Q(r+M')-Q(r)>D$，只要两个分位点都有定义。对每个 $0<r<M'$，将第一步用于所有 $Q(r+jM')$，$j\ge0$。对 $r$ 积分后令 $M'\downarrow M$ 即得式 (6)。$M=0$ 时显然。
+
+若 $g$ 是式 (5) 的函数，则式 (6) 对 $\nu=\mu_I$ 为严格不等式。事实上可直接取步长 $M$，间距至少为 $D$ 对几乎处处的 $r$ 成立。若有两个分位点间距小于 $D$ 而中间质量为 $M$，其左侧存在空隙，否则可向左扩大使质量超过 $M$。空隙端点只有可数多个。每一组点有限，等号要求 $g$ 在各小区间上等于上述 $p$，且在并集外为零。由最外端连续性逐个推出 $g=0$，矛盾。结合式 (5) 得第一条结论。
+
+\sect{第二条结论}
+若 $v$ 在实轴上无零点，则对紧支试验分部积分，有 $E(g)-2\int g^2\,\dd\mu_I=\int v^2|(g/v)^{\cdot}|^2\du\ge0$。由稠密性推广到 $H^1$。取 $g$ 在长 $D$ 的窗口上为一，在两侧按距窗口的距离 $r$ 取 $\e^{-r/2}$，得 $E(g)=1+D/4$。\finish
+
+\p{05}{超出阈值的总量}{一次积分控制整段的穿零数}
+对第 3 页的测度 $\mu=\mu_I$，取 $0\le\theta<1$、$c=\theta B_D$。定义
+\[
+ \cR_{D,\theta}(\mu)=
+ \sup_{\substack{K_i\ \text{有限个内部不交的区间}\\0<|K_i|\le D}}
+                      \sum_i [\mu(K_i)-c]_+ .                      \tag{7}
+\]
+重叠的窗口不能把同一部分质量反复计入。窗口长度可小于 $D$。
+
+\lead{\note{定理 B}令 $N_I$ 为 $Y$ 在闭区间 $I$ 的零点数。则
+\[
+     (N_I-1)_+\le \frac{2}{1-\theta}\cR_{D,\theta}(\mu_I).          \tag{8}
+\]
+下文无下标的 $\cR$ 取 $D=2\log3,\ \theta=1/2$。这时 $B_D=1/4$，每个窗口扣去 $1/8$，式 (8) 中的系数为四。}
+
+\sect{恰好需要去掉多少质量}
+在所有分解 $\mu=\nu+\eta$，$\nu,\eta\ge0$、$M_D(\nu)\le c$ 中，$\eta(\R)$ 的最小值等于式 (7)。一方面每个合格的 $\eta$ 都覆盖式 (7) 的每份超额。另一方面，记 $F(x)$ 为只许在 $(-\infty,x]$ 中取区间所得的上确界。截去 $x$ 右方的部分，或在已有选择之后追加一段，可知
+\[
+ \begin{aligned}
+  0\le F(y)-F(x)&\le\mu((x,y])                    &&(x<y),\\
+       F(y)-F(x)&\ge\mu((x,y])-c                  &&(0<y-x\le D).
+ \end{aligned}
+\]
+故 $\eta=\dd F$ 满足要求，$F(-\infty)=0$，$F(+\infty)=\cR_{D,\theta}$。
+
+\sect{计数}
+把式 (5) 中每个 $g$ 归一到 $E(g)=1$。由式 (6)，$2\int g^2\,\dd\nu\le\theta$。又 $\norm{g}_\infty^2\le E(g)$，从任一点到两侧无穷分别积分 $|g'\pm g/2|^2$ 即知。故每个 $g$ 的非零集至少承载 $(1-\theta)/2$ 的 $\eta$ 质量。对 $N_I-1$ 个内部不交的区间求和即得式 (8)。\finish
+
+\sect{一个有限例子}
+只允许整格组合。六格各长 $D/2$，质量依次为 $(1,3,1,0,2,3)/16$，每窗扣 $2/16$。首两格与第 2、3 格的窗口各超出 $2/16$，它们共用第 2 格。取第 1、2 格和第 5、6 格，最大总超额为 $5/16$。另可只保留 $(1,1,1,0,1,1)/16$，此时各窗达标，恰去掉 $5/16$。
+
+\p{06}{从任意前缀回到初值}{只需要对一个固定特征族逐条证明}
+固定 $H>0$、$\sigma$ 和 $m\ge1$。按\src{wave_1d_return}{第 16 稿第 23、24 节}构造第 $m$ 张穿零图 $t=\gamma_m(x)$ 及其下方的解。在图上和图后将速度置零。由\src{20261217q1_review_52}{第 52 稿后研判第 5 页}，所得速度对每个固定 $m,H$ 为 Lipschitz 函数。沿该速度从 $\xi$ 出发，遇图或到达 $H$ 时停止，记停时为 $b_m$。令
+\[
+       R_m(\xi,H)=\cR(\mu_{[0,b_m]}) .
+\]
+$J$ 取停止前的值及其左极限。遇图前用原来的 $W$，不沿置零后的速度继续计算。穿过第 $i$ 张图时，$t-\gamma_i(X(t))$ 的导数为一，故只会从下向上穿过。第 $m$ 张图正对应沿线的第 $m$ 个零点。
+
+\lead{\note{定理 C}任取一个固定的 $\sigma$，有
+\[
+ \begin{aligned}
+ H<\Tm(f)&\ \Longrightarrow\ \sup_{f(\xi)\ne0,\,m} R_m(\xi,H)<\infty,\\
+ H\ge\Tm(f)&\ \Longrightarrow\ \exists\,\xi_*,\ f(\xi_*)\ne0,\ 
+                 R_m(\xi_*,H)\ge(m-1)/4\quad(\forall m).
+ \end{aligned}                                                     \tag{9}
+\]
+因此，若每个初始非零点都满足 $\liminf_m R_m(\xi,H)/m<1/4$，就可光滑越过 $H$。}
+
+光滑情形由 $J,J^{-1},W$ 在 $[0,H]$ 上的界及式 (4) 即得。若 $T=\Tm(f)\le H$，由\src{wave_1d_ray}{第 13 稿第 2、3 节}有一条速度为 $\sigma U$ 的线在 $T$ 前无限次穿零。具体地，从一个累积点和趋向 $T$ 的时刻反推，取初始位置的收敛子列。极限线的终端聚点若是正则点，附近速度有界，逼近线无法在剩余时间内赶到原累积点。故终端聚点均为奇点。任给 $j$，奇点集紧且其上 $\gamma_j<T$，所以极限线最终在第 $j$ 张图上方，初始点也不可能为静止零点。用这条线在 $T$ 前的每个前缀代入式 (8)。\finish
+
+\sect{加长前缀时的单调性}
+沿同一条线增大右端点，固定物理时刻的 $s$ 不变、$S$ 增大，故 $\rho$ 增大。由式 (4)，每段旧窗口对应的物理区间在新坐标下质量不减。又 $\dd\tau/\dd t=1/(\rho J^3)$ 减小，故窗口长度不增，次序保持。于是 $R_m$ 随 $m$ 非降，虽然每次所用的坐标会改变。
+
+\where{约定 $f\equiv0$ 时没有待检验的标签，解为零。式 (9) 的下界允许 $\xi_*$ 依赖于所选方向，但不依赖于 $m$。}
+
+\p{07}{常数的适用范围}{窗口下界在沿线常微分方程中不能提高}
+本页与下页先把 $W$ 当作输入，解式 (1)。称这样的数据为沿线常微分方程的数据。它们可能不满足原方程的空间相容性。
+
+\sect{从给出的密度恢复沿线数据}
+取光滑紧支的 $A(\tau)$，令 $S=1$、$s=\e^\tau/(1+\e^\tau)$、
+\[
+ J=\exp\left(\int_{-\infty}^\tau A(u)\,\dd u\right),\qquad
+ \dd t=J^3\ds,\qquad W=\frac{\dd\log J}{\dd t}.
+\]
+$J$ 在两端附近各自为正常数，$W$ 在那里为零。记
+\[
+ \Lambda(A)=\sup_{g\ne0,\ g\in H^1(\R)}
+             \frac{2\int_\R A^2g^2\du}{E(g)} .
+\]
+若 $\Lambda(A)=1$，则可恢复一个以两端为相邻零点的 $Y$。事实上取 $E(g)=1$ 的极大化列。弱紧性和支集上的一致收敛子列给出极大元，能量不小于一是因为商至多为一。取绝对值后仍是极大元。变分给出式 (4)，非负非零解由常微分方程唯一性处处为正。两条尾部为衰减指数。换回后 $h$ 在两端附近是线性函数，故 $Y=J^2h$ 光滑且两端均为简单零点。
+
+\sect{等间距的集中质量}
+固定 $B>B_D$。在 $\tau=jD$，$1\le j\le n$，各放一份质量 $B$。试验函数在各点取一，在两点间取
+$\cosh((\tau-(j+1/2)D)/2)/\cosh(D/4)$，在两条外侧尾部按距离 $r$ 取 $\e^{-r/2}$。于是
+\[
+          E(g)=1+(n-1)\tanh(D/4)<2nB
+\]
+对充分大的 $n$ 成立。将每份质量以同一形状的光滑非负窄峰的平方代替，保持各自总量。峰宽充分小，仍有 $\Lambda(A)>1$。整列由一个周期密度删去其余峰得到，所以任一长度 $D$ 的窗口质量不超过 $B$。
+
+以 $A/\sqrt{\Lambda(A)}$ 代替 $A$ 即得相邻零点，且 $M_D\le B$。结合定理 A 知 $B_D$ 是此类数据中 $M_D$ 的下确界。\finish
+
+\p{08}{上界与局部实现}{没有穿零的正解可以容纳多大质量}
+令 $0<d<D$，考虑实轴上的测度
+\[
+       \nu=\tfrac18{\bf1}_{[0,d]}\du+
+                               \tfrac14(\delta_0+\delta_d).
+\]
+令 $v$ 在 $[0,d]$ 上为一，在外侧取 $\e^{-r/2}$，$r$ 为到该区间的距离。由两个端点的导数跳跃，$-\ddot v+v/4=2v\nu$。与第 4 页相同的分部积分给出 $2\int g^2\,\dd\nu\le E(g)$。
+
+\sect{平滑与归一化}
+用非负光滑紧支概率核卷积 $\nu$，使密度 $p$ 的支集落在长 $D$ 的一个窗口内。对原不等式作平移平均，得 $2\int g^2p\du\le E(g)$。取
+\[
+                    A_\epsilon=p/\sqrt{p+\epsilon}.
+\]
+有 $A_\epsilon^2\le p$，且积分趋向 $1/2+d/8$。按第 7 页将 $A_\epsilon$ 除以 $\sqrt{\Lambda(A_\epsilon)}$，质量只增不减。所得 $Y$ 内部严格为正。让 $d\uparrow D$ 和 $\epsilon\downarrow0$，便知 $C_D$ 是开区间无零时的最优上界。
+
+\sect{在实际的局部正解中检验}
+取上述 $Y$ 的严格内部紧段，缩短后重新按第 2、3 页换元。缩短量趋于零时，原来支承 $W$ 的紧集上的 $\rho,\tau$ 一致趋回原值。卷积时保留窗口宽度余量，故这一整份质量可任意接近地保留。
+
+取 $X'=-Y$，置 $s_0=Y'/Y,\ q_0=s_0-2W$。由式 (1) 有
+\[
+                  q_0'=-\tfrac12(q_0+s_0)s_0 .
+\]
+\src{wave_1d_characteristic_time}{第 47 稿第 11、12 页}给出该紧弧邻域上的光滑正解，满足沿线 $U=Y$、$U_x=(q_0-s_0)/2=-W$。于是 $C_D$ 作为上确界在真实的局部正解类中仍不能减小。
+
+\lead{例如 $D=2\log3$ 时，$B_D=1/4$，而 $C_D=1/2+(\log3)/4$。一个窗口超过 $1/4$ 可以与整段严格为正并存。局部实现没有给出零初速度的紧支初值。}
+
+\p{09}{空间相容性}{哪一类沿线模型不可能跨过两个零点}
+取实际解的一对相邻穿零时刻 $a,b$，在其间写
+\[
+        y=|Y|,\quad B=(\sigma U)_{xx}(X(t),t),\quad
+        Z=y'/y-2W,\qquad \omega=J/\sqrt y .
+\]
+将原方程对空间求导并沿线求两次导数。写 $c=\sigma U$，则
+\[
+ W''=2c(X,t)B'+\big((c(X,t))'+2c(X,t)W\big)B .
+\]
+所以 $(J\sqrt y\, B)'=\sgn(c)\,\omega W''/2$。两端 $B$ 有界，两端的原函数都为零，故得到\src{wave_1d_geometric}{第 15 稿附录 A2}的第一项高阶相容条件
+\[
+                          \int_a^b\omega W''\ddt=0 .              \tag{10}
+\]
+
+\sect{把权重的凸性用于这个条件}
+由式 (1) 有 $Z'=-(Z+W)(Z+2W)$，而 $\omega'/\omega=-Z/2$。从而
+\[
+              \omega''=\tfrac14\big(3(Z+W)^2+W^2\big)\omega .
+\]
+令 $p$ 为匹配 $W$ 在两端的值和一阶导数的次数至多为三的多项式。边界距离记为 $\delta$，则 $\omega=O(\delta^{-1/2})$、$\omega'=O(\delta^{-3/2})$，$W-p=O(\delta^2)$。对 $W-p$ 在式 (10) 中分部积分两次得到
+\[
+ \int_a^b\big(3(Z+W)^2+W^2\big)(W-p)\omega\ddt
+                       =-4\int_a^b p''\omega\ddt .                 \tag{11}
+\]
+这条式子在每个真实的完整穿零段上都成立。
+
+\lead{\note{推论}若两端均有 $W=W'=0$，则 $W$ 在内部必须变号。因为此时 $p=0$，式 (11) 排除任何不恒为零的单号 $W$，而 $W\equiv0$ 时由式 (1) 也不可能返回。}
+
+第 7 页选择非负窄峰得到的 $W\ge0$ 在两端附近都为零。故该序列不能原样实现为跨过两个零点的光滑波方程解。第 8 页只在严格内部实现，恰好避开了这一障碍。
+
+\where{式 (10) 是旧稿中的相容条件，式 (11) 把它改成只含沿线一阶数据及端点迹的形式。在穿零点上 $W'=\sigma U_{xt}$，两侧取同一个值。}
+
+\p{10}{回到物理时间}{扣掉任意非降趋势后的代价}
+第 3 页的测度对 $A$ 取平方，丢失了斜率变化的方向。现在保留 $W=\sigma U_x$ 的符号，直接在物理时间工作。对闭区间 $I=[a,b]$ 定义
+\[
+    d_I^\uparrow(W)=\inf_{\substack{k\in L^2(I)\\ k\ \text{非降}}}
+                 \int_I(W-k)^2\ddt .
+\]
+这也是 $\log J$ 与凸函数之差的一阶导数的最小平方积分，所取凸函数绝对连续且导数属于 $L^2$。只有时间变量参与拟合。
+
+\lead{\note{定理 D}在沿线的一对相邻零点之间，
+\[
+ |I|\,d_I^\uparrow(W)\ \ge\ \kk,\qquad
+ \kk=\left(\int_0^{1/2}
+       \sqrt{\frac{1-2u}{u(1+u/4)}}\,\dd u\right)^2 .               \tag{12}
+\]
+有 $1.19712049<\kk<1.19712050$。常数在式 (1) 的光滑沿线常微分方程模型中最优。这里没有断言原初值问题中可以逼近该常数。}
+
+\sect{所用的代数不等式}
+由第 9 页 $Z$ 的方程，记 $F(z,w)=(z+w)(z+2w)$。给定 $k$，求使
+\[
+           g F(z,w)\le 1+(w-k)^2\quad(\forall w)                 \tag{13}
+\]
+成立的最大 $g=g(z,k)$。在 $0<u<1/2$ 内，右端减去 $u F$ 是首项系数为 $1-2u$ 的二次式，非负等价于
+\[
+  (1+u/4)z^2+3kz+2k^2+2\le 1/u .
+\]
+令 $c_u=3/(2(1+u/4))$、$r_u=\sqrt{(1-2u)/(u(1+u/4))}$。配方可知
+\[
+             |z+c_u k|\le r_u\quad\Longrightarrow\quad g(z,k)\ge u.
+                                                                    \tag{14}
+\]
+实际允许的半径平方还可加 $(1-2u)k^2/(4(1+u/4)^2)$。式 (13) 在 $g=0$ 成立，且 $g\le1/2$，由 $|w|\to\infty$ 即知。
+
+\p{11}{证明定理 D}{按水平集追踪有方向的变化}
+先取光滑非降的 $k(t)$。记 $\ell=b-a$。由简单零点，
+\[
+       Z(a+)=+\infty,\qquad Z(b-)=-\infty,\qquad
+       -Z'=F(Z,W).
+\]
+在每个 $0<u<1/2$ 上，令 $Z_u=Z+c_u k$。它有相同的两端极限，且 $-Z_u'\le -Z'$。将 $Z_u$ 截到 $[-r_u,r_u]$ 后对导数积分，得到
+\[
+        \int_{\{|Z_u|\le r_u\}} (-Z')_+\ddt\ge 2r_u .            \tag{15}
+\]
+这里无需 $Z$ 本身非增。式 (13)、(14) 给出
+\[
+ \begin{aligned}
+ \ell+\int_a^b (W-k)^2\ddt
+    &\ge\int_a^b g(Z,k)(-Z')_+\ddt\\
+    &\ge\int_0^{1/2}\int_{\{|Z_u|\le r_u\}}(-Z')_+\ddt\,\dd u\\
+    &\ge 2\sqrt{\kk}.
+ \end{aligned}
+\]
+若 $k$ 只在 $L^2$ 中非降，先截断再常值延拓，以非负光滑核卷积，取极限可得同一不等式。
+
+\sect{由相加得到相乘}
+令 $\lambda>0$。以 $\lambda(t-a)$ 为自变量，同时将 $W,k,Z$ 除以 $\lambda$，方程仍成立。于是
+\[
+          \lambda\ell+\frac1\lambda\int_I(W-k)^2\ddt
+                        \ge 2\sqrt{\kk}.
+\]
+对 $\lambda$ 和 $k$ 取下确界即得式 (12)。\finish
+
+\sect{常数的有理包围}
+以 $u=\sin^2 x/2$ 换元，式 (12) 中的积分为
+\[
+      \sqrt2\int_0^{\pi/2}\cos^2 x(1+\sin^2 x/8)^{-1/2}\,\dd x .
+\]
+用二项式交错展开逐项积分，相邻截断给出上下界。平方后只有 $\pi^2$ 乘有理数。配套程序用反正切交错级数包围 $\pi$。
+
+\p{12}{常数的检验}{一条逼近最小代价的沿线模型}
+以下只检验式 (1) 作为常微分方程所能推出的最佳常数。取 $k=0$。对 $z\ne0$ 记
+\[
+ \lambda(z)=\frac{z^2+2+\sqrt{(z^2+1)(z^2+4)}}{2},\qquad
+                w_*(z)=\frac{2(\lambda(z)-z^2)}{3z}.
+\]
+$\lambda(z)$ 是矩阵 $\left(\begin{smallmatrix}z^2&3z/2\\3z/2&2\end{smallmatrix}\right)$ 的最大特征值，$(1,w_*)$ 为相应特征向量。因此
+\[
+ \frac{1+w_*^2}{F(z,w_*)}=\frac1{\lambda(z)}=g(z,0),\qquad
+              \int_\R g(z,0)\,\dd z=2\sqrt{\kk}.
+\]
+最后一步用式 (14) 在 $k=0$ 时恰好给出全水平集。$w_*(z)$ 与 $z$ 同号，近零时 $\sim4/(3z)$，在无穷远处 $\sim3/(2z)$。
+
+\sect{去掉中间的无穷大}
+在 $0<|z|<\epsilon$ 处改用 $w_\epsilon(z)=\sgn(z)w_*(\epsilon)$，其余处保持 $w_*$。按
+\[
+      t(z)=\int_z^\infty\frac{\dd r}{F(r,w_\epsilon(r))}
+\]
+从 $z=+\infty$ 走到 $-\infty$，总时长记为 $\ell_\epsilon$，沿途取 $W(t)=w_\epsilon(z(t))$。因 $F\ge2w_\epsilon^2$，改动段的时间和平方积分之和为 $O(\epsilon)$。故
+\[
+         \ell_\epsilon+\int_0^{\ell_\epsilon} W^2\ddt
+                                     \ \longrightarrow\ 2\sqrt{\kk}.
+\]
+以 $h(0)=0,h'(0)=1$ 解 $h''+3Wh'+2W^2h=0$。直到下一个零点有 $h'/h=z$，因为 $1/z$ 在起点以导数一出发，满足光滑的倒数方程。两端 $W$ 连续，内部跳跃点用 $h,h'$ 连续拼接，故下一简单零点恰在 $\ell_\epsilon$。
+
+将 $W$ 延到末端稍后再作光滑逼近。$L^2$ 收敛给出一阶系统系数的 $L^1$ 收敛，故 $h,h'$ 一致收敛，下一简单零点收敛。取 $Y=J^2h$，用 $k=0$、算术几何平均不等式和式 (12) 夹逼，得光滑模型中的下确界恰为 $\kk$。\finish
+
+\p{13}{不指定分割点}{允许斜率在若干时刻重新开始增长}
+在物理时段 $I$ 上，令 $P_r(W;I)$ 为用至多 $r$ 段非降函数拟合 $W$ 的最小平方积分误差，取下确界。允许自由选择分割点，段间不要求连续。在任意固定分割下，误差恰为各段 $d^\uparrow$ 之和。
+
+\lead{\note{定理 E}若 $I$ 上有 $N$ 个零点，则
+\[
+           |I| P_r(W;I)\ge\kk(N-r)_+^2 .                        \tag{16}
+\]
+若有 $N\ge2$ 个零点，可把左侧的 $|I|$ 换成最末与最初零点的时间差。}
+
+相邻零点之间有 $N-1$ 段。一条分割线最多截断其中一段，故至少 $N-r$ 个完整段保留在拟合段中。把拟合函数限制到这些段，设其长度为 $\ell_i$。按式 (12)，总误差至少为 $\kk\sum_i 1/\ell_i$。对保留下来的长度用 Cauchy 不等式，再对分割取下确界，得式 (16)。\finish
+
+\sect{允许检验整个前缀}
+取第 6 页的固定标签和停时，写
+\[
+                   Q_m(\xi,H)=P_{\lceil m/4\rceil}(W;[0,b_m]).
+\]
+若 $H\ge\Tm(f)$，在该页的同一 $\xi_*$ 上，令 $n=2^k$，$k\ge1$，把 $[0,b_{2n}]$ 的拟合函数限制到 $[b_n,b_{2n}]$。这里有 $n+1$ 个零点，至多 $n/2$ 个拟合段。故
+\[
+ Q_{2n}(\xi_*,H)\ge\frac{\kk n^2}{4(b_{2n}-b_n)},\qquad
+ \sum_{k\ge1}\frac{4^k}{Q_{2^{k+1}}(\xi_*,H)}
+                         \le\frac{4(\Tm(f)-b_2)}{\kk}.             \tag{17}
+\]
+因此对每个标签，若 $Q_{2n}=O_{f,\xi,H}(n^2\log(2+n))$ 沿二次幂成立，就能越过 $H$。甚至只需在一组 $\sum_{k\in K}1/(k+1)=\infty$ 的编号上成立。
+
+\where{与\src{wave_1d_time_potential}{第 53 稿第 4 页}相比，此处拟合的是单条特征线上的一阶空间导数，分割可由斜率数据决定。只要求一种固定符号。}
+
+\p{14}{稳定性}{逼近初值时两个指标都能保留}
+设 $f_j,f\in C^\infty_c(\R)$，$f_j\to f$ 于 $C^1$，且有某个 $0<\alpha\le1$ 的共同 $C^{1,\alpha}$ 界。固定 $H<\Tm(f)$。取相同初始标签、符号和物理区间 $I\subset[0,H]$，先不按穿零编号停止。
+
+\lead{\note{稳定性}新解最终都越过 $H$。对所有 $\xi,\sigma,I$ 和 $r\ge1$ 一致地有
+\[
+ \cR_{D,\theta}(\mu_I^{f_j})-\cR_{D,\theta}(\mu_I^f)\to0,\qquad
+       P_r(W_j;I)-P_r(W;I)\to0 .
+\]
+这里 $D,\theta$ 固定。$I$ 长度为正，可任意小。若某条线静止，仍按 $W=\sigma U_x$ 计算这两项，不把它的恒零轨迹用于计数。}
+
+由\src{wave_1d_transmission}{第 12 稿定理 A}、\src{wave_1d_paths}{第 43 稿第 24 至 26 页}，取后者的 $p=2$，则 $W_j\to W$ 在 $L^2(0,H)$ 中对 $\xi,\sigma$ 一致，$J_j/J\to1$ 一致。$P_r$ 的平方根是到固定函数集合的距离，故一致收敛。两侧一致有界，因此平方也收敛。
+
+\sect{对数坐标的端点不能直接截去}
+以相同 $t$ 比较，$s_j/s$ 和 $(S_j-s_j)/(S-s)$ 各自都是 $J_j^{-3}/J^{-3}$ 的加权平均，故在开区间上一致趋一。于是
+\[
+       \tau_j-\tau=o(1),\quad
+       p_j/p=1+o(1),\qquad p=\frac{\dd t}{\dd\tau}=\rho J^3 .
+\]
+在物理时间上测度的密度为 $pW^2$，而 $p\le C|I|$。故两密度之差的 $L^1$ 范数一致趋零，推到同一 $\tau_j$ 坐标仍成立。
+
+只需再比较背景测度分别推到 $\tau,\tau_j$ 后的差。背景密度 $A^2=(pW)^2$ 及其 $\tau$ 导数均为 $O(|I|^2\e^{-2|\tau|})$，由 $\rho=S\e^\tau/(1+\e^\tau)^2$ 和背景光滑性可知。又 $\dd\tau_j/\dd\tau=p/p_j\to1$ 一致。换元可知总变差趋零。式 (7) 中区间内部不交，故超额之差至多为总变差。\finish
+
+\sect{对长前缀的含义}
+将本页结论用于 $[0,H]$，可知所有大 $j$ 的 $\cR$ 对初始标签有共同上界。由式 (8)，所有这些非静止线上穿零数有共同上界。故只要 $m$ 超过这个界，第 6 页的 $b_m$ 全都等于 $H$，本页的稳定性也直接适用于这批前缀。若 $H$ 逼近未知的最大光滑时间，这个共同上界仍可能逐渐增大。
+
+\p{15}{方向判断}{下一步可以只估计滑动积分}
+对第 6 页的固定标签，取整个 $[0,b_m]$ 的测度 $\mu_m$，$D=2\log3$。对 $l>0$ 记
+\[
+     F_m(l)=\int_\R\left[\int_x^{x+l} A_m(\tau)^2\du-\tfrac18\right]_+\dx .
+\]
+对任意 $d>0$，有
+\[
+              \frac{F_m(D)}{D}\le R_m\le \frac{F_m(D+d)}d .        \tag{18}
+\]
+左式只需按步长 $D$ 铺开等长窗口，再将起点在 $[0,D]$ 上平均。右式取任意一组式 (7) 的窗口。每个窗口被长 $D+d$ 的窗口完整包含的起点集合长度至少为 $d$。在一个大窗口内，小窗口的超额之和不超过大窗口的超额。对起点积分即得。
+
+\lead{\note{优先尝试}固定一个符号与 $H$，对每个 $f(\xi)\ne0$ 证明
+\[
+           \liminf_{m\to\infty}\frac{F_m(2D)}{mD}<\frac14 .       \tag{19}
+\]
+这就能光滑越过 $H$。不必控制每个窗口，不必分别定位每一段穿零。若上式对每个有限 $H$ 成立，就得到整体光滑性。这个上界尚未证明。}
+
+\sect{哪些抵消值得保留}
+若式 (19) 只用 $\int A_m^2$ 估计，则许多低于阈值的窗口也会被计入。若难以控制 $J^3$ 的权重，可改攻式 (17)，按时间段扣去 $W$ 的非降部分。式 (11) 把段内的带符号积分同相邻段共用的 $W,W'$ 端点数据联系起来。下一步需要利用同一解中这些端点数据的约束。
+
+\sect{为何不能直接使用已有构造或稳定性}
+\src{wave_1d_lipschitz}{第 19 稿定理 B}中变化的初值能在单位时间完成任意多次穿零。从中心第 $m$ 次穿零反推至初始直线，可得到 $R_m\ge(m-1)/4$ 的一条线。初值和标签都允许改变，初始斜率却有共同界。故不能只据共同斜率和支集大小给出统一的次线性估计。第 14 页只适用于已经光滑的时段，不能把其中的常数直接带到未知终点。
+
+\where{配套程序只复核代数恒等式、常数包围和有限窗口算法。正文的计数、稳定性和相容性证明不依赖浮点计算。}
+\label{last}
+\end{document}

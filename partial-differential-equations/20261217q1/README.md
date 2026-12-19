@@ -8,6 +8,41 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 54 稿　特征线上的非负时间势与穿零计数
+
+[正文](wave_1d_positive_potential.pdf)（15 页，[TeX](wave_1d_positive_potential.tex)，[核验程序](verify_wave_1d_positive_potential.py)）沿同一条带符号速度的特征线重新计时，得到同时控制全部穿零的非负势。不需分别估计每个特征四边形。**首要待证目标是第 15 页式 (19)。**
+
+固定一个符号 $\sigma=\pm1$，从 $f(\xi)\ne0$ 出发。取 $X'=\sigma U(X,t)$，$J=X_\xi$，$W=\sigma U_x(X,t)$，则 $J'=WJ$。在整段 $[0,b]$ 上作换元
+
+$$
+ s(t)=\int_0^t J(r)^{-3}\,\mathrm dr,\qquad
+ h=\frac{U(X,t)}{J^2},\qquad
+ h_{ss}+2(\partial_s\log J)^2 h=0 .
+$$
+
+令 $S=s(b)$，$\tau=\log(s/(S-s))$，$A=\partial_\tau\log J$，$D=2\log3$。对所有有限个内部不交、长度不超过 $D$ 的窗口 $K_i$ 取
+
+$$
+ \mathcal R=\sup_{\{K_i\}}\sum_i\left[\int_{K_i}A^2\,\mathrm d\tau-\frac18\right]_+ .
+$$
+
+**定理 A 至 C** 给出闭区间上穿零数 $N\le1+4\mathcal R$。固定 $H>0$，用第 16 稿的逐段解，遇到第 $m$ 张穿零图或到达 $H$ 时停止，记相应的量为 $A_m,\mathcal R_m$。若 $T_{\max}(f)\le H$，一定有**同一个**初始标签满足所有 $m$ 都有 $\mathcal R_m\ge(m-1)/4$。由滑动积分上界，对每个固定初始非零点证明下式就能越过 $H$。
+
+$$
+ \liminf_{m\to\infty}\frac1{mD}
+ \int_{\mathbb R}\left[\int_x^{x+2D}A_m(\tau)^2\,\mathrm d\tau-\frac18\right]_+\,\mathrm dx
+ <\frac14 .
+$$
+
+| 页码 | 结论与范围 |
+| --- | --- |
+| 2 至 6 | 沿线方程、窗口阈值、去掉超额的最小总量、穿零计数及固定标签的延拓判据。 |
+| 7 至 9 | 沿线常微分方程的窗口常数可以逼近。无零段上界在局部光滑正解中仍最优。若完整穿零段的两端都满足 $W=W'=0$，实际光滑解迫使 $W$ 在内部变号。 |
+| 10 至 13 | 定理 D、E 在物理时间估计斜率与非降函数的距离。允许自由分割。常数 $\kappa_*=1.19712049\ldots$ 的最优性仅对沿线常微分方程模型证明。 |
+| 14 至 15 | 初值逼近下的稳定性及滑动积分目标。稳定性仅用在背景解已经光滑的闭时段。 |
+
+式 (19) 还没有从一般光滑初值推出。单个窗口超过阈值与局部真解严格为正可以并存。第 19 稿定理 B 排除了只依赖共同斜率界和支集大小的统一次线性估计。
+
 ## 第 53 稿　时间势的分段估计与扰动稳定性
 
 [正文](wave_1d_time_potential.pdf)（14 页，[TeX](wave_1d_time_potential.tex)，[核验程序](verify_wave_1d_time_potential.py)）检验[上次研判](20261217q1_review_52.pdf)提出的两种时间势指标。建议优先研究同一份光滑初值下的分段上界。有限时间失效与否仍未判定。
@@ -730,11 +765,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[四十页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[四十一页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 53 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 54 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -746,8 +781,9 @@ $$
 | 如何从单段发展到多轮 | [第 8 稿](wave_1d_flow.pdf)的带符号伸缩，[第 43 稿](wave_1d_paths.pdf)的可换向路径，[第 44 稿](wave_1d_periodic.pdf)的周期障碍与[第 47 稿](wave_1d_characteristic_time.pdf)的时间权重。 |
 | 第 48 至 52 稿的假设和范围 | [第 48 稿](wave_1d_parabolic_limit.pdf)、[第 49 稿](wave_1d_zero_scattering.pdf)研究放大极限，[第 50 稿](wave_1d_ray_products.pdf)比较多轮相关性，[第 51 稿](wave_1d_ray_oscillation.pdf)、[第 52 稿](wave_1d_return_pairs.pdf)处理射线与往返乘积。 |
 | 时间势与扰动稳定性 | [第 53 稿](wave_1d_time_potential.pdf)检验上次研判的全时段量，给出分段求和上界的目标和反例方向的有限区间检验。 |
+| 直接估计同一条线的多轮穿零 | [第 54 稿](wave_1d_positive_potential.pdf)整段重新计时，得到只涉及流导数与一阶空间导数的计数上界。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十一页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -804,6 +840,7 @@ $$
 | 51 | [单条特征线上的平均振荡、方向研判](wave_1d_ray_oscillation.pdf)（18 页） | [TeX](wave_1d_ray_oscillation.tex) | [程序](verify_wave_1d_ray_oscillation.py) |
 | 52 | [一批往返特征线的伸缩乘积、方向研判](wave_1d_return_pairs.pdf)（22 页） | [TeX](wave_1d_return_pairs.tex) | [程序](verify_wave_1d_return_pairs.py) |
 | 53 | [时间势的分段估计与扰动稳定性](wave_1d_time_potential.pdf)（14 页） | [TeX](wave_1d_time_potential.tex) | [程序](verify_wave_1d_time_potential.py) |
+| 54 | [特征线上的非负时间势与穿零计数](wave_1d_positive_potential.pdf)（15 页） | [TeX](wave_1d_positive_potential.tex) | [程序](verify_wave_1d_positive_potential.py) |
 
 ## 编译与复核
 
@@ -1088,7 +1125,29 @@ python3 verify_wave_1d_time_potential.py
 
 带符号的积分下界是 $224/225$，分母为 $8$，商的下界为 $6272/50625$。程序在合并全部格的贡献后取正部。
 
-[四十五组核验输出](verification.txt)
+第 54 稿的自检使用 Python 3.9 及以上版本和 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_positive_potential.tex
+xelatex -halt-on-error wave_1d_positive_potential.tex
+python3 verify_wave_1d_positive_potential.py
+```
+
+程序核对沿线换元、窗口阈值、相容条件中的凸权重、平方配方及常数的有理包围。另对六格质量的全部 4,096 组小表，用枚举的最小移除量核对不交窗口算法。
+
+`python3 verify_wave_1d_positive_potential.py --table cells.json` 只使用标准库。每行给出窗口左端除以 $D$、右端除以 $D$、整格质量下界。质量按原坐标 $\tau$ 计算，不除以 $D$。各格须属于同一个时间坐标和同一份测度，递增排列，内部不交。第 5 页的例子为
+
+```json
+[
+  [0, "1/2", "1/16"], ["1/2", 1, "3/16"],
+  [1, "3/2", "1/16"], ["3/2", 2, 0],
+  [2, "5/2", "1/8"], ["5/2", 3, "3/16"]
+]
+```
+
+输出给出 $\mathcal R$ 的下界 $5/16$ 和从零起算的窗口首尾格编号。程序只允许整格组合。设 $P_j$ 为前 $j$ 格的质量下界之和，$V_j$ 为前 $j$ 格的最优值。可跳过第 $j$ 格，或用它作最后一格，取 $V_i+P_j-P_i-1/8$ 的最大值，要求第 $i+1$ 至第 $j$ 格的跨度不超过 $D$。**计算结果是超额的下界，不能代入式 (8) 充当穿零数上界。** 程序不验证偏微分方程的解或输入包围。
+
+[四十六组核验输出](verification.txt)
 
 ## 一维数值试验
 

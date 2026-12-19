@@ -1130,4 +1130,36 @@ $w_{k,t}+h w_{k,tt}$，其中两项的导数都先求出再限制到图上。余
 第 52 稿后研判第 9 页的纯时间例子中，长度为 $l$ 的完整段的贡献正比于 $1/l$。即使取上述一半区间，部分和也可与 $n^2\log^{1+\delta}(2+n)$ 同阶，其中 $\delta>0$ 任意。要达到要求还需利用 $q=|U_x|^2-\tfrac12\partial_{xx}(U^2)$ 等空间关系。
 
 第 19 稿定理 A 的各个 $f_{2n}$ 能在共同的时限内使这批区间的总贡献至少为 $c n^2 3^n$，同时初始斜率有共同上界。该稿定理 B 的初值列有可光滑越过时限的极限，故不能有任何正指数的共同 $C^{1,\alpha}$ 界。目前仍缺同一份光滑初值的跨轮上界，亦未构造出满足上述条件且检验值无界的逼近列。一维问题仍未判定。
+\newpage
+\paragraph{特征线上的非负时间势与穿零计数}
+第 54 稿沿一族带符号的特征线计算。任意固定 $\sigma=\pm1$，取 $f(\xi)\ne0$，令
+\[
+ X'=\sigma U(X,t),\quad X(0)=\xi,\quad J=X_\xi,\quad
+ Y=U(X,t),\quad W=\sigma U_x(X,t).
+\]
+有 $J'=WJ$ 和 $Y''=WY'+2W'Y$。在整段 $[0,b]$ 上令 $s(t)=\int_0^t J(v)^{-3}\,\mathrm dv$、$S=s(b)$、$h=Y/J^2$，则
+\[
+                h_{ss}+2(\partial_s\log J)^2 h=0 .
+\]
+这个等式在穿零时也成立。令 $\tau=\log(s/(S-s))$、$\rho=s(S-s)/S$、$A=\partial_\tau\log J$。换元 $v=h/\sqrt{\rho}$ 后有 $-v_{\tau\tau}+v/4=2A^2v$。
+
+\paragraph{整段只用一个时间坐标}
+令 $D=2\log3$。取有限多个内部不交、长度不超过 $D$ 的区间 $K_i$，则
+\[
+ \mathcal R=\sup_{\{K_i\}}\sum_i\left[\int_{K_i}A^2\,\mathrm d\tau-\frac18\right]_+,
+ \qquad
+ \#\{t\in[0,b]\mid Y(t)=0\}\le 1+4\mathcal R .
+\]
+其证明先算出所有长 $D$ 窗口上积分的阈值为 $1/4$，再把测度分为每窗至多 $1/8$ 的部分和剩余部分。后者的最小总量恰为 $\mathcal R$。
+
+固定 $H>0$，在遇到第 $m$ 张穿零图或到达 $H$ 时停止，得到 $b=b_m$，相应的量记为 $\mathcal R_m,A_m$。若 $T_{\max}(f)\le H$，必有同一个标签 $\xi_*$ 满足每个 $m$ 都有 $\mathcal R_m\ge(m-1)/4$。因此只要对每个初始非零点证明
+\[
+   \liminf_{m\to\infty}\frac1{mD}
+      \int_\R\left[\int_x^{x+2D} A_m(\tau)^2\,\mathrm d\tau-\tfrac18\right]_+\,\mathrm dx
+       <\frac14 ,
+\]
+即可越过 $H$。这里每个小窗口被长 $2D$ 的大窗口完全包含的起点集合长度至少为 $D$。
+
+\paragraph{物理时间中的另一种估计}
+在相邻穿零段 $I$ 上，对任何非降函数 $k$ 都有 $|I|\int_I(W-k)^2\,\mathrm dt\ge\kappa_*$，其中 $\kappa_*=1.19712049\ldots$。这给出允许自由分割的跨轮拟合判据。若实际解在一段两端都满足 $W=W'=0$，则段内 $W$ 必须变号。沿线方程中逼近窗口下界的单号模型不满足这个空间相容条件。两条路线均缺一般初值下的上界，一维原问题仍未判定。
 \end{problemnote}
