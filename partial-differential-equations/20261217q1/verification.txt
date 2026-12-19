@@ -312,3 +312,13 @@ averages: 17 exact checks
 local: 9 exact checks
 jets: 38 exact checks
 PASS: 152 exact checks. Analytic arguments are in note 51.
+=== verify_wave_1d_return_pairs.py.out ===
+chart: 16 exact checks
+kernel: 11 exact checks
+flux: 8 exact checks
+constants: 9 exact checks
+obstacle: 68 exact checks
+jensen: 27 exact checks
+example: 9 exact checks
+labels: 40 exact checks
+PASS: 188 exact checks. Analytic arguments are in note 52.
