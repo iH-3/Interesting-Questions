@@ -8,6 +8,31 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 1 至 70 稿后的方向研判
+
+[一维退化波方程的两类特征与外侧延拓](20261217q1_review_70.pdf)（17 页，[TeX](20261217q1_review_70.tex)，[核验程序](verify_wave_1d_review70.py)）以 [b6d484d](https://github.com/iH-3/Interesting-Questions/commit/b6d484d4aa848e16d3dec8fa44ed869851c1d22b) 为基准。建议优先检验固定参数的第 56 稿中心运动能否由同一份初值产生。取相邻两个中心零点的右侧物理反向边界，求两线之间的穿零速度积分。
+
+**同层比较。** 记 $R_i'=-|U|$，$R_i(t_i)=0$。在第 $k$ 张零点图上，记两线 $R_i,R_{i+1}$ 截出的穿零速度积分为 $M_{k,i}$，令 $g_{k,i}=\log(M_{k+1,i}/M_{k,i})$。第 3、4 页把两个积分表示成同一测度 $2|U|U_x^2\,\mathrm dx\,\mathrm dt$ 的两个互补时间矩。
+
+**已解内区和完整实现的差距。** 令 $d=\pi/\sqrt2$，$L_i=\lfloor(Z_i-2)/d\rfloor-1$。第 56 稿的局部解满足
+
+$$
+ M_{i-l,i}\sim\frac{A_i^2}{\sqrt2}\int_{ld}^{(l+1)d} e^{-z^2}\,\mathrm dz
+ \quad(0\le l\le L_i),\qquad
+ \log\frac{M_{i,i}}{M_{i-L_i,i}}=2\log i+O(\sqrt{\log i}).
+$$
+
+若存在第 67 稿所需的完整反向区域，初始迹由同一份紧支光滑位移和零初速度给出，则还必须有
+
+$$
+ \liminf_{i\to\infty}\frac{\log(M_{i-L_i,i}/M_{1,i})}{(\log i)^2}\ge\frac85,
+ \qquad \sum_{i=k+1}^\infty |g_{k,i+1}-g_{k,i}|<\infty\quad(k\ \text{固定}).
+$$
+
+- 第 9 至 12 页证明第 56 稿的真解有一整段初始标签，两种带符号特征都能留在内区无限次穿零，第 54 稿的窗口量与 $m^2/\log m$ 同阶。实际物理反向边界仍然离开内区。
+- 第 14 至 16 页求出远离两个端点的实际入射相位。若两条边界所在的完整区域与第 65 稿相容，最初两个外侧层合计的对数放大倍数比高斯外推值至少少一个正的常数乘 $Z_k$。
+- 第 17 页列出后续步骤。两层各自的积分、原边界的下一穿零位置与完整初始迹仍未求出。一维原题未判定。
+
 ## 第 70 稿　外侧零点图的幂次延拓与特征导数的变号
 
 [正文](wave_1d_zero_graph.pdf)（27 页，[TeX](wave_1d_zero_graph.tex)，[符号核验](verify_wave_1d_zero_graph.py)）从第 69 稿的 $B_{\rm n}$ 向外解出一整段横截零点图，沿同一条物理反向依赖边界 $\Gamma$ 从 $C_{\rm n}$ 延至新交点 $C_{\rm f}$。**原边界在新增段上仍未穿零。**
@@ -1104,7 +1129,7 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[五十七页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[五十八页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
@@ -1113,13 +1138,13 @@ $$
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
 | 为什么维数成为分界 | [第 1 稿](wave_counterexample.pdf)给出高维反例，末节说明同类一维匹配的障碍。 |
-| 一维原题究竟等价于什么 | 从[第 6 稿](wave_1d_finite_crossings.pdf)读到[第 16 稿第 23 至 24 节](wave_1d_return.pdf)，再读[本次研判第 5 至 10 页](20261217q1_review_52.pdf)。 |
+| 一维原题究竟等价于什么 | 从[第 6 稿](wave_1d_finite_crossings.pdf)读到[第 16 稿第 23 至 24 节](wave_1d_return.pdf)，再读[第 52 稿后研判第 5 至 10 页](20261217q1_review_52.pdf)。 |
 | 任意多次为何还不能推出无限次 | 对照[第 18 稿](wave_1d_cascade.pdf)、[第 19 稿](wave_1d_lipschitz.pdf)和[第 26 稿](wave_1d_balance.pdf)，稳定性见[第 12 稿](wave_1d_transmission.pdf)与[第 20 稿](wave_1d_c1_endpoint.pdf)。 |
 | 如何尝试构造同一份初值 | [第 38 稿](wave_1d_resonance.pdf)讨论失稳，[第 39 稿](wave_1d_analytic.pdf)、[第 40 稿](wave_1d_certificate.pdf)给出有限检验，[第 41 稿](wave_1d_response.pdf)、[第 42 稿](wave_1d_pulse.pdf)估计扰动代价。 |
 | 已有哪些延拓充分条件 | 连续模见[第 29 稿](wave_1d_endpoint.pdf)，累计方差见[第 33 稿](wave_1d_outer.pdf)、[第 34 稿](wave_1d_peaks.pdf)，移动平均见[第 37 稿](wave_1d_mean_zero.pdf)。 |
 | 如何从单段发展到多轮 | [第 8 稿](wave_1d_flow.pdf)的带符号伸缩，[第 43 稿](wave_1d_paths.pdf)的可换向路径，[第 44 稿](wave_1d_periodic.pdf)的周期障碍与[第 47 稿](wave_1d_characteristic_time.pdf)的时间权重。 |
 | 第 48 至 52 稿的假设和范围 | [第 48 稿](wave_1d_parabolic_limit.pdf)、[第 49 稿](wave_1d_zero_scattering.pdf)研究放大极限，[第 50 稿](wave_1d_ray_products.pdf)比较多轮相关性，[第 51 稿](wave_1d_ray_oscillation.pdf)、[第 52 稿](wave_1d_return_pairs.pdf)处理射线与往返乘积。 |
-| 时间势与扰动稳定性 | [第 53 稿](wave_1d_time_potential.pdf)检验上次研判的全时段量，给出分段求和上界的目标和反例方向的有限区间检验。 |
+| 时间势与扰动稳定性 | [第 53 稿](wave_1d_time_potential.pdf)检验第 52 稿后研判的全时段量，给出分段求和上界的目标和反例方向的有限区间检验。 |
 | 直接估计同一条线的多轮穿零 | [第 54 稿](wave_1d_positive_potential.pdf)整段重新计时，得到只涉及流导数与一阶空间导数的计数上界。 |
 | 直接构造无限次穿零 | [第 55 稿](wave_1d_shrinking_domain.pdf)给出曲线穿零的局部解，说明晚期反向特征在哪里离开已知区域。 |
 | 如何接近高斯剖面的空间端点 | [第 56 稿](wave_1d_phase_correction.pdf)显式求解一次修正，在另一组数据上把侧边距离缩小到每轮空间尺度的变化量级。 |
@@ -1137,8 +1162,9 @@ $$
 | 穿零附近的导数变化能否传到原物理边界 | [第 68 稿](wave_1d_lobe_derivatives.pdf)第 5 至 8 页计算变号位置，第 9 至 15 页给出两轮之间的增长段和累计下降量。 |
 | 怎样沿原边界越过旧交点 | [第 69 稿](wave_1d_outer_inverse.pdf)第 3、4 页用空间反函数，第 5 至 20 页从共同竖线求出新入边，第 21 至 25 页解出新增区域并给出交点次序。 |
 | 下方零点图能延多远 | [第 70 稿](wave_1d_zero_graph.pdf)第 3 至 12 页求交点以后的数据，第 13 至 19 页解到固定幂长度，第 20 至 27 页接回原边界并确定新发射零点的时间方向。 |
+| 如何比较两条实际边界 | [第 70 稿后研判](20261217q1_review_70.pdf)第 3 至 7 页给出速度积分与所需的放大，第 13 至 16 页讨论固定图号的限制和两层的偏差。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十七页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+四次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)和[第 70 稿后](20261217q1_review_70.pdf)。另见[五十八页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1678,7 +1704,17 @@ python3 verify_wave_1d_zero_graph.py
 
 程序核验 46 项恒等式，涉及两族特征的传递、带符号的平方量、混合导数、零点图的单位、时间半差的积分与换元。区域覆盖、例外集合的长度及延拓论证见正文。
 
-[六十二组核验输出](verification.txt)
+第 70 稿后的[方向研判](20261217q1_review_70.pdf)使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error 20261217q1_review_70.tex
+xelatex -halt-on-error 20261217q1_review_70.tex
+python3 verify_wave_1d_review70.py
+```
+
+程序核验 28 项代数、换元、积分与指数关系。特征区域的覆盖、极限和相容性假设见研判稿。
+
+[六十三组核验输出](verification.txt)
 
 ## 一维数值试验
 

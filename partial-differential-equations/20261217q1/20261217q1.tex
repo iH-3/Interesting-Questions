@@ -1607,4 +1607,38 @@ $\log(1/b_{\rm n})\asymp_\kappa\Lambda^2$，故第 66 稿的 $b_\lambda=o(b_{\rm
  \qquad r(C_{\rm f})>r(C_{\rm n}).
 \]
 沿 $\Gamma$ 新段，$W^2$ 的累计下降量至多为 $\eps^N-b_{\rm n}$。全段为正。$\Gamma$ 自身的下一零点及一维原题仍未确定。
+\newpage
+\paragraph{第 70 稿后的研判\quad 比较两条物理反向边界}
+固定第 56 稿的参数，记中心零点为 $t_i$。令 $R_i'=-|U(R_i,t)|$，$R_i(t_i)=0$。在第 $k$ 张图上，从 $R_i$ 到 $R_{i+1}$ 的交点之间取穿零速度 $v_k$ 的空间积分 $M_{k,i}$。对两条边界与第 $k,k+1$ 张图围出的区域 $\Omega_{k,i}$，沿每条同向特征以 $\dd S=J^{-3}\dd t$ 重新计时，$J$ 为特征流的空间导数。将各线本段上的 $S$ 线性归一到 $0\le\theta\le1$。由原方程得
+\[
+ M_{k,i}=\iint_{\Omega_{k,i}}(1-\theta)\,\dd\mu,\quad
+ M_{k+1,i}=\iint_{\Omega_{k,i}}\theta\,\dd\mu,\qquad
+ \dd\mu=2|U|U_x^2\,\dd x\,\dd t.
+\]
+这对任一已覆盖的完整同号层成立。记 $g_{k,i}=\log(M_{k+1,i}/M_{k,i})$。
+
+\paragraph{能在局部解上直接算出的部分}
+令 $d=\pi/\sqrt2$，$L_i=\lfloor(Z_i-2)/d\rfloor-1$。在 $0\le l\le L_i$ 上一致有
+\[
+ M_{i-l,i}\sim \frac{A_i^2}{\sqrt2}
+     \int_{ld}^{(l+1)d}e^{-z^2}\,\dd z,\qquad
+ \sum_{k=i-L_i}^{i-1}g_{k,i}=2\log i+O(\sqrt{\log i}).
+\]
+若第 67 稿的完整反向区域都能由同一份紧支光滑初值实现，则 $M_{1,i}$ 与初始长度 $R_{i+1}(0)-R_i(0)$ 同阶。因此
+\[
+ \liminf_{i\to\infty}\frac{\sum_{k=1}^{i-L_i-1}g_{k,i}}{(\log i)^2}
+       \ge\frac85,\qquad
+ \sum_{i=k+1}^{\infty}|g_{k,i+1}-g_{k,i}|<\infty\quad(k\ \text{固定}).
+\]
+后一式来自固定层间映射的光滑性。已知区内，$g_{k,k+l+1}-g_{k,k+l}$ 在 $l\to\infty,\ l+1\le L_k$ 时趋于 $\pi^2$。
+
+\paragraph{换用带符号速度会改变所取区间}
+第 56 稿的同一局部解中，从一段固定初始区间出发，按 $X'=\sigma U$ 走，两种固定符号均可留在收缩区内无限次穿零。流导数为 $A^{-\eta+o(1)}$，$\eta>5$，第 54 稿的窗口量为 $m^2/\log m$ 量级。实际物理边界仍会离开内区。以上论证见《一维退化波方程的两类特征与外侧延拓》。一维原题未决。
+\paragraph{最初两层的增长已须改变}
+取 $m=\lfloor Z_k/d\rfloor$，$\rho=Z_k-md$ 与 $0,d$ 保持固定正距离，$i=k+m+1$。两个实际入射参数均为 $\omega+o(1)$，其中 $\int_\omega^P |Y(\tau_k+s)|\,\dd s=\rho$。若两条边界在完整区域中与第 65 稿相容，用该稿的两条固定射线夹住它们，得
+\[
+ g_{k,i}+g_{k+1,i}\le \log(I_{m-1}/I_{m+1})-2(d-\rho)Z_k+O(\log Z_k),
+ \qquad I_l=\int_{ld}^{(l+1)d}e^{-z^2}\,\dd z .
+\]
+合计增长与高斯延伸有差距，两层各自的增长和原边界的下一零点仍未知。
 \end{problemnote}

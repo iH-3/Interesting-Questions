@@ -815,3 +815,33 @@ new interval integral PASS
 label normalization PASS
 time displacement units PASS
 46 exact identities passed
+=== verify_wave_1d_review70.py.out ===
+physical characteristic, first derivative PASS
+physical characteristic, flux derivative PASS
+nonnegative potential PASS
+lower graph weight PASS
+upper graph weight PASS
+barycentre ratio PASS
+Gaussian derivative PASS
+physical ray in z PASS
+graph mass element PASS
+Gaussian exponent difference PASS
+limiting first difference PASS
+known variation coefficient PASS
+outer mass power PASS
+mass units PASS
+first order in physical phase PASS
+phase integral sign -1 PASS
+signed log Jacobian -1 PASS
+phase integral sign 1 PASS
+signed log Jacobian 1 PASS
+leading log amplitude PASS
+leading log mass PASS
+signed clock PASS
+clock drift PASS
+window change of variables PASS
+incoming distance PASS
+outward Gaussian exponent PASS
+two-layer Gaussian exponent PASS
+two-layer physical power PASS
+28 exact checks passed
