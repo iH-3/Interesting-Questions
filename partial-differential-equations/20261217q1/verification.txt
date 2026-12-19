@@ -694,3 +694,37 @@ two-arc time midpoint PASS
 moving endpoint PASS
 vertical flux sign PASS
 two-sided cancellation PASS
+=== verify_wave_1d_lobe_derivatives.py.out ===
+transport 1 PASS
+fourth root 1 PASS
+transport -1 PASS
+fourth root -1 PASS
+compatibility PASS
+mixed square derivative PASS
+mass PASS
+positive profile PASS
+reflected profile PASS
+logarithmic spacing PASS
+regular term 1 PASS
+regular term -1 PASS
+singular term PASS
+end exponent PASS
+fixed position PASS
+spatial profile PASS
+tangential zero PASS
+time zero PASS
+interval exponent PASS
+incident coefficient PASS
+local speed scale PASS
+zero graph label PASS
+incoming units PASS
+physical units PASS
+cutoff PASS
+squared cutoff PASS
+absorption scale PASS
+variation scale PASS
+reciprocal lengths PASS
+loss threshold PASS
+variation coefficient PASS
+fourth power loss PASS
+32 symbolic checks and a positive exponent verified.

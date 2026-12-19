@@ -8,6 +8,32 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 68 稿　穿零附近的导数变号与相邻两轮之间的增长
+
+[正文](wave_1d_lobe_derivatives.pdf)（15 页，[TeX](wave_1d_lobe_derivatives.tex)，[符号核验](verify_wave_1d_lobe_derivatives.py)）固定第 56 稿的初始参数，直接求出穿零附近的导数变化，并沿第 65、66 稿的原物理边界 $\Gamma$ 追踪振幅。
+
+**两种变号发生在不同位置。** 在第 64 稿的归一坐标中，入射线从自身零点走到交点，位移 $u$ 从 0 增加到 1。保留交点的实际导数 $M=-(u_l-u u_x)\to+\infty$，在整条弧上一致有
+
+$$
+u_l+u u_x=1+u+o(1),\qquad
+u_l-u u_x=1-u-M\sqrt u+o(1).
+$$
+
+另一族特征的切向导数在 $M^2u=1+o(1)$ 处唯一变号，固定空间的时间导数在 $M^2u=4+o(1)$ 附近变号。第 6 至 8 页求得标号放大率，比较同一零点发出的两条外弧，并在选定的固定位置算出时间导数为负的区间的对数长度。
+
+**原边界在 $C_{\rm r}$ 后有一整段严格增长。** 用第 65 稿的放大单位，$\varepsilon=1/Z_j$，$\Lambda=\log(1/\varepsilon)$，$\nu=2/(\sqrt{10}-1)$。从相邻两轮的入边分别积分，在第 12 页的特征矩形内得到物理空间斜率下界。沿原边界从 $C_{\rm r}$ 到 $C_\lambda$，还得到位移平方的累计下降量上界。
+
+$$
+\begin{aligned}
+\partial_r |U|&\ge \frac{16-o(1)}{t_{\rm phys}(A)-t_{\rm phys}(B)},\\
+\mathcal V_-(W^2;C_{\rm r}\to C_\lambda)
+    &=o(\varepsilon^{3\nu-2}\Lambda^{2\nu-2}).
+\end{aligned}
+$$
+
+第 13、14 页的式 (20)、(21) 允许从弧上任一点起算。第 15 页标明两个不等式各自的范围。**新结果限于已经解出的区域。** 剩余标号的长度不能直接换成物理距离，$\Gamma$ 自身的下一零点仍未确定。一维原题未决。
+
+
 ## 第 67 稿　中心运动确定的初始区间与反例构造
 
 [正文](wave_1d_central_trace.pdf)（16 页，[TeX](wave_1d_central_trace.tex)，[符号核验](verify_wave_1d_central_trace.py)）回顾反例路线，证明在零点横截的完整反向特征区域内，零初速度和中心两项数据 $U(0,t),U_x(0,t)$ 唯一确定初始位移。
@@ -1029,11 +1055,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[五十四页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[五十五页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 67 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 68 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1059,8 +1085,9 @@ $$
 | 穿零后物理边界怎样接到前一轮 | [第 65 稿](wave_1d_lobe_bridge.pdf)第 10 页给出标号图，第 14 至 17 页给出外侧位置、通过时刻与导数。 |
 | 越过前一轮交点以后能解到哪里 | [第 66 稿](wave_1d_outer_extension.pdf)第 15 至 18 页给出实际交点、累计下降量及标号图。 |
 | 反例构造能否靠放大初始尺度取得光滑极限 | [第 67 稿](wave_1d_central_trace.pdf)第 4 至 13 页证明中心数据的唯一性、初始导数下界与固定参数时的区间嵌套。 |
+| 穿零附近的导数变化能否传到原物理边界 | [第 68 稿](wave_1d_lobe_derivatives.pdf)第 5 至 8 页计算变号位置，第 9 至 15 页给出两轮之间的增长段和累计下降量。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十四页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十五页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1131,6 +1158,7 @@ $$
 | 65 | [相邻两轮的外侧衔接](wave_1d_lobe_bridge.pdf)（18 页） | [TeX](wave_1d_lobe_bridge.tex) | [程序](verify_wave_1d_lobe_bridge.py) |
 | 66 | [沿原物理边界越过相邻轮的交点](wave_1d_outer_extension.pdf)（18 页） | [TeX](wave_1d_outer_extension.tex) | [程序](verify_wave_1d_outer_extension.py) |
 | 67 | [中心运动确定的初始区间与反例构造](wave_1d_central_trace.pdf)（16 页） | [TeX](wave_1d_central_trace.tex) | [程序](verify_wave_1d_central_trace.py) |
+| 68 | [穿零附近的导数变号与相邻两轮之间的增长](wave_1d_lobe_derivatives.pdf)（15 页） | [TeX](wave_1d_lobe_derivatives.tex) | [程序](verify_wave_1d_lobe_derivatives.py) |
 
 ## 编译与复核
 
@@ -1567,7 +1595,17 @@ python3 verify_wave_1d_central_trace.py
 
 程序核验 33 项代数关系，涉及反函数方程、能量与特征速度、初值缩放、高斯尾部和两侧的积分符号。唯一性、区间嵌套和渐近估计由正文证明。
 
-[五十九组核验输出](verification.txt)
+第 68 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_lobe_derivatives.tex
+xelatex -halt-on-error wave_1d_lobe_derivatives.tex
+python3 verify_wave_1d_lobe_derivatives.py
+```
+
+程序核验 32 项代数恒等式及一个指数的正性，涉及两族特征导数、积分核、标号变化和物理单位。区域覆盖与极限估计见正文。
+
+[六十组核验输出](verification.txt)
 
 ## 一维数值试验
 
