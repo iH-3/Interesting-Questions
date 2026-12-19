@@ -451,3 +451,41 @@ dyadic cost PASS
 compression logarithm (16) PASS
 turning PDE factor PASS
 Algebra only. No assertion at or below the turning time.
+=== verify_wave_1d_turning_meeting.py.out ===
+wave scaling PASS
+stationary time PASS
+quadratic coefficient PASS
+phase coefficient PASS
+leading log PASS
+constant shift PASS
+outer to inner expansion PASS
+time residual PASS
+space residual PASS
+inner limit PASS
+upper slope conversion PASS
+lower slope conversion PASS
+transport p PASS
+transport q PASS
+time form PASS
+space form PASS
+logarithmic derivative u then v PASS
+logarithmic derivative v then u PASS
+transport sqrt(E)*p PASS
+transport sqrt(E)*q PASS
+label Jacobian PASS
+transverse comparison PASS
+curve time tangent PASS
+curve space tangent PASS
+fixed time spacing PASS
+error transport -1 PASS
+error transport 1 PASS
+square flux PASS
+far source PASS
+trace equation PASS
+trace slope PASS
+lower wing speed squared PASS
+lower compression primitive PASS
+lower compression rate PASS
+moving ray expansion PASS
+limiting spacing exponent PASS
+slope coefficient PASS
