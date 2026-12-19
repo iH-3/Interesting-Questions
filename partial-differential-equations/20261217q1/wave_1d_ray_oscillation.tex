@@ -1,0 +1,503 @@
+% !TeX program = xelatex
+% 独立研究稿 51。用 XeLaTeX 编译两遍。所引文件均固定到核对过的提交。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,fancyhdr,xcolor,tikz,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{link}{HTML}{145C85}
+\definecolor{muted}{HTML}{455E71}
+\definecolor{paper}{HTML}{ECF5F3}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={一维退化波方程，单条特征线上的平均振荡},pdfsubject={20261217q1，单轮伸缩的正比例下界与一维延拓}}
+\newcommand{\rev}{2af5baa8ac8847061538443a59de484b9bcad524}
+\newcommand{\repo}{https://github.com/iH-3/Interesting-Questions}
+\newcommand{\pde}{partial-differential-equations/20261217q1}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/\pde/#1.tex}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\ptitle}[3]{\phantomsection\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\small\color{teal}#1\quad #2\par}
+{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\tinyref}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\finish}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.73}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}一些有趣的问题\quad / \quad 偏微分方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 单条特征线上的平均振荡}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 19 日\qquad
+\href{\repo/commit/\rev}{GitHub\enspace 2af5baa}\quad 前置结果}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\ddt}{\,\dd t}
+\newcommand{\note}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\p}[3]{\newpage\ptitle{#1}{#2}{#3}}
+
+\newcommand{\ep}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dr}{\,\dd r}
+\newcommand{\da}{\,\dd a}
+\newcommand{\db}{\,\dd b}
+\newcommand{\Qd}{\mathcal Q}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\mo}{\operatorname{mo}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\fintt}[2]{\frac1{|#1|}\int_{#1} #2}
+\newcommand{\vv}{\varphi}
+\begin{document}
+\ptitle{01}{20261217q1\quad 研究稿 51}{单条特征线上的平均振荡}
+设 $f\in C_c^\infty(\R)$ 为实值函数。考虑
+\[
+       U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .
+\]
+是否每个这样的 $f$ 都给出整体光滑解？由\src{wave_1d_return}{第 16 稿定理 A}，若最大光滑时间有限，必有一个固定的初始非零点在此前无限次穿零。以下把同一竖线上的相邻两次穿零之间称为一轮。
+
+\lead{\note{本稿的结论}每一轮里都能找到一段方向不变的特征线。在这段上独立均匀地选两个时刻，以固定的正概率，两个时刻之间的空间伸缩因子与一相隔至少一个绝对正常数。}
+
+\sect{为什么要在一段内取平均}
+\src{wave_1d_flow}{第 8 稿定理 B}给出一段，使两个端点间的对数伸缩绝对值超过 $1/8$。只知道端点差，仍容许变化集中在极短的时段。第 16 页举例说明，即使检查每个子区间的平均振荡，这个区别也会保留。
+
+这里先沿一条线取平均，再选择特征线。也能把两批时刻分出先后，并使它们同时占据固定比例的时间和行程。所选线段本身可能远短于整轮。
+
+\sect{对固定初值的用处}
+第 13 至 15 页用这个下界给出光滑延拓判据和逐轮相加的估计。证明直接处理光滑真解，无需对放大极限、穿零图的极限形状或初值的对称性作假设。一维原题仍待判定。
+
+\p{02}{主定理}{同一段上的两批时刻}
+固定 $f(x_0)\ne0$。取一轮 $[a,b]$，解在该时段光滑。记 $u=|U|$，$\Qd$ 是从 $(x_0,a)$ 出发并能到达 $(x_0,b)$ 的特征四边形。其内部 $u>0$。沿 $X'=\sigma u$ 的一条特征线，$\sigma=\pm1$，记
+\[
+ J(t;r)=\partial_\xi\Phi_\sigma(t;r,\xi)\big|_{\xi=X(r)},\quad
+ L(t)=\log J(t;r_0),\quad
+ L(t)-L(r)=\int_r^t\sigma u_x(X(v),v)\,\dd v .
+\]
+$\Phi_\sigma$ 是从指定时空点出发的流。换参考时刻 $r_0$ 只给 $L$ 加一个常数。在线段 $K$ 上用下列概率测度取样，
+\[
+ \nu_{\theta,K}(E)=
+ \frac{\int_E u(X(t),t)^\theta\ddt}{\int_K u(X(t),t)^\theta\ddt}.
+\]
+$\theta=0,1$ 分别对应时间和行程。
+
+\lead{\note{定理 A}固定紧区间 $D\subset(-1,\infty)$。存在只依赖 $D$ 的 $c>0$。每一轮都能在 $\Qd$ 内部取一条特征线的一段 $K$ 和两个可测集 $E,F\subset K$，使
+\[
+ \begin{gathered}
+   \inf F-\sup E\ge c|K|,\qquad
+   \min(\nu_{\theta,K}(E),\nu_{\theta,K}(F))\ge c\quad(\theta\in D),\\
+   \text{存在 }\eta\in\{-1,1\},\quad
+       \eta\log J(t;r)\ge c\quad(r\in E,\ t\in F).
+ \end{gathered}                                                     \tag{1}
+\]
+还可使 $u$ 在 $E\cup F$ 上的最大最小值之比有统一上界，按上、下确界理解。}
+
+可先将 $D$ 扩大到含 $0,1$。线段属于从中心向一侧走出再返回中心的一条折线的其中一条边。定理不指定伸缩的符号，也不保证不同轮选中的是同一条无换向特征线。
+
+\p{03}{从竖线出发}{用累计行程标记两族特征线}
+固定 $x$ 时有 $U_{tt}=(UU_{xx})U$。由常微分方程唯一性，初始零点保持静止，其他点的时间零点横截。如\src{wave_1d_diamonds}{第 7 稿第 2 页}，沿 $|X'|\le u$ 的路径，遇到零点图 $t=\gamma(x)$ 时 $1-\gamma' X'>0$ 于其附近。穿零计数只能向上跳。两顶点的计数恰差一，上顶点已占去一次，故其间没有其他零点。全程可取同一符号的光滑正解 $u$。
+
+令 $y(t)=u(x_0,t)$，在中心引入坐标
+\[
+      s=s(t)=\int_a^t y(v)\,\dd v,\qquad S=s(b),\qquad
+      g(s)=y(t(s))^2,\qquad g'(s)=2y'(t(s)).
+\]
+将中心平移到 $x=0$。从 $p$ 沿正速度线、从 $q$ 沿负速度线，均从中心出发，按需要向前或反推。记交点的有符号横坐标和时刻为 $X(p,q),t(p,q)$。$p<q$ 在右侧，$q<p$ 在左侧。两线严格相向，唯一相遇。反推回中心给出逆坐标。
+
+\sect{两个导数都带有空间伸缩因子}
+令 $J_1,J_2$ 为分别从中心 $p,q$ 走到交点的流导数，令 $P=J_1/2$，$Q=J_2/2$。对出发时刻求导时，初速度因子被 $\dd t/\dd s=1/y$ 消去。由 $X_p=-J_1+ut_p=-ut_p$ 及另一族的对应式，
+\[
+ X_p=-P,\quad X_q=Q,\quad t_p=P/u,\quad t_q=Q/u,\quad
+       |\det\partial(X,t)/\partial(p,q)|=2PQ/u .                   \tag{2}
+\]
+参见\src{wave_1d_excursions}{第 45 稿第 4 页}。在 $p=q$ 上 $P=Q=1/2$，两侧光滑连接。此处 $J_2$ 在右半区按反向流计算。
+
+\p{04}{两族合用}{一侧太窄时必须付出的代价}
+取中心标签区间 $[d,e]\Subset(0,S)$，长为 $r$。先看右半边 $\Delta=\{d<p<q<e\}$，记 $B=X(d,e)$。对 $p$ 固定，沿正速度线按从中心走过的距离 $z$ 积分，有 $\dd z=J_2\,\dd q/2$。对 $q$ 固定，从中心沿负速度线反推，有 $\dd z=-J_1\,\dd p/2$。因交点单调，各段长度不超过 $B$。
+
+\lead{在上述两组线上，设每一段从中心到三角形边界的积分 $\int J^{-1}\dd z$ 都不超过 $M$。这里 $J$ 从该段自己的中心端点算起。则
+\[
+                              r\le4M .                             \tag{3}
+\]}
+
+事实上，对第一组沿线积分再对 $p$ 积分，第二组则对 $q$ 积分，得
+\[
+ \iint_\Delta\frac{J_2}{J_1}\,\dd p\,\dd q\le2rM,\qquad
+ \iint_\Delta\frac{J_1}{J_2}\,\dd p\,\dd q\le2rM .
+\]
+两个比值的和至少是二，故 $r^2\le4rM$。左半边由空间反射得到。\finish
+
+\sect{为何需要这个换元}
+单条线上 $J$ 可能很小。若相遇距离都短，却要容纳长的中心区间，两组中至少有一条线上的 $J^{-1}$ 对行程有大的积分。第 8 页将用这一点处理一阶导数很大的情形。
+
+记 $\A$ 为中心到任一内部交点的任一条边，以及这些边的全部非退化闭子段。允许两端任意截短。每一段都在一个同号区域内。以下所说的行程均为沿单条边测得的正长度 $|\dd X|=u|\dd t|$。
+
+\p{05}{单条线上的两个公式}{大导数如何限制一个方向的行程}
+沿速度 $\sigma u$ 的线从中心走出，令 $\varepsilon=1$ 表示向未来，$\varepsilon=-1$ 表示向过去。按行程 $z$ 计，$\dd t/\dd z=\varepsilon/u$。置 $w=u_x$，
+\[
+ R_\sigma=u_t+\sigma uw,\qquad S_\sigma=u_t-\sigma uw,\qquad
+ k=\varepsilon J S_\sigma .
+\]
+沿原时间方向 $D_\sigma=\partial_t+\sigma u\partial_x$，由原方程
+\[
+ D_\sigma S_\sigma=-\sigma w R_\sigma,\qquad
+ D_\sigma\log J=\sigma w,\qquad D_\sigma(JS_\sigma)=-2Ju w^2 .
+\]
+因此两种时间方向都满足
+\[
+       \boxed{\quad k_z=-2Jw^2,\qquad
+       (u^2/J^4)_z=2k/J^5 .\quad}                                 \tag{4}
+\]
+第二式用 $R_\sigma-2\sigma uw=S_\sigma$。特别地 $u^2/J^4$ 是变量 $\int_0^z J^{-5}\,\dd z'$ 的正凹函数。
+
+\sect{四种走法中选一种}
+在中心定义
+\[
+ B(s)=\frac{|y'|}{y^2}+\frac{|w(0,t)|}{y}
+     =\max_{\sigma=\pm1}\frac{|S_\sigma|}{y^2}.
+\]
+若 $B(s_0)=1/h>0$，可选 $\sigma,\varepsilon$ 使 $k(0)=-y^2/h$。只要沿这条射线走出长度 $b_0$ 且保持正值，式 (4) 就给出
+\[
+                        \int_0^{b_0} J^{-5}\,\dd z<h/2 .           \tag{5}
+\]
+这里用了 $J(0)=1$。只有带权行程有此上界，普通行程还要另行估计。后文用平均振荡控制二者的关系。若直接对 $S_\sigma/u^2$ 求导，右侧会出现 $-(S_\sigma+2\sigma uw)(2S_\sigma+\sigma uw)$，它没有固定符号。式 (4) 中 $J$ 的作用正在于消去这个交叉项的影响。
+
+\p{06}{从中心向外的一小段}{统一控制从任一中心标签出发的初段}
+\lead{若 $|s-s_1|\le h$ 上 $B(s)\le K/h$，$K\ge1$，则四种走法从 $s_1$ 出发，到行程 $c_K h$ 以内，有
+\[
+         C_K^{-1}\le u/y(t(s_1))\le C_K,\qquad
+                  |(\log J)_z|\le C_K/h .                         \tag{6}
+\]
+这个估计也适用于在此之前已截断的线段。}
+
+以 $A=y(t(s_1))$，用 $x=h\xi$、$t=t(s_1)+(h/A)\tau$、$u=Av$ 缩放。方程不变，中心行程除以 $h$，$B$ 乘以 $h$。在新坐标中 $|(\log y)_s|\le K$，故 $|s|\le1$ 时中心 $e^{-K}\le y\le e^K$，且 $|u_t|,|w|$ 有只依赖 $K$ 的界。中心时间区间包含 $[-e^{-K},e^{-K}]$。
+
+\sect{向右作局部估计}
+仍写 $u$ 表示缩放后的函数，置 $m=e^{-K}$。在
+\[
+                0\le x\le c_K,\qquad |t|\le m-4x/m
+\]
+内暂设 $m/2\le u\le 2/m$，且 $|R_+|,|S_+|\le 2C_0$，其中 $C_0>1$ 严格大于两量在中心的上界。则 $|w|\le4C_0/m$。两族线回到中心时 $|\dd t/\dd x|\le2/m$，故不出此区域。用上一页的输运式，两量每单位横距的变化有界。沿水平线积分 $w$ 控制 $u$，缩小 $c_K$ 即可严格改进暂设。连续性给出全区估计。需要时可先把中心时间窗缩半，使邻域落在所取光滑时段内。
+
+再缩短横距，使从原点发出的两条右侧射线都留在区域中。左侧同理。还原尺度并用 $|(\log J)_z|=|w|/u$ 即得式 (6)。\finish
+
+\p{07}{平均振荡}{小振荡如何控制带权行程}
+对行程区间 $I$ 记
+\[
+ \av{L}_I=\frac1{|I|}\int_I L\,\dd z,\qquad
+       \mo_I(L)=\av{|L-\av L_I|}_I,\qquad
+       \m=\sup_{I\in\A}\mo_I(L).
+\]
+$L$ 可在每条线上分别加常数。固定 $I\in\A$，若所有子段的平均振荡至多为 $\delta>0$，则
+\[
+  \frac{|\{z\in I:|L-\av L_I|>(4n+2)\delta\}|}{|I|}
+                \le 2^{-n}\quad(n=0,1,\ldots).                    \tag{7}
+\]
+
+\note{证明}二等分下去，选极大的二进子区间，使 $|L-\av L_I|$ 的平均超过 $2\delta$。总长至多为一半。由于父区间没有入选，子区间均值与原均值之差至多 $4\delta$。外面逐点差至多 $2\delta$，使用连续性即可。在选出的区间中各自减去新均值，重复此步。深度 $n$ 的总长至多 $2^{-n}|I|$，得到式 (7)。\finish
+
+对固定 $p>0$，若 $4p\delta\le(\log 2)/2$，按层求和得
+\[
+   \av{\exp(p|L-\av L_I|)}_I\le
+        \frac{\exp(2p\delta)}{1-2^{-1/2}} .                         \tag{8}
+\]
+当 $\m\to0$ 时，对任意固定实数 $\lambda$，$\av{\exp(\lambda(L-\av L_I))}_I\to1$ 一致成立。可用式 (8) 的二倍指数及 Cauchy 不等式，配合式 (7) 给出的二阶矩 $O(\m^2)$。
+
+\sect{从初段确定均值}
+若一组线段都从中心起算 $L=\log J$，长度至多 $2h$，且初段满足式 (6)，则 $\m\to0$ 时这些线段的均值都趋零。事实上先固定 $0<\alpha<\min(1,c_K/2)$，在最初 $\alpha$ 比例上 $|L|\le2C_K\alpha$，所以整段均值的绝对值至多 $2C_K\alpha+\m/\alpha$。取极限后再令 $\alpha\downarrow0$。
+
+\p{08}{排除大导数}{从一条短射线回到整个标签三角形}
+\lead{\note{引理}存在绝对常数 $\delta_0>0$。若 $\m\le\delta_0$，对任一中心标签区间 $[l,r]\Subset(0,S)$，都有
+\[
+           \max_{l\le s\le r}\min(s-l,r-s) B(s)\le128 .             \tag{9}
+\]}
+
+反设有一列轮次满足 $\m\to0$ 而左端超过 $128$。记 $d(s)=\min(s-l,r-s)$，取 $dB$ 最大点 $s_0$，置 $h=1/B(s_0)$。于是 $d(s_0)>128h$，在 $|s-s_0|\le 33h$ 上
+\[
+             B(s)\le\frac{d(s_0)}{d(s_0)-33h}\,\frac1h<2/h .
+\]
+所以在 $|s-s_0|\le32h$ 内任一标签都有第 6 页的初段估计，$K=2$。
+
+从 $s_0$ 沿式 (5) 的方向走，另一端中心标签取 $s_0+\varepsilon\,32h$，在相遇处停下。若这一段行程至少为 $2h$，取最初 $2h$。第 7 页对 $\lambda=-5$ 给出
+\[
+             \int_0^{2h} J^{-5}\,\dd z=(2+o(1))h ,
+\]
+与式 (5) 矛盾。因此相遇距离小于 $2h$。
+
+\sect{只用这两个端点之间的标签}
+在相遇侧取第 4 页的整个三角形。由于最远的交点就在刚才的外角，所有边长都小于 $2h$。对每条边用第 7 页的 $\lambda=-1$，有
+\[
+              \int J^{-1}\,\dd z\le(2+o(1))h .
+\]
+误差对全部边一致，包括很短的边。式 (3) 便要求 $32h\le(8+o(1))h$，矛盾。\finish
+
+这一步只用两个固定指数。无须把许多小区间上的误差依次累加。
+
+\p{09}{从两端穿零选点}{中心振幅平方必须弯曲}
+\lead{\note{定理 B}有绝对常数 $c_0>0$，使每一轮的 $\m\ge c_0$。这里平均和振荡都只沿方向不变的一条线计算。}
+
+反设 $\m\to0$。沿用\src{wave_1d_paths}{第 43 稿第 16 页}的选点。由于穿零横截，$g(s)$ 在两端分别与 $s,S-s$ 同阶，故
+\[
+                    \frac{g(s)}{\sqrt{s(S-s)}}
+\]
+在内部某点 $s_*$ 取最大值。按第 6 页以 $h=\min(s_*,S-s_*)$、$A=y(t(s_*))$ 缩放，将中心时刻和该点的行程标签同时平移到零。记新的两个端点为 $-l,r$，则 $\min(l,r)=1$，且
+\[
+     g(0)=1,\qquad g(s)\le \sqrt{(1+s/l)(1-s/r)} .
+\]
+在 $|s|\le1/2$ 上，从 $1+(s/l-s/r)/2$ 减去右端并有理化，分子的平方项是 $(s/l+s/r)^2/4$，分母至多 $5/2$。所以
+\[
+                  1-\frac{g(s)+g(-s)}2\ge \frac{s^2}{10}.          \tag{10}
+\]
+
+\sect{得到一个大小不随解改变的邻域}
+对 $[-1/2,1/2]$ 用式 (9)，可知 $|s|\le1/4$ 上 $B\le512$。由 $|(\log y)_s|\le B$，中心上 $y$ 和 $1/y$ 有绝对上界。第 6 页于是给出原点周围一个大小固定的时空矩形，其中 $u,1/u,|\nabla u|$ 一致有界。
+
+缩小一次矩形，使每点回到中心的两条线都在原矩形内，中心标签都在 $(-1/4,1/4)$。这由速度的正下界及中心标签变化率上界保证。沿这些线 $|L_z|$ 一致有界，长度有界。第 7 页的初段论证和 Lipschitz 界给出 $L\to0$ 一致成立。具体地，对末端 $\alpha$ 比例也取平均，末值与均值相差至多 $C\alpha+\m/\alpha$。
+
+\p{10}{定理 B 的证明}{用伸缩乘积检验时间二阶导数}
+在上页的小矩形内令 $H=\log(J_1J_2)$，则 $\|H\|_\infty\to0$。由式 (2) 和两族线上的变分方程，
+\[
+ (\log J_1)_q=Qw/u,\quad (\log J_2)_p=-Pw/u,\qquad
+                  H_{pq}=-2PQ\,u_{xx}/u .                          \tag{11}
+\]
+末式中两项 $w^2$ 相消。用同一组坐标求导并用原方程，还有
+\[
+    X_{pq}=-PQw/u,\quad t_{pq}=-PQ u_t/u^3,\quad
+                        (u^2)_{pq}=-4PQw^2 .                      \tag{12}
+\]
+这些等式跨过 $p=q$ 仍成立。对物理矩形内任意光滑紧支测试函数 $\vv$，换元后分部积分两次，得
+\[
+ \iint u_{tt}\vv\,\dd x\,\dd t
+   =-\iint H_{pq}\,u^2\vv(X,t)\,\dd p\,\dd q
+   =-\iint H\,(u^2\vv(X,t))_{pq}\,\dd p\,\dd q\longrightarrow0 .
+\]
+这里 $P,Q$ 一致趋于 $1/2$，式 (2)、(12) 使最右混合导数一致有界，所用标签区域也有界。不需要 $u_{xx}$ 的一致可积性。
+
+\sect{回到中心}
+取子列在闭内矩形上一致收敛。极限的时间二阶导数为零，故每条竖线上的极限是时间仿射函数。可先对空间作光滑平均，再让核趋向所取竖线。于是 $y(t)\to1+bt$。由 $y$ 有正下界，$s(t)=\int_0^t y$ 和逆函数都在较小的公共区间上一致收敛。极限满足
+\[
+               (1+bt)^2=1+2b(t+bt^2/2).
+\]
+所以在某个固定的零邻域上 $g(s)\to1+2bs$，与式 (10) 矛盾。这就证明了定理 B。\finish
+
+\p{11}{把振荡分成两批}{在一个尺度上同时取得上界和下界}
+在定理 B 中选一条边和一个闭子段，其行程平均振荡超过 $c_0/2$。固定 $0<\delta<c_0/2$，第 12 页按 $D$ 再限制其大小。在所取闭段里找长度最短的平均振荡至少为 $\delta$ 的子段 $K$。连续性和紧性保证最短段存在，长度为正。若振荡严格大于 $\delta$，小幅缩短仍可行。故
+\[
+         \mo_K(L)=\delta,\qquad \sup_{I\subset K}\mo_I(L)\le\delta .
+\]
+将 $K$ 的行程正向归一到 $0\le z\le1$，按物理时间递增排列。令 $Z=L-\av L_K$，本页的平均均用 $\dd z$。式 (7) 给出
+\[
+ \int Z=0,\qquad \int |Z|=\delta,\qquad \int Z^2\le C_2\delta^2,
+ \qquad C_2=\sum_{n=0}^\infty 2^{-n}(4n+6)^2 .
+\]
+由于正部积分是 $\delta/2$，在 $Z\ge\delta/4$ 上正部积分至少为 $\delta/4$。由 Cauchy 不等式，两个集合
+\[
+      \{Z\ge\delta/4\},\qquad \{Z\le-\delta/4\}
+\]
+的长度均至少为 $m_0=1/(16C_2)$。
+
+\sect{使两批时刻分开}
+取 $\kappa=m_0/16$。从两集合删去 $[0,\kappa]$、$[1-\kappa,1]$ 及 $|Z|>M\delta$ 的部分。取 $C_2/M^2\le m_0/8$，则各自至少余 $3m_0/4$。以第一集合所余部分的中位数为界，第二集合至少有一半落在某一侧。取第一集合的另一半与之配对，再删去距分界点小于 $\kappa$ 的部分。按先后称两批为 $E,F$，各长至少 $m_0/4$，间隔至少 $2\kappa$，两者的 $Z$ 值相差至少 $\delta/2$ 且方向固定。
+
+\p{12}{从行程回到时间}{同一对集合适用于多种权重}
+仍取第 11 页的 $z,Z$，设 $J=e^Z$。这只把原流导数乘以常数，不影响凹性。由式 (4)，令
+\[
+  \xi(z)=\frac{\int_0^z e^{-5Z(v)}\,\dd v}{\int_0^1 e^{-5Z(v)}\,\dd v},
+  \qquad G=u^2 e^{-4Z},\qquad A=\sqrt{\max_K G}.
+\]
+$G$ 为 $\xi$ 的正凹函数。从最大点分别连到两个端点即得
+\[
+     e^{2Z}\sqrt{\min(\xi,1-\xi)}\le u/A\le e^{2Z}.                \tag{13}
+\]
+记 $d(z)=\min(z,1-z)$。取 $\beta=(1-\min D)/2<1$，设 $D$ 已含 $0,1$。选 $\lambda>0$ 和 $p>1$ 使 $\beta(1+\lambda)p<1$。由 Hölder 不等式，
+\[
+ \int_B e^{-5Z}\,\dd z\ge
+       |B|^{1+\lambda}\left(\int_B e^{5Z/\lambda}\,\dd z\right)^{-\lambda}.
+\]
+用式 (8) 控制分母及上面 $\xi$ 的归一化积分，就有
+$\min(\xi,1-\xi)\ge c_D d(z)^{1+\lambda}$。
+
+\sect{归一化后的质量}
+因 $u^\theta\ddt$ 正比于 $(u/A)^{\theta-1}\dd z$，所需分母满足
+\[
+ \int_0^1(u/A)^{\theta-1}\,\dd z
+ \le C_D\int_0^1 e^{2b_D|Z|}d(z)^{-\beta(1+\lambda)}\,\dd z\le C_D ,
+\]
+其中 $b_D=\max_{\theta\in D}|\theta-1|$。末步用指数 $p,p/(p-1)$。预先取 $\delta$ 使式 (8) 对上述所需的三个指数均成立。在 $E,F$ 上 $u/A$ 上下有界。中间删去的宽 $2\kappa$ 的间隔里，$|Z|\le M'\delta$ 的部分至少长 $\kappa$，只需 $C_2/(M')^2\le\kappa$。用 $\theta=0$ 得时间间隔下界，式 (1) 全部成立。\finish
+
+\p{13}{固定初值的判据}{先沿同一条线比较两个时刻}
+为使穿过零点时也能使用同一个光滑流，现以带符号的速度 $\sigma U$ 从时刻零出发。记其流为 $\Psi_\sigma(t;\xi)$，并置
+\[
+ A_\sigma(t,\xi)=\log\partial_\xi\Psi_\sigma(t;\xi)
+         =\int_0^t \sigma U_x(\Psi_\sigma(v;\xi),v)\,\dd v .
+\]
+在同号区内这两族与第 2 页的两族相同，可能互换名称。式 (1) 的线段向过去延到零时刻就确定了一个初始标签 $\xi$。
+
+设 $T<\infty$，解在 $[0,T)$ 光滑。对 $0<s<T$ 令
+\[
+ \begin{split}
+  B(s,T)=\sup_{\sigma,\,\xi,\,K\Subset(s,T)}\ 
+   \frac1{|K|^2}\iint_{K^2}
+     \min\{1,|A_\sigma(t,\xi)-A_\sigma(r,\xi)|\}\,\dd r\,\dd t .
+ \end{split}
+\]
+只取非退化闭时间区间。两个时刻共用同一个初始标签。也可把标签限制到某个初始非零分支 $I$，所得量记为 $B_I$。
+
+\lead{\note{定理 C}存在绝对常数 $b_0>0$。解能光滑延拓过 $T$，当且仅当对每个分支 $I$ 都有 $\lim_{s\uparrow T}B_I(s,T)<b_0$。若能延拓，则 $B(s,T)\to0$。}
+
+若能延拓，用 $U_x$ 的一致界乘 $T-s$ 即可。否则由第 16 稿，在某个固定的 $x_0\in I$ 有任意晚的完整轮次。对每一轮取定理 A，取 $D=[0,1]$ 并减小 $c$ 使之小于一。仅 $E\times F$ 和 $F\times E$ 已使该段平均至少为 $2c^3$，故可取 $b_0=c^3$。\finish
+
+等价地，可要求 $A_\sigma(\cdot,\xi)$ 在晚时区间上的时间平均振荡对各标签和两种速度一致趋零。未截短的两点平均在平均振荡与它的两倍之间，必要性仍由光滑延拓给出。
+
+\p{14}{连续多轮}{把各段放在同一条曲线上}
+在第 3 页的 $(p,q)$ 坐标中，下、上顶点是 $(0,0),(S,S)$。若定理 A 的线段位于 $p=p_*$，可依次走
+\[
+ (0,0)\longrightarrow(p_*,0)\longrightarrow(p_*,S)
+                       \longrightarrow(S,S) .
+\]
+若在 $q=q_*$ 上则交换坐标。用交点连续延拓到边界，或直接沿相应的特征线走到四边形侧边，即得原时空中的连接。每轮内部只需两次换向。
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.83cm,>=stealth,font=\small]
+ \fill[paper] (0,0)rectangle(4,4);
+ \draw[muted](0,0)rectangle(4,4);
+ \draw[muted,dashed](0,0)--(4,4);
+ \draw[->,muted](-.2,0)--(4.6,0)node[right]{$p$};
+ \draw[->,muted](0,-.2)--(0,4.55)node[above]{$q$};
+ \draw[teal,very thick,->](0,0)--(1.5,0);
+ \draw[teal,very thick,->](1.5,0)--(1.5,4);
+ \draw[teal,very thick,->](1.5,4)--(4,4);
+ \draw[ink,line width=3pt](1.5,2)--(1.5,3.4);
+ \node[below] at (1.5,0){$p_*$};
+ \node[anchor=west,ink] at (1.6,2.85){$K$};
+ \node[below left]at(0,0){$a$};\node[above right]at(4,4){$b$};
+ \node[anchor=west,text width=6.8cm,align=left]at(5.3,2.2)
+ {虚线是中心竖线。深色短段给出两批时刻。沿同一族特征延长，在两端各补一条侧边，就能把这一段接到前一轮和后一轮。};
+\end{tikzpicture}
+\end{center}
+
+取连续 $N$ 轮，连接得到 $\Gamma$，其上 $|\Gamma'|=|U|$。设 $I_N$ 为这几轮的总时间区间，记
+\[
+        Z_\Gamma(t)=\int_{\inf I_N}^t U_x(\Gamma(v),v)\,\dd v .
+\]
+在每段 $K$ 上，$Z_\Gamma$ 的增量与 $L$ 的增量只差一个固定符号。取任意 $p>1$，有
+\[
+ \boxed{\ 
+   \iint_{I_N^2}
+   \frac{\min\{1,|Z_\Gamma(t)-Z_\Gamma(r)|\}^{p}}{|t-r|^2}
+             \,\dd r\,\dd t\ \ge\ 2c^{p+2}N .\ }                  \tag{14}
+\]
+只需对每轮分别在两批时刻的两个有序乘积上积分，分母至多 $|K|^2$，不同轮的这些集合互不相交。
+
+\p{15}{逐条曲线的检验}{允许换向后可以去掉对初始标签的一致性}
+设 $\Gamma:[0,T)\to\R$ 连续，每个紧时间段上由有限条速度 $\pm U$ 的特征段组成。此时将上一页的 $Z_\Gamma$ 从时刻零开始积分。给定 $p>1$，有下列等价条件。
+
+\begin{enumerate}
+ \item 解光滑延拓过 $T$。
+ \item 对每一条这样的 $\Gamma$，$Z_\Gamma$ 满足
+ \[
+         \int_0^T\int_0^T
+        \frac{|Z_\Gamma(t)-Z_\Gamma(r)|^p}{|t-r|^2}
+                  \,\dd r\,\dd t<\infty .
+ \]
+ \item 对每一条这样的 $\Gamma$，$Z_\Gamma$ 在 $(s,T)$ 的所有子区间上的平均振荡上确界随 $s\uparrow T$ 趋于零。
+\end{enumerate}
+
+由第一条，$Z_\Gamma$ 为 Lipschitz 函数，第二条的积分在对角线附近由 $C|t-r|^{p-2}$ 控制。由第二条，在 $K\subset(s,T)$ 上的平均振荡不超过
+\[
+  \left(\frac1{|K|^2}\iint_{K^2}|Z_\Gamma(t)-Z_\Gamma(r)|^p\,\dd r\,\dd t
+     \right)^{1/p},
+\]
+再将分母换成 $|t-r|^2$ 并扩大到 $(s,T)^2$，由积分绝对连续性得第三条。
+
+若第一条不成立，取第 13 页的固定点，从第一次穿零起逐轮使用第 14 页的连接。向过去接到时刻零，所得一条曲线在任何紧时间段内都只需有限段。每个被选中的 $K$ 上，两点平均至少为 $2c^3$，第三条不成立。式 (14) 还给出第二条的定量失败。\finish
+
+\note{量词的差别}第 13 页只取全程无换向的特征线，各轮可选不同的初始标签。这里允许换向，整条曲线一次选定，积分不要求对各条曲线一致有界。
+
+\p{16}{端点估计的局限}{一个可以精确计算的局部光滑解}
+第 8 稿的端点差能否直接推出平均振荡下界？下面在原方程的局部正解中说明，仅观察一条给定线的端点不足以推出这个结论。第 17 页验证局部解确实存在。
+
+取充分小的 $m>0$，令
+\[
+ \lambda=1+m,\qquad d=\frac{m(1-m)}{2-m},\qquad
+        u(x,t)=t^m F(z),\qquad z=x/t^\lambda,\quad t>0 .
+\]
+要求 $F(1)=\lambda$、$F'(1)=d$。若存在这样的解，$X(t)=t^\lambda$ 恰是正速度特征线，线上 $u_x=d/t$。所以
+\[
+       L(t)-L(r)=d\log(t/r),\qquad
+                    L(1)-L(e^{-1/d})=1 .                           \tag{15}
+\]
+
+\sect{每个子区间上的时间平均振荡}
+对任意 $0<a<b$，
+\[
+     \frac1{b-a}\int_a^b\log(b/t)\,\dd t
+       =1-\frac{a}{b-a}\log(b/a)\le1 .
+\]
+因此式 (15) 中 $L$ 在每个子区间上的时间平均振荡至多为 $2d$。按行程取平均也有此上界，因为行程密度 $\lambda t^m$ 递增，$\log(b/t)$ 递减。将两点差的乘积积分展开即可得到带权平均不超过无权平均。
+
+还能在固定的 $|z-1|<\rho$ 内使 $|F'|\le C m$。此时任何全程留在该区域中的特征段都有 $|L(t)-L(r)|\le C m|\log(t/r)|$，故时间平均振荡至多为 $2Cm$。
+
+\lead{这个例子只在一条特征线附近构造，未给出含上下两个零点的完整四边形。第 8 至 10 页把两族特征和两端穿零合用，正是为了排除整轮所有线段的平均振荡同时很小。}
+
+\p{17}{验证局部构造}{穿过常微分方程的退化点}
+代入方程，$F$ 应满足
+\[
+  (\lambda^2 z^2-F^2)F''+\lambda(2-m)zF'+m(m-1)F=0 .              \tag{16}
+\]
+$z=1$ 处最高阶系数为零，常数项由 $d$ 的选择消去。写 $r=z-1$，$F=\lambda+r(d+v)$，$F'=d+w$，便要解
+\[
+ \begin{aligned}
+   rv'&=w-v,\qquad rw'=-\alpha w+G(r,v,w),\\
+   \alpha&=\frac{2-m}{2(\lambda-d)},\\
+   G&=\alpha w-
+   \frac{\lambda(2-m)(1+r)(d+w)+m(m-1)(\lambda+r(d+v))}
+        {(\lambda-d-v)(\lambda(2+r)+r(d+v))}.
+ \end{aligned}
+\]
+$\alpha$ 一致远离零。$G$ 在原点附近解析，$G(0,0,0)=G_v(0,0,0)=G_w(0,0,0)=0$。这些性质对 $0\le m\le m_0$ 一致成立，$m_0$ 取充分小。
+
+\sect{积分构造}
+在复闭圆盘 $|r|\le\rho$ 上取连续、内部全纯且零点取值为零的 $w$，用上确界范数。置
+\[
+ v_w(r)=\int_0^1w(sr)\,\dd s,\qquad
+ \mathcal T w(r)=\int_0^1 s^{\alpha-1}
+           G(sr,v_w(sr),w(sr))\,\dd s .
+\]
+在充分小的固定球及圆盘上 $|G_v|+|G_w|\le\alpha/2$。因 $\|v_w-v_{\tilde w}\|_\infty\le\|w-\tilde w\|_\infty$，映射的压缩常数至多为 $1/2$。又 $G(r,0,0)=O(mr)$，故 $\|\mathcal T0\|_\infty\le C m\rho$。缩小 $\rho$ 使球映入自身。由从零迭代得唯一不动点，范数至多 $2Cm\rho$，实轴上实值。逐项积分幂级数即得所需两式。因而 $F$ 在实区间内为正且 $F'=O(m)$，完成式 (15) 的构造。\finish
+
+\p{18}{方向研判与复核}{固定初值还缺哪一步}
+定理 A 对每一轮给出一个可以测量的量。第 13 页的判据只需沿两个光滑流，分别对每个标签的两个时刻取平均，再对标签取上确界。它允许单个时刻的伸缩远大于典型时刻的伸缩。第 16 页说明，这种差别在局部光滑解中能真实出现。
+
+\sect{可继续检验的一项充分条件}
+对任一初始非零分支 $I$ 和有限光滑时段 $[0,T)$，若
+\[
+   \lim_{s\uparrow T}\ \sup_{\sigma=\pm1,\,\xi\in I}
+    \iint_{(s,T)^2}\!
+    \frac{\min\{1,|A_\sigma(t,\xi)-A_\sigma(r,\xi)|\}^{2}}
+         {|t-r|^{2}}\,\dd r\,\dd t=0,                              \tag{17}
+\]
+则该分支不可能有固定点在 $T$ 以前无限次穿零。这是第 13 页的 Cauchy 不等式推论。每个标签分别有有限积分，并不能直接给出式 (17) 的一致尾界。若允许第 15 页的换向方式，则逐条有限已经足够。
+
+\sect{下一步优先研究光滑延拓}
+式 (4) 中的凹性和式 (3) 的两族比较都只在一轮内使用。下一步可检验同一初值的连续穿零能否使式 (17) 的积分集中在随轮次移动的初始标签上。若能排除这种集中，就能沿无换向的流证明延拓。若尝试构造反例，还要在同一光滑紧支初值上让完整轮次的时间可求和。局部例子和允许改变初值的有限轮构造都没有达到这一要求。
+
+\sect{核验范围}
+随稿程序核对交点坐标、两个输运式、尺度常数、加权积分和局部解析解的代数条件。平均振荡、紧性、压缩映射及延拓的论证见正文。
+\label{last}
+\end{document}

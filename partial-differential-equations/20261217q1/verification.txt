@@ -304,3 +304,11 @@ matrices: 39 exact checks
 arithmetic: 9 exact checks
 words: 8190 (all sign strings of length 1 through 12)
 PASS: 483368 exact checks. Analytic arguments are in note 50.
+=== verify_wave_1d_ray_oscillation.py.out ===
+transport: 20 exact checks
+chart: 10 exact checks
+scales: 58 exact checks
+averages: 17 exact checks
+local: 9 exact checks
+jets: 38 exact checks
+PASS: 152 exact checks. Analytic arguments are in note 51.
