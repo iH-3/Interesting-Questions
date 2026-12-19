@@ -628,3 +628,35 @@ time exponent PASS
 distance exponent PASS
 initial distance multiplier PASS
 strict inequalities of exponents PASS
+=== verify_wave_1d_outer_extension.py.out ===
+common PDE PASS
+common speed PASS
+turning speed PASS
+turning x PASS
+turning theta PASS
+zero measure PASS
+turning q PASS
+corrected slope PASS
+transverse p PASS
+long transport PASS
+flow slope PASS
+spacing at fixed time PASS
+moving endpoint PASS
+slope loss ratio PASS
+incoming amplitude vs end distance PASS
+log derivative vs squared log distance PASS
+Dini primitive PASS
+Dini integral PASS
+scale product PASS
+source exponent PASS
+strict power comparisons PASS
+Stokes density PASS
+arc -1 PASS
+arc 1 PASS
+oriented boundary PASS
+crossing time PASS
+crossing position PASS
+R transport PASS
+RJ transport PASS
+dF/db PASS
+logarithmic variation PASS

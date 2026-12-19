@@ -8,6 +8,26 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 66 稿　沿原物理边界越过相邻轮的交点
+
+[正文](wave_1d_outer_extension.pdf)（18 页，[TeX](wave_1d_outer_extension.tex)，[符号核验](verify_wave_1d_outer_extension.py)）从第 65 稿的 $C_\beta$ 继续沿同一条物理依赖边界 $\Gamma$ 向过去走。取前一轮 $i=j-1$ 的参数 $\varepsilon=1/Z_i$，$\Lambda=\log(1/\varepsilon)$。固定 $\lambda>0$，令出发时刻 $\beta_\lambda=P-\lambda\Lambda^{-2/3}$ 随轮次趋近 $P$。
+
+**已延拓到更早的交点 $C_\lambda$。** 前一轮新入射线的自身零点为 $B_\lambda$，由它发出的反向线到达 $C_\lambda$。两条反向线、前一轮零点图和原物理边界之间的区域已求解。第 18 页给出标号图。
+
+在 $x=y_i/(\varepsilon^{3/2}\Lambda)$，$\theta=s_i/\sqrt\varepsilon$，$W=V_i/(\varepsilon^2\Lambda)$ 中，以穿零速度沿零点图的空间积分 $b$ 作标号，从 $B$ 到 $B_\lambda$ 的标号长度为 $b_\lambda$。记新交点为 $C(b)$，相应区域为 $\mathcal D(b)$。有
+
+$$
+\begin{aligned}
+ \varepsilon\Lambda^{1/3}\log(1/b_\lambda)&\to a\lambda^2/2,\\
+ W(C(b))^2&=W(C_\beta)^2-b+2\iint_{\mathcal D(b)} W W_x^2\,\mathrm dx\,\mathrm d\theta.
+\end{aligned}
+$$
+
+- 第 4 至 14 页处理移动出发时刻和零点图。把第一式中的 $b_\lambda$ 换成 $y_i(B)-y_i(B_\lambda)$，极限相同。
+- 第 15 至 18 页直接求解新增区域。沿 $\Gamma$ 的位移平方累计下降量至多为 $b_\lambda$，实际空间距离另用式 (14) 计算。
+
+**原边界自身的下一次穿零仍未确定。** 新段内 $W>0$。若在同一张图上延至下一零点，所需标号至少为 $W(C_\beta)^2\to+\infty$。
+
 ## 第 65 稿　相邻两轮的外侧衔接
 
 [正文](wave_1d_lobe_bridge.pdf)（18 页，[TeX](wave_1d_lobe_bridge.tex)，[符号核验](verify_wave_1d_lobe_bridge.py)）从第 64 稿的自身零点 $A$ 出发，继续沿物理速度 $-|U|$ 向过去走，记这条边界为 $\Gamma$。前一轮取固定标号 $\beta$ 的自身零点 $B$，沿物理速度 $+|U|$ 向未来走，记为 $Z_B$。
@@ -987,11 +1007,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[五十二页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[五十三页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 65 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 66 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1015,8 +1035,9 @@ $$
 | 目前的反例构造还缺哪两处衔接 | [第 63 稿](wave_1d_ray_matching.pdf)计算两条射线的压缩差异，分析自身零点与相邻轮次的特征次序。 |
 | 原入射线自身在哪里穿零 | [第 64 稿](wave_1d_ray_zero.pdf)第 1、32、33 页给出相对实际交点的时间、位置和穿零速度。 |
 | 穿零后物理边界怎样接到前一轮 | [第 65 稿](wave_1d_lobe_bridge.pdf)第 10 页给出标号图，第 14 至 17 页给出外侧位置、通过时刻与导数。 |
+| 越过前一轮交点以后能解到哪里 | [第 66 稿](wave_1d_outer_extension.pdf)第 15 至 18 页给出实际交点、累计下降量及标号图。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十二页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十三页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1085,6 +1106,7 @@ $$
 | 63 | [特征压缩的变化与相邻两轮的衔接](wave_1d_ray_matching.pdf)（11 页） | [TeX](wave_1d_ray_matching.tex) | [程序](verify_wave_1d_ray_matching.py) |
 | 64 | [原入射线的自身穿零位置](wave_1d_ray_zero.pdf)（33 页） | [TeX](wave_1d_ray_zero.tex) | [程序](verify_wave_1d_ray_zero.py) |
 | 65 | [相邻两轮的外侧衔接](wave_1d_lobe_bridge.pdf)（18 页） | [TeX](wave_1d_lobe_bridge.tex) | [程序](verify_wave_1d_lobe_bridge.py) |
+| 66 | [沿原物理边界越过相邻轮的交点](wave_1d_outer_extension.pdf)（18 页） | [TeX](wave_1d_outer_extension.tex) | [程序](verify_wave_1d_outer_extension.py) |
 
 ## 编译与复核
 
@@ -1501,7 +1523,17 @@ python3 verify_wave_1d_lobe_bridge.py
 
 程序核验 35 项代数关系，包括返回弧、特征微分、两个完全平方及增长幂次。光滑拼合、区间控制和极限由正文论证。
 
-[五十七组核验输出](verification.txt)
+第 66 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_outer_extension.tex
+xelatex -halt-on-error wave_1d_outer_extension.tex
+python3 verify_wave_1d_outer_extension.py
+```
+
+程序核验 31 项代数关系，包括移动标号的尺度、特征输运、连续模、边界积分与流导数。长区间延拓和极限由正文论证。
+
+[五十八组核验输出](verification.txt)
 
 ## 一维数值试验
 
