@@ -1312,4 +1312,37 @@ $|s_{\pm,j}|\sim\sqrt{3\varepsilon\Lambda/a}$。
 
 \paragraph{依赖区域}
 沿 $\mathrm dX/\mathrm d\theta=|F_j|$ 向过去走，真实特征通过零点后继续向外，并越过高斯端点 $\xi=0$。其极限在有限时间与 $X_c$ 相交。上述结论没有控制交点以后的依赖边界。第 58 稿出发时间与零点相隔固定距离的那批特征也未全部接入本稿的穿零区域。紧支初值的一维原问题仍未判定。
+\newpage
+\paragraph{把固定出发时刻的入射特征向零点延长}
+第 60 稿取 $\varepsilon=1/Z_j,\ \Lambda=\log(1/\varepsilon)$，记
+\[
+ a=1/\sqrt2,\quad D=2\ell C,\quad c=6D,\qquad
+ h=\sqrt\varepsilon\,\Lambda^{1/4},\quad B(t)=Dt^3/6+c/t .
+\]
+保留上一稿的相位修正，把参考位置改为
+$\Gamma_\varepsilon=G+c\varepsilon^2\Lambda v'/v$。此时
+$h^{-3}\Gamma_\varepsilon(ht)\to B(t)$，且 $B'$ 在 $12^{1/4}$ 处变号。
+
+令 $Y(s;\alpha)$ 为第 58 稿的真实入射特征，$\alpha$ 在 $(0,P)$ 的固定紧子区间内。对任意固定 $t>12^{1/4}$，可沿同一条射线向过去延拓到 $s=ht$。有
+\[
+ \begin{aligned}
+ h^{-3}Y(ht;\alpha)&\longrightarrow B(t),\\
+ V(Y(ht;\alpha),ht)/(\varepsilon h^2)&\longrightarrow B'(t),\\
+ hV_y(Y(ht;\alpha),ht)&\longrightarrow
+                      \frac{v(\alpha)^2}{a\sqrt{t^2-12/t^2}} .
+ \end{aligned}
+\]
+证明以特征流对出发标号的实际导数控制射线间距，再沿同一条射线按时间尺度分段积累通量。
+
+\paragraph{压缩率}
+若 $0<\alpha_1<\alpha_2<P$，则在 $s=ht$，
+\[
+ \frac{\log(1/(Y(ht;\alpha_1)-Y(ht;\alpha_2)))}{Z_j\log Z_j}
+ \longrightarrow M_*=\min_{\alpha_1\le u\le\alpha_2}\frac{v(u)^2}{2a}.
+\]
+当 $v(\alpha_1)\ne v(\alpha_2)$ 时，在两条射线之间
+\[
+ \liminf_{j\to\infty}\frac{\log\sup|V_{yy}|}{Z_j\log Z_j}\ge M_*>0 .
+\]
+误差对 $t\downarrow12^{1/4}$ 不一致，尚未证明这批射线能穿过此处并逐轮接回最初的零速度数据。一维原问题仍未解决。
 \end{problemnote}

@@ -8,6 +8,34 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 60 稿　入射特征的转折尺度与压缩率
+
+[正文](wave_1d_turning_scale.pdf)（12 页，[TeX](wave_1d_turning_scale.tex)，[符号核验](verify_wave_1d_turning_scale.py)）继续延长第 58 稿中从固定非零时刻出发的原射线。第 59 稿的相位常数在这里改变了射线接近零点时的主项。
+
+用第 58 稿的坐标，取 $\varepsilon=1/Z_j$、$\Lambda=\log(1/\varepsilon)$、$D=2\ell C$、$a=1/\sqrt2$，置
+
+$$
+ h=\sqrt\varepsilon\,\Lambda^{1/4},\qquad B(t)=Dt^3/6+6D/t .
+$$
+
+对任意固定 $t>12^{1/4}$，原来的入射特征 $Y(s;\alpha)$ 可以向过去追溯到 $s=ht$。在这一时刻
+
+$$
+ Y/h^3\to B(t),\qquad V(Y,s)/(\varepsilon h^2)\to B'(t),\qquad
+ hV_y(Y,s)\to\frac{v(\alpha)^2}{a\sqrt{t^2-12/t^2}} .
+$$
+
+- 第 2 至 6 页在不同时间尺度上提取数据，保留第 59 稿的相位常数。
+- 第 7 至 10 页用特征流导数控制间距，在每个时间段上传递通量，最后辨认原来的射线。
+- 第 11、12 页算出压缩率。取两个固定出发时刻，若它们对应的 $v$ 值不同，在两射线之间有
+
+$$
+ \liminf_{j\to\infty}\frac{\log\sup|V_{yy}|}{Z_j\log Z_j}
+ \ge\min_{\alpha_1\le u\le\alpha_2}\frac{v(u)^2}{2a}>0 .
+$$
+
+**$B'$ 在 $12^{1/4}$ 处为零，估计不能直接取到此处。** 尚未把这一族射线与第 59 稿的穿零轨道接通，仍未得到同一份紧支初值的反例。
+
 ## 第 59 稿　高斯端点附近的穿零极限与特征通过公式
 
 [正文](wave_1d_edge_crossing.pdf)（13 页，[TeX](wave_1d_edge_crossing.tex)，[符号核验及轨道复算](verify_wave_1d_edge_crossing.py)）在第 56 稿的同一个局部解上，求出穿零附近的放大极限。用第 58 稿的物理坐标，置 $\varepsilon=1/Z_j$，$\Lambda=\log(1/\varepsilon)$，并令
@@ -856,11 +884,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[四十六页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[四十七页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 59 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 60 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -878,8 +906,9 @@ $$
 | 如何越过高斯参考端点 | [第 57 稿](wave_1d_edge_extension.pdf)保留同一个解的穿零数据，在物理坐标中得到端点内外的放大极限。 |
 | 如何沿真正的入射特征延拓 | [第 58 稿](wave_1d_incoming_strip.pdf)证明非零闭时段上的斜率公式和两条射线之间的二阶导数下界。 |
 | 穿零时两条特征如何分开 | [第 59 稿](wave_1d_edge_crossing.pdf)计算穿零极限、有符号特征的通过公式和依赖边界的实际走向。 |
+| 固定时刻出发的入射特征能追溯多远 | [第 60 稿](wave_1d_turning_scale.pdf)得到转折尺度上方的位置、斜率与两射线间距的渐近公式。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十六页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[四十七页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -942,6 +971,7 @@ $$
 | 57 | [越过高斯剖面端点的光滑延拓](wave_1d_edge_extension.pdf)（10 页） | [TeX](wave_1d_edge_extension.tex) | [程序](verify_wave_1d_edge_extension.py) |
 | 58 | [入射特征上的延拓与梯度变化](wave_1d_incoming_strip.pdf)（9 页） | [TeX](wave_1d_incoming_strip.tex) | [程序](verify_wave_1d_incoming_strip.py) |
 | 59 | [高斯端点附近的穿零极限与特征通过公式](wave_1d_edge_crossing.pdf)（13 页） | [TeX](wave_1d_edge_crossing.tex) | [程序](verify_wave_1d_edge_crossing.py) |
+| 60 | [入射特征的转折尺度与压缩率](wave_1d_turning_scale.pdf)（12 页） | [TeX](wave_1d_turning_scale.tex) | [程序](verify_wave_1d_turning_scale.py) |
 
 ## 编译与复核
 
@@ -1298,7 +1328,17 @@ python3 verify_wave_1d_edge_crossing.py
 
 程序核对尺度、相位、穿零图、能量、两族轨道等代数计算，另用高精度积分核对 $t_0=1$ 的极限轨道。数值只作核对，不参与存在性及极限的证明。
 
-[五十一组核验输出](verification.txt)
+第 60 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_turning_scale.tex
+xelatex -halt-on-error wave_1d_turning_scale.tex
+python3 verify_wave_1d_turning_scale.py
+```
+
+程序核对转折位置、尺度、参考函数的一次抵消、特征方程、误差通量与压缩率中的代数计算。分段估计和延拓见正文。
+
+[五十二组核验输出](verification.txt)
 
 ## 一维数值试验
 

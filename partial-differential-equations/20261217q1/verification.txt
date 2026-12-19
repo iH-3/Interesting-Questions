@@ -432,3 +432,22 @@ K+/c 0.2801977037885
 K-/c 2.388012434299
 xi=0 time -0.8141873436069
 contact with X_c -1.795877252083
+=== verify_wave_1d_turning_scale.py.out ===
+derivative of Gamma (2) PASS
+turning profile PASS
+turning speed PASS
+critical time PASS
+positive second derivative PASS
+matching c at the small-time edge PASS
+middle interval residual PASS
+linear cancellation, page 5 PASS
+first error equation (7) PASS
+second error equation (7) PASS
+energy flux for a shifted reference PASS
+horizontal versus characteristic derivative PASS
+shifted ray position PASS
+long-ray p recovery PASS
+dyadic cost PASS
+compression logarithm (16) PASS
+turning PDE factor PASS
+Algebra only. No assertion at or below the turning time.
