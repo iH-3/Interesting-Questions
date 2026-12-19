@@ -728,3 +728,42 @@ loss threshold PASS
 variation coefficient PASS
 fourth power loss PASS
 32 symbolic checks and a positive exponent verified.
+=== verify_wave_1d_outer_inverse.py.out ===
+D+ log W PASS
+D- log W PASS
+D+ b with PDE residual PASS
+D- a with PDE residual PASS
+X_z PASS
+X_t at fixed z PASS
+X_tz = X_zt PASS
+t_pq = t_qp PASS
+xi_pq = xi_qp PASS
+xi_p via inverse PASS
+xi_q via inverse PASS
+Gamma velocity PASS
+Jacobian(t,Z) PASS
+log W pq PASS
+log W qp PASS
+Z_pq PASS
+Z_qp PASS
+sqrt W times a PASS
+sqrt W times b PASS
+profile source PASS
+corrected flux 1 PASS
+corrected flux -1 PASS
+velocity of log V PASS
+flow derivative PASS
+weighted Q PASS
+decomposition of VP PASS
+D2 along incoming ray PASS
+opposite ray PASS
+F_st via Fs PASS
+F_ts via Ft PASS
+outer log P PASS
+outer split PASS
+zero graph units PASS
+translated input exponent PASS
+kernel integrability margin PASS
+power of eps in coordinate change PASS
+positive power margins PASS
+36 exact identities passed

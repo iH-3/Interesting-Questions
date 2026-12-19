@@ -8,6 +8,26 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 69 稿　空间反函数与原反向边界的进一步延拓
+
+[正文](wave_1d_outer_inverse.pdf)（25 页，[TeX](wave_1d_outer_inverse.tex)，[符号核验](verify_wave_1d_outer_inverse.py)）沿从 $A$ 以物理速度 $-|U|$ 向过去走的同一条 $\Gamma$ 越过 $C_\lambda$，到达新交点 $C_{\rm n}$。**新增段全程为正，尚未到达 $\Gamma$ 自身的下一零点。**
+
+**空间反函数。** 在第 68 稿的增长矩形内令 $\xi=-x$ 向物理外侧增加，以 $z=\log W$ 解出 $\xi=X(t,z)$。在两端，沿单族的导数可能变号。用 $p,q$ 分别标记两族特征，$t_p>0,\ t_q<0$。利用 $(W^2)_{pq}\ge0$，在末段给 $W^2$ 加上两个已知的单变量函数，得到 $Z_p,Z_q>0$ 且 $Z-W^2=o(1)$。第 3、4 页给出方程，第 21 至 24 页用实际入边积分，恢复交点的时间和物理位置。
+
+**新入边。** 取 $i=j-1$，$\varepsilon=1/Z_i$，$\Lambda=\log(1/\varepsilon)$。第 5 至 20 页从共同竖线 $y_i=L$ 上的 $s_i=P-\kappa\sqrt{\varepsilon\Lambda}$ 出发，$\kappa$ 为充分大的固定数。求出这条入射线自身的第一零点 $B_{\rm n}$。从这里沿物理速度 $+|U|$ 向未来走，得到与 $\Gamma$ 的交点 $C_{\rm n}$。
+
+$$
+\begin{aligned}
+ t_{\rm phys}(B_{\rm n})&<t_{\rm phys}(C_{\rm n})<t_{\rm phys}(C_\lambda),\\
+ r(C_{\rm n})&>r(C_\lambda),\\
+ \log(1/b_{\rm n})&\asymp_\kappa\Lambda^2,\\
+ \mathcal V_-(W^2|_\Gamma;[q_\lambda,q_{\rm n}])
+    &\le q_{\rm n}-q_\lambda\le e^{-c_\kappa\Lambda^2}.
+\end{aligned}
+$$
+
+这里 $b$ 是第 66 稿的穿零速度积分标号，$q$ 在下方零点图附近用本轮单位重标。对每个固定的 $\lambda,N>0$，有 $b_\lambda=o(b_{\rm n}^N)$，但 $b_{\rm n}=o(\varepsilon^N)$。第 25 页标明新增区域。若 $\Gamma$ 在同一张图上到达下一横截零点且中间正值区域完整，从 $B_{\rm n}$ 起还需至少 $W(C_{\rm n})^2\to\infty$ 的本轮标号。物理距离另由式 (32) 计算。一维原题未决。
+
 ## 第 68 稿　穿零附近的导数变号与相邻两轮之间的增长
 
 [正文](wave_1d_lobe_derivatives.pdf)（15 页，[TeX](wave_1d_lobe_derivatives.tex)，[符号核验](verify_wave_1d_lobe_derivatives.py)）固定第 56 稿的初始参数，直接求出穿零附近的导数变化，并沿第 65、66 稿的原物理边界 $\Gamma$ 追踪振幅。
@@ -1055,11 +1075,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[五十五页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[五十六页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 68 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 69 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1086,8 +1106,9 @@ $$
 | 越过前一轮交点以后能解到哪里 | [第 66 稿](wave_1d_outer_extension.pdf)第 15 至 18 页给出实际交点、累计下降量及标号图。 |
 | 反例构造能否靠放大初始尺度取得光滑极限 | [第 67 稿](wave_1d_central_trace.pdf)第 4 至 13 页证明中心数据的唯一性、初始导数下界与固定参数时的区间嵌套。 |
 | 穿零附近的导数变化能否传到原物理边界 | [第 68 稿](wave_1d_lobe_derivatives.pdf)第 5 至 8 页计算变号位置，第 9 至 15 页给出两轮之间的增长段和累计下降量。 |
+| 怎样沿原边界越过旧交点 | [第 69 稿](wave_1d_outer_inverse.pdf)第 3、4 页用空间反函数，第 5 至 20 页从共同竖线求出新入边，第 21 至 25 页解出新增区域并给出交点次序。 |
 
-三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十五页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+三次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)和[第 52 稿后](20261217q1_review_52.pdf)。另见[五十六页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1159,6 +1180,7 @@ $$
 | 66 | [沿原物理边界越过相邻轮的交点](wave_1d_outer_extension.pdf)（18 页） | [TeX](wave_1d_outer_extension.tex) | [程序](verify_wave_1d_outer_extension.py) |
 | 67 | [中心运动确定的初始区间与反例构造](wave_1d_central_trace.pdf)（16 页） | [TeX](wave_1d_central_trace.tex) | [程序](verify_wave_1d_central_trace.py) |
 | 68 | [穿零附近的导数变号与相邻两轮之间的增长](wave_1d_lobe_derivatives.pdf)（15 页） | [TeX](wave_1d_lobe_derivatives.tex) | [程序](verify_wave_1d_lobe_derivatives.py) |
+| 69 | [空间反函数与原反向边界的进一步延拓](wave_1d_outer_inverse.pdf)（25 页） | [TeX](wave_1d_outer_inverse.tex) | [程序](verify_wave_1d_outer_inverse.py) |
 
 ## 编译与复核
 
@@ -1605,7 +1627,17 @@ python3 verify_wave_1d_lobe_derivatives.py
 
 程序核验 32 项代数恒等式及一个指数的正性，涉及两族特征导数、积分核、标号变化和物理单位。区域覆盖与极限估计见正文。
 
-[六十组核验输出](verification.txt)
+第 69 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_outer_inverse.tex
+xelatex -halt-on-error wave_1d_outer_inverse.tex
+python3 verify_wave_1d_outer_inverse.py
+```
+
+程序核验 36 项代数恒等式，并检查两个指数不等式。内容涉及原方程、反函数系统、入射线上的通量、穿零图的标号与尺度。解的延拓及误差估计见正文。
+
+[六十一组核验输出](verification.txt)
 
 ## 一维数值试验
 
