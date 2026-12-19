@@ -592,3 +592,39 @@ xi interval PASS
 s interval PASS
 y interval PASS
 root label PASS
+=== verify_wave_1d_lobe_bridge.py.out ===
+common characteristic speed PASS
+common PDE scaling PASS
+inner x scaling PASS
+inner time scaling PASS
+inner speed scaling PASS
+D0 weighted p PASS
+reflected affine arc PASS
+reflected endpoint PASS
+negative return branch PASS
+constant along return arc PASS
+upper limit arc PASS
+test arc through (0,1) PASS
+test arc initial value PASS
+full Gaussian mass PASS
+test arc f PASS
+p propagation PASS
+q propagation PASS
+time compatibility PASS
+position compatibility PASS
+Jacobian PASS
+mixed log W PASS
+mixed W squared PASS
+weighted p PASS
+derivative along Z PASS
+log slope on physical ray PASS
+lower f PASS
+log H PASS
+weighted M PASS
+increasing fM PASS
+time square PASS
+space square PASS
+time exponent PASS
+distance exponent PASS
+initial distance multiplier PASS
+strict inequalities of exponents PASS
