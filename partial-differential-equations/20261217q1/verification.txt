@@ -556,3 +556,39 @@ amplitude transport PASS
 opposite component transport PASS
 preceding coordinate expansion PASS
 one-lobe shift PASS
+=== verify_wave_1d_ray_zero.py.out ===
+Dminus H PASS
+Dplus N PASS
+optical integrand PASS
+first commutation PASS
+second commutation PASS
+second derivative of m PASS
+constant flux PASS
+p_z PASS
+q_z PASS
+reference energy PASS
+slow square -1 PASS
+reference commutator -1 PASS
+slow square 1 PASS
+reference commutator 1 PASS
+mixed derivative PASS
+opposite mixed derivative PASS
+R coefficient PASS
+S coefficient PASS
+R kernel -1/4 PASS
+S kernel -1/4 PASS
+incoming power 1 at -1/4 PASS
+incoming power 3 at -1/4 PASS
+R kernel 1/4 PASS
+S kernel 1/4 PASS
+incoming power 1 at 1/4 PASS
+incoming power 3 at 1/4 PASS
+source exponent PASS
+affine characteristic PASS
+zero time PASS
+zero position PASS
+theta interval PASS
+xi interval PASS
+s interval PASS
+y interval PASS
+root label PASS
