@@ -1,0 +1,426 @@
+% !TeX program = xelatex
+% 20261217q1, study 75. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程的有限层曲率与二阶初值},pdfsubject={20261217q1 穿零前后的二阶导数估计}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.23}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 75}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 21 日\qquad 有限层曲率与二阶初值}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Q}{\mathcal Q}\newcommand{\cE}{\mathcal E}
+\newcommand{\dxdt}{\,\dd x\,\dd t}\newcommand{\dt}{\,\dd t}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/61e252c6cecf992ad24c023802e5103b05553bc6/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\ret}{\src{wave_1d_return}{第 16 稿}}
+\newcommand{\pairs}{\src{wave_1d_return_pairs}{第 52 稿}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\old}{\src{wave_1d_crossing_cost}{第 72 稿}}
+\newcommand{\rg}{\mathcal R}\newcommand{\V}{\mathcal V}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\lasts}{\src{wave_1d_superlevels}{第 73 稿}}
+\newcommand{\cx}{\mathcal C}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\prev}{\src{wave_1d_curvature}{第 74 稿}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\de}{\partial}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dr}{\,\dd r}
+\newcommand{\dy}{\,\dd y}
+\newcommand{\da}{\,\dd\eta}
+\begin{document}
+\titlep{01\quad 原题与主要结果}{一维退化波方程的有限层曲率与二阶初值}
+设 $f\in C_c^\infty(\R)$ 为实值函数，考虑
+\[
+             U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\quad U_t(x,0)=0 .
+\]
+取 $O=\{f\ne0\}$，记各点的第 $i$ 个时间零点为 $\gamma_i(x)$。用\ret 定理 A 的逐段解，$\gamma_i$ 在整个 $O$ 上光滑。即使全空间解提前终止，仍能考察每个有限编号的图。取 $\gamma_0=0,\ u=|U|$，令
+\[
+ D_i(T)=\{(x,t):x\in O,\ \gamma_i<t<\min(T,\gamma_{i+1})\},
+ \qquad K_i(T)=\iint_{D_i(T)}|u_x|(-u_{xx})_+\dxdt .
+\]
+\lead{\textbf{定理 A}\quad 固定 $M,R,T>0$ 及整数 $n\ge2$。存在有限常数 $C(M,R,T,n)$，使得所有满足
+\[
+               \operatorname{supp} f\subset[-R,R],\qquad
+                           \|f\|_{H^2(\R)}\le M
+\]
+的上述光滑初值都满足
+\[
+                   \sum_{i=1}^{n-1}K_i(T)\le C(M,R,T,n).        \tag{1}
+\]
+无论穿过多少张图，所需的初值阶数始终为二。}
+
+\sect{与原目标的距离}
+\prev 式 (8) 表明，对每份固定初值，若左端为 $O_{f,T}(n^2\log(n+1))$，即可排除有限时间穿零累积。本文得到有界初值类上的有限层上界，未得到所需的增长阶。第 16 页给出穿零图上的分数阶估计。第 17 页说明若将二阶导数的 $L^2$ 控制减弱为 $L^1$，连首次穿零后的第一层都可能没有共同上界。
+
+\sect{证明的两个步骤}
+先在正值反向特征区域中仅用一次能量和一阶量控制接近零点的速度。再用振幅作时间坐标，构造两族特征速度之差恒为二的空间坐标。分频估计让入射与出射的四分之一阶因子相消。全文只对光滑解作先验估计。
+
+\pp{02\quad 正值区域}{只对底边给出二阶能量界}
+在正值区写
+\[
+ p=u_t,\quad w=u_x,\quad Z=p_x,\quad X=w_x,\quad
+ D_\pm=\partial_t\pm u\partial_x,\quad e=Z^2+u^2 X^2 .
+\]
+取一个闭的正值反向特征三角形，顶点时间 $b\le T$，底边在零时刻，底长至多 $L$。允许时间平移。在底边假定
+\[
+             a\le u\le A,\quad |p|+|w|\le A,\qquad \int e\dx\le A ,
+                                                               \tag{2}
+\]
+其中 $a>0$。本页至第 5 页的常数仅依赖 $a,A,L,T$。
+\lead{\textbf{引理 1}\quad 在整个三角形内，
+\[
+ u\le C,\qquad r_\pm:=p/u\pm w\le C,\qquad
+                 |p|\le C,\quad |w|\le C\sqrt{1+\log_+(1/u)} .  \tag{3}
+\]
+有 $\delta,c>0$，当 $u\le\delta$ 时 $p\pm uw\le-c$。任一水平截面上 $\int e\dx\le C$。}
+
+\sect{两个沿线微分公式}
+记 $Y=u^{1/4},\ P_\sigma=\sqrt u\,r_\sigma,\ R_\sigma=u r_\sigma$，$\sigma=\pm1$。有
+\[
+ \begin{aligned}
+ D_{-\sigma}r_\sigma&=r_\sigma^2/8-(r_{-\sigma}+r_\sigma/2)^2/2,\\
+ D_{-\sigma}P_\sigma&=-8(D_{-\sigma}Y)^2,\qquad
+ D_{-\sigma}R_\sigma=\sigma w R_{-\sigma}.
+ \end{aligned}                                                  \tag{4}
+\]
+由\ret 第 18 节的初始通量公式加上非零初速度项，
+\[
+ u(x,t)^2+2\iint_{\text{该点的反向三角形}}u w^2\dxdt
+        =\tfrac12(u(c,0)^2+u(d,0)^2)+\int_c^d p(x,0)\dx .
+\]
+这里 $[c,d]$ 是相应底边。公式由 $p_t-(u^2w)_x=-2u w^2$ 积分得到，给出所需的 $u$ 上界。
+
+\pp{03\quad 引理 1 的预备估计}{对数导数有上界时的横截性}
+先在从底边开始的一段上假设 $r_\pm\le B$，$B\ge1$。本页常数可依赖 $B$。由 $w_{tt}=(u^2w_x)_x$，
+\[
+ e_t-(2u^2ZX)_x=2upX^2\le2B e .
+\]
+截面能量有界。沿任一族特征反推到零时刻，把该线与同一三角形的对侧边所夹区域作能量积分，得到
+\[
+                    \int u\,|\dot w|^2\dt\le C_B .             \tag{5}
+\]
+这里在速度 $\pm u$ 的边上流出的是 $u(Z\pm uX)^2$。沿线 $u(t)\le e^{B(t-s)}u(s)$。以下先用 (4) 控制速度，再利用 (5) 估计斜率。
+
+\sect{在小振幅处两个 $P_\sigma$ 都严格为负}
+沿 $D_{-\sigma}$，若终点 $P_\sigma(t)\ge-\varepsilon$，则对 $s\le v\le t$ 有
+\[
+ Y(s)^2\le2Y(v)^2+\tfrac14(v-s)(B Y(s)^2+\varepsilon).
+\]
+这由 (4)、$P_\sigma(s)\le B Y(s)^2$ 和 Cauchy 不等式得到。按长度至多 $1/B$ 反推有限步，得 $\sqrt{u(0)}\le C_B(\sqrt{u(t)}+\varepsilon)$。由 (2)，当 $u$ 充分小时必有 $P_\sigma\le-c_B$，两族相同。
+
+于是小振幅区内两族都满足 $\dot{\sqrt u}\le-c_B/2$。从首次进入此区起，振幅严格递减。由 (5) 得
+\[
+ |w(t)|\le A+C_B\left(\int_0^t\frac{\ds}{u(s)}\right)^{1/2}
+                   \le C_B(1+u(t)^{-1/4}).
+\]
+故当 $u$ 更小时 $|R_{-\sigma}/R_\sigma|\le 1+2\sqrt u\,|w|/c_B\le 2$。从进入该小区起 $|w|$ 沿线的积分有界。由 (4) 积分 $\log|R_\sigma|$，得 $-C_B\le R_\sigma\le-c'_B$。区外沿过去的 $u$ 有正下界，用 (5)、(4) 即得 $w,p$ 有界。小区内再用 $\dot u\le-c'_B$ 代回 (5)，得到 (3) 的对数界。
+
+\pp{04\quad 引理 1 的证明}{把正部失控归结到一个极限三角形}
+反设在满足 (2) 的三角形类中 $r_\pm$ 没有共同上界。令 $\tau$ 为存在共同上界的时间长度的上确界，估计均截到各自顶点。由 (4) 首式和底边界，$\tau>0$。可取顶点时间 $b_j\to\tau$ 的列，使顶点 $r_+\to+\infty$。确实，在接近上确界的时段选取失控点，再改取其反向三角形即可。另一符号用空间反射。平移顶点到 $x=0$。
+
+\sect{每个较早时段上有统一正下界}
+固定 $s<s'<\tau$。第 3 页在 $s'$ 以前适用。若有 $t\le s$ 的点上 $u$ 任意小，就沿能留在三角形内直到 $s'$ 的路径前进。可先沿竖线走到边界，再沿边界走。小振幅处 $\dot u\le-c$ 使其在 $s'$ 前到零，矛盾。因此 $u\ge c_s$。
+
+重取子列，两侧边界在每个早期紧时段一致收敛，间距有正下界。事实上边速有上界，且从 $s$ 至 $s'$ 有正下界。截面能量给出 $p,w$ 的空间 $1/2$ 阶连续模，$p_t=u^2X,\ w_t=Z$ 有统一的截面 $L^2$ 界。把截面仿射参数化到 $[0,1]$，时间导数仍有 $L^2$ 界，故由插值有共同的时间连续模。于是 $u,p,w$ 局部一致收敛直到两侧边，极限满足 $u\in C^1$，且 (4) 的沿线积分式在极限中保持。边速有界使两线在 $\tau$ 汇合于零。
+
+\sect{极限右边的速度}
+沿右边反推，(4) 首式给出极限线上 $r_+\ge 8/(\tau-t)$。因 $P_+$ 从底边起不增且为正，$u\to0$，并且 $\int_0^\tau|\dot Y|^2\dt<\infty$。故
+\[
+             Y(t)^2\le(\tau-t)\int_t^\tau |\dot Y|^2\ds=o(\tau-t).
+\]
+以下排除这样的边界行为。
+
+\pp{05\quad 引理 1 的证明}{为什么极限的正则性足够}
+取右边上的时刻 $t_j\uparrow\tau$ 使 $(\tau-t_j)|\dot Y(t_j)|^2\to0$，此时 $P_-(t_j)=4Y(t_j)\dot Y(t_j)\to0$。从这些点沿速度 $+u$ 反推，取一条极限线。由 (4) 得沿此线
+\[
+ P_-\ge0,\qquad Y(t)^2\le(\tau-t)P_-(t)/8 .
+\]
+因此 $u\to0$，对 $Y$ 再用一次尾段平方积分可知 $u=o((\tau-t)^2)$。两线分别在零的左、右，围出宽度 $o((\tau-t)^3)$ 的正值区域。
+
+\sect{引用收缩宽度下界}
+这里用\ret 第 4 至 12 节的结论。有限时刻汇合的正值向内特征区域，若底边紧且严格为正，宽度除以剩余时间的三次方趋于无穷大。为免将光滑性传到极限时产生缺口，说明该证明只用下列在极限中仍然成立的事实。
+
+\begin{itemize}
+\item 第 4 节的 $G'=-E$ 只须取积分式。对任意两条内特征之间的截面，把 $V+\int p/u\dx$ 的变化写成 $-\iint((p/u)^2+w^2)\dxdt$。由较早紧段上的一致收敛与特征连续依赖可直接取极限。贴边时先移入内部再取极限。
+\item 第 5 节使用 (4) 及流导数 $\dot J=\pm wJ$。流导数由 $u\in C^1$ 即得。该节的标签不等式也可在较早紧段上取极限。
+\item 第 6 至 12 节使用保序、标签像长度、以上积分式、沿线的四次根能量及一维积分不等式。极限锥底 $u$ 有正下界，$p,w$ 连续，故底边常数有限。各次取子区间及向过去回溯都在正值区进行。
+\end{itemize}
+于是上述小宽度不可能。$r_\pm$ 正部有统一界，第 3 页给出引理 1 的其余结论。\done
+
+\pp{06\quad 穿零坐标}{把两族的速度同时化为常数加同一漂移}
+本节让 $U$ 带符号，必要时整体变号使 $p=U_t>0$。写 $w=U_x,\ X=U_{xx},\ Z=U_{xt}$。取 $y=U$ 作时间坐标，令
+\[
+    t=\phi(x,y),\quad r=y^2/2,\quad z=yw,\quad
+    J=(p^2-z^2)/p,\qquad \eta(x,y)=\int_0^x J(\xi,y)\,\dd\xi .
+\]
+先假设 $p>|z|$。坐标原点可平移。分别在 $y<0$ 和 $y>0$ 上使用 $(\eta,r)$，写 $c=\partial_r\eta|_x-z/p$。令 $A=p_\eta,\ B=z_\eta$。
+
+\lead{在两侧都有
+\[
+ \begin{aligned}
+  c_\eta&=-2w^2/(p^2-z^2),\qquad c(0,r)=-z(0,r)/p(0,r),\\
+  (\partial_r+c\partial_\eta)p&=B,\qquad
+  (\partial_r+c\partial_\eta)z=A+z/(2r),\\
+  Z&=p A+z B,\qquad yX=p B+z A .
+ \end{aligned}\tag{6}
+\]
+因而漂移的一阶空间导数不含解的二阶导数。}
+
+\sect{推导}
+因 $\phi_y=1/p,\ \phi_x=-w/p$，在等振幅截面上有 $JA=Z-z yX/p,\ JB=yX-zZ/p$，解出最后一行。固定 $x$ 对 $r$ 求导，$p_r=yX/p,\ z_r=Z/p+z/(2r)$，故得第二行。第一行由
+\[
+        \dd\eta=p\,\dd x+y^2w\,\dd t+c\,\dd r,\qquad
+        p_t-(y^2w)_x=-2y w^2
+\]
+取外微分得到。此处微分形式在物理平面上计算。
+
+在同一 $\eta$ 比较两侧，$p,z$ 的光滑性给出 $A(+|y|)-A(-|y|)=O(y^2)$，$B(+|y|)+B(-|y|)=O(y^2)$。第一式用了 $p_y|_x=0,\ J_y|_x=0$ 于 $y=0$。这些余项暂可依赖各个光滑解，最终估计不使用其常数。
+
+\pp{07\quad 线性估计}{同一频率在穿零两侧的比较}
+把 (6) 对 $\eta$ 求导。先在整条实线上处理线性系统
+\[
+     A_r+(cA)_\eta=B_\eta,\qquad
+     B_r+(cB)_\eta=A_\eta+B/(2r).                              \tag{7}
+\]
+先由 $r=1/2$ 走到 $r=\epsilon>0$，再反向从 $\epsilon$ 走到 $1/2$。在连接处保持 $A$，把 $B$ 变号。两段的漂移可不同，假定 $|c|+|c_\eta|\le L$，分段光滑。下文以 $F=(A,B)$ 记这一对量。
+
+\lead{\textbf{引理 2}\quad 对紧支光滑数据，两段上都有
+\[
+       \|A(r)\|_2+r^{-1/4}\|B(r)\|_2
+                   \le C_L\|F_{\rm in}(1/2)\|_2 .               \tag{8}
+\]
+常数与 $\epsilon$ 及漂移的高阶导数无关。}
+
+\sect{频带交换子}
+用光滑非齐次二进分解 $\Delta_N$，$N=1,2,4,\ldots$，最低频带为低通，其余支于 $N/2\le|\xi|\le2N$。记 $a=\Delta_N A,\ b=\Delta_N B$，将 (7) 投影后写成
+\[
+  a_r+ca_\eta=b_\eta+g_1,\qquad b_r+cb_\eta=a_\eta+b/(2r)+g_2.
+\]
+置 $f_N=\|(g_1,g_2)\|_2$，则
+\[
+                    \|(f_N)_N\|_{\ell^2}\le C L\|F\|_2 .        \tag{9}
+\]
+具体地，对 $\Delta_N(c_\eta F)$ 用 Plancherel。对 $[\Delta_N,c]F_\eta$ 把输入分为三类。频率 $M\asymp N$ 时用卷积核的一阶绝对矩 $C/N$。若 $M<N/8$，只有 $c$ 在 $N$ 附近的频率有贡献，其一致范数至多 $CL/N$，给出 $CL(M/N)\|\Delta_M F\|_2$。若 $M>8N$，先把所有这类输入合在一起，改写为下一页的两项。
+
+\pp{08\quad 高频估计}{在能量中加一个低一阶的修正项}
+令 $F_{>8N}=\sum_{M>8N}\Delta_M F$。高频输入的两项为
+\[
+ \partial_\eta\Delta_N(c F_{>8N})-\Delta_N(c_\eta F_{>8N}).
+\]
+第一项逐带用 $c$ 在 $M$ 附近的部分，得 $CL(N/M)\|\Delta_M F\|_2$。第二项将 $F_{>8N}$ 换为 $F$ 后用 Plancherel，扣回的低频输入中，$M<N/8$ 部分不能单独按绝对值求和。为此用下面的平方和估计。
+
+\sect{低频与有界函数的乘积}
+对 $d\in L^\infty$，有
+\[
+ \sum_N\|(\Delta_N d) F_{<N/8}\|_2^2
+                           \le C\|d\|_\infty^2\|F\|_2^2 .
+\]
+确实，对于长度为 $l$ 的区间 $I$，将 $d$ 分成 $2I$ 内外两项。内部用 Plancherel，外部用核衰减 $C(Nl)^{-2}$，得到
+$\sum_{N\ge1/l}\int_I|\Delta_N d|^2\da\le C l\|d\|_\infty^2$。
+若 $|F_{<N/8}(\eta)|>s$，核衰减给出 $|\xi-\eta|<1/N$ 时 Hardy--Littlewood 极大函数 $\mathcal M F(\xi)>c s$。对这个开集的各分支用前一界，按 $2s\ds$ 积分并用极大函数的 $L^2$ 界即可。在 $\Delta_N(d F_{<N/8})$ 中只需保留 $d$ 在 $[N/4,4N]$ 附近的频带，故对有限个相邻频带用此界，再用 $\Delta_N$ 的 $L^2$ 有界性即可。取 $d=c_\eta$，配合可求和的频率比即证 (9)。
+
+\sect{高频修正}
+令 $E_N^2=\int(a^2+b^2)\da$，$l_N=\int(\partial_\eta^{-1}a)b\da$，后者只在 $N>1$ 定义。分部积分得
+\[
+ (E_N^2)'=\|b\|_2^2/r+O(L E_N^2+E_N f_N),\quad
+ l_N'=\|b\|_2^2-\|a\|_2^2+l_N/(2r)+O((L E_N^2+E_N f_N)/N).
+\]
+第二式可用带有稍宽光滑截断的 $\partial_\eta^{-1}$，其算子范数为 $C/N$，核的一阶绝对矩为 $C/N^2$。故与 $c$ 的交换子作用在 $a_\eta$ 上的范数至多 $CL E_N/N$。
+
+\pp{09\quad 引理 2 的证明}{入射增益和出射代价相消}
+令 $t_N=\min(1/2,C_0/N)$，其中 $C_0$ 是充分大的绝对常数。在 $r\ge t_N$ 且 $t_N<1/2$ 时，
+\[
+ \mathcal E=E_N^2-l_N/(2r)\asymp E_N^2,\quad
+ |\mathcal E'-\mathcal E/(2r)|
+          \le C\{(L+1/(Nr^2))E_N^2+E_N f_N\}.
+\]
+因 $\int_{t_N}^{1/2}(Nr^2)^{-1}\dr\le1/C_0$，故高频段任一方向都有
+\[
+ r^{-1/4} E_N(r)\le C_L\left(s^{-1/4} E_N(s)
+                  +\int_{[s,r]}v^{-1/4}f_N(v)\,\dd v\right),
+\]
+其中区间积分按正长度计算。若在此段内反折，变号只改变一个绝对常数。
+
+\sect{低频段}
+令 $M_N=E_N^{\rm in}(1/2)+\int v^{-1/2}f_N(v)\,\dd v$，积分只取从起点至当前的两段路程，按正长度计。入射时由第 8 页第一式中有利的符号，$r\le t_N$ 时 $E_N\le C_L t_N^{1/4}M_N$。沿漂移积分 $b/\sqrt r$ 的方程，得到
+\[
+ \frac{\|b(r)\|_2}{\sqrt r}\le C_L\left(\frac{\|b(t_N)\|_2}{\sqrt{t_N}}
+ +\int_r^{t_N}\frac{CN E_N(v)+f_N(v)}{\sqrt v}\,\dd v\right)
+ \le C_L t_N^{-1/4}M_N .
+\]
+此界在反折处保持。出射时对 $\|a\|_2+\sqrt{t_N/r}\|b\|_2$ 作同一估计，增长系数至多 $C(L+N\sqrt{t_N/r})$，积分有界。于是两侧低频段都有
+$E_N\le C_L t_N^{1/4}M_N,\ \|b\|_2\le C_L r^{1/4}M_N$。
+
+接回高频段，得到 $E_N+r^{-1/4}\|b\|_2\le C_L M_N$。平方求和，用 (9) 和积分型 Grönwall 不等式，因两段上 $r^{-1/2}$ 的积分有共同上界，即得 (8)。\done
+
+\pp{10\quad 局部穿零估计}{回到实际的反函数图}
+把 $|y|\le1$ 作为归一化范围，设 $y=-1$ 时在 $|x|\le12$ 上有
+\[
+ \|p-1\|_\infty+\|w\|_\infty+
+                 \|\partial_x(p,z)|_{y=-1}\|_2\le\alpha .       \tag{10}
+\]
+最后取沿截面的导数。沿 $y$ 增大令区间缩为 $|x|\le12-4s$，其中 $s=1/2+\sg(y)y^2/2$。
+\lead{\textbf{引理 3}\quad 当 $\alpha$ 充分小时，反函数图可在这些区间上一直取到 $y=1$，且
+\[
+ |p-1|+|w|\le C\alpha,\qquad
+ \|Z\|_{L^2(\dd x)}+\sqrt{|y|}\,\|X\|_{L^2(\dd x)}\le C\alpha
+                 \quad (0<|y|\le1).                            \tag{11}
+\]
+这里使用\ret 已构造的逐段光滑解，初始截面在即将穿零的一侧。}
+
+\sect{局部化引理 2}
+先自举 $|p-1|+|w|\le1/4$。此时 $J$ 与一可比，(6) 的漂移及其 $\eta$ 导数有绝对上界。沿 (7) 两族特征的 $|\dd x/\dd r|$ 为 $1/|p\pm z|\le2$。故上述缩小区间的两侧都是流出边。在 $\eta$ 中把 $c$ 延到全线，保持有界和统一的 Lipschitz 界，初始 $A,B$ 延拓的 $L^2$ 范数取到至多原来的两倍。可在稍小区间上光滑截断数据，漂移在线段外用端值延拓并光滑逼近。也可在原区间外极短的一段内光滑截断其空间导数，再用积分延拓。仅对各个光滑解操作，无须高阶界一致。
+
+入射侧由有限传播直接使用 (8)。出射侧先在 $r=\epsilon$ 把线性解的 $B$ 反号，和真实出射数据在公共区间上的 $L^2$ 误差为 $O(\epsilon)$，见第 6 页。两侧的 $\eta$ 端点若略有差别，先在缩小区间内再留任意固定余量，最后令余量趋零。由 (7) 的普通平方能量估计，误差至固定 $r$ 最多放大 $C(r/\epsilon)^{1/2}$ 倍。故令 $\epsilon\downarrow0$ 后 (8) 对实际解成立。
+
+\pp{11\quad 引理 3 的证明}{从截面能量恢复空间斜率}
+由 (6)、(8) 得各截面上
+\[
+ \|A\|_2\le C\alpha,\quad \|B\|_2\le C\alpha\sqrt{|y|},\quad
+ \|Z\|_2+\sqrt{|y|}\,\|X\|_2\le C\alpha .
+\]
+这些范数可用 $\dd x$ 或 $\dd\eta$。固定 $x$ 对 $y$ 求导得 $w_y=Z/p,\ p_y=y^2X/p$。沿截面求导则 $w_x|_y=JB/y,\ p_x|_y=JA$。因此
+\[
+ \|(p,w)_y\|_2\le C\alpha,\qquad
+ \|\partial_x(p,w)|_y\|_2\le C\alpha |y|^{-1/2}.
+\]
+在同号、$h/2\le|y|\le h$ 的两个截面上，把 $(p,w)$ 限制到共同区间。两值之差的 $L^2$ 范数至多 $C\alpha h$，空间导数之差至多 $C\alpha h^{-1/2}$。一维插值给出一致范数至多 $C\alpha h^{1/4}$。由二进求和，从 $y=-1$ 到零再到任一出射截面，累计变化至多 $C\alpha$。零处用单份解的连续性即可。
+
+这严格改进自举。因 $p>0$，反函数在每个点可继续。若沿竖线接近当前正负两段的时间上界，入射段的下一个端点恰为零，出射段若已到下一零点则不可能仍保持递增。故在\ret 的逐段解中没有其他停止原因。由紧性闭合到整个区域。\done
+
+\sect{两个直接后果}
+一是按 $\dd t=\dd y/p$ 换元，因 $\int_0^1 y^{-1/2}\dy<\infty$，穿零区域中 $\iint |wX|\dxdt$ 有界。这里只用了截面 $L^2$ 范数的一次方。
+
+二是固定 $y\ne0$ 的截面上有二阶能量界，且 $|y\phi_x|=|z/p|<1$。在较小的内区间上，任意满足 $|y|\ge b>0$ 的水平时间截面部分也有统一能量界。因 $p>|z|$，$U$ 沿允许曲线严格递增。对入射部分从 $y=-1$ 向前积分第 3 页的能量，对出射部分从 $y=1$ 向后积分。用相应的内缩特征边界，沿途 $|y|\ge b$，底面通量不超过两倍截面能量。可只在 $|x|\le4$ 上取水平截面，两端的余量大于所需的传播宽度。
+
+\pp{12\quad 从一个正值区到下一张图}{如何取得大小一致的穿零邻域}
+说明引理 1 和引理 3 的衔接。假设在一个固定小方框内，当前正值层中各点反推至同一较早截面 $t=s$ 的正值三角形都满足 (2)，并且 $t-s$ 有正下界。缩小方框时只需给中心点留固定的空间和向过去的时间余量。
+
+若中心附近某点在层内且振幅很小，令 $U=-u$，从该点在竖线上反推到 $U=-\delta$。由 (3) 和引理 1 的横截性，当所选点的振幅小于 $\delta/2$ 时，所需时间介于 $c\delta$ 和 $C\delta$ 之间。$\delta>0$ 可按上述统一常数及方框余量选取。取 $p_*=U_t$ 在这个较早点的值，则 $c\le p_*\le C$。
+
+\sect{入射图的宽度和能量}
+以该点横坐标 $x_c$ 为中心，在 $|x-x_c|\le12\delta^2/p_*$ 上跟踪等值图 $U=-\delta$。因为图的斜率绝对值至多 $C\sqrt{1+|\log\delta|}$，这段图上的时间变化为 $o(\delta)$，故仍在所选点以前。横截性和层边界上 $u=0$ 保证可以沿整段图继续。图上 $|u\phi_x|\le1/2$。
+
+从两端反推特征到 $s$。当所夹区域都在这一层内时，第 3 页能量式给出
+\[
+             \int e(x,\phi(x,-\delta))\dx\le C .
+\]
+确实，图上通量至少是 $e/2$，而任一下截面的能量由底边能量和 Grönwall 不等式控制。图下区域可由图上各点的反向三角形取并得到。第 14 页将保证整个底部严格为正且能量有界。
+
+\sect{缩放}
+用 $\delta^2/p_*,\ \delta/p_*,\ \delta$ 分别作横距、时间和振幅的单位。新 $p,w$ 分别为 $U_t/p_*,\ \delta U_x/p_*$，方程不变。由第 6 页截面微分式，(10) 中导数的 $L^2$ 范数至多 $C\delta$，$p$ 的振荡也至多 $C\delta$。因此可取 $\alpha=C\delta\sqrt{1+|\log\delta|}$，固定充分小的 $\delta$ 即可使用引理 3。
+
+\pp{13\quad 逐层归纳的准备}{初始零集与各层的起始部分}
+以下对整个初值类作估计。允许常数依赖 $M,R$、固定的层编号以及任意固定时限 $B$。由一维 Sobolev 不等式，$|f|,|f'|$ 及 $f'$ 的 $1/2$ 阶连续模有统一界。
+\sect{只需在初始振幅有下界的点附近开始}
+由\prev 定理 B，存在 $a>0$ 使 $0<|f(x)|\le 2a$ 时 $\gamma_1(x)>B+1$。确实，将该定理中的时限取为 $B+2$，在半径 $C|f(x)|$ 上的斜率振荡至多 $C\sqrt{|f(x)|}$，其方差条件成立。该稿第 6 页的仿射比较在逐段解上仍有效。可以截到比较三角形中首次出现时间零点以前，严格改进的自举使这样的首次零点不可能出现。三角形底边上位移远离零，整个底边都在同一非零分支。
+
+对第一段 $D_0$，以下只在 $|f|\ge a$ 的部分要求估计。反推到初始线时，如需稍大的区域，可直接用 $0<|f|\le2a$ 上 $u\le 2|f|$。沿允许路径在该部分有 $|\dd\log|f|/\dd t|\le2\|f'\|_\infty$。故从 $|f|\ge a$ 出发的反向三角形，底边 $|f|$ 有统一正下界。引理 1 适用于每一个这样的三角形，能量初值由 $\|f f''\|_2$ 控制。对 $|f|\ge 2a$ 的点尚有固定的空间余量。
+
+\sect{归纳起点}
+所有 $\gamma_1\le B$ 的图点都可从下方逼近，在第 12 页取 $s=0$。时间余量由初始下界及 (3) 中 $p$ 的界保证。于是每个这样的图点都有统一大小的穿零邻域。此结论对任意有限 $B$ 成立。
+
+所谓统一邻域，指图点周围有固定宽度和高度的方框处在引理 3 的内区，$|U_t|$ 有正下界，$|U_t|+|U_x|$ 有上界，曲率积分及离零水平截面能量由第 11 页控制。方框存在是因为尺度已固定，图的斜率和 $1/|U_t|$ 均有界。
+
+\pp{14\quad 逐层归纳}{把底边统一取在严格正值部分}
+设在每个有限时限内第 $i$ 张图已有统一邻域，$i\ge1$。在 $D_i$ 上取正号。由\ret 第 18 节的出发图通量公式，在 $t\le B+1$ 时
+\[
+      u(x,t)^2\le\int_c^d |U_t(\xi,\gamma_i(\xi))|\,\dd\xi\le C .
+\]
+底弧投影在 $\{\gamma_i\le B+1\}$ 内。于是反推速度有统一上界。
+
+\sect{逐步向前的性质}
+对这一层在 $0\le t\le b$ 要求下列共同估计。允许各时限有不同的常数。
+\begin{itemize}
+\item $|p|+|w|\le C$。存在 $\kappa>0$ 使 $0<u\le\kappa$ 时 $|p|\ge\kappa$。
+\item 对每个 $d>0$，每个水平截面在 $u\ge d$ 的部分有 $\int e\dx\le C_d$。
+\item $K_i(b)\le C$，且 $\gamma_{i+1}\le b$ 的点都有第 13 页的统一穿零邻域。
+\end{itemize}
+这些性质在充分短时限成立，因为起始图前此层为空，图后有统一邻域。反设有效时限的上确界 $\tau\le B$。下面说明在 $\tau$ 附近也有统一估计。
+
+\sect{选取稍早的水平底边}
+若所选层内点距出发时刻很近，已在起始图的统一邻域。其余点 $(x_0,t_0)$ 有 $t_0-\gamma_i(x_0)\ge h>0$，其中 $h$ 可固定。先限 $|t_0-\tau|<h/8$。由出发图的统一邻域，在 $|x-x_0|\le l$ 内，整段出发图都在 $\tau-h/2$ 以前，其中 $l>0$ 固定。选 $\max(0,\tau-h/4)<s<\tau$ 使 $2C(\tau-s)<l/2$，$C$ 是层内速度上界。再限 $|t_0-\tau|<(\tau-s)/4$，就给所有邻近反向三角形留下空间余量。
+
+从附近任一当前层内点反推，三角形直到 $s$ 全部为正。确实，此处都已出发，若有点已返回，其静止延长线不能再离开返回区进入正值三角形，见\ret 第 18 节。取 $s'=(s+\tau)/2$，下页用 $s'$ 处已有的估计给出整个底面的正下界。
+
+\pp{15\quad 定理 A 的证明}{完成一次穿零，同时保留下一层所需的估计}
+在 $s$ 处若 $u$ 很小且 $p>0$，沿竖线向过去，$u$ 保持小而 $p\ge\kappa$，故刚刚出发，与时间余量矛盾。若 $p<0$，沿仍在三角形内的允许路径走到 $s'$。在足够小的振幅下 $u|w|\le\kappa/2$，故 $\dot u\le-\kappa/2$，又因 $p$ 不会在此范围内变号，将过早返回，仍矛盾。因此底面可取正下界
+\[
+ d<\min\{\kappa,\kappa/(2C),\kappa h/4,\kappa(s'-s)/2\},
+\]
+其中 $C$ 为 $s'$ 以前的斜率上界（可增至一）。第 14 页第二项给出底面能量界。这里对所有相邻三角形使用同一水平截面上的积分上界。
+
+\sect{覆盖整个时段}
+引理 1 现在适用于所选点附近所有正值反向三角形。对足够小的振幅，用第 12 页和引理 3 得到统一穿零邻域。具体地，先固定 $\delta$ 再把小振幅阈值取到远小于 $\delta$，使所选点在图的内区。对返回图本身从过去取极限，得到同一大小的邻域。
+
+在其余部分振幅有固定正下界，由 (3) 及 $p$ 的界，所选点周围有固定大小的严格正值方框。该框内的每个水平截面向过去取两条外侧特征，在两侧之间积分能量式。区域是各点反向三角形的并，$r_\pm$ 均有上界。故截面能量有界，也就控制了 $\iint |w X|\dxdt$。在出发与返回图附近，这两种积分则由第 11 页控制，其中水平截面只要求估计 $u\ge d$ 的部分。
+
+以上方框均有统一的内半径。把 $[-R,R]$ 与 $\tau$ 附近一小段时间的乘积分成直径小于内半径的网格，每个碰到本层的格子只须一个方框。图点也可从层内逼近。故三个性质同时越过 $\tau$，矛盾。于是第 $i+1$ 张图及 $K_i(B)$ 的估计对任意有限 $B$ 成立。按层归纳并求有限和即得 (1)。\done
+
+\sect{估计中保留了什么}
+每次传递只把一个严格正值截面上的 $Z,u X$ 的平方积分交给下一步。第 10 页通过 $r=\epsilon$ 时用到的单份解的光滑常数在取极限后消失。第 4 页的紧性和本页的覆盖均未给出多项式层数界。
+
+\pp{16\quad 固定编号的额外结论}{穿零图及穿零速度的分数阶估计}
+令 $v_i(x)=|U_t(x,\gamma_i(x))|$。穿零点附近两种二阶量的频率权重不同。把第 9 页的低频估计保留到零处，会得到以下结论。
+
+\lead{\textbf{推论}\quad 在定理 A 的初值类中，每个固定 $i\ge1$ 都有 $l>0$ 和 $C<\infty$。若 $\gamma_i(x_0)\le T$，则 $I=(x_0-l,x_0+l)\subset O$，且
+\[
+ \|\gamma_i\|_{H^{7/4}(I)}+\|v_i\|_{H^{5/4}(I)}
+                     +\|1/v_i\|_{L^\infty(I)}\le C .           \tag{12}
+\]
+常数允许依赖 $i,M,R,T$。}
+
+\sect{先在入射侧的整线延拓中取极限}
+沿用引理 3 的归一化。只取第 10 页向零行进的那一段，漂移和数据一次延拓好。由 (8)、(9)，第 9 页 $M_N$ 中的积分可一直取到零且 $\sum M_N^2\le C\alpha^2$。由 (7)，$A$ 和 $B/\sqrt r$ 的 $r$ 导数在 $H^{-1}$ 中的范数分别至多 $C\alpha$ 和 $C\alpha/\sqrt r$，故在该空间有极限。内区的极限就是光滑解的迹，$B/y$ 对应 $w_\eta$。
+
+对每个固定频带，最终 $r<t_N$。于是第 9 页给出
+\[
+ \|\Delta_N A(0)\|_2\le C N^{-1/4}M_N,\qquad
+ \|\Delta_N(B/y)(0-)\|_2\le C N^{1/4}M_N .
+\]
+平方求和给出 $p_\eta\in H^{1/4},\ w_\eta\in H^{-1/4}$ 的局部一致界。用内部截断，结合 $p,w$ 的一致界及 $p_\eta$ 的 $L^2$ 界，得到 $p\in H^{5/4},\ w\in H^{3/4}$。
+
+\sect{换回原横坐标}
+在零图上 $\eta_x=p$ 有正下界和上界。双 Lipschitz 换元保持 $0<s<1$ 的 $H^s$ 界，直接由差商二重积分可见。对 $p$ 先得 $H^1$ 界，再用 $(p|_{y=0})_x=p_\eta p$。因 $p$ 有 $1/2$ 阶连续模，乘以它保持 $H^{1/4}$。最后用 $\gamma_i'=-w/p$ 及有界函数的差商乘积式即得 (12)。\done
+
+\pp{17\quad 较低正则性下的限制}{首次穿零后一层的曲率也可能集中}
+\lead{\textbf{定理 B}\quad 取任意非零光滑紧支背景初值 $f$，令 $T=m_1(f)$ 为其首次新增零点时刻。存在共同紧支集内的光滑 $g_j$，解光滑超过 $T$，在 $[0,T]$ 每条初始非零竖线至多穿零一次，且
+\[
+ \|g_j-f\|_{C^1}+\|g_j''-f''\|_1\to0,\qquad
+   K_1^{g_j}(T)\ge c_f/\delta_j,\quad
+           \delta_j=T-m_1(g_j)\downarrow0                       \tag{13}
+\]
+（必要时选子列）。甚至只需在宽 $O_f(\delta_j^2)$、时长 $\delta_j$ 的矩形内计入这一代价。}
+
+\sect{从一条线到一小块面积}
+用\src{wave_1d_c1_endpoint}{第 20 稿}定理 A 的序列。由该稿定理 B，$\delta_j\to0$。该稿第 31、32 节证明，取最左的首次零点 $x_*$，从 $(x_*,T)$ 反推到实际第一张图的两条特征中，有一条满足 $\int |U_x|\dt\ge c>0$。沿线时长不超过 $\delta_j$。由该定理 $|U_t|\le M_f$，故 $D_1(T)$ 上 $u\le M_f\delta_j$，这条线的横距不超过 $M_f\delta_j^2$。
+
+只保留线上 $d=|U_x|\ge c/(2\delta_j)$ 的时刻，仍有 $\int d\dt\ge c/2$。在每个这样的时刻，向 $u$ 增大的方向走到斜率绝对值首次降至 $d/2$。在此之前不会碰到层边界，且所走距离至多 $2M_f\delta_j/d$。沿这段对斜率平方积分得到
+\[
+ \int |u_x|(-u_{xx})_+\dx\ge 3d^2/8 .
+\]
+因而在 $|x-x_*|\le(M_f+4M_f/c)\delta_j^2$ 内，时间积分后由 Cauchy 不等式得到至少 $3c^2/(32\delta_j)$。\done
+
+\sect{结论范围}
+(13) 排除了由共同支集、$C^1$ 界和二阶导数 $L^1$ 界统一控制 (1) 的方案。它并不说明 $L^2$ 是唯一可行的指数，也未否定对固定初值的目标。由 (1) 到 $O_{f,T}(n^2\log(n+1))$ 的增长控制仍为空缺。一维原题未判定。
+\label{end}
+\end{document}

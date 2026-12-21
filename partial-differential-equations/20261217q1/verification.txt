@@ -981,3 +981,36 @@ paired chain rule PASS
 quadratic energy PASS
 critical polynomial PASS
 25 exact checks passed
+
+=== verify_wave_1d_h2_layers.py.out ===
+logarithmic derivative 1 PASS
+fourth root 1 PASS
+transport 1 PASS
+energy outflow 1 PASS
+logarithmic derivative -1 PASS
+fourth root -1 PASS
+transport -1 PASS
+energy outflow -1 PASS
+first flux PASS
+second energy PASS
+mixed derivative PASS
+spatial curvature PASS
+compatibility of drift PASS
+p equation PASS
+z equation PASS
+section Jacobian PASS
+zero derivative p PASS
+zero derivative J PASS
+speed on section 1 PASS
+speed on section -1 PASS
+uncorrected mode energy PASS
+inverse derivative pairing PASS
+corrected mode energy PASS
+low frequency factor PASS
+reflection of cross term PASS
+spatial interpolation PASS
+wave scaling PASS
+derivative norm scaling PASS
+slope drop PASS
+last layer lower bound PASS
+30 exact checks passed
