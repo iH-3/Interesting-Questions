@@ -892,3 +892,36 @@ upper mass unit PASS
 last graph density PASS
 endpoint primitive PASS
 44 exact checks passed
+
+=== verify_wave_1d_crossing_cost.py.out ===
+area Jacobian PASS
+first log derivative PASS
+second log derivative PASS
+mixed logarithm pq PASS
+mixed logarithm qp PASS
+mixed square pq PASS
+mixed square qp PASS
+first Riccati remainder PASS
+second Riccati remainder PASS
+central derivative PASS
+difference of traces PASS
+transport along minus family PASS
+transport normalized PASS
+tangent gap PASS
+density conversion PASS
+quadratic tail PASS
+rescaled P PASS
+rescaled density degree PASS
+measure after dilation PASS
+Holder dual exponent PASS
+subcritical gap PASS
+layer cake constant PASS
+time scaling PASS
+secant overlap PASS
+forward error factor PASS
+descending speed error PASS
+ascending speed error PASS
+cancellation of amplitude PASS
+Gaussian spatial variable PASS
+time substitution PASS
+30 exact checks passed

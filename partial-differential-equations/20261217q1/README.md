@@ -8,6 +8,30 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 72 稿　穿零代价与振幅下降时间
+
+[研究稿](wave_1d_crossing_cost.pdf)（15 页，[TeX](wave_1d_crossing_cost.tex)，[核验程序](verify_wave_1d_crossing_cost.py)）从第 16 稿的穿零判据和第 52 稿的双向特征坐标出发。设解在 $[0,T)$ 光滑，$T<\infty$。
+
+**同心区间上的累计斜率。** 对每个 $f(x_0)\ne0$，取 $R$ 使中心半径 $R$ 的区间包含初值支集。记 $r_k=2^{-k}R$。若在每个这样的点都有
+
+$$
+ a_r(t)=\frac1{2r}\int_{x_0-r}^{x_0+r}|U_x(x,t)|\,\mathrm dx,\qquad
+ \sum_{k=0}^K\int_0^T a_{r_k}(t)^2\,\mathrm dt=O(K^2\log K),
+$$
+
+则解可以光滑延拓过 $T$。定理 B 用振幅最后一次达到指定值后首次减半的时间作估计，允许相邻峰值之比任意小。这里先平均绝对值再平方，保留了平均斜率。在空间偶对称中心，若第 34 稿的累计方差为 $O(K^2\log K)$，便可排除该点的穿零累积。
+
+**每轮的局部估计。** 第 2 至 7 页在同一中心竖线的一段上选出特征四边形，得到允许时空权重的分布下界。第 14 页只在首次穿零之后检验。置 $\mathrm d\mu=|U|\,\mathrm dx\,\mathrm dt$，$Q=|U_x|^2/(|U_t|+|U|\,|U_x|)$，在零集和分母为零处取零。光滑延拓等价于
+
+$$
+ \lim_{s\uparrow T}\sup_{\lambda>0}\lambda^2
+ \mu\{(x,t): f(x)\ne0,\ \max(s,\gamma_1(x))<t<T,\ Q>\lambda\}=0.
+$$
+
+**检验第 55、56 稿。** 若任一中心运动能由全空间解实现，则 $F_T(x)=\int_0^T|U_x(x,t)|\,\mathrm dt$ 必满足 $\int_{-r}^r F_T(x)\,\mathrm dx\ge c\sqrt r$。只在各自的已知区域内积分，两者都恰有 $F_{\rm loc}(x)\sim C|x|^{-1/2}$，常数见式 (24)。
+
+尚未从一般初值推出所需上界，也未将任一候选的全部轮次接回同一份紧支光滑初值。
+
 ## 第 71 稿　相邻两层的穿零速度积分与外侧交点的位置
 
 [研究稿](wave_1d_two_layers.pdf)（18 页，[TeX](wave_1d_two_layers.tex)，[核验程序](verify_wave_1d_two_layers.py)）沿用第 56 稿的固定参数和第 70 稿后研判的两条实际右边界 $R_i,R_{i+1}$。记 $x_{k,l}$ 为 $R_l$ 在第 $k$ 张零点图上的横坐标，$M_{k,i}$ 为该图上从 $x_{k,i}$ 到 $x_{k,i+1}$ 的穿零速度 $|U_t|$ 的空间积分，$g_{k,i}=\log(M_{k+1,i}/M_{k,i})$。
@@ -1160,7 +1184,7 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[五十九页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[六十页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
@@ -1195,8 +1219,9 @@ $$
 | 下方零点图能延多远 | [第 70 稿](wave_1d_zero_graph.pdf)第 3 至 12 页求交点以后的数据，第 13 至 19 页解到固定幂长度，第 20 至 27 页接回原边界并确定新发射零点的时间方向。 |
 | 如何比较两条实际边界 | [第 70 稿后研判](20261217q1_review_70.pdf)第 3 至 7 页给出速度积分与所需的放大，第 13 至 16 页讨论固定图号的限制和两层的偏差。 |
 | 两层中哪一层偏离高斯公式 | [第 71 稿](wave_1d_two_layers.pdf)第 3 至 5 页计算上图积分，第 6 至 12 页求交点下界，第 13 至 18 页比较两层与同层内不同射线。 |
+| 不要求相邻峰值可比的延拓判据 | [第 72 稿](wave_1d_crossing_cost.pdf)第 8 至 11 页给出累计斜率条件，第 12、13 页检验两个候选中心运动，第 14 页给出穿零后的分布判据。 |
 
-四次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)和[第 70 稿后](20261217q1_review_70.pdf)。另见[五十九页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+四次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)和[第 70 稿后](20261217q1_review_70.pdf)。另见[六十页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1271,6 +1296,7 @@ $$
 | 69 | [空间反函数与原反向边界的进一步延拓](wave_1d_outer_inverse.pdf)（25 页） | [TeX](wave_1d_outer_inverse.tex) | [程序](verify_wave_1d_outer_inverse.py) |
 | 70 | [外侧零点图的幂次延拓与特征导数的变号](wave_1d_zero_graph.pdf)（27 页） | [TeX](wave_1d_zero_graph.tex) | [程序](verify_wave_1d_zero_graph.py) |
 | 71 | [相邻两层的穿零速度积分与外侧交点的位置](wave_1d_two_layers.pdf)（18 页） | [TeX](wave_1d_two_layers.tex) | [程序](verify_wave_1d_two_layers.py) |
+| 72 | [穿零代价与振幅下降时间](wave_1d_crossing_cost.pdf)（15 页） | [TeX](wave_1d_crossing_cost.tex) | [程序](verify_wave_1d_crossing_cost.py) |
 
 ## 编译与复核
 
@@ -1757,7 +1783,17 @@ python3 verify_wave_1d_two_layers.py
 
 程序核验 44 项代数、特征导数、积分与换元。图的覆盖、解析估计及完整延拓的假设见正文。
 
-[六十四组核验输出](verification.txt)
+第 72 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_crossing_cost.tex
+xelatex -halt-on-error wave_1d_crossing_cost.tex
+python3 verify_wave_1d_crossing_cost.py
+```
+
+程序核验 30 项恒等式、缩放与递推常数，另检查割线长度的有理数界。特征区域的选取、穿零两侧的递推及积分极限见正文。
+
+[六十五组核验输出](verification.txt)
 
 ## 一维数值试验
 

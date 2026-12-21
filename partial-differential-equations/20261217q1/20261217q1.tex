@@ -1682,4 +1682,32 @@ $\log(1/b_{\rm n})\asymp_\kappa\Lambda^2$，故第 66 稿的 $b_\lambda=o(b_{\rm
                  \frac{(1-(s/T)^4)^{3/2}}{s^3}\,\dd s.
 \]
 尚未求出 $R_{i+1}$ 在下图的交点和 $M_{k,i}$ 的实际值，一维原题未决。
+\newpage
+\paragraph{第 72 稿\quad 每一轮内的局部积分}
+设 $0<T<\infty$，解在 $[0,T)$ 光滑。取 $f(x_0)\ne0$，记 $u=|U|$。在中心相邻两个时间零点 $t_-<t_+<T$ 之间，用 $s=\int_{t_-}^t u(x_0,v)\,\dd v$ 标记中心竖线。可以选出长为 $L$ 的内部标签区间 $J$，其两端决定的特征四边形 $\mathcal Q_J$ 满足
+\[
+ \mathcal Q_J\subset\{|x-x_0|\le L\},\qquad
+ \iint_{\mathcal Q_J}|U_x|\,\dd x\,\dd t=c_0L ,
+\]
+其中 $c_0>0$ 为绝对常数。证明从第 52 稿的双向特征坐标出发。若积分与行程之比很小，则两族流导数与一的偏差在标签上有小的一次积分。由混合导数的符号，把区域上的估计带回中心，得到 $u(x_0,t(s))^2$ 在内部接近仿射函数。
+
+\paragraph{首次穿零之后的延拓判据}
+记 $\Gamma_{s,T}=\{(x,t): f(x)\ne0,\ \max(s,\gamma_1(x))<t<T\}$，
+$\dd\mu=u\,\dd x\,\dd t$。置
+\[
+ R_b=\frac{|U_x|^2}{|U_t|+u|U_x|+bu},\quad
+ \mathcal W(s)=\inf_b\sup_{\rho>0}\rho^2\mu(\Gamma_{s,T}\cap\{R_b>\rho\}) .
+\]
+在零集或分母为零处取零。允许 $b(x,t)\ge0$ 可测，几乎处处的 $x$ 满足 $\int_s^T b(x,t)\,\dd t\le1$。若能光滑延拓过 $T$，则 $\mathcal W(s)\to0$。否则，存在绝对常数 $c>0$ 使每个 $0\le s<T$ 都有 $\mathcal W(s)\ge c$。固定 $b=0$ 也成立。
+
+\paragraph{同心区间上的累计斜率}
+取 $R$ 使中心半径 $R$ 的区间包含初值支集，令 $r_k=2^{-k}R$。若在每个 $f(x_0)\ne0$ 处都有
+\[
+ a_r(t)=\frac1{2r}\int_{x_0-r}^{x_0+r}|U_x(x,t)|\,\dd x,\qquad
+ \sum_{k=0}^K\int_0^T a_{r_k}(t)^2\,\dd t=O(K^2\log K),
+\]
+则可光滑延拓。这里先平均绝对值再平方，无需相邻峰值比的下界。第 72 稿第 8 至 11 页的证明沿同一条竖线把下降速度传到下一次穿零的另一侧。
+
+\paragraph{两个候选中心运动}
+若实现这两稿中任一中心运动（第 55、56 稿），则$F(x)=\int_0^T |U_x(x,t)|\,\dd t$ 必满足 $\int_{-r}^r F(x)\,\dd x\ge c\sqrt r$。只在两稿各自已构造的区域内积分，有 $F_{\rm loc}(x)\sim C|x|^{-1/2}$。一般初值下的累计上界与候选解的完整延拓均未证明。
 \end{problemnote}
