@@ -953,3 +953,31 @@ amplitude exponent PASS
 downward secants PASS
 upward secants PASS
 25 exact checks passed
+
+=== verify_wave_1d_curvature.py.out ===
+vertical derivative PASS
+corrected balance 0 PASS
+corrected balance 1 PASS
+averaged derivative PASS
+half interval 1 PASS
+half interval -1 PASS
+corrected Jensen remainder PASS
+positive square 63 PASS
+positive square 27 PASS
+spatial change of level PASS
+square of spatial average PASS
+slope primitive PASS
+energy of affine error PASS
+side flux 1 PASS
+side flux -1 PASS
+error transport R PASS
+error transport S PASS
+radius choice PASS
+initial parameter matrix PASS
+paired density PASS
+paired density difference PASS
+paired flux difference PASS
+paired chain rule PASS
+quadratic energy PASS
+critical polynomial PASS
+25 exact checks passed
