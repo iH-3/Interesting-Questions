@@ -1053,3 +1053,55 @@ geometric recurrence K=5 PASS
 geometric recurrence K=12 PASS
 geometric recurrence K=35 PASS
 36 exact checks passed
+
+=== verify_wave_1d_low_amplitude.py.out ===
+direction +1 curved foot derivative PASS
+direction +1 Riccati PASS
+direction +1 fourth root identity PASS
+direction +1 label loss PASS
+direction +1 reverse log derivative PASS
+direction +1 velocity comparison PASS
+direction +1 squared flux PASS
+direction +1 linear flux PASS
+direction +1 active log weight PASS
+direction -1 curved foot derivative PASS
+direction -1 Riccati PASS
+direction -1 fourth root identity PASS
+direction -1 label loss PASS
+direction -1 reverse log derivative PASS
+direction -1 velocity comparison PASS
+direction -1 squared flux PASS
+direction -1 linear flux PASS
+direction -1 active log weight PASS
+weight mismatch PASS
+endpoint eigenvalue PASS
+slope threshold determinant PASS
+eigenvalue rationalization PASS
+loss balance PASS
+inverse x derivative of pi PASS
+inverse x derivative of h PASS
+fixed-x derivative includes 2jB PASS
+drift derivative PASS
+pi on the common drift PASS
+h on the common drift PASS
+outgoing speed +1 PASS
+exchange +1 PASS
+flow correction +1 PASS
+outgoing speed -1 PASS
+exchange -1 PASS
+flow correction -1 PASS
+no-switch mass PASS
+incoming damping PASS
+outgoing speed primitive PASS
+logarithmic curvature integrand PASS
+det V through degree 10, sign +1 PASS
+frequency parity, sign +1 PASS
+reflection diagonal order, sign +1 PASS
+reflection off-diagonal leading term, sign +1 PASS
+zero mean conjugation, sign +1 PASS
+det V through degree 10, sign -1 PASS
+frequency parity, sign -1 PASS
+reflection diagonal order, sign -1 PASS
+reflection off-diagonal leading term, sign -1 PASS
+zero mean conjugation, sign -1 PASS
+49 exact checks passed
