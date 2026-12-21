@@ -1382,3 +1382,54 @@ paths cut=True k=7 PASS
 paths cut=True k=8 PASS
 paths cut=True k=9 PASS
 78 exact checks passed
+
+=== verify_wave_1d_distortion_frequency.py.out ===
+mixed derivatives PASS
+Jacobian (X,s) PASS
+implicit equal height PASS
+two averages PASS
+two linear remainders PASS
+slope change of variables PASS
+middle velocity cancellation PASS
+ray identity -1 PASS
+monotone quotient -1 PASS
+ray identity 1 PASS
+monotone quotient 1 PASS
+quotient endpoints PASS
+buffer, time, and truncation constants PASS
+signed time and layer exponents PASS
+PDE scaling PASS
+units of D and K PASS
+endpoint scaling PASS
+box scaling PASS
+critical sixth power PASS
+smaller boxes PASS
+integrability and strict exponent comparisons PASS
+antisymmetry V=0 psi=1 PASS
+antisymmetry V=0 psi=2 PASS
+antisymmetry V=0 psi=3 PASS
+antisymmetry V=0 psi=4 PASS
+antisymmetry V=1 psi=1 PASS
+antisymmetry V=1 psi=2 PASS
+antisymmetry V=1 psi=3 PASS
+antisymmetry V=1 psi=4 PASS
+antisymmetry V=2 psi=1 PASS
+antisymmetry V=2 psi=2 PASS
+antisymmetry V=2 psi=3 PASS
+antisymmetry V=2 psi=4 PASS
+antisymmetry V=3 psi=1 PASS
+antisymmetry V=3 psi=2 PASS
+antisymmetry V=3 psi=3 PASS
+antisymmetry V=3 psi=4 PASS
+antisymmetry V=4 psi=1 PASS
+antisymmetry V=4 psi=2 PASS
+antisymmetry V=4 psi=3 PASS
+antisymmetry V=4 psi=4 PASS
+first order entropy PASS
+pure wave PASS
+critical coefficient PASS
+negative axis tangency PASS
+positive tail PASS
+natural energy divergence PASS
+4096 timing cases PASS
+45 symbolic groups and all rational comparisons passed

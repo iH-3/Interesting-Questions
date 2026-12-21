@@ -8,6 +8,34 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 82 稿　大对数伸缩的出现频率
+
+[研究稿](wave_1d_distortion_frequency.pdf)（25 页，[TeX](wave_1d_distortion_frequency.tex)，[核验程序](verify_wave_1d_distortion_frequency.py)）从第 81 稿的带符号伸缩下界出发。令 $u=|U|,\ w=u_x,\ \pi=-u_t,\ h=uw$，$t_j=\min\gamma_j,\ \Delta_j=t_{j+1}-t_j$。
+
+**定理 A。** 对每个 $j\ge2$ 及每个充分小的固定 $\beta>0$，在上一层有一段终止于第 $j$ 张图的物理特征，历时 $d\le24\Delta_j$，整段横坐标在 $\{\gamma_j\le t_{j+1}\}$ 内，且
+
+$$
+          |\log J|\ge c\beta,\qquad |h|\le\beta\pi .
+$$
+
+其中至少 $cd$ 长的时刻同时满足 $|h|/\pi\asymp\beta$、$\pi/u\asymp d^{-1}$、$|w|\asymp\beta/d$。第 24 页将结论定位到任意固定点的每一轮。
+
+**定理 B。** 用第 9 页放宽的截止时间选取各层首次达到阈值的特征段，令 $\lambda_j$ 为其历时倒数。在 $N\le j<2N$ 上，令 $\lambda_{2N}=0$。对二进数 $\lambda$，记 $E_\lambda$ 为指定下降区内满足 $|h|/\pi\asymp\beta,\ \pi/u\asymp\lambda$ 的点投影到时间轴的集合。对第 81 稿的量有
+
+$$
+\begin{aligned}
+ P_j&\le D_j+K_j\le C(\lambda_j+\lambda_{j+1}),\\
+ \#\{j:\lambda\le\lambda_j<2\lambda\}&\le C\lambda |E_\lambda|,\\
+ \sum_{j=N}^{2N-1}P_j&\le C\sum_{\lambda=2^k}\lambda^2|E_\lambda| .
+\end{aligned}
+$$
+
+**定理 C、D。** 第 11 至 20 页用两族标签的面积平均代替单条线上的测量。得到上一层下降区中空间斜率的时空弱 $L^6$ 必要下界，以及按振幅选取空间平均尺度的时间弱 $L^2$ 必要下界。
+
+**定理 E。** 第 21 至 23 页分类满足指定逐点增长估计的自主一阶非负能量。分类要求估计对任意局部光滑解成立，不能据此排除利用零初速度的估计。
+
+**尚未解决。** 对一般紧支光滑初值，仍缺少 $\sum_\lambda\lambda^2|E_\lambda|=O_{f,T}(N^2\log(N+1))$ 或第 20 页式 (34) 的较弱频率界。第 25 页列出已有的粗上界。
+
 ## 第 81 稿　入射伸缩与快速返回
 
 [研究稿](wave_1d_incoming_distortion.pdf)（25 页，[TeX](wave_1d_incoming_distortion.tex)，[核验程序](verify_wave_1d_incoming_distortion.py)）研究相邻两次最早穿零很接近时，同族标签必须发生多大的变形。设 $u=|U|$，$t_j=\min\gamma_j$，$\Delta_j=t_{j+1}-t_j$，$j\ge2$。
@@ -1414,11 +1442,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[七十四页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[七十六页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 81 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 82 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1460,8 +1488,9 @@ $$
 | 怎样估计第 78 稿的最优截断积分 | [第 79 稿](wave_1d_incoming_trace.pdf)第 1 至 14 页给出一般初值上界与入射质量判据，第 15 至 21 页检验临界指数并局部化 |
 | 连续穿零时怎样传递局部入射质量 | [第 80 稿](wave_1d_mass_transfer.pdf)第 1 至 18 页给出多层递推和累计判据，第 19 至 25 页计算真解的压缩率并保留主算子乘积 |
 | 快速返回对入射伸缩和振荡有何要求 | [第 81 稿](wave_1d_incoming_distortion.pdf)第 1 至 17 页给出带符号的伸缩与振荡下界，第 18 至 25 页检验真解和主算子在连续穿零时的放大 |
+| 大对数伸缩在连续层中出现多少次 | [第 82 稿](wave_1d_distortion_frequency.pdf)第 1 至 10 页控制发生次数及累计量，第 11 至 20 页给出面积判据，第 21 至 25 页讨论能量限制与固定点的连续返回 |
 
-五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[七十四页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[七十六页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1546,6 +1575,7 @@ $$
 | 79 | [入射集中与穿零图上的积分](wave_1d_incoming_trace.pdf)（21 页） | [TeX](wave_1d_incoming_trace.tex) | [程序](verify_wave_1d_incoming_trace.py) |
 | 80 | [多层入射传递与标签压缩](wave_1d_mass_transfer.pdf)（25 页） | [TeX](wave_1d_mass_transfer.tex) | [程序](verify_wave_1d_mass_transfer.py) |
 | 81 | [入射伸缩与快速返回](wave_1d_incoming_distortion.pdf)（25 页） | [TeX](wave_1d_incoming_distortion.tex) | [程序](verify_wave_1d_incoming_distortion.py) |
+| 82 | [大对数伸缩的出现频率](wave_1d_distortion_frequency.pdf)（25 页） | [TeX](wave_1d_distortion_frequency.tex) | [程序](verify_wave_1d_distortion_frequency.py) |
 
 ## 编译与复核
 
@@ -2135,7 +2165,17 @@ python3 verify_wave_1d_incoming_distortion.py
 
 程序核验 78 项，含同族伸缩、交点方程、两种端点核的多项式检验、反演符号、入射修正项、通量与有限路径重合。解析估计、极限及真解例子的论证见正文。
 
-[七十五组核验输出](verification.txt)
+第 82 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_distortion_frequency.tex
+xelatex -halt-on-error wave_1d_distortion_frequency.tex
+python3 verify_wave_1d_distortion_frequency.py
+```
+
+程序核验 45 组代数恒等式、若干有理数比较及 4,096 组时间窗，涉及沿线方程、尺度换元、反对称测试与一阶能量。连续性、指数矩和累计估计的证明见正文。
+
+[七十六组核验输出](verification.txt)
 
 ## 一维数值试验
 
