@@ -8,6 +8,41 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 84 稿后研判与第 85 稿
+
+[方向研判](20261217q1_review_84.pdf)（28 页，[TeX](20261217q1_review_84.tex)）回顾前 84 稿。[第 85 稿](wave_1d_weighted_layers.pdf)（26 页，[TeX](wave_1d_weighted_layers.tex)）继续研究完整区域中的反复穿零。两稿共用[核验程序](verify_wave_1d_weighted_layers.py)。
+
+**研究方向。** 若 $T=T_{\max}<\infty$，第 16、83 稿保证同一份初值存在一条固定竖线和一条固定物理特征，分别在 $T$ 前无限穿零。优先研究整个反向依赖区域中各条路径之间的联系。记 $M(t)=\|U_x(t)\|_\infty$。
+
+- 在 I 型界 $(T-t)M(t)\le K$ 下，考察穿零点 $(y,b)$ 的剩余时间 $\delta=T-b$、速度 $v=|U_t(y,b)|$ 和横距尺度 $r=v\delta^2$。研判定理 A 给出对数行波 $V=(x/s)F(\log|x|-c\log s)$，非零光滑周期剖面恰在 $c>3$ 时存在。该模型在静止零线上不光滑。定理 B、C 分别选出无静止零线的极限和穿零速度受幂次上界控制的极限，两种选法都排除了这一行波。两者未必得到同一个极限。
+- 若 $(T-t)M(t)$ 无界，先比较时段 $I$ 中全空间最早穿零时刻的个数 $N_I$ 与 $|I|\sup_I M$。第 85 稿定理 D 在 $N_I\to\infty$ 且 $|I|\sup_I M=O(N_I)$ 时给出全时极限。含中心的非静止分量内，每一条允许路径向过去都反复穿零。一般非 I 型情形尚未推出这一时段条件。
+
+**第 85 稿定理 A 至 C。** 对任意光滑存在时段 $[0,T)$，记第 $i$ 张穿零图为 $\gamma_i$，$\delta_i=T-\gamma_i$，$v_i=|U_t(x,\gamma_i)|$。沿绝对连续路径 $|X'|\le|U|$ 取
+
+$$
+ H_K(x,t)=\sup_{X(t)=x}\int_0^t
+ \left(|U_x(X(l),l)|-\frac K{T-l}\right)_+\,\mathrm dl.
+$$
+
+令 $F=T^2\int f^2+T^4\int f^2(f')^2$。对 $0\le p\le2$ 和第 11 页给出的 $K_p$，式 (A13) 证明
+
+$$
+ \sum_{i\ge k}\int_{\gamma_i<T}
+ e^{-C_0H_{K_p}(x,\gamma_i)}T^p\delta_i^{4-p}v_i^2\,\mathrm dx
+                       \le C F e^{-\eta k}.
+$$
+
+这里 $K_0=\sqrt{27+6\sqrt2}$，$K_2=4/\sqrt3$。若 $\int_0^T (M(t)-K_p/(T-t))_+\,\mathrm dt$ 有限，可调整常数后去掉权重。若 $T=T_{\max}<\infty$ 且 $\limsup (T-t)M(t)\le K_p$，则研判定理 C 的横距指数满足 $\gamma\ge p/3+\epsilon$，其中 $\epsilon>0$ 可统一选择。
+
+**第 85 稿定理 E。** 令 $t_j=\min\gamma_j$。不要求 I 型界，在光滑时段内有
+
+$$
+ (t_{j+1}-t_j)\sup_{t_j\le t\le t_{j+1}}M(t)
+                  \ge\log 4+\frac32+10^{-20}.
+$$
+
+第 23 至 25 页利用两族特征流像的重叠给出显式余量。零图的能量可以集中到越来越短的横段，最早间隔仍可按几何级数缩短。尚未由一般初值推出第 82 稿式 (34)，一维原题未决。
+
 ## 第 84 稿　高频计数与放大极限的刚性
 
 [研究稿](wave_1d_folds_rigidity.pdf)（35 页，[TeX](wave_1d_folds_rigidity.tex)，[核验程序](verify_wave_1d_folds_rigidity.py)）给出两种高频计数界，并限制相邻穿零历时能缩短多少。
@@ -1492,11 +1527,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[八十页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[八十三页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 84 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 85 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1541,8 +1576,10 @@ $$
 | 大对数伸缩在连续层中出现多少次 | [第 82 稿](wave_1d_distortion_frequency.pdf)第 1 至 10 页控制发生次数及累计量，第 11 至 20 页给出面积判据，第 21 至 25 页讨论能量限制与固定点的连续返回 |
 | 高频伸缩能否一直集中在很少的标签上 | [第 83 稿](wave_1d_frequency_concentration.pdf)第 1 至 13 页给出空间加权上界与时间积分的对数下界，第 14 至 18 页估计单侧曲率的作用，第 19 至 28 页处理 I 型界下的放大极限。 |
 | 相邻穿零历时能否突然缩短任意多倍 | [第 84 稿](wave_1d_folds_rigidity.pdf)第 1 至 13 页给出频率计数和跨层估计，第 14 至 29 页证明 I 型情形的比值下界，第 30 至 35 页把结论推广到局部和允许路径。 |
+| 反复穿零的放大极限有哪些限制 | [第 84 稿后研判](20261217q1_review_84.pdf)第 1 至 5 页比较前 84 稿，第 6 至 12 页给出对数行波，第 13 至 28 页研究从同一初值选出的两个极限。 |
+| 一般初值能否直接控制全部穿零图 | [第 85 稿](wave_1d_weighted_layers.pdf)第 1 至 11 页给加权能量尾和及单点尺度，第 12 至 18 页给全时极限，第 19 至 26 页研究最早穿零间隔。 |
 
-五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[八十页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+六次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)和[第 84 稿后](20261217q1_review_84.pdf)。另见[八十三页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1630,6 +1667,7 @@ $$
 | 82 | [大对数伸缩的出现频率](wave_1d_distortion_frequency.pdf)（25 页） | [TeX](wave_1d_distortion_frequency.tex) | [程序](verify_wave_1d_distortion_frequency.py) |
 | 83 | [高频伸缩与标签集中](wave_1d_frequency_concentration.pdf)（28 页） | [TeX](wave_1d_frequency_concentration.tex) | [程序](verify_wave_1d_frequency_concentration.py) |
 | 84 | [高频计数与放大极限的刚性](wave_1d_folds_rigidity.pdf)（35 页） | [TeX](wave_1d_folds_rigidity.tex) | [程序](verify_wave_1d_folds_rigidity.py) |
+| 85 | [穿零图的加权能量与层间隔](wave_1d_weighted_layers.pdf)（26 页） | [TeX](wave_1d_weighted_layers.tex) | [程序](verify_wave_1d_weighted_layers.py) |
 
 ## 编译与复核
 
@@ -2249,7 +2287,19 @@ python3 verify_wave_1d_folds_rigidity.py
 
 程序核验 44 个符号恒等式、4,096 种相邻层标记和 4,096 组历时取值。内容包括等振幅通量、切线参数映射、沿线速度和流导数、放大极限中的微分恒等式及带权能量。几何、紧性及极限论证见正文。
 
-[七十八组核验输出](verification.txt)
+第 84 稿后研判与第 85 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error 20261217q1_review_84.tex
+xelatex -halt-on-error 20261217q1_review_84.tex
+xelatex -halt-on-error wave_1d_weighted_layers.tex
+xelatex -halt-on-error wave_1d_weighted_layers.tex
+python3 verify_wave_1d_weighted_layers.py
+```
+
+程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。
+
+[七十九组核验输出](verification.txt)
 
 ## 一维数值试验
 

@@ -2219,4 +2219,84 @@ $F_{ab}=4X_aX_b u_x^2$，其中 $X$ 为交点位置。右侧在 $r=0$ 附近为 
 
 \paragraph{结论的范围}
 第 84 稿式 (53) 给 I 型情形的全层频率以双边指数界，末层另行处理。相邻历时按固定比例缩短仍可能发生。一般初值下尚未得到第 82 稿式 (34) 或同样可用的正比例结论，一维原题未决。
+
+\newpage
+\paragraph{第 84 稿后研判\quad 哪些极限能由同一份初值选出}
+若 $T=T_{\max}<\infty$，且 $(T-t)\|U_x(t)\|_\infty\le K$，在趋近 $T$ 的穿零点 $(y,b)$ 令 $\delta=T-b,\ v=|U_t(y,b)|,\ r=v\delta^2$。以 $r$ 为横距单位，重标为
+\[
+       V(x,s)=\frac{\iota}{v\delta} U(y+rx,T-\delta s),
+                     \qquad V_s(0,1)=1,\quad \iota=\pm1 .
+\]
+重标后 $s$ 增大指向过去。第 84 稿给出强紧性所需的估计，以及相邻穿零历时不骤缩的结论。现在要研究反复穿零的极限。
+
+\paragraph{对数行波}
+在 $x\ne0$ 取 $V=(x/s)F(\log|x|-c\log s)$，在 $x=0$ 置零。剖面方程为
+\[
+        (c^2-F^2)F''+(3c-F^2)F'+2F=0 .
+\]
+非零光滑周期轨道恰在 $c>3$ 时存在，且相差相位以外唯一。此时 $\max|F|<c$，任何从非零横坐标出发、速度不超过 $|V|$ 的路径向两端走都反复穿零。模型满足分布方程和 I 型界，在静止零线处不光滑，未给出原题的反例。
+
+\paragraph{两种不同的选点}
+先在能沿允许路径无限延续的根上取 $\alpha=\limsup\log r/\log\delta$。研判定理 B 选出一个极限，中心过去锥内每条允许路径上的根都有 $s^2|V_s|\ge s^\alpha$。两条边线向两侧无界延伸，在整个实轴上没有静止零线。在紧正时间盒上 $V_s,VV_x$ 还有一致的四分之一阶连续模。锥内根与根之间仍有 $|sV|+s^2|V_s|\ge c s^\alpha$。
+
+另在同竖线至少还有两次后续穿零的根上取 $\gamma=\liminf\log r/\log\delta$。研判定理 C 给出
+\[
+ \liminf_{\delta\downarrow0}
+      \frac{\log(\delta\|U(\cdot,T-\delta)\|_\infty)}{\log\delta}
+                      =\min\{1,\gamma\}.
+\]
+由这一选点得到的极限在合格根上有 $s^2|V_s|\le s^\gamma$。两种选法均排除上面的行波，尚不能合并到一个极限上。
+
+\newpage
+\paragraph{第 85 稿\quad 穿零图的加权能量}
+在一般初值的光滑时段 $[0,T)$ 上，令 $s=T-t,\ \tau=\log(s/T)$，$G=sU$，$Z=G_\tau$，$w=G_x$。记 $M(t)=\|U_x(t)\|_\infty$，对满足 $|X'|\le|U|$ 的允许路径置
+\[
+  H_K(x,t)=\sup_{X(t)=x}\int_0^t
+       (|U_x(X(l),l)|-K/(T-l))_+\,\mathrm dl .
+\]
+取 $K_2=4/\sqrt3$，$\omega=\exp(-C_0H_{K_2})$。第 $i$ 张图上记 $\delta_i=T-\gamma_i$，$v_i=|U_t(x,\gamma_i)|$。定理 A 给出绝对常数 $C_0,C,\eta>0$ 使
+\[
+  \sum_{i\ge k}\int_{\gamma_i<T}
+      \omega(x,\gamma_i) T^2\delta_i^2 v_i^2\,\mathrm dx
+      \le C F e^{-\eta k},\qquad
+  F=\int (T^2 f^2+T^4 f^2 f'^2)\,\mathrm dx .
+\]
+只要 $\int_0^T(M(t)-K_2/(T-t))_+\,\mathrm dt$ 有限，就可去权并调整常数。
+
+\paragraph{证明机制}
+用 $E=Z^2-8GZ/3+2G^2+G^2w^2$ 和 $J=-2G^2w(Z-4G/3)$，有
+\[
+  E_\tau+J_x-2E
+    =\frac43\left(Z-G-\frac34w^2G\right)^2
+                    +\frac34w^2(K_2^2-w^2)G^2 .
+\]
+超过阈值后的负部由 $C(|w|-K_2)_+ E$ 控制。沿两个特征方向，权重的导数都足以补偿此项。从各张图出发，到前一张图、对数时长一和超额积分达一三个条件中最早发生者为止，线上能积出起点能量的固定比例。映射的面积因子有正下界，不同层所用区域不交。若积分左侧第 $i$ 项为 $L_i$，即得 $L_k\ge c\sum_{i>k} L_i$。
+
+\paragraph{中间指数}
+第 11 页把 $T^2\delta_i^2$ 推广为 $T^p\delta_i^{4-p}$，$0\le p\le2$，相应阈值 $K_p$ 从 $\sqrt{27+6\sqrt2}$ 连续降到 $4/\sqrt3$。定理 B 还从普通截面出发，证明在 $\limsup (T-t)M(t)<K_0$ 时，$(T-t)\|U(t)\|_\infty$ 至少按一个正幂衰减。
+
+\newpage
+\paragraph{第 85 稿\quad 单点尺度、全时极限与最早间隔}
+在第 $j$ 张图的点 $(y,b)$ 取 $\delta=T-b\le T/2$，$r=\delta^2|U_t(y,b)|$。以
+\[
+ B=\int_\delta^{2\delta}l M(T-l)^2\,\mathrm dl,\qquad
+ B_K(b)=\sup_x H_K(x,b)
+\]
+表示末段平方积分和到达时的路径代价。定理 C 和式 (A13) 给出
+\[
+ r^3\le C F(1+B)^4(\delta/T)^p
+                 \exp\{ C_0 B_{K_p}(b)-\eta j\},\qquad 0\le p\le2 .
+\]
+从穿零点向过去发出两族特征，在长 $h\asymp(1+B)^{-1}$ 的对数时段上，沿值 $|G|$ 末段与 $rh$ 同阶，两线末段间距与 $rh^2$ 同阶。选一个斜率较小的截面就得到上式。若 $T=T_{\max}<\infty$ 且 $\limsup (T-t)M(t)\le K_p$，则研判中的指数 $\gamma\ge p/3+\epsilon$，其中 $\epsilon>0$ 可统一选取。
+
+\paragraph{斜率峰值与层数可比的长时段}
+定理 D 在一个时段 $I$ 上以 $M_I$ 控制斜率，记 $N_I$ 为其中最早穿零时刻的个数。若有一列时段满足 $N_I\to\infty$ 且 $M_I|I|\le C N_I$，则以 $1/M_I$ 为时间单位可以在内部最早时刻取中心，得到全时非平凡极限。含中心且无静止零线的分量内，从任一点向过去走的每一条允许路径均反复穿零。条件尚未从一般非 I 型情形推出。
+
+\paragraph{无附加假设的相邻间隔}
+在任意相邻的全空间最早穿零时刻 $t_j,t_{j+1}$ 间，定理 E 给出
+\[
+ (t_{j+1}-t_j)\sup_{[t_j,t_{j+1}]} M
+                   \ge \log 4+\tfrac32+10^{-20}.
+\]
+先把斜率界归一到一。令 $u=|U|$，在已过第 $j$ 张图的区域取两族 $u_t/u\pm u_x$ 的共同最小值 $m$。有 $m'\ge-m^2-\max(3m+2,0)$。积分给前两项。若余量极小，从一族换到另一族并比较两束线的重叠，会在同一片区域强迫方向相反的斜率。第 23 至 25 页给出常数。该估计仍允许间隔按几何级数缩短，一维原题未决。
 \end{problemnote}
