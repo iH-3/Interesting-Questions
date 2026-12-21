@@ -925,3 +925,31 @@ cancellation of amplitude PASS
 Gaussian spatial variable PASS
 time substitution PASS
 30 exact checks passed
+
+=== verify_wave_1d_superlevels.py.out ===
+plus transport PASS
+minus transport PASS
+angle divergence PASS
+mixed logarithm PASS
+angle denominator PASS
+Jensen mean PASS
+rational remainder PASS
+angular gain PASS
+boundary primitive PASS
+weight derivative PASS
+monotone product PASS
+weighted flux PASS
+coercivity PASS
+Holder weight PASS
+intrinsic threshold scaling PASS
+rescaled b PASS
+time times weak norm PASS
+weak L2 layer integral PASS
+radius optimization PASS
+endpoint exponent PASS
+peak length PASS
+normalized window PASS
+amplitude exponent PASS
+downward secants PASS
+upward secants PASS
+25 exact checks passed

@@ -8,6 +8,24 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 73 稿　累计斜率与超水平集
+
+[研究稿](wave_1d_superlevels.pdf)（12 页，[TeX](wave_1d_superlevels.tex)，[核验程序](verify_wave_1d_superlevels.py)）继续研究第 72 稿定理 B 的累计上界。固定 $f(x_0)\ne0$，$u=|U|$，$B_r=[x_0-r,x_0+r]$，$r_j=2^{-j}R$，最大半径取为支集相对中心的最大距离的充分大倍数。令
+
+$$
+ \mathcal R=\frac{|U_x|^2}{|U_t|+u|U_x|},\qquad
+ b_r(t)=\frac1{2r^2}\int_{B_r\cap\{\mathcal R\ge1/r\}}u(x,t)\,\mathrm dx,\qquad
+ E_j=\sup_{\lambda>0}\lambda^2|\{0<t<T:b_{r_j}(t)>\lambda\}|.
+$$
+
+在 $u=0$ 或分母为零时置 $\mathcal R=0$。
+
+- **定理 A。** 每一项 $E_j$ 都不超过第 72 稿的时间平方积分。在每个初始非零点有 $\sum_{j=0}^K E_j=O(K^2\log K)$ 即可延拓。证明的关键是第 4、5 页覆盖整个特征四边形的带权 $4/3$ 次矩估计。若能延拓，充分大的 $j$ 甚至有 $E_j=0$。
+- **定理 B。** 将每个初始非零点的时间截到第 $n$ 次穿零或 $T$，所得区域记为 $\Omega_n$。一般初值都有 $\lambda\iint_{\Omega_n\cap\{\mathcal R\ge\lambda\}}u\,\mathrm dx\,\mathrm dt\le Cn|\{f\ne0\}|$。这个上界依赖层数，对 $b_r$ 只给出时间一次积分控制。
+- **定理 C。** 在第 19 稿定理 B 的光滑解序列上，新旧两种累计量除以 $(K+1)^2\log(K+2)$ 后，对 $K$ 的上确界都无统一上界。第 11 页给出它与穿零次数的定量关系。这排除了只用共同支集、共同初始斜率上界和中心初值正下界来控制常数的方案。
+
+尚未证明每一份固定紧支光滑初值都满足所需上界，也未构造一维反例。
+
 ## 第 72 稿　穿零代价与振幅下降时间
 
 [研究稿](wave_1d_crossing_cost.pdf)（15 页，[TeX](wave_1d_crossing_cost.tex)，[核验程序](verify_wave_1d_crossing_cost.py)）从第 16 稿的穿零判据和第 52 稿的双向特征坐标出发。设解在 $[0,T)$ 光滑，$T<\infty$。
@@ -1184,7 +1202,7 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[六十页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[六十一页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
@@ -1220,8 +1238,9 @@ $$
 | 如何比较两条实际边界 | [第 70 稿后研判](20261217q1_review_70.pdf)第 3 至 7 页给出速度积分与所需的放大，第 13 至 16 页讨论固定图号的限制和两层的偏差。 |
 | 两层中哪一层偏离高斯公式 | [第 71 稿](wave_1d_two_layers.pdf)第 3 至 5 页计算上图积分，第 6 至 12 页求交点下界，第 13 至 18 页比较两层与同层内不同射线。 |
 | 不要求相邻峰值可比的延拓判据 | [第 72 稿](wave_1d_crossing_cost.pdf)第 8 至 11 页给出累计斜率条件，第 12、13 页检验两个候选中心运动，第 14 页给出穿零后的分布判据。 |
+| 累计上界可否由共同斜率界得到 | [第 73 稿](wave_1d_superlevels.pdf)第 2、3 页给出有限层上界，第 4 至 10 页缩小检验范围，第 11 页说明常数还须依赖更多初值信息。 |
 
-四次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)和[第 70 稿后](20261217q1_review_70.pdf)。另见[六十页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+四次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)和[第 70 稿后](20261217q1_review_70.pdf)。另见[六十一页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1297,6 +1316,7 @@ $$
 | 70 | [外侧零点图的幂次延拓与特征导数的变号](wave_1d_zero_graph.pdf)（27 页） | [TeX](wave_1d_zero_graph.tex) | [程序](verify_wave_1d_zero_graph.py) |
 | 71 | [相邻两层的穿零速度积分与外侧交点的位置](wave_1d_two_layers.pdf)（18 页） | [TeX](wave_1d_two_layers.tex) | [程序](verify_wave_1d_two_layers.py) |
 | 72 | [穿零代价与振幅下降时间](wave_1d_crossing_cost.pdf)（15 页） | [TeX](wave_1d_crossing_cost.tex) | [程序](verify_wave_1d_crossing_cost.py) |
+| 73 | [累计斜率与超水平集](wave_1d_superlevels.pdf)（12 页） | [TeX](wave_1d_superlevels.tex) | [程序](verify_wave_1d_superlevels.py) |
 
 ## 编译与复核
 
@@ -1793,7 +1813,17 @@ python3 verify_wave_1d_crossing_cost.py
 
 程序核验 30 项恒等式、缩放与递推常数，另检查割线长度的有理数界。特征区域的选取、穿零两侧的递推及积分极限见正文。
 
-[六十五组核验输出](verification.txt)
+第 73 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_superlevels.tex
+xelatex -halt-on-error wave_1d_superlevels.tex
+python3 verify_wave_1d_superlevels.py
+```
+
+程序核验 25 项输运恒等式、有理式、缩放和指数关系，另检查二次型与割线的常数。区域积分、零点边界、分布估计和无限次递推见正文。
+
+[六十六组核验输出](verification.txt)
 
 ## 一维数值试验
 

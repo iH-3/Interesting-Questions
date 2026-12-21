@@ -1,0 +1,354 @@
+% !TeX program = xelatex
+% 20261217q1, study 73. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程的累计斜率与超水平集},pdfsubject={20261217q1 超水平集的加权长度与穿零计数}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.23}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 73}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 21 日\qquad 累计斜率与超水平集}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Q}{\mathcal Q}\newcommand{\cE}{\mathcal E}
+\newcommand{\dxdt}{\,\dd x\,\dd t}\newcommand{\dt}{\,\dd t}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/45d37902b626bc4b8825d66046ba5664a54c0bc9/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\ret}{\src{wave_1d_return}{第 16 稿}}
+\newcommand{\pairs}{\src{wave_1d_return_pairs}{第 52 稿}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\old}{\src{wave_1d_crossing_cost}{第 72 稿}}
+\newcommand{\rg}{\mathcal R}\newcommand{\V}{\mathcal V}
+\newcommand{\dm}{\,\dd\mu}
+\begin{document}
+\titlep{01\quad 原题与主要结果}{一维退化波方程的累计斜率与超水平集}
+设 $f\in C_c^\infty(\R)$ 为实值函数，设下列问题的解在 $[0,T)$ 光滑，$0<T<\infty$。
+\[
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .
+\]
+能否对任意这样的初值证明整体光滑性？由\ret 定理 A，若 $T$ 是有限最大光滑时间，必有某个 $f(x_0)\ne0$ 的固定点在 $T$ 以前无限次穿零。
+
+\sect{只量超水平集的加权长度}
+置 $u=|U|$。固定 $f(x_0)\ne0$，写 $B_r=[x_0-r,x_0+r]$，$r_j=2^{-j}R$。令
+\[
+ \rg=\frac{|U_x|^2}{|U_t|+u|U_x|},\qquad
+ b_r(t)=\frac{1}{2r^2}\int_{B_r\cap\{\rg\ge1/r\}}u(x,t)\,\dd x .
+\]
+在 $u=0$ 或分母为零时令 $\rg=0$。记
+\[
+ E_j=\sup_{\lambda>0}\lambda^2\,|\{0<t<T:b_{r_j}(t)>\lambda\}|,\qquad
+ D_k=T^{-1}+\sup_{j\ge k}2^{-(j-k)/4}E_j .                      \tag{1}
+\]
+\lead{\textbf{定理 A}\quad 有绝对常数 $C_*>1$。取 $\operatorname{supp} f\subset B_{R/C_*}$。若中心穿零时刻累积于 $T$，则
+\[
+ D_0<\infty\quad\Longrightarrow\quad
+                   \sum_{k=0}^\infty D_k^{-1}<\infty.            \tag{2}
+\]
+因而在每个初始非零点证明 $\sum_{j=0}^K E_j=O(K^2\log K)$ 即可延拓过 $T$。}
+
+在所选集合上 $u/r\le |U_x|$，故有逐项比较
+\[
+ E_j\le\int_0^T b_{r_j}^2\dt\le \int_0^T a_{r_j}^2\dt,\qquad
+ a_r(t)=\frac{1}{2r}\int_{B_r}|U_x|\dd x .                        \tag{3}
+\]
+右端正是\old 定理 B 的目标。若解光滑延拓，则在 $x_0$ 的某邻域有 $|U|+|U_t|$ 的正下界，$\rg$ 有界，充分大的 $j$ 甚至有 $E_j=0$。
+
+\pp{02\quad 对一般初值的估计}{一个有限层数的上界}
+令 $O=\{f\ne0\}$。给定 $0<t_*<T$，用 $N(x)$ 计 $x\in O$ 处在 $(0,t_*]$ 的穿零数。令 $\Omega_n$ 为 $x\in O$、$0<t<t_*$ 且在第 $n$ 次穿零以前的区域。若该点还未经历 $n$ 次穿零，就取至 $t_*$。令 $\dd\mu=u\dxdt$。
+
+\lead{\textbf{定理 B}\quad 对每个正整数 $n$ 和每个 $\lambda>0$，
+\[
+ \lambda\mu(\Omega_n\cap\{\rg\ge\lambda\})
+ \le C\int_O \min\{n,1+N(x)\}\,\dd x\le Cn|O| .                   \tag{4}
+\]
+若只在 $\Omega_n$ 内计算 $b_r$，记所得为 $b_r^{[n]}$，则
+\[
+                  \int_0^{t_*}b_r^{[n]}(t)\dt\le Cn |O|/r .       \tag{5}
+\]
+常数与初值、层数和时限无关。}
+
+\sect{所需的两个方向}
+在 $u>0$ 处定义
+\[
+ H=u_t/u^2,\quad W=u_x/u,\quad a=H-W,\quad b=H+W,
+ \qquad \rg=W^2/(|H|+|W|).
+\]
+记 $\phi(v)=\arctan(v/\lambda)$，$\Theta=\phi(a)+\phi(b)$，$\Psi=\phi(a)-\phi(b)$。
+由方程直接微分，
+\[
+ \begin{aligned}
+ (\partial_t+u\partial_x)a&=-u(b^2+3ab)/2,\\
+ (\partial_t-u\partial_x)b&=-u(a^2+3ab)/2,\\
+ \partial_t\Theta+\partial_x(u\Psi)&=-u K_\lambda ,             \\
+ K_\lambda&=W(\phi(b)-\phi(a))+
+ \tfrac12\{(b^2+3ab)\phi'(a)+(a^2+3ab)\phi'(b)\}.
+ \end{aligned}\tag{6}
+\]
+在初始非零点，初速度为零给出 $\Theta(x,0)=0$。上式允许 $a,b$ 符号相反。下一页验证源项非负，因而能在不指定穿零点速度和零点图斜率的情形下估计其积分。
+
+\pp{03\quad 角函数的平衡式}{源项的符号与穿零边界}
+由齐次性 $K_\lambda(H,W)=\lambda K_1(H/\lambda,W/\lambda)$。取 $\lambda=1$，令 $M=1+H^2+W^2$，$N_*=(1+a^2)(1+b^2)=M^2-4H^2W^2$。
+
+\sect{逐点不等式}
+对 $(1+v)^{-1}$ 用 Jensen 不等式，
+\[
+ W(\arctan b-\arctan a)=W^2\int_{-1}^1\frac{\dd y}{1+(H+yW)^2}
+                    \ge \frac{2W^2}{M-2W^2/3}.
+\]
+式 (6) 最后一行的第二项记为 $J$，通分得到
+\[
+ J+\frac{2W^2}{M}
+   =\frac{4H^2(1+H^2)}{N_*}+\frac{8H^2W^2(1+H^2)}{M N_*}.
+\]
+所以 $K_1\ge 4H^2(1+H^2)/N_*+4W^4/(3M^2)$。特别地，当 $\rg\ge\lambda$ 时 $|W|\ge\lambda$，此时 $|H|\ge |W|$ 用第一项，否则用第二项，得 $K_\lambda\ge c\lambda$。
+
+\sect{各层积分}
+在 $O$ 的一个连通分支内逐层积分。每张零点图上 $U_t\ne0$，故从过去到达时 $\Theta\to-\pi$，从未来趋近时 $\Theta\to\pi$，同时 $u\Psi\to0$。因此每张图对相邻两层给出的上界为 $2\pi$ 乘以它在空间轴上的投影长度，最上方的截面至多给出 $\pi$ 乘以分支长度。
+
+具体地，可先限制在分支的紧子区间。零点图在紧集上光滑且只有有限张，按 $t=\gamma_i(x)\pm\delta$ 截去薄层，通量中 $u\Psi\,\gamma_i'$ 一项趋零。与 $t_*$ 相切时也可按上下图的最小值截断，水平截面和图面只计一次。令 $\delta\downarrow0$，由非负性取极限。再移向分支端点，因静止零线处 $u=0$，竖边通量趋零。对各分支求和即得 (4)。取 $\lambda=1/r$ 得 (5)。\done
+
+\sect{估计的缺口}
+式 (4) 给每个有限层截断统一的弱 $L^1(\mu)$ 控制。它包含层数，且 (5) 只有时间一次积分。直接令 $n$ 趋于无穷不能得到 (1) 所需要的时间弱 $L^2$ 上界。
+
+\pp{04\quad 定理 A 的局部工具}{特征四边形内的带权高阶矩}
+固定中心时段 $I$，其上 $g(t)=U(x_0,t)$ 不为零。取标签 $s=\int_{\inf I}^t |g(v)|\,\dd v$，记 $L=\int_I |g|\dt$。设 $\Q_I$ 为中心时段两端之间的特征四边形，置 $V=\iint_{\Q_I}|U_x|\dxdt$。由\old 第 2 页，区域内 $u>0$。
+
+以 $L$ 为长度单位，以中心标签中点的振幅为单位，以两者之比为时间单位。方程不变，$L=1$，新 $V$ 等于原 $V/L$。本页与下页用此单位。沿速度 $+u,-u$ 从中心标签 $p,q$ 到达交点 $(X,\tau)$，用 $A,B$ 表示两族空间流导数的一半。写 $\ell=\log u$，则由\old 式 (4)、(8)，
+\[
+ \begin{gathered}
+ X_p=-A,\quad X_q=B,\qquad \dm=2AB\,\dd p\,\dd q,\\
+ \ell_p=Aa,\qquad\ell_q=Bb,\qquad
+ \ell_{pq}=-2ABH^2,\qquad A_q=ABW .                             \tag{7}
+ \end{gathered}
+\]
+\lead{\textbf{引理 1}\quad 有绝对常数 $\epsilon_0>0$。若 $V\le\epsilon_0$，则
+\[
+       \iint_{\Q_I}\frac{(|H|+|W|)^{4/3}}{(1+\ell^2)^{1/3}}
+                             \dm\le C .                         \tag{8}
+\]
+这个估计包含标签正方形的四个角。}
+
+\sect{两条边上的总变差}
+由\old 式 (5) 及第 3 页逐行估计，
+\[
+ \int_0^1|\ell_p(p,1/2)|\,\dd p\le C,\qquad
+ \sup_q\int_0^1 A(p,q)\,\dd p\le C.
+\]
+横竖交换亦然。因为 $\ell_p$ 随 $q$ 不增，底边 $\ell_p$ 的负部和顶边 $\ell_p$ 的正部都有一致的一次积分界。取 $G(y)=(1+y^2)^{-1/3}$。由于 $G^3$ 的原函数 $\arctan y$ 有界，另外一侧的变差乘 $G^3$ 后也有界。故对 $q=0,1$，
+\[
+ \int_0^1 A G(\ell)|a|^{1/3}\dd p
+ \le \left(\int_0^1 A\dd p\right)^{2/3}
+      \left(\int_0^1 G(\ell)^3|\ell_p|\dd p\right)^{1/3}\le C .     \tag{9}
+\]
+
+\pp{05\quad 引理 1 的证明}{从两条边控制整个正方形}
+写 $\psi(v)=\operatorname{sgn}(v)|v|^{1/3}$，$\rho=G'(\ell)/G(\ell)$。由 (6)、(7) 得
+\[
+ a_q=-B(b^2+3ab)/2,\qquad
+ \partial_q(u^{3/2}a)=-Bu^{3/2}b^2/2 .
+\]
+在 $a\ne0$ 处，
+\[
+ -\partial_q\{A G(\ell)\psi(a)\}
+   =\frac{ABG(\ell)}{2|a|^{2/3}}
+             \left(a^2-2\rho ab+\frac{b^2}{3}\right).            \tag{10}
+\]
+因 $|\rho|\le1/3$，括号至少是 $c(a^2+b^2)$，右端支配
+$c ABG(\ell)(|H|+|W|)^{4/3}$。这是选择 $1/3$ 次幂的原因。
+
+对每个 $p$，$u^{3/2}a$ 随 $q$ 不增。正段和负段可各自积分，趋近零点时边界值为零。在整段 $a=0$ 的内部，$b=0$。故沿 $q$ 积分后用 (9) 控制两端，再对 $p$ 积分，利用 (7) 即得 (8)。\done
+
+\sect{中心振幅相近时的下界}
+以后假设 $m/8\le |g|\le2m$ 于 $I$。在归一化单位内，中心振幅上下有绝对常数界。由第 4 页的中线变差界与 $\ell(1/2,1/2)=0$，两条中线上的 $|\ell|$ 一致有界。对 $\ell_{pq}\le0$ 作矩形积分，
+\[
+ \ell(p,q)+\ell(q,p)\ge\ell(p,p)+\ell(q,q).
+\]
+若 $p,q$ 在 $1/2$ 的同侧，连接 $(p,q)$ 与中点的矩形给出 $\ell(p,q)$ 的上界。对 $(q,p)$ 同样处理，故也有下界。若在异侧，中点矩形直接给出下界。于是全部 $\Q_I$ 上 $u\ge c$。
+
+\sect{对数因子在时间上可积}
+记 $M(t)$ 为四边形水平截面上的 $u$ 的最大值。截面为含中心的区间，故
+\[
+ M(t)\le |g(t)|+\int_{(\Q_I)_t}|U_x|\dd x,\qquad
+ \int_I M(t)\dt\le1+V .
+\]
+归一化后 $|I|\asymp1$。由 $u\ge c$，$1+\ell^2\le C(1+\log_+^2 M(t))$，右端的时间 $L^3$ 范数有绝对常数界。
+
+\pp{06\quad 由超水平集恢复一次积分}{选择比中心行程大的空间半径}
+回到原单位。令 $h=|I|$，$L=\int_I|g|\dt$。仍设 $m/8\le|g|\le2m$，且 $V/L\le\epsilon_0$。取 $r=r_j\ge L$，$d=r/L$。
+\lead{\textbf{引理 2}\quad 在上述条件下，
+\[
+           \frac{V}{L}\le C\{d^{-1/2}+(d^2\sqrt{hE_j})^{1/4}\}.   \tag{11}
+\]}
+\sect{第一部分}
+按第 4 页归一化，原来的 $\rg$ 乘 $L$，$r$ 变为 $d$，$b_r$ 乘时间单位，$hE_j$ 不变。由\old 式 (6)，$\mu(\Q_I)\le C$，且 $\Q_I$ 的横距不超过一。新单位下，
+\[
+ V_{\rm new}=\int_{\Q_I}|W|\dm .
+\]
+置 $P=|H|+|W|$。直接用\old 第 6 页式 (12)，得到 $\int_{\Q_I}P^{1/2}\dm\le C$。具体地，取 $\nu=1/2$，沿每条边的横长有界，内部余项由 $V_{\rm new}\le\epsilon_0$ 控制。故在 $\rg<1/d$ 处用 $|W|\le d^{-1/2}P^{1/2}$，贡献至多 $Cd^{-1/2}$。
+
+\sect{其余部分}
+令 $F=\Q_I\cap\{\rg\ge1/d\}$。由 (8) 及 Hölder 不等式，
+\[
+ \int_F |W|\dm\le C\left(\int_F(1+\ell^2)\dm\right)^{1/4}.
+\]
+最后一个括号由 $C d^2\int_I (1+\log_+^2 M(t)) b_d(t)\dt$ 控制。在新单位中，$b_d$ 的分布函数不超过
+\[
+ \min\{|I|, E_j/\lambda^2\} .
+\]
+在两项相等处分开积分，得到
+\[
+ \|b_d\|_{L^{3/2}(I)}\le C |I|^{1/6} E_j^{1/2}
+\]
+（此处 $E_j$ 也用新单位）。用第 5 页的 $L^3$ 界和 $|I|\asymp1$ 即得 (11)。\done
+
+\pp{07\quad 局部时间估计}{去掉对四边形中斜率的预先假设}
+以下令 $D_0<\infty$。取任意 $k\ge0$，在满足 $m/8\le |g|\le2m$ 的时段 $I$ 内，令
+\[
+        h=|I|,\quad L=\int_I |g|\dt,\qquad
+        P_I=hD_k(r_k/L)^{1/4},\quad
+        Z_I=(L/r_k)^{1/2}+P_I^{1/16}.
+\]
+\lead{\textbf{引理 3}\quad 当 $L\le r_k$ 时，无须先假设 $V/L$ 小，就有
+\[
+ \inf_{\ell_0\ {\rm affine}}\ \sup_{I}|g-\ell_0|
+                             \le C m Z_I .                       \tag{12}
+\]
+此外 $Z_I$ 充分小时，$V/L\le C Z_I$。}
+
+先设 $V/L\le\epsilon_0$、$Z_I$ 充分小。取 $j\ge k$ 使
+\[
+ \tfrac12\min(r_k/L,P_I^{-1/8})\le r_j/L\le\min(r_k/L,P_I^{-1/8}).
+\]
+此时 $d=r_j/L\ge1$。由 (1) 得 $hE_j\le P_I$，代入 (11) 得 $V/L\le C Z_I$。
+
+对任意子时段 $I'$，令 $\theta=|I'|/h$。有 $L'/L\in[\theta/16,16\theta]$，从而
+\[
+                  Z_{I'}\le C\theta^{3/64} Z_I .                \tag{13}
+\]
+若 $V/L$ 超过 $\epsilon_0$，把 $I$ 同心缩短。因中心不为零，足够短时比值趋零。连续性给出比值恰为 $\epsilon_0$ 的子段，前两段的估计与 (13) 矛盾。于是 $Z_I$ 足够小时已无须先验限制。
+
+由\old 式 (9)，在中间一半时间上有误差 $Cm Z_I$ 的仿射逼近。$Z_I$ 不小时可取零直线。对每个子段同理。把 $I$ 化为 $[0,1]$，在 $[0,2^{-n}]$ 的中间一半上取直线。相邻两段的中间一半有长度 $2^{-n}/8$ 的重叠，故两直线在 $[0,2^{-n}]$ 上的差至多为 $C m Z_I 2^{-3n/64}$。求和延至左端，右端对称处理，起始直线相同。这就证明 (12)。\done
+
+\pp{08\quad 有限轮次的约束}{每个峰值的半高时段}
+选定绝对小量 $\delta>0$，使 $Z_I\le 2\sqrt\delta$ 时第 7 页的结论给出 $V/L<1/4$ 及仿射误差 $<m/4$。以后取 $C_*=10/\delta$。
+
+\lead{固定中心的任一完整轮次，取振幅最大值 $M$，从一个最大点向两侧取最先遇到的半高点。两点之间的时间长度 $h$ 满足
+\[
+           h\ge c\min\left(D_0^{-1},
+               D_0^{-4/3}(M/R)^{1/3}\right).                    \tag{14}
+\]
+因此若有穿零累积，必有 $g(T-)=0$。}
+
+该段上 $M/2\le|g|\le M$，取 $k=0,m=M$。若 $L\ge\delta R$，截取一段行程恰为 $\delta R$ 的子段。若 $hD_0$ 充分小，子段满足 $Z\le2\sqrt\delta$，故 $V/L'<1/4$，其中 $V$ 和 $L'=\delta R$ 均取在子段上。由\old 式 (6)，特征四边形至少向一侧到达横距 $3L'/8$，超过初值支集的允许横距。静止零线不可能被越过。因此 $h\ge c/D_0$。
+
+若 $L<\delta R$，半高点处 $g$ 的值相同，峰值与之相差 $M/2$。任意时间直线的一致误差至少为 $M/4$。由 (12) 和 $\delta$ 的选择，必有 $hD_0(R/L)^{1/4}\ge c$。再用 $L\ge Mh/2$ 得 (14)。各轮内部不交，故有限时间累积要求 $M\to0$。\done
+
+\sect{不要求中心总行程预先有限}
+上述证明只用 (1) 和支集限制。若另知 $\int_0^T|g|\dt<\infty$，则无需 $R$ 足够大。无限轮中半高段的行程必趋零，直接使用 $L<\delta R$ 的情形即可。有限轮次的统一下界 (14) 仍按本页开头的支集假设使用。
+
+\pp{09\quad 穿零两侧的速度}{下一轮再小也要经历一次减半}
+置 $A_k=r_kD_k$。由 (1) 有 $A_{k+1}\le 2^{-3/4} A_k$。设一个完整轮次的两端为 $t_i,t_{i+1}$，峰值为 $M_i$。凡是
+\[
+                         M_i<A_k<|g(0)| ,
+\]
+令 $s_k$ 为 $t_i$ 以前最后一次 $|g|=A_k$ 的时刻。从此时至 $t_{i+1}$ 有 $|g|\le A_k$。以 $h$ 表示 $s_k$ 后首次减半所需的时间。
+
+\lead{存在绝对常数 $c>0$ 使 $hD_k\ge c$。因 $A_{k+2}<A_k/2$，同一奇偶性的这些减半时段内部不交。因此
+\[
+                \sum_{M_i<A_k<|g(0)|}D_k^{-1}\le C T .           \tag{15}
+\]}
+
+反设 $H_0=hD_k$ 充分小。令 $y(s)=g(s_k+hs)/g(s_k)$，只取至 $t_{i+1}$。则 $y(0)=1$，$y(1)=1/2$，在首段 $1/2\le y\le1$，全段 $|y|\le1$，且有两个后续零点。
+
+对任意 $0<m\le1$、长度 $l\le10m$ 且 $m/8\le|y|\le2m$ 的子段，物理行程 $L\asymp A_k mhl$，于是
+\[
+ L/r_k\le20H_0m^2,\qquad
+ P_I\le C H_0^{3/4}l^{3/4} m^{-1/4}\le C H_0^{3/4}m^{1/2}.
+\]
+由 (12)，归一化后在该段上存在仿射误差
+\[
+              \le \epsilon m^{1+\beta},\quad
+              \epsilon=C H_0^{3/64},\qquad\beta=1/32 .             \tag{16}
+\]
+
+\sect{为什么两个后续零点足够}
+若已有长度至少为 $m/2$ 的割线，斜率为 $v$，则 (16) 中的直线斜率与 $v$ 相差至多 $4\epsilon m^\beta$。由此从割线右端出发，在同一子段上按速度 $v$ 外推，误差至多 $42\epsilon m^{1+\beta}$。下面沿用\old 第 11 页的递推并明确停止位置。
+
+\pp{10\quad 定理 A 的证明}{从有限个减半时段到累计条件}
+取 $42\epsilon<1/32$ 且 $40\epsilon/(1-2^{-\beta})<1/16$。从 $m=1$ 开始，已有从 $m$ 到 $m/2$ 的割线，斜率在 $[-5/8,-3/8]$，段内 $m/2\le y\le2m$。继续到首次达到 $m/4$、返回 $m$ 或经过 $2m$ 时间，取最早者。因有后续零点，必能停止。两段合长小于 $4m$，第 9 页的外推误差排除后两种情形，新段长度大于 $m/4$。两条割线的斜率相差至多 $12\epsilon m^\beta$。将 $m$ 减半，几何级数保证斜率范围始终成立。
+
+达到时刻趋向第一个零点 $\tau$，且 $|y'(\tau)+1/2|\le 12\epsilon/(1-2^{-\beta})$。在反号一侧对 $z(s)=-y(\tau+s)$ 从充分小的二进水平取 $m/2$ 到 $m$ 的割线，斜率与 $z'(0)$ 相差小于 $1/64$。保持斜率在 $[3/8,5/8]$，段内 $m/4\le z\le m$。继续到首次达到 $2m$、回落到 $m/2$ 或经过 $4m$ 时间。第二个零点保证能停止。合长小于 $6m$，同一外推估计排除后两者，新段长大于 $m$，斜率改变至多 $6\epsilon m^\beta$。求和仍在允许范围，递推到 $m=1$ 迫使 $z$ 达到二，矛盾。故 (15) 成立。
+
+\sect{倒数级数}
+若有无限轮，由 (14) 得 $M_i\to0$。固定充分大的起始下标及任意有限的右端。取 $i$ 足够大，(15) 覆盖这段下标。再令右端趋于无穷，即得 (2)。
+
+若 $\sum_{j=0}^K E_j\le C(K+1)^2\log(K+2)$，则 $D_0<\infty$，且 $D_k$ 的部分和满足同阶上界。确实，以上确界不超过和估计 (1)，$j\le2K$ 的各项对 $k$ 按几何级数求和，$j>2K$ 的部分由单项的多项式界和指数衰减控制。故
+\[
+       \sum_{K\le k<2K}D_k^{-1}
+             \ge \frac{K^2}{\sum_{K\le k<2K}D_k}
+             \ge \frac{c_{f,T,x_0}}{\log(K+2)}.
+\]
+沿 $K=2^n$ 求和与 (2) 矛盾。再用\ret 定理 A 即得延拓。\done
+
+\pp{11\quad 对原累计上界的限制}{固定支集与共同斜率界仍不够}
+取 $T=1,\ x_0=0,\ \operatorname{supp} f\subset[-1,1]$，固定 $R=C_*$，并设 $|f(0)|\ge a_0>0$。设解在 $[0,1]$ 光滑。定义
+\[
+      B=1+\sup_{K\ge0}
+              \frac{\sum_{j=0}^K E_j}{(K+1)^2\log(K+2)} .
+\]
+\lead{\textbf{定理 C}\quad 若中心在时刻一以前有 $N$ 次穿零，则
+\[
+             \log\log\log(N+e^{e^e})\le C_{a_0}B .                \tag{17}
+\]
+因此即使只考虑这些光滑解，也不能从共同初始斜率界、支集和 $a_0$ 得到对全部 $K$ 一致的累计上界常数。由 (3)，这一限制也适用于\old 的原累计量。}
+
+\sect{有限次计数}
+由第 10 页的求和，$\sum_{k=0}^K D_k\le CB(K+1)^2\log(K+2)$。从某个 $k_0\le C_{a_0}(1+\log B)$ 起，$A_k<a_0$，且 $A_k\ge R2^{-k}$。若 $M_i<R2^{-K}$，则 (15) 控制 $k_0\le k\le K$ 上的倒数和。对这一范围内的每个完整块 $2^n\le k<2^{n+1}$，下界为 $c/(B(n+1))$。比较调和级数得
+\[
+ \log\log(K+3)\le CB+C+\log\log(k_0+3)\le C_{a_0}' B .
+\]
+若不足一个完整块，同一结论由 $K<4(k_0+1)$ 直接得到。取超过此界对应范围的首个整数 $K$，就有每个 $M_i\ge R2^{-K}$，其中 $K\le\exp(\exp(C_{a_0}''B))$。由 (14) 和 $D_0\le CB$，所有完整轮数至多为 $CB^{4/3}2^{K/3}$。加上首次穿零即得 (17)。\done
+
+\sect{应用到一列真解}
+\src{wave_1d_lipschitz}{第 19 稿}定理 B 的初值 $g_N$ 满足本页条件，可取 $a_0=\inf_N g_N(0)>0$。初始斜率一致有界，甚至在每个 $C^{0,\alpha}$（$0<\alpha<1$）中收敛到同一个光滑函数。其穿零次数无界，故 $B$ 无界。这里初值随 $N$ 变化，不能由此否定任何单独一份初值的上界。
+
+\pp{12\quad 对照与剩余问题}{还需要从初值控制什么}
+\sect{从原目标到一个只看超水平集的目标}
+对每个 $f(x_0)\ne0$ 选第 1 页的半径。定理 A 表明，证明
+\[
+ \sum_{j=0}^K\sup_{\lambda>0}\lambda^2
+ \left|\left\{0<t<T:
+       \int_{B_{r_j}\cap\{\rg\ge1/r_j\}} u(x,t)\,\dd x>2r_j^2\lambda
+     \right\}\right|=O_{f,T,x_0}(K^2\log K)                     \tag{18}
+\]
+就足以得到光滑延拓。于是原累计斜率之和也有 $O(K+1)$ 的上界。这是借助方程和延拓得到的反推，式 (3) 本身只给出相反方向的比较。
+
+例如若 $f'(x_0)\ne0$ 且解能延拓，连续性给出一段初始时间，使 $a_{r_j}$ 对充分大的 $j$ 一致有正下界。式 (18) 中相同下标的项却最终全部为零。只有达到指定阈值的空间位置需要计入，超过阈值后的斜率大小不再进入积分。
+
+\sect{有限层上界尚缺的两步}
+式 (5) 对每份紧支光滑初值成立，但含有穿零层数。即使在固定层数内，用一次时间积分和 Markov 不等式也只能得到
+\[
+ |\{t<t_*: b_r^{[n]}(t)>\lambda\}|
+       \le \min\{t_*, Cn|O|/(r\lambda)\}.
+\]
+它既不能在高阈值处给出 (18) 所需的二次衰减，也不能对所有 $n$ 一致求和。定理 C 进一步说明，论证必须允许常数依赖初始斜率上界以外的信息。尚未从一般紧支光滑初值推出 (18)，一维原题未判定。
+
+\sect{证明依赖与核验}
+\old 式 (4) 至 (9) 提供特征坐标、流导数界和中间时间上的仿射逼近。其式 (12) 用于第 6 页。本文在第 4、5 页控制四角，在第 7 至 11 页证明适用于有限轮次的计数不等式。文内链接固定在\href{https://github.com/iH-3/Interesting-Questions/tree/45d37902b626bc4b8825d66046ba5664a54c0bc9/partial-differential-equations/20261217q1}{第 72 稿的仓库版本}。随附程序只核对代数、指数和常数，不代替解析证明。
+\label{end}
+\end{document}
