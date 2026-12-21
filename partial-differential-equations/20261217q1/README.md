@@ -8,6 +8,31 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 83 稿　高频伸缩与标签集中
+
+[研究稿](wave_1d_frequency_concentration.pdf)（28 页，[TeX](wave_1d_frequency_concentration.tex)，[核验程序](verify_wave_1d_frequency_concentration.py)）研究第 82 稿第 20 页式 (34) 的频率计数。设 $u=|U|,\ w=u_x,\ \pi=-u_t,\ z=\pi/u$，在 $z>0$ 时取 $K=w^2/z$。
+
+**定理 A、B。** 沿 $\dot x=\sigma u$，用第 $j$ 张图上的终点横坐标 $y$ 标记，令 $J=\partial_y x,\ P=\pi+\sigma uw$。则
+
+$$
+(PJ)'=2u w^2J,\qquad (PJ/u)'=(z^2+w^2)J.
+$$
+
+据此可对全部频率同时积分。沿同一方向连续穿零的局部事件，若初值支集在 $[-R,R]$，则第 5 页式 (10) 的空间加权和至多为 $C\beta^2R$，与层数无关。该上界保留了横截集的长度。
+
+**定理 C。** 回到第 82 稿的全层选取。记 $m_j$ 为第 8 页式 (12) 定义的相对标签面积，$\lambda_j$ 为所选支路历时的倒数。若 $m_j$ 很小，从 $\lambda_j$ 的常数倍到 $\lambda_j/\sqrt{m_j}$ 的常数倍之间，每个二进档 $\lambda$ 都有至少 $c/\lambda$ 长的时刻出现 $z\asymp\lambda,\ K\asymp\beta^2\lambda_j$。在第 11 页所定的时间窗和比例范围上，
+
+$$
+\sum_{\lambda_j\ge L}\lambda_j(1+\log(1/m_j))
+   \le C\beta^{-2}\int\sup_{S_L(t)} w^2\,\mathrm dt .
+$$
+
+**定理 D。** 令 $\kappa=w^2/\sqrt{z_+^2+w^2}$，分母为零时取零。只在 $\kappa>c\beta^2L$ 处积分 $w^2(-u_{xx})_+$，即可控制 $\beta^4\sum_{\lambda_j\ge L}\lambda_j^2$。第 18 页给出这一类通量的幂次限制。
+
+**定理 E。** 另加 $(T-t)\|U_x(t)\|_\infty\le C$，证明同一初值在穿零点重标后的自然梯度强紧。若有限时间累积，每个倍频档内所选事件数有统一上界，且固定点的放大极限必须保留空间变化。
+
+**尚未解决。** 空间宽度可以很小，单档计数也未限制频档总数。尚未由一般初值推出第 82 稿式 (34) 或每个充分大的二进层组中都有固定正比例的层满足 $P_j\le C_{f,T}N\log(N+1)$。
+
 ## 第 82 稿　大对数伸缩的出现频率
 
 [研究稿](wave_1d_distortion_frequency.pdf)（25 页，[TeX](wave_1d_distortion_frequency.tex)，[核验程序](verify_wave_1d_distortion_frequency.py)）从第 81 稿的带符号伸缩下界出发。令 $u=|U|,\ w=u_x,\ \pi=-u_t,\ h=uw$，$t_j=\min\gamma_j,\ \Delta_j=t_{j+1}-t_j$。
@@ -1442,11 +1467,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[七十六页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[七十八页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 82 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 83 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1489,8 +1514,9 @@ $$
 | 连续穿零时怎样传递局部入射质量 | [第 80 稿](wave_1d_mass_transfer.pdf)第 1 至 18 页给出多层递推和累计判据，第 19 至 25 页计算真解的压缩率并保留主算子乘积 |
 | 快速返回对入射伸缩和振荡有何要求 | [第 81 稿](wave_1d_incoming_distortion.pdf)第 1 至 17 页给出带符号的伸缩与振荡下界，第 18 至 25 页检验真解和主算子在连续穿零时的放大 |
 | 大对数伸缩在连续层中出现多少次 | [第 82 稿](wave_1d_distortion_frequency.pdf)第 1 至 10 页控制发生次数及累计量，第 11 至 20 页给出面积判据，第 21 至 25 页讨论能量限制与固定点的连续返回 |
+| 高频伸缩能否一直集中在很少的标签上 | [第 83 稿](wave_1d_frequency_concentration.pdf)第 1 至 13 页给出空间加权上界与时间积分的对数下界，第 14 至 18 页估计单侧曲率的作用，第 19 至 28 页处理 I 型界下的放大极限。 |
 
-五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[七十六页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[七十八页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1576,6 +1602,7 @@ $$
 | 80 | [多层入射传递与标签压缩](wave_1d_mass_transfer.pdf)（25 页） | [TeX](wave_1d_mass_transfer.tex) | [程序](verify_wave_1d_mass_transfer.py) |
 | 81 | [入射伸缩与快速返回](wave_1d_incoming_distortion.pdf)（25 页） | [TeX](wave_1d_incoming_distortion.tex) | [程序](verify_wave_1d_incoming_distortion.py) |
 | 82 | [大对数伸缩的出现频率](wave_1d_distortion_frequency.pdf)（25 页） | [TeX](wave_1d_distortion_frequency.tex) | [程序](verify_wave_1d_distortion_frequency.py) |
+| 83 | [高频伸缩与标签集中](wave_1d_frequency_concentration.pdf)（28 页） | [TeX](wave_1d_frequency_concentration.tex) | [程序](verify_wave_1d_frequency_concentration.py) |
 
 ## 编译与复核
 
@@ -2175,7 +2202,17 @@ python3 verify_wave_1d_distortion_frequency.py
 
 程序核验 45 组代数恒等式、若干有理数比较及 4,096 组时间窗，涉及沿线方程、尺度换元、反对称测试与一阶能量。连续性、指数矩和累计估计的证明见正文。
 
-[七十六组核验输出](verification.txt)
+第 83 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_frequency_concentration.tex
+xelatex -halt-on-error wave_1d_frequency_concentration.tex
+python3 verify_wave_1d_frequency_concentration.py
+```
+
+程序核验 45 个符号恒等式、若干有理数比较及 4,096 种相邻层计数组合，涉及特征导数、相邻线比较、单侧曲率通量和重标方程。连续估计和紧性证明见正文。
+
+[七十七组核验输出](verification.txt)
 
 ## 一维数值试验
 

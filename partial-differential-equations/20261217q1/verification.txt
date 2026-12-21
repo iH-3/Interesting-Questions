@@ -1433,3 +1433,23 @@ positive tail PASS
 natural energy divergence PASS
 4096 timing cases PASS
 45 symbolic groups and all rational comparisons passed
+
+=== verify_wave_1d_frequency_concentration.py.out ===
+terminal ray 1 4 PASS
+terminal ray -1 4 PASS
+common denominator in (16) 1 PASS
+time, K, area and action 5 PASS
+flux decomposition 1 PASS
+flux power 1 3 PASS
+flux power 2 3 PASS
+flux power 3 3 PASS
+flux power 4 3 PASS
+flux coefficient expansions 4 PASS
+rational bounds in (F5) PASS
+rescaled rays 5 PASS
+growth in (T8) 2 PASS
+cone energy 3 PASS
+Stokes and flux on ray -1 2 PASS
+Stokes and flux on ray 1 2 PASS
+4096 neighbor patterns PASS
+45 symbolic identities PASS
