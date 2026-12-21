@@ -1,0 +1,718 @@
+% !TeX program = xelatex
+% 20261217q1, study 81. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程的入射伸缩与快速返回},pdfsubject={20261217q1 入射伸缩与快速返回}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\linespread{1.31}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 81}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 21 日\qquad 入射伸缩与快速返回}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Q}{\mathcal Q}\newcommand{\cE}{\mathcal E}
+\newcommand{\dxdt}{\,\dd x\,\dd t}\newcommand{\dt}{\,\dd t}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/5e798f5e3752f770ce1717e6300c3b39e84fd5ee/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\ret}{\src{wave_1d_return}{第 16 稿}}
+\newcommand{\pairs}{\src{wave_1d_return_pairs}{第 52 稿}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\old}{\src{wave_1d_crossing_cost}{第 72 稿}}
+\newcommand{\rg}{\mathcal R}\newcommand{\V}{\mathcal V}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\lasts}{\src{wave_1d_superlevels}{第 73 稿}}
+\newcommand{\cx}{\mathcal C}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\prev}{\src{wave_1d_curvature}{第 74 稿}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\de}{\partial}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dr}{\,\dd r}
+\newcommand{\dy}{\,\dd y}
+\newcommand{\da}{\,\dd\eta}
+\newcommand{\prior}{\src{wave_1d_h2_layers}{第 75 稿}}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\past}{\mathcal D}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\df}{\,\dd\xi}
+\newcommand{\lastp}{\src{wave_1d_layer_bounds}{第 76 稿}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tht}{\theta}
+\newcommand{\deta}{\,\dd\eta}
+\newcommand{\sseven}{\src{wave_1d_low_amplitude}{第 77 稿}}
+\newcommand{\seight}{\src{wave_1d_critical_return}{第 78 稿}}
+\newcommand{\diam}{\operatorname {diam}}
+\newcommand{\dY}{\,\dd Y}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\snine}{\src{wave_1d_incoming_trace}{第 79 稿}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\vp}{\varphi}
+\newcommand{\drho}{\,\dd\rho}
+\newcommand{\dz}{\,\dd z}
+\newcommand{\db}{\,\dd b}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\tfracp}{\tfrac14}
+\newcommand{\eighty}{\src{wave_1d_mass_transfer}{第 80 稿}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\bmo}{\mathrm{BMO}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\inn}{\mathrm{in}}
+\newcommand{\ess}{\mathrm{ess}}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 81}{一维退化波方程的入射伸缩与快速返回}
+设 $f\in C_c^\infty(\R)$ 为实值函数。是否总有整体光滑解满足
+\[
+        U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0\ ?
+\]
+设 $f\ne0$。按\ret 定理 A，在 $O=\{f\ne0\}$ 上逐次构造穿零图 $\gamma_j$，记 $v_j=|U_t|_{\gamma_j}>0$，$t_j=\min_O\gamma_j$，$\Delta_j=t_{j+1}-t_j$。整线最大光滑时间等于 $\lim t_j$。本文在逐段解上工作，写 $u=|U|$。图上涉及 $u$ 的导数均从所讨论的一层取单侧极限。
+
+\sect{定理 A\quad 只量上一层内一条特征的伸缩}
+设 $j\ge2$，$I_j=\{\gamma_j\le t_{j+1}\}$。在 $\gamma_{j-1}<t<\gamma_j$ 中取一段 $\dot x=\sigma u,\ \sigma=\pm1$，终点在第 $j$ 张图，整段横坐标在 $I_j$。只取满足
+\[
+    \pi=-u_t>2|h|,\qquad h=u u_x,\qquad 0<d\le32\Delta_j
+\]
+的段，$d$ 为历时。令 $J_\sigma$ 为固定起止时间的位置流导数，置
+\[
+  D_j=\sup\frac{|\log J_\sigma|^2}{d},\qquad
+        \log J_\sigma=\sigma\int_{\rm 段}u_x\dt .
+\]
+\lead{存在绝对常数 $c>0$ 使 $\Delta_jD_j\ge c$。还可把 $D_j$ 换成上述各段上 $u u_x^2/\pi$ 的上确界 $K_j$。因此两种量任取一种，若在 $t_{2N}\le T$ 时有
+\[
+             \sum_{j=N}^{2N-1}D_j=O_{f,T}(N^2\log(N+1)),          \tag{1}
+\]
+即可排除在 $T$ 以内累积。}
+
+第 2 至 13 页证明定理 A，并估计穿零后标签的相对长度。第 14 至 17 页把\snine 式 (28) 中两份绝对质量换为各自的振荡。第 18 至 24 页检验这些量在下一层的放大及\eighty 式 (37) 的主算子乘积。尚未由一般初值证明 (1)。
+
+\pp{02\quad 两侧使用同一标签}{从下一次最早返回选出底弧}
+固定实现 $t_{j+1}$ 的点 $x_*$，令 $v_*=v_j(x_*)$。从顶点向过去反推两条物理特征，直到第 $j$ 张图。记两足点之间为底弧。由\ret 及\seight 第 2 页，底弧包含 $x_*$ 且在 $I_j$ 内，内部各对足点的两条相向线在正值处相交。用
+\[
+           \dd y=v_j(x)\dx,\qquad V(y)=v_j(x),\quad \Gamma(y)=\gamma_j(x)
+\]
+标记图。若底弧标签长超过 $64v_*^2\Delta_j^2$，沿 $x_*$ 竖线降低顶点，直到底弧恰为此长。足点连续变化，因它们在图上横截。称所得底弧为 $J$，其标签长为 $L$。故
+\[
+                0<L\le64 v_*^2\Delta_j^2 .                      \tag{2}
+\]
+以 $y_*$ 记 $x_*$ 对应的标签。令 $\tau=\sqrt L/v_*$。平移后把 $x,t,u$ 分别除以 $L/v_*,\tau,\sqrt L$。方程保持不变，底弧标签成为 $[0,1]$，$V(y_*)=1$。第 3 至 12 页均用此归一化。$D_j,K_j$ 在新单位中都乘以 $\tau$。
+
+\sect{交点方程}
+两侧均用离开零图的时间方向，过去侧令 $s=-t$，未来侧令 $s=t$。从 $a$ 向右、$b$ 向左，$0\le a<b\le1$，记交点为 $(X,s)$。令
+\[
+ \begin{gathered}
+ r=b-a,\quad y=(a+b)/2,\quad L_+=-\de_a,\quad L_-=\de_b,\\
+ A=X_a,\quad B=X_b,\quad F=u^2,\quad R_\pm=u_s\pm h,\\
+ C_1=-F_a=2AR_-,\qquad C_2=F_b=2BR_+ .
+ \end{gathered}
+\]
+由\seight 式 (2) 至 (4)，在已存在的三角形上
+\[
+ \begin{aligned}
+ s_a&=-A/u,\quad s_b=B/u,\quad A_b=B_a=ABh/F,\\
+ -(C_1)_b&=(C_2)_a=4ABh^2/F,\quad C_i\le1,\quad F\le r,\\
+ L_+R_+&=C_1 h/(2F),\qquad L_-R_-=-C_2 h/(2F).
+ \end{aligned}\tag{3}
+\]
+在对角线上 $2VA=2VB=C_i=1$，正值处 $A,B>0$。
+
+\pp{03\quad 从带符号积分恢复振荡}{同一对足点之间插入第三个足点}
+假设 $\tau D_j\le\eps^2$，$\eps$ 为绝对小量。先在过去侧已存在的一个子三角形上假设
+\[
+ |V-1|\le1/5,\qquad 1/2\le R_\pm\le 3/2,\qquad
+ |h|\le\theta r^{1/4},\quad F\ge r/2,\quad A,B\le1 .                \tag{4}
+\]
+取 $\theta$ 小，故 $\pi>2|h|$。从图到交点，每支历时至多 $2\sqrt F$，因为沿线 $\dd u/\dd s=R_\pm\ge1/2$。横坐标都在两足点之间，且 $2\tau\le16\Delta_j$。由位置流的变分式，或直接积分 (3)，
+\[
+ \Lambda_a(b)=\log(2V(a)A),\qquad \Lambda_b^*(a)=\log(2V(b)B),
+ \qquad |\Lambda_a(b)|+|\Lambda_b^*(a)|\le C\eps r^{1/4}.           \tag{5}
+\]
+两对数各为 $u_x$ 沿一支的带符号积分，改变时间方向或取逆只改变符号。由 (3) 得
+\[
+  0\le 1-C_i,\ 1-F/r\le C\theta^2\sqrt r,\qquad
+  2h(a,b)=V(b)-V(a)+O((\eps+\theta^2)r^{1/4}).                   \tag{6}
+\]
+最后一式还给出 $|V(b)-V(a)|\le C(\eps+\theta)r^{1/4}$。
+
+\sect{有符号的平均}
+固定 $a$，令 $l=c-a$。由 $B^{-1}=2V(c)e^{-\Lambda_c^*(a)}$ 及 (6)，
+\[
+ h(a,c)=2V(a)l\,\de_c\Lambda_a(c)
+                      +O((\eps+\theta)\theta\,l^{1/2}).
+\]
+确实 $l\de_c\Lambda_a(c)=(l/F)Bh$，只需比较其乘子与 $1/(2V(a))$。由 (5) 分部积分，得到
+\[
+ \left|\int_a^b h(a,c)\,\dd c\right|
+       +\left|\int_a^b h(c,b)\,\dd c\right|
+                \le C(\eps+\theta^2)r^{5/4}.                    \tag{7}
+\]
+第二项固定 $b$，用 $\de_c\log B=Ah/F$。把 (6) 分别写给 $(a,c),(c,b)$，相加后积分，$V(c)$ 消去。因此
+\[
+        |V(b)-V(a)|+|h(a,b)|\le C(\eps+\theta^2) r^{1/4}.        \tag{8}
+\]
+
+\pp{04\quad 过去侧的延拓}{小伸缩保证整片过去三角形存在}
+取 $\theta=M\eps$，先把绝对常数 $M$ 取得充分大，再取 $\eps$ 充分小。式 (8) 将 (4) 的 $h$ 界改进一半。在含 $y_*$ 的子区间上，它还给出 $|V-1|\le C\eps$。当仅考察较短的标签差时，先保持 $|V-1|\le1/5$ 不动，(5)、(6) 已能严格改进 $A,B,R_\pm,F$ 的界。
+
+\sect{首次失效的排除}
+先把标签限于含 $y_*$ 且 $|V-1|\le1/5$ 的最大闭区间。由横截性和固定数据的光滑性，在靠近对角线处存在交点，$h=O(\sqrt r)$，故可从小 $r$ 开始。按最大允许标签差扩大三角形。在任一正的临界差处，交点列的横坐标留在底弧内，时间留在这一紧区间上两张相邻图之间。式 (4) 的 $F\ge r/2$ 排除落到任一零图。
+
+两条线在极限交点横截，可由光滑依赖继续。这里沿线从图走到交点时始终在本层内，所经点也对应更短的标签差。取极限时，离出发点有正标签差的部分均由同一下界保护，靠近图的部分用原来的局部解。因此不会有更早的出界。由紧性及严格改进，可达所限区间的整个三角形。再用 (8) 和 $V(y_*)=1$，区间只能是 $[0,1]$。
+
+\sect{直接使用单点量}
+若改为 $\tau K_j\le\eps^2$，在 (4) 内即有
+\[
+        |h|^2\le\eps^2\sqrt F\,\pi\le2\eps^2\sqrt r .
+\]
+沿固定 $a$ 积分 $Bh/F$ 及沿固定 $b$ 积分 $Ah/F$，直接得到 (5)。于是以上证明仍适用。统一写得
+\[
+ \begin{split}
+ |V(b)-V(a)|+|h|&\le C\eps r^{1/4},\\
+ |R_\sigma-V(e_\sigma)|&\le C\eps r^{1/4},\qquad e_+=b,\quad e_-=a,\\
+ |1-C_i|+|1-F/r|&\le C\eps^2\sqrt r .
+ \end{split}\tag{9}
+\]
+若只在一部分小三角形上有 (9)，以下先在这些地方做线性比较。
+
+\pp{05\quad 把两张迹分开}{过去侧同时给出两个临界连续模}
+令 $Z'=-V^2\Gamma'$，撇号对标签求导，常数任取。以 $\iota=-1,+1$ 分别标记过去、未来。定义
+\[
+ \langle g\rangle_\alpha=c_\alpha\int_{-1}^1 (1-z^2)^{-\alpha}g(z)\,\dd z,
+ \qquad \langle1\rangle_\alpha=1 .
+\]
+括号内的图上函数在 $y+rz/2$ 取值。按\seight 第 3、5 页，
+\[
+ P_\sigma^\iota=\langle V\rangle_{1/4}
+     +r\langle(z+\sigma)V'\rangle_{1/4}
+     +\iota\sqrt r\,\langle(z+\sigma)Z'\rangle_{3/4},\qquad
+ L_\sigma P_\sigma^\iota=\frac{P_\sigma^\iota-P_{-\sigma}^\iota}{4r}. \tag{10}
+\]
+过去侧出发时间为 $-\Gamma$，故最后一项反号。在各自一侧，
+$R_\sigma=P_\sigma^\iota+O(r)=V(y)+\iota\sigma\sqrt r\,Z'(y)+O(r)$。
+
+\sect{控制线性化余项}
+在 (9) 所及的下闭区域内，$Q=R-P^-$ 的方程为 (10) 右式再加上 $\sigma h(rC_i/F-1)/(2r)$，其中 $i=1,2$ 分别对应 $+,-$。此项至多 $C\eps^3 r^{-1/4}$。乘 $r^{-1/4}$ 沿线积分，取 $H=\sup |Q|/r^{3/4}$，得 $H\le H/2+C\eps^3$。固定数据的展开保证 $H$ 有限。因此
+\[
+                   |P_\sigma^- -V(e_\sigma)|\le C\eps r^{1/4}.     \tag{11}
+\]
+
+\sect{直接估计原函数}
+记 $p=(P_+^-+P_-^-)/2,\ q=(P_+^--P_-^-)/2$。则
+\[
+       \de_r(q/\sqrt r)=p_y/(2\sqrt r),\qquad
+                 \lim_{r\downarrow0} q/\sqrt r=-Z' .
+\]
+在长 $l$、两端各有 $l/2$ 余量的区间 $[c,d]$ 上先积 $y$，再从 $0$ 积至 $l$。由 (9)、(11)，$|q(l)|+|p(r,d)-p(r,c)|\le C\eps l^{1/4}$。故
+$|Z(d)-Z(c)|\le C\eps l^{3/4}$。任意区间从中点向两端按长度 $l/4,l/8,\ldots$ 分割再求和即可去掉余量。若 (9) 只到 $r\le r_0$，此结论仍对 $l\le r_0$ 成立。
+
+\pp{06\quad 端点算子的反演}{两份有界输入产生一份 Hilbert 变换}
+先假设在 $[0,1]$ 上有
+\[
+ [V]_{C^{1/4}}+[Z]_{C^{3/4}}\le C\eps,\quad |V-1|\le C\eps
+\]
+且 (11) 成立。将两函数在区间外常值延拓。对 $\alpha=1/4,3/4$ 定义
+\[
+ D_\sigma^\alpha g(e)=\frac{\sigma}{\Gamma_{\rm E}(1-\alpha)}
+           \int_0^\infty t^{-\alpha}g'(e-\sigma t)\dt,\qquad
+ d_\alpha=4^{1-\alpha}c_\alpha\Gamma_{\rm E}(1-\alpha).
+\]
+$\Gamma_{\rm E}$ 为 Euler 伽马函数。对一对函数 $f,g$ 记
+\[
+ T_\sigma^\iota(f,g)=d_{1/4}D_\sigma^{1/4}f+
+                        \iota d_{3/4}D_\sigma^{3/4}g .
+\]
+作用于 $V,Z$ 时省去括号。在 (10) 中令 $t=r(1-\sigma z)/2$，则两个导数项之和是 $r^{1/4}T_\sigma^\iota$ 在 $e_\sigma$ 的值，但各积分带权 $(1-t/r)_+^{1-\alpha}$。
+
+\sect{精确变换}
+对光滑紧支 $f,g$，$D_\sigma^\alpha$ 的乘子为 $(\sigma i\xi)^\alpha$，取主支。可在积分中先乘 $e^{-\lambda t}$ 再令 $\lambda\downarrow0$。令 $\Hil$ 的乘子为 $-i\sgn\xi$。两种幂次给出
+\[
+            T_\sigma^+(f,g)=\sqrt2\,T_{-\sigma}^-(f,g)
+                                      -\sigma\Hil T_\sigma^-(f,g). \tag{12}
+\]
+确实 $\sqrt2\exp(-i\sigma\sgn\xi\,\pi\alpha)+i\sigma\sgn\xi$ 在两种幂次依次为 $1,-1$。
+
+\sect{端点的截断误差}
+在 $0<t<r$ 去掉权的代价至多 $C\eps$，这里已除以 $r^{1/4}$。用 $g(e-\sigma t)-g(e)$ 分部积分，缩放后差核
+$t^{-\alpha}[(1-t)^{1-\alpha}-1]$ 的导数被 $C(t^{-\alpha}+(1-t)^{-\alpha})$ 控制。尾部 $r<t<1$ 同理只多付 $C\eps|\log r|$，更远处用有界振荡。因此
+\[
+ |P_\sigma^\iota-V(y)-r^{1/4}T_\sigma^\iota(e_\sigma)|
+                    \le C\eps r^{1/4}(1+|\log r|).              \tag{13}
+\]
+
+\pp{07\quad 区间内部的估计}{先在同一尺度截断，再做反演}
+设 $I$ 长 $l$，到 $[0,1]$ 两端的距离至少 $4l$。写 $I^{+d}$ 表示向两边各扩大 $d$。取光滑截断 $\chi$，在 $I^{+l}$ 为一，支于 $I^{+2l}$，$|\chi'|\le C/l$。以 $e_0$ 表示中点，令
+\[
+          f=\chi(V-V(e_0)),\qquad g=\chi(Z-Z(e_0)).
+\]
+则
+\[
+  \|T_\sigma^-(f,g)\|_\infty+l^{-1/2}\|T_\sigma^-(f,g)\|_2
+                                                  \le C\eps .     \tag{14}
+\]
+事实上，在 $I^{+3l}$ 内取 $r=l$，将两项在 $t<l$ 的积分与 $\chi(e)$ 乘 (10) 的相应加权积分比较。去权误差见上页。导数落到 $\chi$ 时只需
+$C\eps l^{\alpha-1}\int_0^l t^{-\alpha}\dt$。把 $\chi(e-\sigma t)-\chi(e)$ 与原函数导数组合后分部积分，差值至多 $Ct/l$，导数至多 $C/l$，故代价同阶。$t\ge l$ 时利用截断函数的上界 $C\eps l^\alpha$ 分部积分。(11) 扣掉 $\langle V\rangle_{1/4}$ 后除以 $l^{1/4}$ 至多为 $C\eps$。在 $I^{+3l}$ 外以核导数估计，得 $C\eps(l/|e-e_0|)^{5/4}$。这证明了 (14)。
+
+\sect{指数矩}
+由 (12)、(14) 及 $\|\Hil\|_{p\to p}\le Cp$ 对 $p\ge2$ 的估计（见\sseven 第 21 页的对偶估计），
+\[
+ \|T_\sigma^+(f,g)\|_p\le Cp\eps l^{1/p},\qquad
+    \int_I\exp(c|T_\sigma^+(f,g)|/\eps)\,\dd e\le C l .          \tag{15}
+\]
+第二式展开指数，利用 $n!\ge(n/e)^n$，一次项由二次项控制。以上局部结论只需在 $I^{+4l}$ 上的连续模以及 $r=l$ 的 (11)。若该处连续模只对距离 $\le l$ 给出，可分成至多九段后相加。
+
+在 $I$ 上换回 $V,Z$ 时只剩 $t\ge l$ 的尾部，至多 $C\eps(1+|\log l|)$。不能将边界附近的这一损失先加到 (14) 内再取 Hilbert 变换。
+
+\pp{08\quad 底弧两端}{无须扩大实际解的定义区间}
+把 $[2^{-k-1},2^{-k}]$ 及关于 $1/2$ 的反射各等分成 8 段，$k\ge1$。每段适用上页，取 (15) 的指数常数更小，使尾部代价的指数至多 $Cl^{-1/2}$。求和即得
+\[
+             \int_0^1\exp(c|T_\sigma^+|/\eps)\,\dd e\le C .       \tag{16}
+\]
+固定光滑数据的常值延拓是 Lipschitz 的，故 $T_\sigma^+$ 连续，包括端点。这一点仅用于启动连续性论证。
+
+\sect{在每个子区间上保留振荡}
+设 $I\subset[0,1]$ 长 $l$。记 $T^{+,I}_\sigma$ 为把 $V,Z$ 只从 $I$ 常值延拓所得的量。缩放到单位间隔，函数增量各除以 $l^\alpha$，在 (10) 中减去基准速度再除以 $l^{1/4}$，(11) 的常数不变。故 (16) 给出
+\[
+       \int_I \exp(c|T_\sigma^{+,I}|/\eps)\,\dd e\le C l .
+\]
+比较 $T_\sigma^+-T_\sigma^{+,I}$。在 $I$ 外、离中点至多 $2l$ 的部分，按第 6 页的尾部估计，至多
+$C\eps(1+\log(l/\operatorname{dist}(e,\de I)))$。在更远处减去中点处同一远积分。将导数移到两核之差，以 $R$ 表示到中点的距离，核导数差为 $O(lR^{-\alpha-2})$，函数增量至多 $C\eps R^\alpha$。含分界处的边界项共需 $C\eps$。因此存在常数 $m_{\sigma,I}$ 使
+\[
+ \frac1l\int_I\exp(c|T_\sigma^+-m_{\sigma,I}|/\eps)\,\dd e\le C,
+ \qquad |m_{\sigma,I}|\le C\eps(1+|\log l|).                      \tag{17}
+\]
+最后的估计直接用远积分分部积分，或由 (16) 和平均值得到。特别地，按各子区间上减均值后绝对值的平均取上确界，两端函数的 $\bmo$ 半范数均为 $O(\eps)$。
+
+\pp{09\quad 出射一侧的非线性估计}{指数尾怎样阻止振幅提前回到零}
+令 $\delta=1/64$，
+\[
+ W(e)=1+\frac{c_0}{\eps}\sum_\sigma |T_\sigma^+(e)|,\qquad
+ D(e)=e^{W(e)}(1+W(e))^3 .
+\]
+由 (16) 可取绝对常数 $c_0>0$ 使 $\|D\|_{64}\le C$。由 (13)，
+\[
+ |P_\sigma^+-V(y)|\le C\eps r^{1/4}(W(e_\sigma)+r^{-\delta}).
+\]
+这正满足\seight 第 7 页式 (8)、(9) 的假设。为明确所用结论，下面列出该稿第 7 至 9 页在现有记号下给出的界。在未来侧已存在的下闭三角形上，$\eps$ 充分小时
+\[
+ \begin{aligned}
+ |R_\sigma-V(y)|&\le C\eps r^{1/4}(W(e_\sigma)+r^{-\delta}),\\
+ |\log(2V(a)A)|&\le C\eps r^{1/4-2\delta}(1+W(a)),\\
+ |1-C_1|&\le C\eps^2 r^{1/2-3\delta} e^{W(a)}(1+W(a))^2,\\
+ 0\le1-F/r&\le C\eps^2 r^{1/2-4\delta}\le1/4,\\
+ |R_\sigma-P_\sigma^+|&\le C\eps^3 r^{5/8}(r^{-\delta}+W(e_\sigma)).
+ \end{aligned}\tag{18}
+\]
+$B,C_2$ 的界将 $a$ 换为 $b$。这里仅用 (13)、(16) 和归一化后 $V$ 接近一，无须两项连续模具有逐级平方和界。
+
+\sect{估计的依赖}
+具体地，先以较大的固定常数假设第一行及 $A\le2e^{W(a)}, B\le2e^{W(b)}, F\ge r/2$。沿线用 $\int_0^r t^{\nu-1}D(e\pm t)\dt\le C_\nu r^{\nu-\delta}$（$\nu>\delta$）依次积分 (3)，即得中间三行。误差方程的源至多
+$C\eps^3r^{-1/4-5\delta}D(a)(1+W(b))$ 及对称式。沿线乘 $r^{-1/4}$ 积分，按该稿式 (13) 以 $r^{5/8}(K r^{-\delta}+W)$ 除，交叉项系数为 $16/23+O(1/K)$。先取 $K$ 大再取 $\eps$ 小即可严格改进。固定数据的 $O(r)$ 余项保证在零端启动。
+
+\pp{10\quad 沿同族线取原函数}{把出射尖峰与有界误差分开}
+后面考察真实标签的变形。式 (18) 最后一行在固定足点上还有 $W$ 因子。改用以下差值可将这个因子消去。
+\[
+ \boxed{\displaystyle
+ \left|\frac{R_\sigma}{F^{1/4}}-\frac{P_\sigma^+}{r^{1/4}}\right|
+                        \le C\eps^2 r^{1/4-7\delta}.}             \tag{19}
+\]
+这里及以下的 $R,F$ 均在未来侧取值。固定 $a$，以 $b$ 为变量。由 (3)、(10) 有
+\[
+ \de_b\left(\frac{R_-}{F^{1/4}}-\frac{P_-^+}{r^{1/4}}\right)
+    =-\frac{ C_2 R_+(r/F)^{5/4}-P_+^+}{4r^{5/4}} .
+\]
+右端用的是另一族的值。将分子分为 $(C_2-1)R_+(r/F)^{5/4}$、$R_+[(r/F)^{5/4}-1]$ 和 $R_+-P_+^+$，每一项由 (18) 至多为
+\[
+               C\eps^2 r^{1/2-6\delta}D(b).
+\]
+因此沿线积分只需 $D(a+t)$ 的带权一次积分。零端的差由固定光滑数据的展开趋于零。$+$ 族沿 $-\de_a$ 完全相同。这就证明了 (19)。
+
+\sect{标签变形的主项}
+由 (13)、(19)，
+\[
+   R_-/F^{1/4}=r^{-1/4}V(a)+T_-^+(a)+O(\eps(1+|\log r|)).
+\]
+代回 $\de_b\log A=B(R_+-R_-)/(2F)$，得
+\[
+ \begin{split}
+ \log(2V(a)A(a,b))&=K(a,b)T_-^+(a)+O(\eps),\\
+ K(a,b)&=-\frac12\int_a^b B(a,z)F(a,z)^{-3/4}\dz .
+ \end{split}\tag{20}
+\]
+确实，$R_+-(F/r)^{1/4}V(a)$ 由 (18) 至多为 $C\eps r^{1/4-\delta}(1+W(b))$。余项乘 $B/F$ 后均可沿变化的 $b$ 积分。$B$ 的对称式中主项为 $T_+^+(b)$ 乘 $-\tfrac12\int_a^b A(z,b)F(z,b)^{-3/4}\dz$。
+
+\pp{11\quad 伸缩率的局部振荡}{固定时刻的物理截面}
+令 $G(a,z)=B(a,z)F(a,z)^{-3/4}$。由 (3) 精确地有
+\[
+   G_a=B F^{-7/4}(Ah+3C_1/4).
+\]
+由 (18)，$G\le C D(z)(z-a)^{-3/4}$，
+\[
+              |G_a|\le C D(a)D(z)(z-a)^{-7/4}.
+\]
+因此 $K$ 有一致上界，且
+\[
+ |K(a,b)-K(a',b')|\le C(|a-a'|+|b-b'|)^{1/4-2\delta}.             \tag{21}
+\]
+固定 $a$ 移动 $b$，直接积分得指数 $1/4-\delta$。设 $a'=a+d$，固定 $b\ge a'$。到 $a'+d$ 为止的近段对两项分别用同一积分界，更远处对 $G_a$ 先后积分，得到 $Cd^{1-\delta}d^{-3/4-\delta}$。两标签区间有交时，分别缩到公共区间再比较。无交时，两段长度都至多为 $|a-a'|+|b-b'|$，用 $|K|\le C r^{1/4-\delta}$ 即可。
+
+\sect{物理截面上的导数}
+固定未来时刻。在一段连通截面上以左足 $a$ 为参数，记右足为 $b=b(a)$。由 (3) 得
+\[
+               b'=A/B,\qquad \frac{\dd X}{\dd a}=2A .
+\]
+对相应两段长度 $d=\Delta a,l=\Delta b$，由 (18) 有
+\[
+                c l^{1+\delta}\le\int B\db=\int A\,\dd a\le C d^{1-\delta}.
+\]
+下界用 $B\ge c/D(b)$ 及 Cauchy 不等式，上界用 $A\le C D(a)$。故 $K(a,b(a))$ 仍有某个绝对正指数 $\beta$ 的一致 Hölder 界。固定 $b$ 或固定 $r$ 时 (21) 已直接给出此性质。
+
+由 (17)、(20)，对任意长 $l$ 的左足子区间 $I$，用中点处的 $K$ 乘 $m_{-,I}$ 作比较常数。系数变化的代价至多 $C\eps l^\beta(1+|\log l|)$，故
+\[
+  \frac1{|I|}\int_I\exp\big(c|\log(2A)-(\log(2A))_I|/\eps\big)\,\dd a
+                   \le C .                                      \tag{22}
+\]
+下标 $I$ 表示均值。换为均值只多用一次 Jensen 不等式。两族可互换。
+
+\pp{12\quad 标签压缩与局部质量}{从对数振荡到任意子集的长度}
+\lead{\textbf{定理 B}\quad 在第 6 页假设下，考虑 (18) 所在区域中的固定时刻截面。以 $\Psi$ 表示从左足标签到物理位置的映射。对该截面的任一标签区间 $I$ 和可测子集 $E\subset I$，有
+\[
+ (1-C\eps)\left(\frac{|E|}{|I|}\right)^{1+C\eps}
+ \le \frac{|\Psi(E)|}{|\Psi(I)|}
+ \le (1+C\eps)\left(\frac{|E|}{|I|}\right)^{1-C\eps}.               \tag{23}
+\]
+也可用右足，或在固定 $r$ 截面上传递同族横截测度。}
+
+在 $r$ 固定时，$\dd X=(A+B)\dd y,\ \dd s=(B-A)\dd y/u$，两个横截测度分别为 $\dd X\mp u\dd s=2A\dd a,2B\dd b$。在固定 $b$ 上则用 $\dd X=A\dd a$。这些情形均由 (22) 控制。将标签测度换成图上的物理长度只引入 $V^{\pm1}=1+O(\eps)$。
+
+\sect{证明}
+记 $g=\log\Psi'-(\log\Psi')_I$，$\langle\cdot\rangle_I$ 表平均。取 $p=c_1/\eps>2$，由 (22) 有 $\langle e^{\pm pg}\rangle_I\le C$。故
+\[
+ 1\le\langle e^g\rangle_I\le C^{1/p},\qquad
+ \langle\ind_E e^g\rangle_I\le C^{1/p}(|E|/|I|)^{1-1/p}.
+\]
+对 $(\ind_E e^g)^{p/(p+1)}e^{-pg/(p+1)}$ 用 Hölder 不等式，得 $\langle\ind_E e^g\rangle_I\ge C^{-1/p}(|E|/|I|)^{1+1/p}$。两式除以 $\langle e^g\rangle_I$ 即得 (23)。\done
+
+若有连续的此类映射，逐次取像区间，记 $z=-\log(|E|/|I|)$。每一步 $|z_{\rm new}-z|\le C\eps(1+z)$，故 $1+z$ 的比值介于 $\exp(\pm C\sum\eps_i)$ 之间。此结论只计所列映射。若初始密度有界，可将 (23) 用于逆像来估计推前质量。中间正值段的变形及源产生的质量仍须另计。
+
+\pp{13\quad 排除快速返回}{定理 A 的结论与时间弱平方估计}
+回到第 2 页所选的底弧。若 $\tau D_j\le\eps^2$ 或 $\tau K_j\le\eps^2$，则由第 3 至 5 页得到 (11) 和第 6 页的连续模。若顶点就是下一零点，(18) 在所有 $r<1$ 上给出 $F\ge3r/4$。趋向顶点矛盾。若顶点提前截取，则归一化后两支历时各至多 $1/8$。由 (3) 的 $u^2\le r\le1$，两足点的横距至多 $1/4$，但实际横距为 $\int_0^1 V^{-1}\dy\ge1/2$，也矛盾。由 $\tau\le8\Delta_j$ 得定理 A 的两项下界。
+
+令 $N=2^k\ge2$。若 $t_j$ 累积于有限的 $T$，则
+\[
+       t_{2N}-t_N\ge c\sum_{j=N}^{2N-1}D_j^{-1}
+                \ge\frac{cN^2}{\sum_{j=N}^{2N-1}D_j}.
+\]
+若有 (1)，对 $k$ 求和发散，矛盾。可逐层改用 $K_j$，甚至取两者较小值。固定一层的量有限，因为 $I_j$ 紧且 $u u_x^2/\pi\le |u_x|/2$。\done
+
+\sect{时间弱平方量}
+在 $x\in I_j,\ \gamma_{j-1}(x)<t<\gamma_j(x),\ \pi>2|h|$ 上以 $d_j(t)$ 表示 $|u_x|$ 的空间上确界，空集取零。只保留 $t_j-32\Delta_j\le t\le t_{j+1}$，其余时刻置零。沿第 1 页每一段，由分布函数积分，
+\[
+ |\log J_\sigma|\le \int_{\rm 段}d_j(t)\dt\le 2\sqrt d\,\|d_j\|_{2,\infty},
+ \qquad \Delta_j\|d_j\|_{2,\infty}^2\ge c .                      \tag{24}
+\]
+这里 $\|d_j\|_{2,\infty}^2=\sup_{\lambda>0}\lambda^2|\{d_j>\lambda\}|$。它量的是本层下降区内的空间最大值。\lasts 定理 A 则量固定半径的空间平均。式 (24) 是必要下界，尚未给出时间弱平方量的累计上界。
+
+\pp{14\quad 从同一底弧回到入口}{用分量振荡代替绝对质量}
+本页用原单位。设第 2 页所选的 $J$ 在\snine 第 3 页的一块内。即在上一层 $u=\rho$ 的下降入口上 $\pi\pm h>0$，从两端向内的特征到第 $j$ 张零图时留下包含 $J$ 的区间。令
+\[
+             P_a=\pi-ah,\quad a=\pm1,\qquad r_0=\rho^2/2 .
+\]
+这里 $a$ 暂作方向号。沿每族从 $J$ 回推至入口，以入口坐标 $\eta$ 向两端各扩大 $2r_0$，再与入口取交，记为 $S_a$。这是\snine 式 (28) 的取法。记
+\[
+   \Omega=\max_a \osc_{S_a} P_a,\qquad
+   B_0=\sup_{x\in J}|u_x(x,t_{\rm in}(x))| .
+\]
+\lead{\textbf{定理 C}\quad 有绝对常数 $c>0$ 使
+\[
+              \Delta_j\left(B_0+\frac{\Omega^2}{v_*\rho}\right)\ge c .
+                                                                    \tag{25}
+\]
+$\Omega$ 可按两个分量分别计算。即使入口的总变差很大，也只用两个值域的长度。}
+
+例如把 $P_a$ 在入口上与任一更早截面按特征对应。若分量写成初始项与若干源项的和，则对 $\Omega$ 可先将它们按同一标签相加，再取振荡。严格递增的参数变换保持每一项在对应区间上的振荡。具体地，
+\[
+ \Omega=\max_a\sup_{c<d,\ [c,d]\subset S_a}
+             \left|\int_c^d \de_\eta P_a\,\deta\right|
+                 \le\max_a\mu_a(S_a).
+\]
+式 (25) 对\snine 式 (28) 作了两项改变，使用第 2 页按速度积分选出的短弧，并保留入口导数在每个子区间上的符号。固定图速 $v_*$ 不小于入口两分量的共同下界。本定理要求同一块覆盖这条弧，不要求从任意覆盖中都能找出这样的一块。
+
+\pp{15\quad 入口到零点的精确幂次}{分离从未换向的部分}
+用 $\lambda=u^2/2,\ s=r_0-\lambda$，在等高弧上取 $\dd\eta=(\pi^2-h^2)\dx/\pi$，原点固定在 $x_*$。由\snine 式 (5)、(6)，存在共同漂移 $b$ 使
+\[
+ D_a P_a=k(P_{-a}-P_a),\quad D_a=\de_s+(b-a)\de_\eta,\quad
+ k=\frac1{4\lambda},\quad b_\eta=\frac{h^2}{\lambda(\pi^2-h^2)}\ge0 .
+\]
+只在从 $J$ 反推到入口的区域内工作。任一允许路径的入口标签均在两个 $S_a$ 内。确实，沿反向时间漂移不扩大距离，两种速度的差至多为二，与同一终点的任一纯方向相比最多差 $2r_0$。竖线也允许，因其速度为 $b-h/\pi$。
+
+在入口 $x_*$ 取 $\pi_0,h_0$。减去精确解 $\pi_0-ah_0 p^2$，其中 $p=(\lambda/r_0)^{1/4}$。余量记 $f_a$，则 $|f_a|\le\Omega$，由交换系统的最大值原理得到。令 $D_ag_a=0,\ g_a(0)=f_a(0)$。置
+\[
+  H_a=f_a-pg_a,\qquad l=kp,\qquad G_a=\de_\eta H_a+\frac{l}{2a}g_{-a}.
+\]
+有 $p'=-kp,\ l'=3kl,\ D_a g_{-a}=-2a\de_\eta g_{-a}$，故
+\[
+ \begin{aligned}
+ D_a H_a&=k(H_{-a}-H_a)+l g_{-a},\\
+ (D_a+b_\eta)G_a
+   &=k(G_{-a}-G_a)+
+     \frac{kl(g_a+g_{-a})+(l'+b_\eta l)g_{-a}}{2a}.
+ \end{aligned}
+\]
+因 $kl+(l'+b_\eta l)/2\le l'+b_\eta l$，比较 $\pm\Omega l$ 得 $|G_a|\le\Omega l$，故 $|\de_\eta H_a|\le3\Omega l/2$。沿速度 $b$，$H_+-H_-$ 有阻尼 $2k$，初值为零，源至多 $5\Omega l$。由
+$\int_0^s \exp(-\int_z^s 2k)\,l(z)\dz=p-p^2$，得到
+\[
+          |\pi-\pi_0|\le\Omega,\qquad
+          |h-h_0 u/\rho|\le C\Omega\sqrt{u/\rho}.                 \tag{26}
+\]
+比较先截在任意 $\lambda>0$。右端没有漂移导数上界。
+
+\pp{16\quad 比较入口高度平方与底弧标签长度}{垂直积分控制大尺度的图上斜率}
+恢复第 2 页的归一化。在新单位中 $B_0$ 乘 $\tau$，$\rho$ 除以 $\sqrt L$，$\Omega$ 除以 $v_*$。假定
+\[
+               B_0+\Omega^2/\rho\le\eps^2 .                     \tag{27}
+\]
+这个假设将在下一页导出矛盾。由 (26) 及 $|h_0|\le\rho B_0$，
+\[
+                  |h|\le B_0 u+C\eps\sqrt u .
+\]
+只要两足点的交点留在入口与图之间且 $r\le1$，就有 $|h|\le C\eps r^{1/4}$。当 $r<\rho^2$ 时相遇必先于到达入口。事实上两条反推线都在该块内，若首次失效，必须在入口相遇或在内部失去横截性。前者与 $F\le r$ 矛盾，后者由 $\pi\pm h$ 在固定块内的正下界及沿线 $u$ 严格增加排除。也可按第 4 页从小标签差连续扩大。
+
+若 $\rho\ge1$，第 3、4 页的论证直接适用，(5) 由 $|h|\le C\eps r^{1/4}$ 积分得到，遂有 (9) 至 (11)。以下设 $\rho<1$。此时 $\Omega\le\eps\sqrt\rho$，由 (26) 及 $V(y_*)=1$ 得 $|\pi-1|\le2\Omega$，$|h|\le C\eps\sqrt\rho$。同样的论证给出 $r\le\rho^2$ 上的 (9) 至 (11)。对 $l\ge\rho^2$，$V$ 的振荡至多 $2\Omega\le2\eps l^{1/4}$。
+
+\sect{大区间的原函数}
+写 $p=u_t,\ w=u_x$。用一形式
+\[
+ \omega=pw\dx+\tfrac12(p^2+u^2w^2)\dt,\qquad
+               \dd\omega=u w^3\dx\wedge\dd t .
+\]
+图上 $\omega=\dd Z/2$，入口上 $\omega=-(\pi^2-h^2)w\dx/(2\pi)$。垂直边从入口到图的积分为
+$\int_0^\rho(\pi^2+h^2)\dd u/(2\pi)=\rho\pi_0/2+O(\eps\rho^{3/2})$。
+两条垂直边与所夹区域都在入口块内。因 $V\asymp1$，标签长 $l$ 对应的横宽为 $O(l)$。每条竖线上 $\int u|w|^3\dt\le C\eps^3\int_0^\rho u^{-1/2}\dd u$。所以由 Stokes 公式，对标签长 $l\ge\rho^2$ 的区间
+\[
+            |\Delta Z|\le C(\eps\rho^{3/2}+\eps^2 l).              \tag{28}
+\]
+
+\pp{17\quad 不损失入口与底弧的尺度比}{用大区间的原函数消去额外对数}
+由 (28)，在 $l\ge\rho^2$ 上也有 $|\Delta Z|\le C\eps l^{3/4}$。尚须证明 (16)，因为 (11) 只保证到 $\rho^2$。在第 8 页的每个小区间上，若长度大于 $\rho^2$，再等分到长度 $l$ 介于 $\rho^2/2$ 和 $\rho^2$ 之间。对每个小段应用 (14)、(15)，这只要求 $r=l$ 的入射界。
+
+\sect{比较尾部}
+从 $t=l$ 至 $\rho^2$ 仍用第 7 页的比较，代价是 $C\eps(1+\log(\rho^2/l))$。从 $\rho^2$ 至一，$V$ 用 $2\Omega$，$Z$ 用 (28)。分部积分后的积分项至多
+\[
+ C\int_{\rho^2}^1
+   \left(\frac{\eps\sqrt\rho}{t^{5/4}}+
+         \frac{\eps\rho^{3/2}+\eps^2 t}{t^{7/4}}\right)\dt
+                      \le C\eps .
+\]
+边界项及 $t>1$ 的部分也至多 $C\eps$。新等分的所有段上指数矩之和因此有一致上界，原来已短于 $\rho^2$ 的段按第 8 页求和。这样仍有 (16)。由第 9、13 页得到矛盾，故 (27) 不成立。换回原单位并用 (2) 即证 (25)。\done
+
+\sect{允许不同点分别使用不同的块}
+另有一条不要求单块覆盖的结论。以有限个入口块覆盖 $J$，各块记高度 $\rho_i$，以 $M_i$ 表示其入口的 $\max(\pi+|h|)$。则
+\[
+                1\le C\Delta_j\max_i\frac{M_i^2}{v_*\rho_i}.      \tag{29}
+\]
+否则仍归一化到 $L=v_*=1$。丢掉不交 $J$ 的块，再限于含 $y_*$ 且 $|V-1|\le1/5$ 的标签区间。凡与此区间相交的块均有 $M_i\ge4/5$，故 $\rho_i>1$。从每个足点沿任一支反推到 $u\le1$ 均有该块保护，(26) 给出 $|h|\le C M_i\sqrt{u/\rho_i}$。第 4 页的连续性论证遂可扩大到整个区间并去掉 $V$ 的限制。再用第 13 页即得 (29)。这条界改取最大值，但保留了 $M_i^2/\rho_i$ 的代价。
+
+\pp{18\quad 相邻两层的真解检验}{小初始扰动能否保证下一层也有界}
+\lead{\textbf{定理 D}\quad 存在非负紧支光滑初值 $f_\nu$，支集在同一紧集内，零初速度，且 $f_\nu$ 在 $C^1\cap W^{2,1}$ 中收敛到一份紧支光滑初值。第一次穿零前有共同高度的下降入口，$\pi\pm h$ 在固定正数之间，入口总变差有界。但沿一条经过第一次穿零的物理特征，在第二次穿零前另一固定正高度的下降入口处可有
+\[
+                 \pi-h\longrightarrow+\infty,\qquad \pi+h>0 .
+\]
+后一入口只断言在该点的邻域内存在。所有这些点的时间一致有界。}
+
+沿用\snine 第 15 至 18 页的构造。令
+\[
+ x=\int_0^\zeta e^{-z^2/2}\dz,\quad F_0(x)=e^{-\zeta^2/2},\quad
+ f_\nu=\chi(\zeta)\big[F_0-\alpha_\nu (x_+*\kappa_\nu)\big],
+ \quad \alpha_\nu=(\log(1/\nu))^{-1/2}.
+\]
+$\kappa_\nu$ 是支于 $(-\nu,\nu)$ 的非负光滑单位核，由固定核缩放。$0\le\chi\le1$，在 $[-6,6]$ 为一，紧支于 $(-7,7)$，外面补零。$\nu$ 足够小时括号在截断范围为正。两种范数的差均为 $O(\alpha_\nu)$，因卷积项的二阶导数为 $\kappa_\nu$。
+
+\sect{记录符号}
+背景解为 $\alpha(t)F_0$，$\alpha''=-\alpha^3,\ \alpha(0)=1,\ \alpha'(0)=0$。在右行线到达的 $\zeta=\pi/(2\sqrt2)$ 附近先取固定小入口高度。上述旧稿第 16、17 页的比较及流导数界只用扰动大小，适用于两个符号，常数可对所有充分小的 $\alpha_\nu$ 统一。右行方向 $a=-1$ 的 $Y_-=u_{xt}-u u_{xx}$ 在初始线上含正脉冲 $f_\nu\alpha_\nu\kappa_\nu$。由该稿式 (17)，入口 $\de_\eta(\pi+h)=-Y_-/(\pi+h)$ 有负脉冲，质量绝对值与 $\alpha_\nu$ 同阶，宽度 $O(\nu)$，高度 $O(\alpha_\nu/\nu)$。另一分量及扣去脉冲的余项一致有界。
+
+\pp{19\quad 按方向保留同号贡献}{每个环带都使同一出射分量下降}
+令 $b_*$ 为脉冲中心沿不转换方向到零图的标签。取以它为中心的固定小标签区间，用第 2 页的缩放使区间长一，中心速度为一。尺度及其倒数对 $\nu$ 一致有界。由 (26) 和固定的入口上下界，原单位中 $|h|\le C\sqrt u$，故可先将区间取得足够短，使 (9) 至 (19) 适用，$\eps$ 固定且与 $\nu$ 无关。
+
+这些估计在出射端保证所有足点对均可相交。具体地，从小 $r$ 起连续扩大。若首次相遇失败，沿线时间由 $s_b=B/u$、(18) 及 $\|D\|_{64}\le C$ 一致控制，横坐标在两足点之间。极限点只可能在下一零图或为内部交点。前者与 $F\ge3r/4$ 矛盾，后者可继续。两条线上每个正标签差也有同一下界，故不会提前离开这一层。
+
+\sect{两份导数的单侧界}
+在图上 $V'=\de_\eta\pi$，$Z'=-v\gamma'_x$（原单位），其中 $\dd\eta=v\dx$。用\snine 式 (6)、(10) 在固定真实漂移下分别传播脉冲和余项。两核为正，余项贡献一致有界。因此在归一化坐标中
+\[
+ V'=g_1-\mu,\qquad Z'=g_2-\lambda,\qquad
+  |g_i|\le C,\quad 0\le\mu,\lambda\le C/\nu .
+\]
+这里 $\mu,\lambda$ 为密度。最后一界由最大值原理及该稿式 (10) 的可积权 $r^{-1/2}$ 得到。对所有 $C_0\nu\le d\le d_0$，
+\[
+           \int_{b_*-C d}^{b_*-c d}\mu(e)\,\dd e
+                              \ge c\alpha_\nu d^{1/4}.            \tag{30}
+\]
+确实，右行漂移 $b+1$ 最大。首次转换余量在 $[d,2d]$ 且直到余量 $d/4$ 不再转换的质量占比至少 $c d^{1/4}$。以后速度仍不超过右行速度，故相对未转换中心落在左边。由该稿 (25) 的流导数双边界，距离在 $cd,Cd$ 之间，取 $C_0$ 大吸收初宽。只对脉冲取下界，不在每个环带扣一次背景。可先截在正余量，对固定 $\nu$ 将两部分有界密度取弱星子列极限，略放宽环带保留 (30)。两部分之和由光滑性确定。
+
+\pp{20\quad 同一条线上的下一次下降}{变号尺度与固定正高度处的放大}
+在 (10) 取 $\sigma=+,\ \iota=+,\ b=b_*$，$a=b_*-r$。两个导数核均非负。对 $Cd\le r/2$ 的环带，$V'$ 的负项至少贡献 $c r^{1/4}\alpha_\nu$ 的下降。按固定大倍率取不交环带，正部贡献有界。由 (19)，
+\[
+     R_+(b_*-r,b_*)\le C-c r^{1/4}\alpha_\nu\log(r/\nu)
+                    \qquad(C_1\nu\le r\le r_1),                 \tag{31}
+\]
+其中 $r_1>0$ 固定。这里用 $F/r\in[3/4,1]$，并且 (19) 的误差与足点无关。
+
+\sect{首次变号的量级}
+令 $H_\nu=\alpha_\nu\log(1/\nu)$。在 (10) 的端点积分中，$\mu,\lambda$ 的弱 $L^{4/3},L^4$ 范数分别至多 $C\alpha_\nu$，由\snine 式 (9)、(13) 单独用于脉冲得到。两种积分在每个二进环带上因此都至多为 $C\alpha_\nu$。在 $t\le\nu^4$ 改用 $C/\nu$，代价有界。于是
+\[
+    |R_+-(F/r)^{1/4}\langle V\rangle_{1/4}|
+                \le C r^{1/4}(1+H_\nu).
+\]
+取 $r\le c_*H_\nu^{-4}$，$R_+$ 仍为正。取 $r=C_*H_\nu^{-4}$，由 (31) 它已为负，故沿该线第一次变号的标签差与 $H_\nu^{-4}$ 同阶。
+
+\sect{继续沿物理左行线}
+固定 $r=r_1$，此时 $u$ 有统一正下界，$R_+\le-cH_\nu$。回到原单位，在同一条 $\dot x=-u$ 上
+\[
+         \frac{\dd}{\dd t}(R_+/\sqrt u)=-R_-^2/(2u^{3/2})\le0 .
+\]
+选一列 $\nu\downarrow0$，在上述正下界以下选共同的正则值 $\rho'$，避开可数条线各自的临界值零测集。首次降到 $\rho'$ 前速度绝对值至少 $\rho'$，不能越过静止零线，故历时至多为支集直径除以 $\rho'$。若先到层顶也必经过此值。在该点 $R_-<0$，$\pi-h=-R_+\ge c H_\nu$，$\pi+h=-R_->0$。这证明定理 D。\done
+
+\pp{21\quad 在真解中量出压缩率}{同一束细标签的两种相反变形}
+第 18 页的初值还可把扰动的减号换成加号。以 $\iota=+1$ 表示加号，$\iota=-1$ 表示减号。以下对每份解分别取第 19 页的 $b_*$。固定小 $r_1$，在
+\[
+                     |b-b_*|\le\nu,\qquad r_1/2\le b-a\le2r_1
+\]
+上，有绝对值与 $H_\nu$ 同阶的对数伸缩。更确切地，常数可依赖所定的区间和 $r_1$，对充分小的 $\nu$，
+\[
+                 cH_\nu\le-\iota\log(2V(b)B(a,b))\le C H_\nu .
+                                                                    \tag{32}
+\]
+
+\sect{证明}
+第 19 页的两份导数改为 $g_1+\iota\mu,g_2+\iota\lambda$。保留 $C_0\nu\le d$ 的环带并增大 $C_0$，则每个环带仍在 $b$ 左侧，距 $b$ 与 $d$ 同阶。用第 20 页的上下界直接估计 (10) 再用 (13)，得到
+\[
+                        c H_\nu\le\iota T_+^+(b)\le C H_\nu .
+\]
+由第 10 页末的对称式，该项在 $\log(2V(b)B)$ 中的系数为负，绝对值一致上下有界。下界只需在长 $r_1/4$ 的子段用 $A(z,b)\ge c/D(z)$、$F\le1$ 及 $\|D\|_{64}\le C$。这给出 (32)。\done
+
+\sect{固定物理时刻}
+取 $(b_*-r_1,b_*)$ 的交点时刻。该水平截面可以覆盖 $|b-b_*|\le\nu$。事实上沿截面 $a'(b)=B/A$，由第 11 页交换两族后的估计，左足变化至多 $C\nu^{(1-\delta)/(1+\delta)}$。因此从中心继续时，尚未离开上述 $r$ 范围就已覆盖所需标签。此时 $\dd X/\dd b=2B$，图上 $\dd x/\dd b=1/V(b)$。
+
+所以对这束标签的任一正测度子集，加号例子的像长与原物理长度之比介于 $e^{-CH_\nu}$ 和 $e^{-cH_\nu}$，减号例子则介于 $e^{cH_\nu}$ 和 $e^{CH_\nu}$。第 12 页的相对长度界与这种变形相容，因为这里的标签束也在缩小。
+
+\pp{22\quad 多层主算子}{两次换向的符号}
+回到\eighty 式 (37)。在 $\cX=L^1+\Hil L^1$ 上取
+$\|q\|_{\cX}=\inf_{q=p+\Hil h}(\|p\|_1+\|h\|_1)$，两分量取范数和。由该稿式 (16)、(35)，过零的主项用物理方向写为
+\[
+ (C_R q)_\sigma(y)=\sqrt2\,(\chi q_\sigma)(y-\sigma R)
+                              +\sigma\Hil(\chi q_{-\sigma})(y),    \tag{33}
+\]
+其中 $0\le\chi\le1$ 光滑紧支。正值段为同族标签的密度推前，允许两族使用不同的递增 $C^{1,1}$ 双 Lipschitz 映射。将各局部映射在所需区间外延为 $C^{1,1}$，在充分远的两端仿射且两端斜率相等。这可通过把正的导数平滑接到同一正常数实现。
+
+\sect{非负路径权}
+取有限乘积 $S$，含 $k\ge1$ 次 (33)。从一点和一个方向出发，正值段按该族映射走。穿零时先乘当前位置的 $\chi$，再选
+\[
+ \begin{array}{c|c|c}
+    &\text{新状态}&\text{附加因子}\\ \hline
+  \text{直行}&(y+\sigma R,\sigma)&\sqrt2\\
+  \text{换向}&(y,-\sigma)&1 .
+ \end{array}
+\]
+以 $m(S)$ 记所有路径权重之和对初始点和方向的上确界。令 $\|S\|_{\ess}$ 为 $S$ 到紧算子的算子范数距离。
+\lead{\textbf{定理 E}\quad 在上述全线空间中，
+\[
+                 m(S)\le\|S\|_{\ess}\le2m(S).                   \tag{34}
+\]
+若从某一点出发的全部路径均落在各次截断的恒一部分，则 $m(S)=(1+\sqrt2)^k$。}
+
+这一结论允许不同路径在同一终点重合。关键在于 $\Hil^2=-I$，两次换向的方向符号之积也是 $-1$。下面检验在标签变换和截断之间使用这一计算的合法性。
+
+\pp{23\quad 交换子与紧误差}{把每条路径写成正的密度推前}
+设 $P$ 为乘 $\chi$ 或一个标签推前。则 $[P,\Hil]$ 从 $L^1$ 到 $\cX$ 是紧算子，且核列随输入点 $y$ 在 $\cX$ 内连续并在无穷远趋零。
+
+对截断，交换子核为 $(\chi(x)-\chi(y))/(\pi(x-y))$。加上 $\chi(y)\Hil\varrho(x)$，其中 $\varrho$ 是光滑紧支的单位积分核。所加项为秩一，原核的 $1/x$ 尾部被消去。对有界的 $y$，新核在对角附近有界，在远处一致为 $O(|x|^{-2})$。当 $|y|$ 大时只在 $\chi$ 支集内有贡献且一次范数趋零。
+
+对推前，按\eighty 式 (7) 拉回输出，差核为下式乘 $\pm1/\pi$，
+\[
+              \frac{\Psi'(x)}{\Psi(x)-\Psi(y)}-\frac1{x-y}.
+\]
+对角附近由 $C^{1,1}$ 得一致界。$y$ 有界时远处为 $O(|x|^{-2})$。若 $y$ 趋向正无穷，在同一仿射尾上核为零，固定中段的一次范数为 $O(1/y)$，另一尾因斜率相同可用 $C/(x-y)^2$ 积分。负无穷同理。由支配收敛及核列的有限网逼近，即得所称紧性。
+
+\sect{同时作用于两份数据}
+记商映射 $\mathcal J(p,h)=p+\Hil h$，向量逐分量作用。由上述核界，$P$ 在 $\cX$ 上有界。单位球中的元素均有总范数不超过二的表示。因 $[P,\Hil]\Hil=-\Hil[P,\Hil]$，交换子在 $\cX$ 上也紧。平移与 $\Hil$ 精确交换。以等距算子 $W=\operatorname{diag}(1,\Hil)$ 共轭 (33)，在紧误差外两非对角元都成为乘 $\chi$，对角元仍为截断后平移乘 $\sqrt2$。于是
+\[
+                    W S W^{-1}=T+\text{紧算子},
+\]
+其中 $T$ 是第 22 页的正路径和。每条路径都可合成一次乘光滑或 $C^{1,1}$ 紧支权重再推前，故
+\[
+                 T\mathcal J=\mathcal J(T\oplus T)+E             \tag{35}
+\]
+中 $E$ 的核列仍连续且在无穷远消失。事实上单路径的交换子用乘积法则展开，推前或乘权后保留这一性质。
+
+\pp{24\quad 路径重合时的范数下界}{用收缩到各终点的测试函数}
+取一个初始点及方向，输入为支于其邻域的非负光滑单位积分核，宽 $h^2$，令 $h\downarrow0$。对每个输出方向，在所有不同终点 $z$ 处各放一份
+\[
+                 g((x-z)/h),\qquad g(x)=\frac1{1+x^2}.
+\]
+同一方向的测试函数为这些函数之和。由于 $\Hil g=x/(1+x^2)$，测试函数及其 Hilbert 变换的上确界都至多 $1+o(1)$。确实终点只有有限个，不相同者距离有正下界。故它们在 $\cX$ 上的对偶范数至多 $1+o(1)$，可先作光滑远截断再用 $W^{1,2}(\R)$ 逼近来验证。对每个固定的 $p+\Hil h_0$，由支配收敛配对趋零，在紧集上一致如此。
+
+$T$ 作用于输入核后，每条路径的输出宽为 $O(h^2)$，质量趋向相应权重。即使终点重合也全部被计入。任意紧算子作用于同一输入的贡献趋零。对初始点和方向取上确界即得 (34) 左式。
+
+\sect{上界}
+令 $A_h$ 为与光滑紧支非负单位核的尺度 $h$ 卷积。$TA_h$ 紧，因为每条路径的权重支集紧，卷积在其上将 $\cX$ 单位球送到一致有界且等度连续的函数族。由 (35) 和 $A_h$ 与 $\Hil$ 交换，
+\[
+ T(I-A_h)\mathcal J
+   =\mathcal J(T\oplus T)(I-A_h)+E(I-A_h).
+\]
+右端末项的算子范数趋零，因为核列一致连续，减去尺度 $h$ 的平均后趋零。$T$ 在两分量 $L^1$ 上范数为 $m(S)$，由正性及换元得到。对表示取下确界即得右式。\done
+
+对按\eighty 第 14、22 页从非空目标弧反推的链，任选目标内点并沿同族反推，每次逆平移均落在截断恒一区内。故仅直行就有 $m(S)\ge 2^{k/2}$。
+
+该稿第 19 页的局部真解还可保留全部路径。取 $N=k$，从 $\zeta=0$ 出发，到第 $k$ 次过零稍后的光学长度小于 $3k$。直行或在零图换向均只走这段长度。每个零点取充分小的两侧条带，截断恒一部分包含这有限组路径，反向区域仍在显式解内。这里仅用真解确定映射。输入核是算子测试，不能由此断言固定初值的实际通量有同样增长。
+
+\pp{25\quad 累计估计}{哪些量还需要由初值控制}
+第 1 页的 $D_j$ 可以直接和第 14、17 页的入口估计合用。用 $A_j^{(79)}$ 表示\snine 定理 D 的有限覆盖量。对单块和多块分别取
+\[
+ \begin{split}
+  B_j^{(1)}&=\inf\left(B_0+\frac{\Omega^2}{v_*\rho}\right),\\
+  B_j^{(2)}&=\inf\max_i\frac{M_i^2}{v_*\rho_i}.
+ \end{split}
+\]
+下确界取遍覆盖第 2 页所选 $J$ 的相应入口，空族取正无穷。对任一允许的旧覆盖，置
+\[
+      P_j=\min\{A_j^{(79)},D_j,K_j,B_j^{(1)},B_j^{(2)}\}.
+\]
+本稿给出
+\[
+ \Delta_j P_j\ge c,\qquad
+     T_{\max}<\infty\ \Longrightarrow\
+       \sum_{k\ge1}\frac{4^k}{\sum_{j=2^k}^{2^{k+1}-1} P_j}<\infty .
+\]
+因而只需控制每个 $[N,2N)$ 内各层可选的较小量。特别是，若区间中至少有 $\eta N$ 层满足 $P_j\le C_{f,T}N\log(N+1)$，$\eta>0$ 固定，则该区间历时至少 $c\eta/(C_{f,T}\log(N+1))$。在所有充分大的二进区间得到此结论也足够。
+
+\sect{多层传递留下的问题}
+第 12 页控制了单次小振荡过零的相对长度。第 20、21 页表明，下一入口的单个分量仍可很大，同一束标签也能发生显著压缩。该例改变初值，且只在下一入口的一点给出下界，不能据此否定任何固定初值的累计界。第 22 至 24 页则排除了只凭标签保序、对全线主项乘积取统一多项式算子范数的做法。
+
+\lead{下一步需要对同一初值，控制实际反推到的下降段中 $|\log J_\sigma|^2/d$ 很大的层数，或证明这些层中足够多的层有小的入口振荡代价。本文没有推出 (1)，也没有推出\snine 式 (23) 的原覆盖量上界。一维整体光滑性仍未判定。}
+\label{end}
+\end{document}
