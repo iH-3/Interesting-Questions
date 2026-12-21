@@ -8,6 +8,31 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 84 稿　高频计数与放大极限的刚性
+
+[研究稿](wave_1d_folds_rigidity.pdf)（35 页，[TeX](wave_1d_folds_rigidity.tex)，[核验程序](verify_wave_1d_folds_rigidity.py)）给出两种高频计数界，并限制相邻穿零历时能缩短多少。
+
+**定理 A、B。** 取第 82 稿的首次取等支路，历时 $1/\lambda$，固定足点为 $y$，穿零速度为 $v$。对横轴作适当反射，取符号使 $V=\pm U$ 在该层为正。写 $B=V_x,\ Q=V-(x-y)V_x$。在第 5 页规定的相邻两层时间窗内有
+
+$$
+\iint_{B\asymp\beta\lambda,\ Q\asymp v/\lambda}
+        \frac{(-U_t U_{xx})_+}{BQ}\,\mathrm dx\,\mathrm dt\ge c.
+$$
+
+该式使用空间切线的参数像。式 (3) 另给出保留正负抵消的等振幅线估计，两式均不含第 83 稿式 (20) 的最小横距。第 8 至 13 页证明单条物理特征在指定分量接近零时的斜率平方积分下界，并给出穿零速度、流导数与初始标签区间的关系。
+
+**定理 C、D。** 沿绝对连续路径 $|x'|\le |U|$，设连续三个零点的时刻为 $b'<b<b''$，中间点位置 $y=x(b)$，令 $d=b''-b$，$v=|U_t(y,b)|>0$。对任意 $K\ge1$，存在只依赖 $K$ 的 $R>2$，使
+
+$$
+b-b'\ge R d\quad\Longrightarrow\quad
+\sup_{\substack{d/R\le b''-t\le R d\\ |x-y|\le R v d^2}}
+                    (b''-t)|U_x(x,t)|>K .
+$$
+
+第 30 页的局部定理只需解在这段时间上光滑。由此，若 $T$ 为有限最大时间且 $(T-t)\|U_x(t)\|_\infty$ 有界，沿无限穿零路径的相邻剩余时间之比有正下界，且一致小于一。证明先对重标极限建立正值区域的扩张与空间刚性，再处理退化截面的唯一性。
+
+**尚未解决。** 这些结论仍允许穿零历时按固定比例缩短。尚未从一般初值控制式 (11) 或式 (17) 所需的累计积分，未推出第 82 稿式 (34) 或相应的正比例结论。
+
 ## 第 83 稿　高频伸缩与标签集中
 
 [研究稿](wave_1d_frequency_concentration.pdf)（28 页，[TeX](wave_1d_frequency_concentration.tex)，[核验程序](verify_wave_1d_frequency_concentration.py)）研究第 82 稿第 20 页式 (34) 的频率计数。设 $u=|U|,\ w=u_x,\ \pi=-u_t,\ z=\pi/u$，在 $z>0$ 时取 $K=w^2/z$。
@@ -1467,11 +1492,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[七十八页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[八十页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 83 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 84 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1515,8 +1540,9 @@ $$
 | 快速返回对入射伸缩和振荡有何要求 | [第 81 稿](wave_1d_incoming_distortion.pdf)第 1 至 17 页给出带符号的伸缩与振荡下界，第 18 至 25 页检验真解和主算子在连续穿零时的放大 |
 | 大对数伸缩在连续层中出现多少次 | [第 82 稿](wave_1d_distortion_frequency.pdf)第 1 至 10 页控制发生次数及累计量，第 11 至 20 页给出面积判据，第 21 至 25 页讨论能量限制与固定点的连续返回 |
 | 高频伸缩能否一直集中在很少的标签上 | [第 83 稿](wave_1d_frequency_concentration.pdf)第 1 至 13 页给出空间加权上界与时间积分的对数下界，第 14 至 18 页估计单侧曲率的作用，第 19 至 28 页处理 I 型界下的放大极限。 |
+| 相邻穿零历时能否突然缩短任意多倍 | [第 84 稿](wave_1d_folds_rigidity.pdf)第 1 至 13 页给出频率计数和跨层估计，第 14 至 29 页证明 I 型情形的比值下界，第 30 至 35 页把结论推广到局部和允许路径。 |
 
-五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[七十八页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[八十页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1603,6 +1629,7 @@ $$
 | 81 | [入射伸缩与快速返回](wave_1d_incoming_distortion.pdf)（25 页） | [TeX](wave_1d_incoming_distortion.tex) | [程序](verify_wave_1d_incoming_distortion.py) |
 | 82 | [大对数伸缩的出现频率](wave_1d_distortion_frequency.pdf)（25 页） | [TeX](wave_1d_distortion_frequency.tex) | [程序](verify_wave_1d_distortion_frequency.py) |
 | 83 | [高频伸缩与标签集中](wave_1d_frequency_concentration.pdf)（28 页） | [TeX](wave_1d_frequency_concentration.tex) | [程序](verify_wave_1d_frequency_concentration.py) |
+| 84 | [高频计数与放大极限的刚性](wave_1d_folds_rigidity.pdf)（35 页） | [TeX](wave_1d_folds_rigidity.tex) | [程序](verify_wave_1d_folds_rigidity.py) |
 
 ## 编译与复核
 
@@ -2212,7 +2239,17 @@ python3 verify_wave_1d_frequency_concentration.py
 
 程序核验 45 个符号恒等式、若干有理数比较及 4,096 种相邻层计数组合，涉及特征导数、相邻线比较、单侧曲率通量和重标方程。连续估计和紧性证明见正文。
 
-[七十七组核验输出](verification.txt)
+第 84 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_folds_rigidity.tex
+xelatex -halt-on-error wave_1d_folds_rigidity.tex
+python3 verify_wave_1d_folds_rigidity.py
+```
+
+程序核验 44 个符号恒等式、4,096 种相邻层标记和 4,096 组历时取值。内容包括等振幅通量、切线参数映射、沿线速度和流导数、放大极限中的微分恒等式及带权能量。几何、紧性及极限论证见正文。
+
+[七十八组核验输出](verification.txt)
 
 ## 一维数值试验
 
