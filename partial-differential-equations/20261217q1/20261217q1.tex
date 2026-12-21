@@ -1968,4 +1968,61 @@ $\dd\mu=u\,\dd x\,\dd t$。置
 
 \paragraph{临界指数与反例的范围}
 在零初速度下可取一族初值，支集在同一紧集内且 $\|f\|_{C^1}+\|f''\|_1$ 一致有界。在首次穿零图的一段上，宽度为 $\epsilon$ 的二阶导数脉冲使 $L$ 与 $\epsilon^{-1/2}$ 同阶，$G,H$ 与 $\log(1/\epsilon)$ 同阶。速度导数平方项可用入口 $L^{4/3,2}$ 范数控制，但第二指数换为任意有限的 $q>2$ 即失效。该族改变初值，不能据此判断同一初值的无限次返回。所需的 $O_{f,T}(N^3\log^2(N+1))$ 上界仍未得到。
+\newpage
+\paragraph{第 80 稿\quad 多层入射传递与标签压缩}
+在 $u=|U|>0$ 的一层内取 $W=U_x,\ V=\sqrt u\,W$，沿用带符号的空间导数。令
+\[
+ K=\tfrac14(3u_t^2/u^2+u_x^2),\qquad
+ q_\sigma=\frac{V_t-\sigma uV_x}{2u},\qquad \sigma=\pm1 .
+\]
+则
+\[
+  \partial_t q_\sigma+\partial_x(\sigma u q_\sigma)
+                                =-\frac{KW}{2\sqrt u}.
+\]
+在类空弧 $t=\beta(x)$ 上以 $\xi$ 为标签，传递密度是
+$Q_\sigma\,\mathrm d\xi=(1-\sigma u\beta')q_\sigma\,\mathrm dx$。
+从一条弧到下一条，沿各自的特征推前这两份密度，再加入右侧的一阶源。在初始线上，以 $x$ 为标签时 $Q_\sigma=-\sigma(\sqrt{|f|}\,f')'/2$。
+
+\paragraph{保留有符号的数据}
+令 $\mathcal H$ 为 Hilbert 变换，写 $q=p+\mathcal H h$，用 $\|p\|_1+\|h\|_1$ 的下确界定义 $\mathcal X$ 范数。若 $\Psi$ 是同族标签映射，第 80 稿式 (7) 给出
+\[
+ \Psi_\# q=\Psi_\# p+\mathcal H(\Psi_\# h)+e,\qquad
+ \|e\|_1\le\frac1\pi\int D_\Psi(y)|h(y)|\,\mathrm dy ,
+\]
+\[
+ D_\Psi(y)=\int\left|\frac{\Psi'(x)}{\Psi(x)-\Psi(y)}
+                            -\frac1{x-y}\right|\mathrm dx .
+\]
+统一伸缩时 $D_\Psi=0$。一般可用 $\log\Psi'$ 的总变差或连续模的二进和控制它，详见第 4 页。
+
+\paragraph{越过零点图}
+在图上用 $v\,\mathrm dx$ 标记两族特征的足点。取两个标签 $a<b$，在交点令 $r=b-a,\ y=(a+b)/2,\ F=u^2$。则
+\[
+  V_{rr}-V_{yy}/4+3V/(16r^2)
+   =\left(3/(16r^2)-F_{ab}/(4F)+3F_aF_b/(16F^2)\right)V .
+\]
+$F_{ab}=4X_aX_b u_x^2$，其中 $X$ 为交点位置。右侧在 $r=0$ 附近为 $O(r^{-3/4})$。$V$ 展开中 $r^{1/4}$ 的系数两侧相同，$r^{3/4}$ 的系数变号。
+
+\newpage
+\paragraph{第 80 稿\quad 从局部入射质量到累计判据}
+第 8 至 14 页用上述连接条件证明，过零的传播在 $\mathcal X$ 和 $L^2$ 中都有一致界。只取图上两项系数时，输出恰为 $U_x|_\gamma$ 和带符号的 $v'/v$，分别得到弱 $L^4$ 和弱 $L^{4/3}$ 界。各截面的空间标签为 $y$。
+
+从初始线出发按第 15 页式 (21) 至 (23) 递推，用 $P,D$ 分别控制某条下降入口上两族密度的 $\mathcal X,L^2$ 范数。取第 79 稿的入口高度 $\rho$ 和坐标 $\eta$，在两份入口集 $S_a$ 上设 $\ell=\sum_a|S_a|$。第 80 稿定理 B 证明
+\[
+ \sum_a\mu_a(S_a)\le
+ \sum_a\int_{S_a}\frac{|U_x|}{2\rho}\,\mathrm d\eta+
+ C\sqrt\rho\min\left\{\sqrt\ell D,\
+ P\left(1+\log_+\frac{\sqrt\ell D}{P}\right)\right\}.
+\]
+因此在最后取绝对质量时才需将弱一次估计提升为强一次。第 17 页式 (27) 代回第 79 稿定理 D。若直接在第 78 稿的短弧 $J'$ 取迹，以 $P_j$ 表示末次取迹前的一次递推值加上入射源，另有
+\[
+ t_{2N}-t_N\ge
+    \frac{cN^2}{\displaystyle\sum_{j=N}^{2N-1}
+                P_j^2/\min_{J'}v_j} .
+\]
+各层可分别选择短弧和反推链。第 22 至 24 页还可将各层主算子先按顺序复合，余项只用一阶量估计。
+
+\paragraph{一束特征上的真解检验}
+取 $x'(\zeta)=F_0(x(\zeta))=\exp(-\zeta^2/2)$，$\alpha''=-\alpha^3$，$\alpha(0)=1,\ \alpha'(0)=0$。在初值截断不影响的区域，用 $U=N\alpha(Nt)F_0(x)$ 计算连续 $N$ 层。同一束向右特征的入口标签长度比为 $\exp(-\Theta(N^2))$，质量比与长度比的平方根同阶。实际每块的第 79 稿定理 D 的量为 $O(N)$。初值随 $N$ 改变，且这些块未覆盖整张图。对同一份一般初值，所需的 $O_{f,T}(N^2\log(N+1))$ 累计上界仍未得到。
 \end{problemnote}

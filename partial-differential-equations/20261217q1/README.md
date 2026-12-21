@@ -8,6 +8,38 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 80 稿　多层入射传递与标签压缩
+
+[研究稿](wave_1d_mass_transfer.pdf)（25 页，[TeX](wave_1d_mass_transfer.tex)，[核验程序](verify_wave_1d_mass_transfer.py)）从第 79 稿第 21 页式 (28) 出发，在连续多层中反推同一段入口的质量。令 $u=|U|,\ V=\sqrt u\,U_x$，在 $u>0$ 处，
+
+$$
+ q_\sigma=\frac{V_t-\sigma uV_x}{2u},\qquad
+ \partial_t q_\sigma+\partial_x(\sigma u q_\sigma)
+  =-\frac{3(u_t/u)^2+u_x^2}{8\sqrt u}\,U_x .
+$$
+
+**标签压缩。** 第 2 至 5 页沿特征传递截面通量。将密度写成 $p+\mathcal H h$，其中 $\mathcal H$ 是 Hilbert 变换，以 $\|p\|_1+\|h\|_1$ 的下确界定义 $\mathcal X$ 范数。标签映射 $\Psi$ 与 Hilbert 变换交换时的误差由割线斜率对数的变差控制。统一伸缩的误差为零。
+
+**定理 A。** 第 6 至 14 页用零点图上两族特征的足点标签 $a<b$，写 $r=b-a,\ y=(a+b)/2$，得到
+
+$$
+ V_{rr}-\tfrac14 V_{yy}+\frac{3}{16r^2}V=E .
+$$
+
+源项 $E$ 可用一阶量计算。$V$ 的 $r^{1/4}$ 系数在两侧相同，$r^{3/4}$ 系数反号。过零在 $\mathcal X$ 和 $L^2$ 中都有一致估计，两项迹分别满足弱 $L^4$ 和弱 $L^{4/3}$ 估计。
+
+**定理 B、C。** 从初始线开始按第 15 页递推，$P,D$ 分别控制下降入口两族通量的 $\mathcal X,L^2$ 范数。在第 79 稿的两个入口集 $S_a$ 上记 $\ell=\sum_a|S_a|$，则
+
+$$
+ \sum_a\mu_a(S_a)\le \sum_a\int_{S_a}\frac{|U_x|}{2\rho}\,\mathrm d\eta+
+ C\sqrt\rho\min\left\{\sqrt\ell D,\
+ P\left(1+\log_+\frac{\sqrt\ell D}{P}\right)\right\}.
+$$
+
+第 17 页式 (27) 将此式用于第 79 稿定理 D 的累计量。若直接在第 78 稿的短弧上取迹，可去掉最后一次对数。第 22 至 24 页将主算子连续复合，余项只用一阶量控制。
+
+**真解检验。** 第 19 至 21 页计算连续 $N$ 层中同一束特征线上的任意标签子集。首末入口的标签长度比为 $\exp(-\Theta(N^2))$，质量比与长度比的平方根同阶。局部各块的量之和为 $O(N^2)$。这族初值随 $N$ 改变，所取特征束也没有覆盖整张图。**一般初值下所需的 $O_{f,T}(N^2\log(N+1))$ 累计上界仍未得到。**
+
 ## 第 79 稿　入射集中与穿零图上的积分
 
 [研究稿](wave_1d_incoming_trace.pdf)（21 页，[TeX](wave_1d_incoming_trace.tex)，[核验程序](verify_wave_1d_incoming_trace.py)）研究第 78 稿定理 F 的累计上界。设 $I_j=\{\gamma_j\le t_{j+1}\}$，$\mathrm dY=\mathrm dx/v_j$，记
@@ -1355,11 +1387,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[七十页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[七十二页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 79 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 80 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1399,8 +1431,9 @@ $$
 | 能否根据两条物理线的邻域构造反例 | [第 77 稿后研判](20261217q1_review_77.pdf)第 4 至 9 页给出沿线最优代价，第 10 至 18 页证明两条线的邻域内有真解仍不足以补全，第 19 至 21 页检验解析性。 |
 | 怎样用零点图的差分估计下一次返回 | [第 78 稿](wave_1d_critical_return.pdf)第 1 至 11 页证明临界平方和下界，第 12 至 14 页给弱型估计，第 15 至 20 页给出通量恒等式和累计目标。 |
 | 怎样估计第 78 稿的最优截断积分 | [第 79 稿](wave_1d_incoming_trace.pdf)第 1 至 14 页给出一般初值上界与入射质量判据，第 15 至 21 页检验临界指数并局部化 |
+| 连续穿零时怎样传递局部入射质量 | [第 80 稿](wave_1d_mass_transfer.pdf)第 1 至 18 页给出多层递推和累计判据，第 19 至 25 页计算真解的压缩率并保留主算子乘积 |
 
-五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[七十页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[七十二页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1483,6 +1516,7 @@ $$
 | 77 | [低振幅时长与穿零能量](wave_1d_low_amplitude.pdf)（30 页） | [TeX](wave_1d_low_amplitude.tex) | [程序](verify_wave_1d_low_amplitude.py) |
 | 78 | [单步返回与临界平方和](wave_1d_critical_return.pdf)（20 页） | [TeX](wave_1d_critical_return.tex) | [程序](verify_wave_1d_critical_return.py) |
 | 79 | [入射集中与穿零图上的积分](wave_1d_incoming_trace.pdf)（21 页） | [TeX](wave_1d_incoming_trace.tex) | [程序](verify_wave_1d_incoming_trace.py) |
+| 80 | [多层入射传递与标签压缩](wave_1d_mass_transfer.pdf)（25 页） | [TeX](wave_1d_mass_transfer.tex) | [程序](verify_wave_1d_mass_transfer.py) |
 
 ## 编译与复核
 
@@ -2052,7 +2086,17 @@ python3 verify_wave_1d_incoming_trace.py
 
 程序核验 44 项，含反函数坐标、沿线凸性与有符号输运、入射测度换元、尺度指数和集中例子的背景解。输运核的支集、积分界、初值构造及跨层归纳由正文证明。
 
-[七十三组核验输出](verification.txt)
+第 80 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error wave_1d_mass_transfer.tex
+xelatex -halt-on-error wave_1d_mass_transfer.tex
+python3 verify_wave_1d_mass_transfer.py
+```
+
+程序核验 56 项，含势函数与通量、截面和标签换元、两列基本解的有限阶系数、过零矩阵以及实际特征束的入口公式。核范数、极限、依赖区和累计估计由正文证明。
+
+[七十四组核验输出](verification.txt)
 
 ## 一维数值试验
 

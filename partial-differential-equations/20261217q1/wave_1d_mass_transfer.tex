@@ -1,0 +1,709 @@
+% !TeX program = xelatex
+% 20261217q1, study 80. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程的多层入射传递与标签压缩},pdfsubject={20261217q1 多层入射传递与标签压缩}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\linespread{1.31}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 80}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 21 日\qquad 多层入射传递与标签压缩}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Q}{\mathcal Q}\newcommand{\cE}{\mathcal E}
+\newcommand{\dxdt}{\,\dd x\,\dd t}\newcommand{\dt}{\,\dd t}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/f08999ca4fee49b8e1c2a8cb7bedcff5a4e8d219/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\ret}{\src{wave_1d_return}{第 16 稿}}
+\newcommand{\pairs}{\src{wave_1d_return_pairs}{第 52 稿}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\old}{\src{wave_1d_crossing_cost}{第 72 稿}}
+\newcommand{\rg}{\mathcal R}\newcommand{\V}{\mathcal V}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\lasts}{\src{wave_1d_superlevels}{第 73 稿}}
+\newcommand{\cx}{\mathcal C}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\prev}{\src{wave_1d_curvature}{第 74 稿}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\de}{\partial}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dr}{\,\dd r}
+\newcommand{\dy}{\,\dd y}
+\newcommand{\da}{\,\dd\eta}
+\newcommand{\prior}{\src{wave_1d_h2_layers}{第 75 稿}}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\past}{\mathcal D}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\df}{\,\dd\xi}
+\newcommand{\lastp}{\src{wave_1d_layer_bounds}{第 76 稿}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tht}{\theta}
+\newcommand{\deta}{\,\dd\eta}
+\newcommand{\sseven}{\src{wave_1d_low_amplitude}{第 77 稿}}
+\newcommand{\seight}{\src{wave_1d_critical_return}{第 78 稿}}
+\newcommand{\diam}{\operatorname {diam}}
+\newcommand{\dY}{\,\dd Y}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\snine}{\src{wave_1d_incoming_trace}{第 79 稿}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\vp}{\varphi}
+\newcommand{\drho}{\,\dd\rho}
+\newcommand{\dz}{\,\dd z}
+\newcommand{\db}{\,\dd b}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\tfracp}{\tfrac14}
+\begin{document}
+\titlep{01\quad 原题与主要结果}{一维退化波方程的多层入射传递与标签压缩}
+设 $f\in C_c^\infty(\R)$ 为实值函数。考虑
+\[
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .
+\]
+是否总有整体光滑解？略去零解。用\ret 定理 A 的逐段解。记 $O=\{f\ne0\}$ 上第 $j$ 张零点图为 $t=\gamma_j(x)$，$v_j=|U_t(\cdot,\gamma_j)|$，令
+\[
+ t_j=\min_O\gamma_j,\quad \Delta_j=t_{j+1}-t_j,\quad
+ I_j=\{\gamma_j\le t_{j+1}\},\qquad \dd Y=\dd x/v_j.
+\]
+在 $I_j$ 上取\seight 定理 B、C 给出的一段闭弧 $J'$，其 $Y$ 长度至多 $16\Delta_j^2$，且
+\[
+ 1\le C\Delta_j\left(
+  \|v_j'\|_{4/3,\infty;\dd Y,J'}^2+
+  \|v_j\gamma_j'\|_{4,\infty;\dd Y,J'}^2\right).                 \tag{1}
+\]
+这里只需取到该稿上确界的一半。以下各段均可用横坐标区间表示。
+
+\lead{\textbf{主要结论}\quad 从初始线至第 $j$ 张图，可逐段传递两份带符号的密度。正值层内，同族标签的统一压缩不增加传递的一次范数代价。穿零时保留一份 Hilbert 变换，最后在 (1) 处可以直接使用。第 15 至 17 页给出从 $f$ 开始的递推、\snine 式 (28) 的局部质量上界和定理 D 的累计量递推界。}
+
+设 $m=\min_{J'}v_j$。第 18 页得到另一项必要条件
+\[
+                     1\le C\Delta_j P_j(J')^2/m.                 \tag{2}
+\]
+$P_j$ 按第 15 页计算，只需初始二阶数据及以后各段的一阶量。它不需要在每次穿零后把弱 $L^1$ 升成强 $L^1$。所需的 $O_{f,T}(N^2\log(N+1))$ 累计界尚未得到。第 19 至 21 页计算一个连续多层的真解例子，第 22 至 24 页将过零主项保留到多层复合以后。
+
+\pp{02\quad 正值层的输运}{把沿线的二阶量写成密度}
+在 $U\ne0$ 的一层内取 $u=|U|$，无论正负均令 $W=U_x$。记
+\[
+ \begin{gathered}
+ w=u_x,\quad z=u_t/u,\quad r_\sigma=z+\sigma w,\quad
+ D_\sigma=\partial_t+\sigma u\partial_x,\qquad \sigma=\pm1,\\
+ V=\sqrt u\,W,\qquad K=(3z^2+w^2)/4 .
+ \end{gathered}
+\]
+则
+\[
+    \partial_t(V_t/u)-\partial_x(uV_x)=-KV/u .                  \tag{3}
+\]
+确实，$W_{tt}=(u^2W_x)_x$，展开左边时 $W_t$ 项抵消，$W_x$ 项与散度式相消。所余零阶系数用 $u_{tt}=u^2u_{xx}$ 化简即得。将 $W$ 换成常数一也成立，故 $\sqrt u$ 满足同一方程。
+
+\sect{两族的公共源}
+设 $q_\sigma=D_{-\sigma}V/(2u)$，则
+\[
+       \partial_t q_\sigma+\partial_x(\sigma u q_\sigma)
+                      =-KV/(2u).                               \tag{4}
+\]
+在光滑类空截面 $t=\beta(x)$ 上，$|u\beta'|<1$，取递增标签 $\xi$。以 $Q_\sigma$ 表示关于 $\xi$ 的通量密度，
+\[
+ Q_\sigma(\xi)\df=(1-\sigma u\beta')q_\sigma\dx .
+\]
+从一条截面到下一条，沿 $\dot x=\sigma u$ 将标签 $\xi$ 送到 $\Psi_\sigma(\xi)$。若上弧可反推到底弧，按 (4) 积分有
+\[
+ Q_\sigma^{\rm top}=\Psi_{\sigma\#} Q_\sigma^{\rm bot}+b_\sigma,\qquad
+ b_\sigma\dd\xi_{\rm top}=(\Pi_\sigma)_\#
+                    \left(-\frac{KW}{2\sqrt u}\dxdt\right).      \tag{5}
+\]
+$\Pi_\sigma$ 将同族线段上每点送到上端标签，源项只取连接这两弧的线段。式 (5) 由两条同族线间的散度公式得到，故只牵涉所取上弧的底部原像。
+
+\pp{03\quad 一次积分的传递}{保留带符号的第二份数据}
+在实线上记 $\Hil$ 为 Hilbert 变换，核为 $\mathrm{pv}(1/\pi x)$，Fourier 乘子为 $-i\sgn\xi$。用
+\[
+     \|q\|_{\cX}=\inf_{q=p+\Hil h}(\|p\|_1+\|h\|_1),
+                     \qquad p,h\in L^1(\R).
+\]
+等式按分布理解。区间范数取所有全线表示中在区间内部等于 $q$ 的下确界。向量取两分量范数之和。每份表示的 Fourier 变换是有界函数，可在零频以外按乘子作用。因此变换与表示无关。因 $\Hil^2=-I$，$\Hil$ 在全线 $\cX$ 上等距，平移与可积核卷积也按通常的一次范数估计。可先用光滑数据，再以 $L^1$ 逼近两份输入。由 Hilbert 变换的弱 $(1,1)$ 估计，
+\[
+                \|q\|_{1,\infty}\le C\|q\|_{\cX}.               \tag{6}
+\]
+若表示只在区间内部等于光滑密度，先在紧子区间卷积逼近再取极限。这样无需假设 $\Hil h$ 在全线局部可积。作比较时绝对质量始终指 $\int |q|$，与这里的范数分开。
+
+\sect{割线斜率}
+设 $\Psi$ 是全线递增双 Lipschitz 映射。以下取 $C^1$ 且分段光滑、两端仿射的延拓。写
+\[
+ D_\Psi(y)=\int_\R\left|\frac{\Psi'(x)}{\Psi(x)-\Psi(y)}
+                                  -\frac1{x-y}\right|\dx,\qquad
+ D_\Psi=\sup_y D_\Psi(y).
+\]
+即对固定 $y$，取割线斜率对数关于 $x$ 的全变差。直接换元给出
+\[
+ \Psi_\#(p+\Hil h)=\Psi_\# p+\Hil(\Psi_\# h)+e,\qquad
+ \|e\|_1\le\frac1\pi\int D_\Psi(y)|h(y)|\dy .                    \tag{7}
+\]
+这里推前密度带 Jacobian 的倒数。将两项都拉回 $x$ 坐标后，差核恰为上面绝对值内表达式的相反数除以 $\pi$。两种对称截断在对角线的比例趋于一，故无点质量。先对光滑 $h$ 验证，再用右侧的一次界取极限。
+
+\pp{04\quad 压缩的代价}{两种与统一伸缩无关的上界}
+设 $\Psi$ 原来只在长度 $L$ 的底标签区间 $I$ 上给定，$g=\log\Psi'$。记 $\omega_g(l)$ 为 $I$ 上的连续模。可选择延拓使
+\[
+       D_\Psi\le C\min\left(\TV_I g,\
+                    \sum_{n\ge0}\omega_g(2^{-n}L)\right).       \tag{8}
+\]
+为此两侧将 $g$ 在长度 $L$ 内线性接至同一常数 $g(\inf I)$，以后为常数。积分 $e^g$ 并配平位置即给出 $\Psi$。
+
+\sect{变差界}
+固定 $y$，$s>0$，置 $p(s)=g(y+s)$，
+$q(s)=\log((\Psi(y+s)-\Psi(y))/s)$。则
+\[
+ q'=(e^{p-q}-1)/s,\qquad
+             |q'|+(|p-q|)'\le |p'| .
+\]
+由 $p(0)=q(0)$ 积分，另一侧反向使用同式即可。所取延拓的变差至多 $2\TV_I g$。这一证明允许对数斜率的单调变化很大。
+
+\sect{连续模界}
+在 $d\le s\le2d$ 上用 $[0,2d]$ 内 $p$ 的振荡 $A$。若 $A\le1$，直接积分得 $\int |q'|\le C A$。若 $A>1$，用 $q'\ge-1/s$ 及两端 $q$ 的差至多 $A$，得 $\int |q'|\le A+2\log2$。对 $d\le L$ 求和即可，线性接段只多出几何级数乘 $\osc_I g$。
+
+长度 $3L$ 的非常值区若离 $y$ 很远，首次遇到它以前 $q$ 恒定。与它相交的 $d>L$ 的二进环带只有常数个。越过该区后 $p$ 恒定，$q$ 单调趋于该常数，余下变差至多 $\osc_I g$。故 (8) 成立。\done
+
+\pp{05\quad 正值层的一步}{只在平方估计中保留最小伸缩比}
+对于式 (5) 两族各自的原像区间，令 $d=\max_\sigma D_{\Psi_\sigma}$，
+$\delta=\min_\sigma\inf\Psi_\sigma'>0$。记 $b_p=\sum_\sigma\|b_\sigma\|_p$，$p=1,2$。由 (5)、(7) 及二次换元，
+\[
+ \begin{aligned}
+  \|Q^{\rm top}\|_{\cX}&\le(1+d/\pi)\|Q^{\rm bot}\|_{\cX}+b_1,\\
+  \|Q^{\rm top}\|_2&\le\delta^{-1/2}\|Q^{\rm bot}\|_2+b_2 .
+ \end{aligned}                                                     \tag{9}
+\]
+第一行取任一底弧表示，在原像区间外也按延拓后的 $\Psi_\sigma$ 推前，只在上弧内部要求相等。因此即使原像很小，也无需用不连续截断去乘 Hilbert 变换。$b_p$ 只需要解的一阶量。具体地，固定上端标签 $l$，沿反推线 $x(l,t)$ 有
+\[
+ b_\sigma(l)=-\int_{\rm 线}
+            \frac{KW}{2\sqrt u}(x(l,t),t)\,\partial_l x(l,t)\dt .
+\]
+固定时间的位置导数满足 $\partial_t\log(\partial_l x)=\sigma w$。若下、上弧分别为 $\beta,\tau$，标签为 $\xi(x),l(x)$，则
+\[
+ \Psi_\sigma'(\xi)=
+ \frac{l'(x_1)}{\xi'(x_0)}
+ \frac{1-\sigma u_0\beta'(x_0)}{1-\sigma u_1\tau'(x_1)}
+                  \exp\left(\int_{\rm 线}\sigma w\dt\right).     \tag{10}
+\]
+下标 $0,1$ 表示两端。可直接用 $\Psi_\sigma$ 的割线，也可按 (8) 估计。
+
+\lead{若 $l=\lambda\xi+l_0$，无论 $\lambda>0$ 多小，(7) 的 $e$ 都为零。密度在压缩区的二次范数可以很大，但以 $\cX$ 计的一次代价不变。}
+
+\pp{06\quad 穿零坐标}{以两族在零点图上的足点作标签}
+在第 $i$ 张图的一段上写 $\gamma=\gamma_i,\ v=v_i$，用
+$\dd y=v\dd x$ 标记零点。分别以离开该图的时间方向为正，未来侧记 $\epsilon=1$，过去侧 $\epsilon=-1$。从标签 $a$ 出发沿正空间方向，从 $b>a$ 沿负空间方向，取交点 $(X,t)$。置
+\[
+     r=b-a,\quad y=(a+b)/2,\quad A=X_a,\quad B=X_b,\quad F=u^2 .
+\]
+这里 $r$ 是足点标签之差，与\snine 的 $u^2/2$ 不同。由\seight 第 2、3 页，
+\[
+ \begin{gathered}
+  t_a=-\epsilon A/u,\quad t_b=\epsilon B/u,\quad
+  A,B>0,\qquad A|_{r=0}=B|_{r=0}=1/(2v),\\
+  C_1=-F_a,\quad C_2=F_b,\quad C_1|_{r=0}=C_2|_{r=0}=1,\qquad
+  F_{ab}=4AB w^2.                                                \tag{11}
+ \end{gathered}
+\]
+在紧弧附近充分小的两侧条带均可作此构造。给定略大的紧弧，两族相向位移的和对离图时间二次起步，故间距充分小的两点必有交点。
+
+\sect{同一势函数}
+用 (4) 沿特征四边形积分，或直接微分得
+\[
+ V_{ab}=AB K V/u^2,\qquad (F^{1/4})_{ab}=AB K F^{1/4}/u^2 .
+\]
+例如在未来侧 $V_b=B D_+ V/u$，对 $a$ 求导时用
+$B_a=ABw/u$，恰得到 (4) 中的散度。于是
+\[
+ V_{rr}-\tfrac14 V_{yy}+\frac{3}{16r^2}V=E,\quad
+ E=\left(\frac{3}{16r^2}-\frac{F_{ab}}{4F}
+                  -\frac{3 C_1 C_2}{16F^2}\right)V.             \tag{12}
+\]
+将 (11) 代入，$E$ 中只含一阶量。下页说明相减后的可积性。
+
+\pp{07\quad 奇异项的相消}{源项的积分与两侧的连接条件}
+取一个两侧条带 $0<r\le R$，略扩大所需的标签区间。对固定光滑解，充分缩小 $R$，可取 $\kappa>0,L>0$ 使 $F\ge\kappa r,\ 0\le C_i\le1,\ AB\le L$。写 $D=\sup |W|$。从 (11) 沿标签积分，
+\[
+   |1-C_i|\le4LD^2 r,\qquad 0\le r-F\le2 L D^2 r^2 .
+\]
+比较时取包含回到对角线的短线段的区域。由 (12) 得
+\[
+                   |E|\le C_\kappa L D^3 r^{-3/4}.              \tag{13}
+\]
+因而 $\int_0^R\|E(r)\|_p\dr$ 对 $p=1,2$ 均有限。下文用实际积分，可保留三项相消。
+
+\sect{两项迹}
+记 $x_0(y)$ 为图上标签的逆，$\theta=\sgn U_t|_\gamma$，在同一连通弧上恒定。对固定 $y$，
+\[
+  X=x_0(y)+O(r),\quad t-\gamma(X)=\epsilon\sqrt r/v(X)+O(r^{3/2}).
+\]
+第一式由 $A,B$ 的界，第二式由 $F=r+O(r^2)$ 和 $U_{tt}|_\gamma=0$ 得到。于是
+\[
+ V^\epsilon(r,y)=r^{1/4}P(y)+\epsilon r^{3/4}Q(y)+O(r^{5/4}),
+\quad
+ P=-\theta v\gamma',\qquad Q=\theta v'/v .                       \tag{14}
+\]
+右端均在 $x_0(y)$ 取值。$U_{xt}|_\gamma=\theta v'$。此展开可对 $r$ 求导一次，余项为 $O(r^{1/4})$。确实，两条足点映射作为 $(x,t)$ 的函数光滑，其标签差在图上有二重零，首项为 $v(x)^2(t-\gamma(x))^2$。这是沿两条速度 $\pm u$ 的线积分所得。用带方向的 $\sqrt r$ 和 $y$ 作光滑坐标，Taylor 展开即可。
+
+所以跨过零点时 $r^{1/4}$ 的系数相同，$r^{3/4}$ 的系数变号。即使 $V$ 在图上恒为零，这两份信息仍须同时传递。
+
+\pp{08\quad 一次穿零的估计}{两种强度与两项弱型迹}
+先在整条 $y$ 轴上解 (12)，把 $E^\epsilon$ 视作给定源，按 (14) 连接。取 $R>0$，记
+\[
+ Z_\sigma=V_r+\sigma V_y/2,\qquad
+ \mathcal N_p=\|Z^-(R)\|_p+\|V^-(R)/R\|_p+
+                     \sum_{\epsilon=\pm1}\int_0^R\|E^\epsilon(s)\|_p\ds .
+\]
+若下标为 $\cX$，前两项用 $\cX$，源项仍取 $L^1$，记作 $\mathcal N_{\cX}$。向量均取两分量范数和。
+
+\lead{\textbf{定理 A}\quad 有绝对常数 $C$，使
+\[
+ \begin{aligned}
+ \|Z^+(R)\|_{\cX}&\le C\mathcal N_{\cX},\qquad
+ \|Z^+(R)\|_2\le C\mathcal N_2,\\
+ \|P\|_{4,\infty;\dd y}+\|Q\|_{4/3,\infty;\dd y}
+    &\le C\left(\|Z^-(R)\|_{\cX}+\|V^-(R)/R\|_{\cX}
+                         +\int_0^R\|E^-(s)\|_1\ds\right).
+ \end{aligned}                                                     \tag{15}
+\]}
+上标 $-$ 表示过去侧，上标 $+$ 表示未来侧。先对光滑数据和离零截断的源证明，再按第 12 页取极限。局部真解的使用见第 13 页。
+
+\sect{入口与出口都按同一足点坐标计量}
+在 $r=R$ 上用 $y$ 为标签，则 $X_y=A+B$，$t_y=\epsilon(B-A)/u$。所以第 2 页的密度恰为
+\[
+                        Q_\sigma^\epsilon
+                              =\epsilon Z_{-\epsilon\sigma}^\epsilon . \tag{16}
+\]
+例如未来侧 $(1-u\,\dd t/\dd X)\dd X=2A\dy$，故 $Q_+^+=-V_a$。在过去侧，时间反向同时交换速度族。经过这一步不需要乘随标签变化的函数。
+
+\pp{09\quad 定理 A 的证明}{奇异势方程的基本解}
+对 $y$ 取 Fourier 变换，约定 $\partial_y$ 对应 $i\xi$。令 $k=|\xi|/2,\ \tau=\sgn\xi,\ x=kr$。对 $d=1/4,3/4$，取
+\[
+  \phi_d(x)=\frac{x^d}{2^d\Gamma(d)}
+                 \int_{-1}^1(1-t^2)^{d-1}e^{ixt}\dt .
+\]
+由 $(1-t^2)^d e^{ixt}$ 的导数积分为零得到
+\[
+ \phi_d''+\left(1+\frac{3}{16x^2}\right)\phi_d=0,\qquad
+ \phi_d=x^d a_d(x^2),\quad a_d(0)>0.
+\]
+$a_d$ 解析。两列 Wronskian 为非零常数，由零端的不同幂次即可计算。无源解写为 $\widehat V=k^{-1}\sum_d c_d\phi_d(kr)$。穿零对应 $c_{1/4}$ 不变、$c_{3/4}$ 变号。
+
+\sect{大频率的相位与余项}
+在 $t=1$ 端令 $h=1-t$，将带有光滑截断的权与半轴上的 $2^{d-1}h^{d-1}e^{-h}$ 比较。差在零处为 $O(h^d)$，导数可积，故 Fourier 积分的误差为 $O(x^{-1})$。主项为 $e^{ix}2^{d-1}\Gamma(d)(1+ix)^{-d}$。另一端取共轭，中间分部积分。乘 $x^d$ 后误差趋零，导数同理。因此
+\[
+ \phi_d(x)=\cos(x-\pi d/2)+o(1),\quad
+ \phi'_d(x)=-\sin(x-\pi d/2)+o(1).
+\]
+考虑 $Z_\sigma$ 的旋转后的列
+\[
+ T_{\sigma d}(x)=e^{-i\sigma\tau x}
+             (\phi_d'(x)+i\sigma\tau\phi_d(x)).
+\]
+方程给出 $T_{\sigma d}'=-3e^{-i\sigma\tau x}\phi_d/(16x^2)$。故 $T=M+O(x^{-1})$，
+$M_{\sigma d}=i\sigma\tau e^{-i\sigma\tau\pi d/2}$。在 $x\ge1$ 上逆矩阵也有 $O(x^{-1})$ 余项和 $O(x^{-2})$ 的导数。
+
+\pp{10\quad 同侧与跨零}{哪些项必须保留 Hilbert 变换}
+令 $0<s\le R$。从 $s$ 向同侧 $R$ 传播，或从 $s$ 经零到另一侧 $R$。取光滑偶低通 $\chi(sk)$，在 $sk\le1$ 为一，$sk\ge2$ 为零，记相应算子为 $L_s$。记 $\mathcal T_l g(y)=g(y+l)$。
+
+\sect{高频部分}
+对 $sk\ge1$，从 $Z(s)$ 到 $Z(R)$ 的乘子为
+\[
+ \operatorname{diag}(e^{i\sigma\tau Rk})\,
+  T(Rk)D\,T(sk)^{-1}\operatorname{diag}(e^{-i\sigma\tau sk}),
+\]
+$D=I$ 或 $D=\operatorname{diag}(1,-1)$。跨零时按行序 $+,-$，
+\[
+                 M D M^{-1}=
+ \begin{pmatrix}-i\tau&-\sqrt2\\-\sqrt2&i\tau\end{pmatrix}.        \tag{17}
+\]
+因此跨零输出的主项为
+\[
+  (I-L_s)\left[
+  \sigma\Hil\mathcal T_{\sigma(R-s)/2}Z_\sigma(s)
+   -\sqrt2\,\mathcal T_{\sigma(R+s)/2}Z_{-\sigma}(s)\right].       \tag{18}
+\]
+同侧只有 $(I-L_s)\mathcal T_{\sigma(R-s)/2}Z_\sigma(s)$。当 $s=R$ 时，(18) 中的 Hilbert 项不平移。\src{wave_1d_zero_scattering}{第 49 稿}定理 B 在振荡极限中得到相应的 Hilbert 矩阵。本稿作用于单份解的 $V$ 导数，保留有限高度的余项，符号按 (14)、(16) 取。
+
+\sect{为何余项在一次范数上有界}
+一维乘子若支于固定环带且自身和一阶导数至多 $A$，则核的一次范数至多 $C A$。这是对核乘 $(1+y^2)^{1/2}$ 用 Plancherel，再用 Cauchy 不等式。缩放频带和平移核都不改变此界。在 $sk\asymp2^n,\ n\ge0$ 上分开正负频率，去掉两端平移，上一页的余项及频率乘其导数均为 $O(2^{-n})$，可求和。故高频余项为一致有界的 $L^1$ 核矩阵。
+
+\pp{11\quad 低频与过渡段}{从极小高度发出的源不损失高度比}
+在 $sk\le2$，改用 $V_r(s),V(s)/s$ 反解基本解的系数。由第 9 页的两列及常 Wronskian，
+\[
+ c_d=(sk)^{1-d}\left[
+      a_{d,1}((sk)^2)\widehat V_r(s)
+               +a_{d,2}((sk)^2)\widehat V(s)/s\right],           \tag{19}
+\]
+其中两个系数函数在所用区间光滑。零频按极限处理。
+
+在 $Rk\le2$ 的部分，输出 $Z_\sigma(R)$ 时有
+\[
+                    (Rk)^{d-1}(sk)^{1-d}=(s/R)^{1-d}.
+\]
+其余因子是 $R\xi$ 的光滑函数，含 $\tau$ 的项总带 $Rk$。以 $R\xi$ 缩放，得到一致可积核。可先切出 $Rk\le1$，在 $1\le Rk\le2$ 光滑过渡。
+
+在 $Rk\ge1,\ sk\le2$ 的部分，按 $Rk\asymp2^n$ 分带。去掉输出平移，余下乘子和按带宽缩放的一阶导数为 $O((s2^n/R)^{1/4})$。求和到 $2^n\le C R/s$，由几何级数得到绝对常数。
+
+\sect{源项和两份一次数据}
+对 $s$ 处的单位源，按积分方向插入 $V(s)=0,\ V_r(s)=\pm E(s)$。以上界对 $s$ 一致。可积核与 $\Hil$ 交换，(18) 中连续两次 Hilbert 变换给 $-I$。所以每个输出都可写成两份一次可积函数的组合，第二份放在一个 $\Hil$ 内。对源先在各自的两份函数中积分，再取范数。这样得到 (15) 第一行，平方估计直接由 Plancherel 得到。
+
+由此可见，若每层一开始就对 Hilbert 项取绝对值，便会丢掉下一层能够使用的抵消。式 (7) 负责处理两次变换之间的标签变化。
+
+\pp{12\quad 零点图上的迹}{两项系数恰好给出所需弱指数}
+从 $s$ 反推到零，$r^d$ 的系数在频率侧为 $a_d(0) k^{d-1}c_d$。对每个频带 $k\asymp l$，先将输入写成 $Z_\pm(s),V(s)/s$ 的组合。由 (19)，在 $sk\le2$ 乘子至多 $C s^{1-d}$。在 $sk\ge1$，用第 10 页的逆旋转矩阵，去掉平移后至多 $C l^{d-1}$。两者的尺度导数均有相同界。因 $s^{1-d}\le C l^{d-1}$ 于低频段，每带的卷积核 $K_l$ 满足
+\[
+            \|K_l\|_1\le C l^{d-1},\qquad
+            \|K_l\|_\infty\le C l^d .                            \tag{20}
+\]
+若输入还有一个 $\Hil$，分开两半频轴后同样成立。
+
+取可测集 $S$，$0<|S|<\infty$。对 $L^1$ 输入，将 $l\le1/|S|$ 的各带取一致界，其余取一次界，得到
+\[
+        \sum_{l\in2^{\mathbb Z}}\int_S|K_l*f|\dy
+                  \le C|S|^{1-d}\|f\|_1 .
+\]
+对源在 $s$ 上积分也成立。以超水平集作 $S$ 即得 (15) 第二行。
+
+\sect{实际连接的识别}
+对 $y$ 光滑紧支且在零处有 (14) 的解，令 $r$ 截在 $\varepsilon>0$。在此处用两列基本解反解，固定频率时 (14) 及其导数使两个系数分别收敛到 $\widehat P,\epsilon\widehat Q$ 除以相应的归一化因子。源进入这两个系数的贡献在 $s=0$ 附近可积，由 (19) 是 $O(s^{1-d}|\widehat E(s)|)$。故逐频率的常数变易公式及过零矩阵确实给出真实输出。对 (15) 的一般数据，以分布极限解释这两个迹。下一页给出局部识别，避免在变换中假定锥外已有解。\done
+
+\pp{13\quad 局部化}{在有限区间上同时延拓函数及其导数}
+设要计算 $r=R$ 的出射区间 $J$ 或图上区间 $J$。用 $J^{+a}$ 记向两端各加长 $a$。在入射截面上用 $I=J^{+3R}$。两侧需要的源只取反向依赖区内的值。一次穿零中 $|\dd y/\dr|\le1/2$，故其投影包含在 $J^{+R}$ 内。只取迹时可以省去整个出射侧。
+
+\sect{不假设延拓后的两个分量相容}
+在 $I$ 上分别给 $Z_\pm(R)$ 作近乎最优的全线延拓，得到 $D$ 和 $G$，在 $I$ 内分别等于 $V_r=(Z_++Z_-)/2$ 与 $V_y=Z_+-Z_-$。以 $V_0$ 表示 $V(R)$ 在区间外补零。取光滑核 $\varrho_R$，支于 $[-R,R]$、积分一，令 $J_R'=\delta_0-\varrho_R$，$J_R$ 在外为零。取新初值
+\[
+ \widetilde V=\varrho_R*V_0+J_R*G,\qquad
+ \widetilde V_r=D,\qquad
+ \partial_y\widetilde V=\varrho_R'*V_0+G-\varrho_R*G .
+\]
+在 $J^{+2R}$ 内等于真实初值。因 $\|J_R\|_1\le C R,\ \|\varrho_R'\|_1\le C/R$，(15) 的右侧只须乘绝对常数，$\|V_0/R\|$ 可直接用区间上的 $L^1$ 或 $L^2$。
+
+\sect{穿零不增加依赖宽度}
+离零时由特征三角形积分得有限传播。跨零时可先在 $r=\varepsilon$ 将 $(V,rV_r)$ 乘矩阵
+$\left(\begin{smallmatrix}2&-4\\3/4&-2\end{smallmatrix}\right)$，它保持 $(1,1/4)$，反转 $(1,3/4)$。此操作是逐点的。令 $\varepsilon\downarrow0$，固定频率时收敛到第 9 页的连接。在 $\varepsilon k\le1$，基本解的解析因子偏离常数为 $O((\varepsilon k)^2)$，换基最多损失 $(\varepsilon k)^{-1/2}$。故换基后的非对角误差为 $O((\varepsilon k)^{3/2})$，可抵消固定两端在低频最多 $k^{-1/2}$ 的损失。在 $\varepsilon k\ge1$，旋转矩阵有界，换基至多损失 $C(1+\varepsilon k)$。故对光滑数据和离零截断的源可在分布意义下取极限，支集限制保留。
+
+\pp{14\quad 逐层选择区间}{每一段都能接回上一张图}
+再由 (15)、(20) 和源的一次可积性去掉源截断。局部真解可先在稍大的条带内乘 $y$ 的光滑截断，使其成为第 12 页的紧支解。截断导数产生的源在反向依赖区外，对所取输出无贡献。对延拓的分布初值也可先在空间作光滑化，在任一稍小区间保持相同数据，再取极限。这样 (15) 可用于局部真解，所有延拓的常数与 $|J|/R$ 无关。
+
+\sect{有限步反推}
+设最终取第 $j$ 张零点图上的一段紧弧，或其前方的一段下降入口弧。每段都在 $O$ 同一分支内。以下只对固定有限个编号选择区间。
+
+\begin{enumerate}
+ \item 若目标是图上的迹，把它作为第 13 页的 $J$。选 $R_j$ 充分小，令 $I=J^{+3R_j}$ 及所需的标签三角形留在光滑条带内。若目标是下降入口，直接从该弧开始。
+ \item 在前一正值层内沿两族反推，得到第 $j-1$ 张零点图上的紧足点区间。这里用\ret 的完整逐段解。沿反向线遇到出发图时 $u=0$，故与图横截。取稍大紧区间，在它上面选取过零条带。$R_{j-1}$ 足够小时，两族都先穿过其出射截面，所有交点仍在区间内部。
+ \item 用该出射截面上所需的区间作 $J$，再按第 13 页向前一层取数据。依次反推到初始线。每一步可在 $O$ 内留余量，因为足点集紧且标签 $v_i\dd x$ 光滑正定。
+\end{enumerate}
+
+这里的正值层指 $u>0$。弯曲截面的任一点和两条极端线间的区域都由相同的底弧确定，见\seight 第 2 页。初始线的紧足点还可由 $u\le C|x-x_0|$ 在静止零线 $x=x_0$ 附近的比较看出。所用小高度不假设对所有层一致。
+
+\pp{15\quad 从初值开始的两列数}{不在中间各层支付强一次积分损失}
+给第 14 页任一反推链，按正向次序计算 $P_*,D_*$，分别控制当前两族密度的 $\cX$ 和 $L^2$ 范数。初始线上取 $x$ 为标签，置
+\[
+ Q_{\sigma,0}=-\frac{\sigma}2\partial_x(\sqrt{|f|}\, f'),\qquad
+ P_*=\sum_\sigma\|Q_{\sigma,0}\|_1,\qquad
+ D_*=\sum_\sigma\|Q_{\sigma,0}\|_2 .                              \tag{21}
+\]
+只在上述紧足点区间积分。这由 $U_t=U_{xt}=0$ 于初始线得到。
+
+\sect{顺序更新}
+各步右侧取更新前的数。对正值段，按 (9) 取
+\[
+        P_*\gets(1+d/\pi)P_*+b_1,\qquad
+        D_*\gets\delta^{-1/2}D_*+b_2 .                           \tag{22}
+\]
+对完整过零段，按第 13 页的区间 $I$ 及反向依赖区取
+\[
+       e_p=\frac{\|V^-(R)\|_{p,I}}R+
+                       \sum_{\epsilon=\pm1}\int_0^R\|E^\epsilon(s)\|_p\ds ,
+             \qquad p=1,2 .
+\]
+用 (15)、(16) 和局部化，取一个固定绝对常数 $C_0\ge1$ 即可更新
+\[
+             P_*\gets C_0(P_*+e_1),\qquad
+             D_*\gets C_0(D_*+e_2).                              \tag{23}
+\]
+若最后只取图上迹，最后一步只取 $P_*+e_1$，在 $e_1$ 中略去出射源。将结果记作 $P_j(J')$。若最后取下降入口，则在其上终止 (22)，用该入口的 $\eta$ 为上标签，记结果为 $P,D$。
+
+由归纳，下降入口上的 $\|Q\|_{\cX}\le P,\ \|Q\|_2\le D$。两个上界可分别对延拓和链取下确界，只需目标区间相同。$P,D$ 都只用初始二阶数据，之后用 (10)、(11)、(12) 及解和一阶导数。为保持这一点，(8) 可用连续模版本。
+
+\pp{16\quad 回到第 79 稿式 (28)}{任意两段入口上的绝对质量}
+在下降入口 $u=\rho$ 上，沿用\snine 的反函数变量。为与 $V$ 区别，写
+\[
+  \pi_0=-u_t,\quad h=\rho w,\quad \pi_0\pm h\ge m>0,\quad
+  \dd\eta=(\pi_0^2-h^2)\dd x/\pi_0,\qquad
+  \dd\mu_a=|\partial_\eta(\pi_0-a h)|\dd\eta .
+\]
+这里 $a=\pm1$。设 $S_a$ 是入口坐标的两个可测集，$\ell=\sum_a|S_a|$。定义
+\[
+ \mathcal B(S)=\sum_a\int_{S_a}\frac{|w|}{2\rho}\deta,\qquad
+ \mathcal F(P,D,\ell)=
+ \min\{\sqrt\ell D,\ P[1+\log_+(\sqrt\ell D/P)]\} .
+\]
+零参数时取连续极限，$\log_+x=\max(0,\log x)$。
+
+\lead{\textbf{定理 B}\quad 对同一解的任意有限链，从 (21) 至 (23) 得
+\[
+         E(S):=\sum_a\mu_a(S_a)
+           \le \mathcal B(S)+C\sqrt\rho\,\mathcal F(P,D,\ell).     \tag{24}
+\]
+仅在最后一次取绝对质量时出现右侧的对数。}
+
+设 $\iota=\sgn U$。用\snine 式 (17) 和本稿第 2 页的 $Q$，入口的有符号密度恰为
+\[
+     \partial_\eta(\pi_0-a h)
+                =-2\iota\sqrt\rho\,Q_{-a}-w/(2\rho).             \tag{25}
+\]
+确实，左端是 $-(u_{xt}+a u u_{xx})/(\pi_0-a h)$，而 $r_a=-(\pi_0-a h)/\rho$。因此只需估计 $Q_{-a}$ 在 $S_a$ 上的一次积分之和。由 (6) 和二次界，分布函数至多 $C\min(\ell,P/t,D^2/t^2)$。当 $\sqrt\ell D>P$，在 $P/\ell,D^2/P$ 处拆开积分。总可另用 Cauchy 不等式。这就得到 (24)。\done
+
+\pp{17\quad 压缩与累计}{把各层最小伸缩比移到最后的对数中}
+给定一条到下降入口的链，设完整过零次数为 $k$。对所有正值段用下标 $i$ 标记，令
+\[
+     \Xi=\tfrac12\sum_i\log_+(1/\delta_i),\qquad
+     D_{\rm sum}=D_{\rm initial}+\sum_i b_{2,i}+\sum_{\rm 过零} e_2.
+\]
+由 (22)、(23)，$D\le C_0^k e^\Xi D_{\rm sum}$，故
+\[
+ \mathcal F(P,D,\ell)\le
+ P\left[1+k\log C_0+\Xi+\log_+(\sqrt\ell D_{\rm sum}/P)\right].  \tag{26}
+\]
+(26) 中 $\Xi$ 只计从底到顶的直接压缩。$b_p,e_p$ 还依赖实际解，$P$ 还计入压缩率的空间变化。对孤立的统一压缩，若同时把检验区间按同一比例缩小，(24) 中的 $\sqrt\ell D$ 不变。
+
+\sect{第 79 稿定理 D 的直接上界}
+在 $I_j$ 上取该定理的有限覆盖。对每块 $J$ 取其入口弧，在 (24) 取两份完整入口，记
+\[
+   T_J=\frac{\mathcal B(S)+C\sqrt\rho\,\mathcal F(P,D,\ell)}
+                     {\sqrt m\,(\rho^2/2)^{1/4}},\qquad
+   B_j=\max_J\|w_{\rm in}\|_{\infty,J}.
+\]
+若 $A_j$ 为\snine 定理 D 中的量，即将下式 $T_J$ 换成实际入口总质量除以同一分母所得的单层表达式，直接得到
+\[
+        \boxed{\quad\sum_{j=N}^{2N-1} A_j\le
+             \sum_{j=N}^{2N-1}\left[B_j+
+                  \left(\sum_J T_J^{4/3}\right)^{3/2}\right].\quad} \tag{27}
+\]
+若只估计\snine 式 (28) 的一段，则 $S_a$ 只取该稿第 21 页的回推区间与入口的交集，(24) 中 $\ell$ 至多 $32 M^2\Delta_j^2+4\rho^2$，其中 $M=\sup_{J'}v_j$。这给出局部传递，无须对全部入口先求质量。
+
+\pp{18\quad 在零点图上直接取迹}{消去最后一次对数和入口的常值斜率项}
+除 (27) 外，还可完全跳过强一次积分。取第 1 页的 $J'$。用第 15 页以该弧为终点的链，记 $P_j=P_j(J')$，$m_j=\min_{J'}v_j$。由 (14)、(15)，
+\[
+ \|v_j\gamma_j'\|_{4,\infty;\dd y}+
+ \|v_j'/v_j\|_{4/3,\infty;\dd y}\le C P_j,\qquad
+                          \dd Y=v_j^{-2}\dd y .
+\]
+第一项换到 $\dd Y$ 至多多出 $m_j^{-1/2}$。在 $l\le v_j<2l$ 部分，
+\[
+   |\{|v_j'|>\tau,\ l\le v_j<2l\}|_Y
+                 \le C l^{-2}(lP_j/\tau)^{4/3}.
+\]
+对 $l=2^n m_j,\ n\ge0$ 求和，第二项换成 $v_j'$ 在 $\dd Y$ 下的弱范数也至多为 $C P_j/\sqrt{m_j}$。代回 (1) 即得 (2)。
+
+\lead{\textbf{定理 C}\quad 记 $B[N]=\sum_{j=N}^{2N-1}P_j(J')^2/m_j$，各层可分别选取满足 (1) 的短弧和反推链。则
+\[
+             t_{2N}-t_N\ge cN^2/B[N].                           \tag{28}
+\]
+若在 $t_{2N}\le T$ 的二进组上有 $B[N]=O_{f,T}(N^2\log(N+1))$，则可延拓过 $T$。}
+
+确实，(2) 给 $\Delta_j\ge c m_j/P_j^2$，用 Cauchy 不等式即得 (28)。若 $t_j$ 在 $T$ 以前或恰在 $T$ 累积，取 $N=2^k$，(28) 的左侧之和有限，而所给上界使右侧之和发散。\done
+
+这一判据只从初值取一次范数的二阶数据，其后的源项和标签失真只涉及各段一阶量。式 (27) 则直接估计原定理 D 的右侧需求，两者可独立使用。
+
+\pp{19\quad 连续多层的真解检验}{同一束特征线上质量如何变化}
+下面在一个例子中计算实际推前和实际入口质量。取大整数 $N$。用光学坐标 $\zeta$ 和函数 $F_0$，
+\[
+ x(\zeta)=\int_0^\zeta e^{-s^2/2}\ds,\qquad
+ F_0(x(\zeta))=e^{-\zeta^2/2},\qquad F_0'=-\zeta,\quad F_0F_0''=-1 .
+\]
+令 $\alpha''=-\alpha^3,\ \alpha(0)=1,\ \alpha'(0)=0$。用\snine 第 15 页的局部解，取
+\[
+              U=N\alpha(Nt)F_0(x).
+\]
+取光滑非负初值 $f_N=N F_0\,\chi(\zeta/N)$，其中 $\chi\in C_c^\infty(\R),\ 0\le\chi\le1$，在 $[-20,20]$ 恒为一，支于 $(-21,21)$，外面补零。支集在同一有界区间，初速度为零。
+
+\sect{同一束向右物理特征}
+记 $T_i$ 为 $\alpha$ 的第 $i$ 个正零点。由 $2(\alpha')^2=1-\alpha^4$，有
+\[
+ s(t)=\int_0^{Nt}|\alpha(l)|\,\dd l,\quad
+ s_i=s(T_i/N)=\frac{(2i-1)\pi}{2\sqrt2},\qquad
+                   \zeta=b+s(t) .
+\]
+最后一式为向右的物理特征。固定初始标签 $b\in B_N=[N,N+N^{-3/2}]$，考察 $N\le i<2N$ 的各次返回。它们发生在一个固定的有限时间窗内，整条反向锥的底仍在 $|\zeta|<20N$，因为 $s_{2N}<5N$，反向两端只需再移动 $s_{2N}$。
+
+这里可以逐段使用显式解。取稍大的底区间，在 $|\zeta|<20N-s(t)$ 内从初始线比较。每个正值段内由严格双曲唯一性相合，到水平零点由连续性及\ret 第 16 节的横截唯一性接到下一段。只作有限次比较，所有所需点都与侧边保持余量。这不要求截断后全空间解在同一时间窗里处处存在。
+
+\pp{20\quad 实际的下降入口}{在相同的初始标签上比较不同层}
+记 $q_i=N+s_i,\ F_i=e^{-q_i^2/2}$。第 $i$ 层返回前取入口
+$u=\rho_i=c_* F_i$，其中 $0<c_*<1$ 固定。令 $k=|\alpha(Nt)|=\rho_i/(N F_0)$，
+$D=\sqrt{1-k^4}$。在下降半段，从入口到零点的剩余光学长度为 $\arcsin(k^2)/\sqrt2$。故入口坐标 $\zeta=\zeta_i(b)$ 满足
+\[
+ b=\zeta-s_i+\frac{\arcsin(k^2)}{\sqrt2},\qquad
+ \frac{\dd b}{\dd\zeta}=1+\sqrt2\,\zeta k^2/D .
+\]
+在 $B_N$ 上，$\zeta=q_i+(b-N)+O(N^{-2})$，$F_0=F_i(1+O(N^{-1/2}))$，$k\asymp N^{-1}$。确实，在 $\zeta=q_i+(b-N)$ 及向左减去 $C N^{-2}$ 两处，右边分别大于、低于 $b$，中间严格递增。
+
+\sect{两种密度的精确公式}
+在等高入口上
+\[
+ \pi_0=N^2 F_0 D/\sqrt2,\qquad h=-N^2 F_0 k^2\zeta,\qquad w=-Nk\zeta .
+\]
+代入第 16 页的 $\eta$，消去 $\dd b/\dd\zeta$，得
+\[
+ \eta_i'(b)=\frac{N^2 F_0^2}{\sqrt2}(D-\sqrt2\,\zeta k^2).
+                                                                    \tag{29}
+\]
+又因 $k_\zeta=\zeta k$，
+\[
+ \partial_\zeta\pi_0=-\frac{N^2 F_0\zeta}{\sqrt2}\frac{1+k^4}D,
+ \qquad \partial_\zeta h=-N^2 F_0 k^2(1+\zeta^2).
+\]
+$\pi_0\pm h$ 都为正且对 $\zeta$ 严格递减。因此对任一方向 $a$，在整束特征上
+\[
+ \frac{\dd\mu_{i,a}}{\dd b}
+      =\left|\frac{\dd(\pi_0-a h)}{\dd b}\right|
+      =\frac{N^2q_i F_i}{\sqrt2}\left(1+O(N^{-1/2})\right).       \tag{30}
+\]
+这里及下页误差一致于层号和初始标签。
+
+\pp{21\quad 压缩和变形分离}{任意子集的质量比与整束的尺度}
+以 $B\subset B_N$ 表示任意正测度可测集，记 $\mu_{i,a}[B]$ 为它在第 $i$ 个入口上所带的质量。令 $N\le i<l<2N$。由 (29)、(30)，
+\[
+ \frac{\mu_{l,a}[B]}{\mu_{i,a}[B]}
+   =\frac{q_l}{q_i}
+           \left(\frac{|\eta_l(B)|}{|\eta_i(B)|}\right)^{1/2}
+                   \big(1+O(N^{-1/2})\big).                     \tag{31}
+\]
+取首末两层，标签长度比为 $\exp(-\Theta(N^2))$。虽有这一压缩，令
+$\Phi_i=\eta_{i+1}\circ\eta_i^{-1}$，却有
+\[
+              \sum_{i=N}^{2N-2}\TV(\log\Phi_i')\le C N^{-1/2}.
+                                                                    \tag{32}
+\]
+这里的变差在 $\eta_i(B_N)$ 上计算。确实，在 (29) 中 $D-\sqrt2\zeta k^2=1+O(1/N)$，其 $\zeta$ 导数有界，$\zeta_i'(b)=1+O(1/N)$。故 $\partial_b\log\eta_i'=-2q_i+O(1)$，相邻两式之差有界。对长 $N^{-3/2}$ 的标签区间积分即得。这里 $\Phi_i$ 指沿同一条物理线跨零的实际映射，未将两族混合的传播算子等同于这个映射。
+
+\sect{第 79 稿定理 D 中单块的大小}
+该束入口上 $m_i=\inf(\pi_0-|h|)\asymp N^2 F_i$，
+$e_i=\sum_a\mu_{i,a}[B_N]\asymp N^{3/2}F_i$。到零点两侧内缩距离至多为 $\rho_i^2/(2m_i)=O(F_i/N^2)$，而入口横宽与 $F_i/N^{3/2}$ 同阶，故确实留有内区。在这些块上
+\[
+           \|w\|_\infty+\frac{e_i^2}{m_i(\rho_i^2/2)^{1/2}}
+                              \asymp N .                         \tag{33}
+\]
+对这 $N$ 块求和为 $O(N^2)$。式 (31) 的质量衰减来自显式解。只把最小标签伸缩比取倒数，会失去这一信息。
+
+\pp{22\quad 保留多层的符号}{把每次穿零的主项从余项中分出}
+(23) 的 $C_0$ 若逐步相乘，会把每次局部化的损失也乘到初始二阶数据上。以下给出另一种计算，允许先作带符号的连续复合。取第 13 页的 $I,J$。令 $0\le\chi\le1$ 在 $J^{+R}$ 的邻域恒为一，支于 $I$ 内，$|\chi'|\le C/R$。定义整线主算子
+\[
+     (\mathcal S_R Z)_\sigma=\sigma\Hil Z_\sigma
+                              -\sqrt2\,\mathcal T_{\sigma R} Z_{-\sigma}.
+\]
+这是 (18) 在 $s=R$ 时去掉高通截断的表达式。要使余项不含传入的二阶范数，先写出一个空间原函数。
+
+\sect{通量的导数部分}
+在 (4) 的截面上，以 $\xi$ 为标签，令 $G_\sigma=U_t-\sigma u W$。沿弧微分并代入原方程，有
+\[
+ \begin{aligned}
+ \partial_\xi G_\sigma
+   &=(1-\sigma u\beta')\, (D_{-\sigma} W)\, x_\xi
+                                   -\sigma W u_\xi,\\
+ Q_\sigma&=\partial_\xi\left(\frac{G_\sigma}{2\sqrt u}\right)+B_\sigma,\\
+ B_\sigma&=\frac{G_\sigma u_\xi}{4u^{3/2}}
+       +\frac{\sigma W u_\xi}{2\sqrt u}
+       +\frac{(1-\sigma u\beta')\,r_{-\sigma} W x_\xi}{4\sqrt u}.
+ \end{aligned}                                                     \tag{34}
+\]
+这里的 $u_\xi$ 对弧上限制求导。$B_\sigma$ 只含一阶量，$x_\xi$ 由标签确定。入射 $r=R$ 时 $Z^-_\sigma=-Q_\sigma^-$。因此可写 $Z^-=\partial_y A+B$，其中 $A,B$ 取 (34) 的两部分并变号。本页起 $A,B$ 只指这两个向量。
+
+设
+\[
+           L=\|B\|_{2,I}+
+               R^{-1}\big(\|A\|_{2,I}+\|V^-(R)\|_{2,I}\big).
+\]
+下一页将在主项外只用 $L$ 和源积分。常数 $R^{-1}$ 仍保留在这个估计中。
+
+\pp{23\quad 余项的一阶数据界}{把一个频率因子放回原函数}
+在入射 $R$ 处取初值 $(\chi V^-,\chi V_r^-)$，与真实解在所需区间内相等。将源限制在依赖区。记
+$\mathfrak e_p=\sum_\epsilon\int_0^R\|E^\epsilon(s)\|_p\ds$。则出射 $J$ 上
+\[
+              Z^+=\mathcal S_R(\chi Z^-)+g+h,                   \tag{35}
+\]
+其中 $g$ 可延拓为支于 $J$ 的函数，$h$ 为全线源输出，并有
+\[
+       \|g\|_2\le C L,\quad\|g\|_1\le C|J|^{1/2}L,\qquad
+       \|h\|_{\cX}\le C\mathfrak e_1,\quad\|h\|_2\le C\mathfrak e_2.
+                                                                    \tag{36}
+\]
+$|J|$ 取 $y$ 长度。最后两式来自 (15)。
+
+\sect{无源部分}
+截断后的两分量为
+\[
+ \widetilde Z_\sigma
+   =\chi Z_\sigma^-+\sigma\chi' V^-/2
+   =\partial_y(\chi A_\sigma)+\chi B_\sigma-\chi'A_\sigma
+                                       +\sigma\chi' V^-/2 .
+\]
+最右式除导数项外各项的二次范数之和至多 $C L$。在 $Rk\ge1$，由第 9、10 页，精确乘子减去主乘子后是 $O((Rk)^{-1})$。作用到导数项后至多为 $C/R$ 乘 $\widehat{\chi A}$ 的绝对值，故余项二次范数至多 $C L$。在 $Rk\le2$，导数本身就只需 $4/R$，由 (19) 同时使用 $\chi V^-/R$，精确输出和主项各自的二次范数均至多 $C L$。
+
+最后去掉主项中的 $\sigma\chi' V^-/2$ 也只需 $C L$。取所得余项在 $J$ 上的限制，外面补零，即得 (36)。\done
+
+这一步只对余项用平方估计。两族真正继续传播的主项沿用 (35)，故下一次仍可同另一族的平移相加。
+
+\pp{24\quad 连续复合}{用整个区间上的算子乘积估计}
+正值段取 $\mathcal U$ 为两个 $\Psi_{\sigma\#}$ 的直和，源按 (5) 在区间外补零。过零段取 $\mathcal U$ 为先依 (16) 变换到 $Z^-$，再施以 $\mathcal S_R\chi$，最后变回 $Q^+$。按 (35) 延拓余项。每一项都是全线算子，在目标区间上给出真实值。
+
+\sect{截断的有界性}
+在 $\cX$ 上乘 $\chi$ 有界。对 $\Hil h$，先写
+\[
+ \chi\Hil h=\Hil\left(\chi h-\varrho\int\chi h\right)
+   +\int\left[\frac{\chi(x)-\chi(y)}{\pi(x-y)}
+                        +\chi(y)\Hil\varrho(x)\right]h(y)\dy ,
+\]
+其中 $\varrho$ 为与 $I$ 同中心、按其长度缩放的光滑紧支单位积分核。括号对 $x$ 的一次积分至多 $C(1+\log(|I|/R))$。在三倍区间内用 $\min(C/R,2/|x-y|)$ 及 $\|\Hil\varrho\|_\infty\le C/|I|$。在其外仅 $y\in I$ 有贡献，两个 $1/x$ 尾项相消，余项按距中心的负二次幂衰减。故表示成立，先前所用的分布也能如此截断。
+
+\sect{合并后再取范数}
+按顺序编号 $1,\ldots,n$，记 $S_{n,i}=\mathcal U_n\cdots\mathcal U_{i+1}$，$S_{n,n}=I_{\rm op}$。在 (24) 中可另取下列上界，对 $p=\cX,2$ 分别计算
+\[
+        \|S_{n,0}Q_0\|_p+\sum_{i=1}^n
+               \|S_{n,i}\|_{p\to p}\,c_{p,i}.                    \tag{37}
+\]
+取零延拓的初值。正值段 $c_{\cX,i}=b_1,\ c_{2,i}=b_2$，过零段分别用 $C(|J|^{1/2}L+\mathfrak e_1)$ 与 $C(L+\mathfrak e_2)$。式 (37) 由逐段代入直接得到。这里 $p=\cX$ 时取全线范数，可分别与 (22)、(23) 给出的结果取小。同样可在 (2) 的最后取迹前使用。取向量分量范数之和时 $\|\mathcal S_R\chi\|_{2\to2}\le1+\sqrt2$。即便只用此粗界，二次传递中的主项系数也已明确。
+
+\pp{25\quad 结论与限制}{累计估计还缺哪一步}
+在固定 $T$ 内只考虑 $t_{2N}\le T$ 的组。式 (27) 把\snine 定理 D 所需的累计上界归结到各链的源、标签变形和入口尺度。也可直接检验 (28)。为看清累乘，记第 15 页的一次递推依次为 $p\gets a_l p+c_l$，包括最后一步取迹。则
+\[
+  P_j(J')=p_{\rm initial}\prod_l a_l
+              +\sum_i c_i\prod_{l>i}a_l .
+\]
+这里的每个 $c_i$ 都是一次积分，过零时涉及 (12) 中相减后的源。正值段的 $a_l$ 由 (7) 或 (8) 计算，最小伸缩比没有单独作为倒数出现。若保留每次传递的两份有符号数据，(7) 还允许只在 $h$ 有质量的位置计入割线变差。
+
+\sect{一般初值与局部例子的区别}
+以上传递不假定初始非零分支有限，也不假定统一的穿零速度下界。每条有限链使用实际足点区间上的量。第 19 至 21 页的例子只算一束特征，$f_N$ 随 $N$ 改变。那些块没有覆盖 $I_j$，也没有证明包含 (1) 所要求的短弧，不能将 (33) 直接代入整层判据。
+
+\lead{对同一份一般初值，仍缺将 (27) 的右侧或 (28) 的 $B[N]$ 控制在 $O_{f,T}(N^2\log(N+1))$ 的估计。尤其 (23) 的固定常数逐次相乘已允许指数增长，(32) 也只检验了例子中的同族映射。真正的多层传播还包含 (18) 的另一族平移项。}
+
+式 (37) 可以保留平移后重新相遇的两份数据。接下来需估计实际相位和标签映射给出的乘积。若逐段都用算子范数，就无法利用这些数据的相对符号。本稿尚未判定一维原题。
+\label{end}
+\end{document}

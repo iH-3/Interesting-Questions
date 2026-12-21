@@ -1242,3 +1242,62 @@ annular H PASS
 multiscale lower bound PASS
 endpoint logarithms PASS
 44 exact checks passed
+
+=== verify_wave_1d_mass_transfer.py.out ===
+potential for sqrt(u) PASS
+potential for W*sqrt(u) PASS
+transport -1 PASS
+primitive on a curved section -1 PASS
+initial density -1 PASS
+oriented trace -1 -1 PASS
+label potential -1, orientation -1 PASS
+oriented trace -1 1 PASS
+label potential 1, orientation -1 PASS
+entrance relation -1 PASS
+transport 1 PASS
+primitive on a curved section 1 PASS
+initial density 1 PASS
+oriented trace 1 -1 PASS
+label potential -1, orientation 1 PASS
+oriented trace 1 1 PASS
+label potential 1, orientation 1 PASS
+entrance relation 1 PASS
+mixed derivative of the fourth root PASS
+connection squared PASS
+indicial exponent 1/4 PASS
+matching 1/4 PASS
+mode 1/4 order 2 PASS
+mode 1/4 order 4 PASS
+mode 1/4 order 6 PASS
+mode 1/4 order 8 PASS
+mode 1/4 order 10 PASS
+mode 1/4 order 12 PASS
+mode 1/4 order 14 PASS
+mode 1/4 order 16 PASS
+rotating derivative 1/4 -1 PASS
+rotating derivative 1/4 1 PASS
+indicial exponent 3/4 PASS
+matching 3/4 PASS
+mode 3/4 order 2 PASS
+mode 3/4 order 4 PASS
+mode 3/4 order 6 PASS
+mode 3/4 order 8 PASS
+mode 3/4 order 10 PASS
+mode 3/4 order 12 PASS
+mode 3/4 order 14 PASS
+mode 3/4 order 16 PASS
+rotating derivative 3/4 -1 PASS
+rotating derivative 3/4 1 PASS
+phase change -1 PASS
+scattering involution -1 PASS
+phase change 1 PASS
+scattering involution 1 PASS
+optical profile PASS
+level-set invariance PASS
+input Jacobian PASS
+two density derivatives PASS
+bundle compression PASS
+residual optical distance PASS
+bundle mass scale PASS
+normalized mass scale PASS
+56 exact checks passed
