@@ -1014,3 +1014,42 @@ derivative norm scaling PASS
 slope drop PASS
 last layer lower bound PASS
 30 exact checks passed
+
+=== verify_wave_1d_layer_bounds.py.out ===
+family +1 Riccati PASS
+family +1 fourth root PASS
+family +1 log density PASS
+family +1 density loss PASS
+family +1 log r PASS
+family +1 backward energy PASS
+family +1 backward weight PASS
+family +1 backward loss PASS
+family +1 spacetime change of variables PASS
+family +1 velocity barrier PASS
+family +1 endpoint flux PASS
+family -1 Riccati PASS
+family -1 fourth root PASS
+family -1 log density PASS
+family -1 density loss PASS
+family -1 log r PASS
+family -1 backward energy PASS
+family -1 backward weight PASS
+family -1 backward loss PASS
+family -1 spacetime change of variables PASS
+family -1 velocity barrier PASS
+family -1 endpoint flux PASS
+logarithmic loss cancellation PASS
+weighted moving section PASS
+second derivative balance PASS
+outward flux +1 PASS
+outward flux -1 PASS
+PDE scaling PASS
+entrance norm squared PASS
+cancellation in (24) PASS
+integrable return weight PASS
+geometric recurrence K=1 PASS
+geometric recurrence K=2 PASS
+geometric recurrence K=5 PASS
+geometric recurrence K=12 PASS
+geometric recurrence K=35 PASS
+36 exact checks passed
