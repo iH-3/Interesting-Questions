@@ -1105,3 +1105,93 @@ reflection diagonal order, sign -1 PASS
 reflection off-diagonal leading term, sign -1 PASS
 zero mean conjugation, sign -1 PASS
 49 exact checks passed
+
+=== verify_wave_1d_review77.py.out ===
+line ODE PASS
+log norm PASS
+regular expression at zero PASS
+square completion PASS
+gain terms PASS
+gradient PASS
+Hessian entries PASS
+pointwise rank PASS
+parametrization PASS
+extremal line PASS
+extremal action PASS
+bundle gain PASS
+chart sign -1 PASS
+chart sign +1 PASS
+closed inverse form PASS
+recover PDE PASS
+tangent and entering speeds PASS
+time on the moving edge PASS
+symmetric system PASS
+Taylor coefficient order four PASS
+Taylor coefficient order seven PASS
+inverse clock PASS
+reference oscillator PASS
+23 exact checks passed
+
+=== verify_wave_1d_critical_return.py.out ===
+mixed partials of time PASS
+first derivatives of F PASS
+characteristic system PASS
+quadratic identity PASS
+normalization PASS
+critical product PASS
+endpoint kernel alpha=1/4 sign=+1 PASS
+endpoint kernel alpha=1/4 sign=-1 PASS
+linear comparison V=a^0 PASS
+linear comparison V=a^1 PASS
+linear comparison V=a^2 PASS
+linear comparison V=a^3 PASS
+linear comparison V=a^4 PASS
+linear comparison V=a^5 PASS
+linear comparison V=a^6 PASS
+linear comparison V=a^7 PASS
+linear comparison V=a^8 PASS
+linear comparison V=a^9 PASS
+linear comparison V=a^10 PASS
+linear comparison V=a^11 PASS
+linear comparison V=a^12 PASS
+endpoint kernel alpha=3/4 sign=+1 PASS
+endpoint kernel alpha=3/4 sign=-1 PASS
+linear comparison Z=a^0 PASS
+linear comparison Z=a^1 PASS
+linear comparison Z=a^2 PASS
+linear comparison Z=a^3 PASS
+linear comparison Z=a^4 PASS
+linear comparison Z=a^5 PASS
+linear comparison Z=a^6 PASS
+linear comparison Z=a^7 PASS
+linear comparison Z=a^8 PASS
+linear comparison Z=a^9 PASS
+linear comparison Z=a^10 PASS
+linear comparison Z=a^11 PASS
+linear comparison Z=a^12 PASS
+cosh coefficient ratio PASS
+nonlinear exponents PASS
+cross-term coefficient PASS
+strict inequalities PASS
+Young exponents PASS
+weak norm scaling PASS
+block powers 3/2 PASS
+block powers 1/2 PASS
+r transport +1 PASS
+F transport +1 PASS
+flux ratio +1 PASS
+r transport -1 PASS
+F transport -1 PASS
+flux ratio -1 PASS
+critical flux square PASS
+critical exponent PASS
+upper and lower graph flux PASS
+correction derivatives PASS
+numerator sign +1 PASS
+numerator sign -1 PASS
+coefficient on returning graph PASS
+quadratic reconstruction PASS
+leading principal minor 1 PASS
+leading principal minor 2 PASS
+leading principal minor 3 PASS
+61 exact checks passed

@@ -8,6 +8,48 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 78 稿　单步返回与临界平方和
+
+[研究稿](wave_1d_critical_return.pdf)（20 页，[TeX](wave_1d_critical_return.tex)，[核验程序](verify_wave_1d_critical_return.py)）研究一整段零点图上的速度与倾斜，给出新的单步下界和多轮延拓判据。令 $\gamma_j$ 为第 $j$ 次穿零图，$v_j=|U_t(\cdot,\gamma_j)|$，$t_j=\min\gamma_j$，$\Delta_j=t_{j+1}-t_j$。
+
+**单步所需的振荡。** 从下一次穿零点沿两条物理边界反推至 $\gamma_j$。在底弧投影 $J$ 上取 $\mathrm dY=\mathrm dx/v_j$，以 $\ell$ 表示相应长度，$\omega$ 表示用此距离计算的连续模，$r_k=2^{-k}\ell$。第 1 至 11 页证明
+
+$$
+ \sqrt{\ell}\sum_{k\ge0}\left(
+  \frac{\omega_{\log v_j}(r_k)^2}{r_k^{1/2}}+
+  \frac{\omega_{\gamma_j}(r_k)^2}{r_k^{3/2}}\right)\ge c>0 .
+$$
+
+允许自由给定单步数据时，第 17 稿的两类构造表明，任一列改用 $\ell^p$ 范数、$p>2$ 都会失效。第 12 至 14 页还可将两项平方和分别与 $\|v_j'\|_{L^{4/3,\infty}(\mathrm dY)}^2$、$\|v_j\gamma_j'\|_{L^{4,\infty}(\mathrm dY)}^2$ 取小。
+
+**第 20 页定理 F。** 在 $\Omega_j=\{\gamma_{j-1}<t<\min(\gamma_j,t_{j+1})\}$ 上取 $u=|U|$，令 $w=u_x,\ z=u_t/u$，并设 $B_\lambda=\{z-|w|<-\lambda,\ z+|w|>-2\lambda\}\cap\Omega_j$。对 $j\ge2$，
+
+$$
+ M_j(\lambda)=\iint_{B_\lambda}
+   \left(1+\frac{w^2}{\lambda^2}\right)
+   (u_{xt}^2+u^2u_{xx}^2+w^4)\frac{\mathrm dx\,\mathrm dt}{u},
+ \qquad \Delta_j^2\inf_{\lambda>0} M_j(\lambda)\ge c .
+$$
+
+第 15 至 17 页在 $4/3$ 次幂下得到非负余项。第 18 至 20 页在二次能量中加入空间通量，同时控制速度导数和图的倾斜。固定 $\lambda$ 时，$B_\lambda$ 与两张穿零图分离。若在 $t_{2N}\le T$ 时能证明
+
+$$
+  \sum_{j=N}^{2N-1}\inf_{\lambda>0}M_j(\lambda)
+        =O_{f,T}(N^3\log^2(N+1)),
+$$
+
+就能排除累积。这个积分与第 74 稿的累计单侧曲率不同。两条路线都还缺一般初值下的相应上界。
+
+## 第 1 至 77 稿后的方向研判
+
+[物理特征线与穿零累积](20261217q1_review_77.pdf)（22 页，[TeX](20261217q1_review_77.tex)，[核验程序](verify_wave_1d_review77.py)）以 [1142ebb](https://github.com/iH-3/Interesting-Questions/commit/1142ebb0aebe18e50ab93dc5e7c95889d4097356) 为基准。后续优先研究一整段零点图的传递，同时要求反例方案核对完整反向依赖区。
+
+**定理 A。** 对同一份非负紧支光滑初值和零初速度，可以在包含初始直线和两条向内物理特征线的开邻域中构造光滑解。两线上都有无限次横截穿零，时刻在有限的 $T$ 聚集。然而同一初值的全空间柯西解光滑越过 $T$，并在两线之间保持严格为正。由此证明即使沿两条线的开邻域始终有真解，也不能据此补满依赖区。这一构造没有给出原题反例。
+
+- 第 4 至 9 页求出指定穿零速度比和流导数比时，单段沿线斜率平方积分的下确界，并把它用于第 70 稿后研判的速度积分。
+- 第 10 至 18 页从第 15 稿附录的沿线导数出发，在退化端点解单侧问题，拼成无限多段，再接回零初速度。
+- 第 19 至 21 页证明，在非零分支内部实解析的初值无法实现第 55、56 稿的指定中心运动。一般紧支光滑初值仍允许内部非解析点。
+
 ## 第 77 稿　低振幅时长与穿零能量
 
 [研究稿](wave_1d_low_amplitude.pdf)（30 页，[TeX](wave_1d_low_amplitude.tex)，[核验程序](verify_wave_1d_low_amplitude.py)）改进第 76 稿定理 B 和式 (25)。在第 16 稿的逐段解中取 $u=|U|$，令 $D_i(T)$ 为第 $i$ 次和第 $i+1$ 次穿零之间且 $t<T$ 的区域。记 $E_0(s)=s$，$E_{j+1}(s)=\exp(E_j(s))$。
@@ -1274,11 +1316,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[六十五页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[六十八页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 71 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 78 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1315,8 +1357,10 @@ $$
 | 固定二阶初值能否处理任意有限层 | [第 75 稿](wave_1d_h2_layers.pdf)第 2 至 11 页给出正值区与穿零估计，第 12 至 16 页逐层推得共同曲率界和零点图正则性，第 17 页说明二阶导数的一次积分不够。 |
 | 有限层常数随穿零次数怎样增长 | [第 76 稿](wave_1d_layer_bounds.pdf)第 2 至 11 页定量控制正值区，第 12 至 18 页由出射等振幅图得到 $4n+1$ 次指数迭代的上界。 |
 | 如何减少指数迭代次数 | [第 77 稿](wave_1d_low_amplitude.pdf)第 2 至 9 页得正值区单指数界，第 10 至 13 页改进能量放大因子，第 14 至 30 页将累计曲率上界降为 $n$ 次指数迭代。 |
+| 能否根据两条物理线的邻域构造反例 | [第 77 稿后研判](20261217q1_review_77.pdf)第 4 至 9 页给出沿线最优代价，第 10 至 18 页证明两条线的邻域内有真解仍不足以补全，第 19 至 21 页检验解析性。 |
+| 怎样用零点图的差分估计下一次返回 | [第 78 稿](wave_1d_critical_return.pdf)第 1 至 11 页证明临界平方和下界，第 12 至 14 页给弱型估计，第 15 至 20 页给出通量恒等式和累计目标。 |
 
-四次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)和[第 70 稿后](20261217q1_review_70.pdf)。另见[六十五页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+五次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)和[第 77 稿后](20261217q1_review_77.pdf)。另见[六十八页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1397,6 +1441,7 @@ $$
 | 75 | [有限层曲率与二阶初值](wave_1d_h2_layers.pdf)（17 页） | [TeX](wave_1d_h2_layers.tex) | [程序](verify_wave_1d_h2_layers.py) |
 | 76 | [正值区的定量估计与逐层曲率上界](wave_1d_layer_bounds.pdf)（18 页） | [TeX](wave_1d_layer_bounds.tex) | [程序](verify_wave_1d_layer_bounds.py) |
 | 77 | [低振幅时长与穿零能量](wave_1d_low_amplitude.pdf)（30 页） | [TeX](wave_1d_low_amplitude.tex) | [程序](verify_wave_1d_low_amplitude.py) |
+| 78 | [单步返回与临界平方和](wave_1d_critical_return.pdf)（20 页） | [TeX](wave_1d_critical_return.tex) | [程序](verify_wave_1d_critical_return.py) |
 
 ## 编译与复核
 
@@ -1943,7 +1988,20 @@ python3 verify_wave_1d_low_amplitude.py
 
 程序核验 49 项，含沿线恒等式、两种能量权、穿零反函数坐标、出射速度、流坐标修正及基本矩阵的有限阶展开。条带追赶、全变差与乘子估计、极限和层数归纳见正文。
 
-[七十组核验输出](verification.txt)
+第 77 稿后研判与第 78 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+
+```sh
+xelatex -halt-on-error 20261217q1_review_77.tex
+xelatex -halt-on-error 20261217q1_review_77.tex
+python3 verify_wave_1d_review77.py
+xelatex -halt-on-error wave_1d_critical_return.tex
+xelatex -halt-on-error wave_1d_critical_return.tex
+python3 verify_wave_1d_critical_return.py
+```
+
+研判程序核验 23 项，含沿线配方、对偶导数、逆图变换和中心时间坐标的七阶系数。第 78 稿程序核验 61 项，含标签方程、线性比较式的有限阶多项式检验、非线性估计的幂次、通量配方和三个顺序主子式。角点光滑性、无穷拼接、尺度求和与积分估计由正文证明。
+
+[七十二组核验输出](verification.txt)
 
 ## 一维数值试验
 
