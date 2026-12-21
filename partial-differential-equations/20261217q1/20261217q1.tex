@@ -1915,4 +1915,57 @@ $\dd\mu=u\,\dd x\,\dd t$。置
      =\tfrac13(a-b)^4+(h b^2-a^2/h)^2 ,
 \]
 其中 $e_\sigma=|F_\sigma|^{4/3}/R_\sigma$，$a,b$ 为 $F_+,F_-$ 的实立方根，$h=|R_+/R_-|$。二次能量另取分子 $F_\sigma^2+\sigma w^2F_\sigma/2+w^4/4$，加入空间通量 $w^3(1-2z^4/(w^2+z^2)^2)/3$ 后仍有非负散度。返回图上速度导数和图的倾斜给出同号的通量。截断后只需在 $B_\lambda$ 上估计误差，尚未从一般初值推出所需上界。
+\newpage
+\paragraph{第 79 稿\quad 入射集中与穿零图上的积分}
+在 $I_j=\{\gamma_j\le t_{j+1}\}$ 上用 $\mathrm dY=\mathrm dx/v_j$。记
+\[
+ L_j=\int_{I_j}|v_j'|^2\,\mathrm dY,\quad
+ H_j=\int_{I_j}|v_j\gamma_j'|^4\,\mathrm dY,\quad
+ G_j=\int_{I_j}|v_j'|^{4/3}\,\mathrm dY .
+\]
+对 $j\ge2$，上页的积分满足
+\[
+ c(L_j+H_j)\le\inf_{\lambda>0}M_j(\lambda)
+ \le\lim_{\lambda\to\infty}M_j(\lambda)=(\log 2)(L_j+H_j).
+\]
+左端来自第 78 稿定理 F。右端用 $s=\lambda(\gamma_j-t)$ 换元，截断区域趋于 $1/2<s<1$，包括 $\gamma_j=t_{j+1}$ 的部分。故所需累计上界等价于控制两种图上积分之和。
+
+\paragraph{入射弧上的两种核}
+在下降到零的一侧取 $V=-|U|$，从 $V=-\rho$ 的一条弧走到零点图的一段 $J$。写
+\[
+ r=V^2/2,\quad r_0=\rho^2/2,\quad \pi=V_t,\quad h=V V_x,\qquad
+ \mathrm d\eta=(\pi^2-h^2)\,\mathrm dx/\pi .
+\]
+设 $\pi\pm h\ge m>0$。在入口以 $\mathrm d\mu_a=|\partial_\eta(\pi-a h)|\,\mathrm d\eta$ 定义测度，$a=\pm1$。固定 $x$，令 $W$ 为零点图上 $V_x$ 减去入口值。第 79 稿定理 B 得
+\[
+ \begin{aligned}
+ \int_J |v'|^2\,\mathrm dY
+   &\le \frac{C}{\sqrt{r_0}}\sum_a\iint_{|b-b'|\le4r_0}
+            \frac{\mathrm d\mu_a(b)\,\mathrm d\mu_a(b')}{\sqrt{|b-b'|}},\\
+ \int_J |W|^4\,\mathrm dY
+   &\le\frac C{m^2r_0}\sum_a\int_{\ell\le4r_0}
+     (1+\log(4r_0/\ell))\prod_{i=1}^4\mathrm d\mu_a(b_i).
+ \end{aligned}
+\]
+这里 $\ell$ 是四点的直径。在第 77 稿式 (30) 的两族输运中，按首次转换时的 $r$ 分组。正向流不缩短距离，回推后来自同一方向的两组若在一点相遇，它们的初始距离至多为两组尺度之和的两倍。这样保留了入口质量在各尺度的分布。
+
+\newpage
+\paragraph{第 79 稿\quad 一般初值的累计上界与一次积分判据}
+设支集在 $[-R,R]$ 内，$D=10+R+T+\|f\|_{H^2}$，$E_0(s)=s,\ E_{k+1}(s)=\exp(E_k(s))$。定理 A 对 $N\ge2,\ t_{2N}\le T$ 给出
+\[
+  \log\left(2+\sum_{j=N}^{2N-1}\inf_{\lambda>0}M_j(\lambda)\right)
+        +\sum_{j=N}^{2N-1}(G_j+H_j)\le E_{2N-1}(D^C).
+\]
+入口二次范数在 $L_j$ 中只按一次方出现，在 $G_j,H_j$ 中只取对数。再用第 77 稿第 13 至 16、27 至 30 页的入射覆盖和归纳即得此界。
+
+\paragraph{只看入口质量}
+对每层取上页的有限覆盖，记 $B_j$ 为全部入口上 $|V_x|$ 的最大值，对各段 $J$ 写 $e_J=\sum_a\mu_a(\mathbb R)$。定理 D 证明
+\[
+ \Delta_j\left[B_j+\left(\sum_J
+        \left(\frac{e_J}{\sqrt m\,r_0^{1/4}}\right)^{4/3}\right)^{3/2}\right]\ge c .
+\]
+方括号若在同一组上求和为 $O_{f,T}(N^2\log(N+1))$，也能排除累积。第 10 至 12 页利用沿特征线的流导数除以 $\sqrt u$ 后的凸性，把入口测度推回上一张底弧。速度导数平方项对同族标签压缩的估计损失为距离比的负二分之一次幂。
+
+\paragraph{临界指数与反例的范围}
+在零初速度下可取一族初值，支集在同一紧集内且 $\|f\|_{C^1}+\|f''\|_1$ 一致有界。在首次穿零图的一段上，宽度为 $\epsilon$ 的二阶导数脉冲使 $L$ 与 $\epsilon^{-1/2}$ 同阶，$G,H$ 与 $\log(1/\epsilon)$ 同阶。速度导数平方项可用入口 $L^{4/3,2}$ 范数控制，但第二指数换为任意有限的 $q>2$ 即失效。该族改变初值，不能据此判断同一初值的无限次返回。所需的 $O_{f,T}(N^3\log^2(N+1))$ 上界仍未得到。
 \end{problemnote}

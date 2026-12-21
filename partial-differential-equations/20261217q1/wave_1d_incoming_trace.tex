@@ -1,0 +1,603 @@
+% !TeX program = xelatex
+% 20261217q1, study 79. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程的入射集中与穿零图上的积分},pdfsubject={20261217q1 入射集中与穿零图上的积分}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 研究稿 79}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 21 日\qquad 入射集中与穿零图上的积分}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Q}{\mathcal Q}\newcommand{\cE}{\mathcal E}
+\newcommand{\dxdt}{\,\dd x\,\dd t}\newcommand{\dt}{\,\dd t}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/06f374b7b940f4873e0b21452e045c0ba67391d1/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\ret}{\src{wave_1d_return}{第 16 稿}}
+\newcommand{\pairs}{\src{wave_1d_return_pairs}{第 52 稿}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\old}{\src{wave_1d_crossing_cost}{第 72 稿}}
+\newcommand{\rg}{\mathcal R}\newcommand{\V}{\mathcal V}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\lasts}{\src{wave_1d_superlevels}{第 73 稿}}
+\newcommand{\cx}{\mathcal C}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\prev}{\src{wave_1d_curvature}{第 74 稿}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\de}{\partial}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dr}{\,\dd r}
+\newcommand{\dy}{\,\dd y}
+\newcommand{\da}{\,\dd\eta}
+\newcommand{\prior}{\src{wave_1d_h2_layers}{第 75 稿}}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\past}{\mathcal D}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\df}{\,\dd\xi}
+\newcommand{\lastp}{\src{wave_1d_layer_bounds}{第 76 稿}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tht}{\theta}
+\newcommand{\deta}{\,\dd\eta}
+\newcommand{\sseven}{\src{wave_1d_low_amplitude}{第 77 稿}}
+\newcommand{\seight}{\src{wave_1d_critical_return}{第 78 稿}}
+\newcommand{\diam}{\operatorname {diam}}
+\newcommand{\dY}{\,\dd Y}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\begin{document}
+\titlep{01\quad 原题与主要结果}{一维退化波方程的入射集中与穿零图上的积分}
+设 $f\in C_c^\infty(\R)$ 为实值函数，考虑
+\[
+       U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .
+\]
+是否总有整体光滑解？略去零解。用\ret 定理 A 在变时间上界区域内的解。在 $O=\{f\ne0\}$ 上记第 $j$ 次穿零时刻为 $\gamma_j$，令
+\[
+ v_j=|U_t(\cdot,\gamma_j)|,\quad t_j=\min_O\gamma_j,\quad
+ \Delta_j=t_{j+1}-t_j,\quad I_j=\{\gamma_j\le t_{j+1}\}\subset O .
+\]
+记 $\dd Y=\dd x/v_j$，撇号表示对 $x$ 求导。定义
+\[
+ L_j=\int_{I_j}|v_j'|^2\dY,\qquad
+ H_j=\int_{I_j}|v_j\gamma_j'|^4\dY,\qquad
+ G_j=\int_{I_j}|v_j'|^{4/3}\dY .
+\]
+令 $\cM_j=\inf_{\lambda>0}M_j(\lambda)$，$M_j$ 见下页。用 $Q[N]$ 表示 $Q_j$ 从 $j=N$ 到 $2N-1$ 的和。写 $E_0(s)=s,\ E_{k+1}(s)=\exp(E_k(s))$。
+
+\lead{\textbf{定理 A}\quad 对 $j\ge2$，有绝对常数 $c>0$ 使 $c(L_j+H_j)\le\cM_j\le(\log2)(L_j+H_j)$。
+若 $\operatorname{supp}f\subset[-R,R]$，$D=10+R+T+\|f\|_{H^2(\R)}$，则另有绝对常数 $C$，使对 $N\ge2,\ t_{2N}\le T$，
+\[
+       \log(2+\cM[N])+H[N]+G[N]\le E_{2N-1}(D^C).                 \tag{1}
+\]}
+
+速度导数平方项由入射弧上两点距离的负二分之一次幂控制，倾斜四次项只用四点直径的对数。第 10 至 12 页将这两项推回底弧。第 15 至 20 页从零初速度构造集中例子，检验入口范数的临界指数。
+
+
+(1) 仍远高于排除累积所用的 $\cM[N]=O_{f,T}(N^3\log^2(N+1))$。另在第 14 页给出只需入射弧一次积分的判据。
+
+\pp{02\quad 优化截断参数}{大阈值的精确极限}
+对 $j\ge2$ 取 $\Omega_j=\{x\in O,\ \gamma_{j-1}<t<\min(\gamma_j,t_{j+1})\}$。在这一层取 $a=\pm1$，写
+\[
+ u=|U|,\quad w=u_x,\quad z=u_t/u,\quad Z=u_{xt},\quad X=uu_{xx},\quad r_a=z+a w,\quad Y_a=Z+a X.
+\]
+依\seight 定理 F，令 $B_\lambda=\Omega_j\cap\{z-|w|<-\lambda,\ z+|w|>-2\lambda\}$，
+\[
+ M_j(\lambda)=\iint_{B_\lambda}
+     (1+w^2/\lambda^2)(Z^2+X^2+w^4)\frac{\dxdt}{u}.
+\]
+该定理给出 $2L_j+H_j/6\le C M_j(\lambda)$ 及 $\Delta_j^2(L_j+H_j)\ge c$。
+
+\lead{\textbf{反向比较}\quad 对每个固定的 $j$，
+\[
+       \lim_{\lambda\to\infty} M_j(\lambda)=(\log 2)(L_j+H_j).
+                                                                    \tag{2}
+\]}
+
+投影只涉及紧集 $\{\gamma_{j-1}\le t_{j+1}\}\Subset O$，可在此集上将本层一直看到 $\gamma_j$。靠近下图时 $z\to+\infty$。在上图附近记 $d=\gamma_j(x)-t$，由 $u_{tt}=0$ 于图上及横截性，
+\[
+ \begin{aligned}
+ u&=v_jd+O_j(d^3),& z&=-1/d+O_j(d),\\
+ w&=v_j\gamma_j'+O_j(d),& Z&=-v_j'+O_j(d),\qquad X=O_j(d).
+ \end{aligned}
+\]
+因此 $\lambda$ 充分大时只剩 $1/3\le s=\lambda d\le 2$。换元后，
+$\dd s/(\lambda u)\to\dd s/(s v_j)$。除 $s=1/2,1$ 外，指示函数趋于
+$\ind_{I_j}(x)\ind_{(1/2,1)}(s)$。在 $\gamma_j=t_{j+1}$ 上仍得到整个区间。用 $v_j$ 的正下界作支配收敛即得 (2)。\done
+
+不需要极限关于层数一致。每层的下确界可先与该层的极限比较，再对层号求和。于是目标等价于对 $L[N]+H[N]$ 给出同阶上界。
+
+\pp{03\quad 一段下降到零的解}{两种入射积分}
+在返回侧取 $V=-u$，从 $V=-\rho$ 的一条紧弧出发，$\rho>0$。设
+\[
+ y=V,\quad r=y^2/2,\quad r_0=\rho^2/2,\quad
+ \pi=V_t,\quad h=yV_x,\quad \pi\pm h\ge m>0 .
+\]
+取两端向内的特征之间的反函数区域，至 $r=0$ 在图上留下区间 $J$。按\sseven 第 14 页的构造，速度下界从入口传入整个区域。以下写 $\gamma,v$ 表示该零点图和速度。在等振幅弧上用坐标
+\[
+ \eta=\int_{x_c}^x j_0(\xi,r)\df,\qquad
+ j_0=\frac{\pi^2-h^2}{\pi},\qquad x_c\in J .
+\]
+在入口以 $\dd\mu_a=|\partial_\eta(\pi-a h)|\dd\eta$ 定义两份非负测度，在弧外补零。令 $d_0=4r_0$，对任一这样的测度定义
+\[
+ \begin{aligned}
+ \cR(\mu)&=\iint_{|b-b'|\le d_0}\frac{\dd\mu(b)\,\dd\mu(b')}{\sqrt{|b-b'|}},\\
+ \cH(\mu)&=\int_{\ell\le d_0}\left(1+\log\frac{d_0}{\ell}\right)
+      \prod_{i=1}^4\dd\mu(b_i),\quad \ell=\diam\{b_1,b_2,b_3,b_4\}.
+ \end{aligned}                                                     \tag{3}
+\]
+记入口时刻为 $\tau(x)$，令 $w_{\rm in}(x)=V_x(x,\tau(x))$，$W=V_x(x,\gamma)-w_{\rm in}=-v\gamma'-w_{\rm in}$。用 $L(J),H(J),G(J)$ 表示第 1 页在 $J$ 上的积分。
+
+\lead{\textbf{定理 B}\quad 有绝对常数 $C$ 使
+\[
+ L(J)\le \frac C{\sqrt{r_0}}\sum_a\cR(\mu_a),\qquad
+ \int_J |W|^4\dY\le\frac{C}{m^2r_0}\sum_a\cH(\mu_a).              \tag{4}
+\]}
+因此 $H(J)$ 只需再加入口斜率四次积分并乘绝对常数。两族可各自计算集中程度，无须把一族的标签与另一族配对。这里的 $J$ 指图上的横坐标区间，反推时用包含它的整条入口弧。
+
+\pp{04\quad 定理 B 的证明}{固定漂移后按转换时间分组}
+记 $c=\partial_r\eta|_x-h/\pi,\ A=\pi_\eta,\ B=h_\eta$。由\sseven 式 (26)，
+\[
+ \begin{aligned}
+ c_\eta&=-h^2/[r(\pi^2-h^2)],\\
+ (\partial_r+c\partial_\eta)\pi&=B,&
+ (\partial_r+c\partial_\eta)h&=A+h/(2r),\\
+ V_{xt}&=\pi A+hB,& yV_{xx}&=\pi B+hA .
+ \end{aligned}                                                     \tag{5}
+\]
+取 $s=r_0-r,\ b=-c,\ F_a=A-aB$。对前两条输运方程求导即得
+\[
+ \partial_s F_a+\partial_\eta((b-a)F_a)
+                  =k(s)(F_{-a}-F_a),\qquad k(s)=1/(4r).          \tag{6}
+\]
+在入射方向 $b_\eta\ge0$。固定真实解给出的 $b$，在两端外以常数延拓。入口 $F_a$ 补零。整线线性解在内缩域内等于原解，因两侧是向内特征。从 $r=r_0$ 至任意 $r>0$ 先做估计，最后再令 $r\downarrow0$。
+
+\sect{正核与质量}
+对非负初值，(6) 保持非负，质量守恒，最大值不增。最后一条由沿线的对角项 $-b_\eta F_a$ 和交换项的符号得到。带符号输入可由绝对值控制。沿线按转换次数迭代，转换时刻的权在无转换时段为 $\exp(-\int k\ds)$，每次转换乘 $k(s)\ds$。这是守恒形式下的质量权重，空间密度还要除以流导数。截在任意 $r>0$，级数由指数级数支配。
+
+从单个初始位置 $\xi$、方向 $a$ 出发的单位质量，在剩余参数为 $r$ 时尚未转换的比例为
+\[
+               p(r)=(r/r_0)^{1/4}.
+\]
+首次转换时剩余参数的密度为 $p(r)/(4r)$。以下均按 $d=2^{-n}r_0,\ n\ge0$，把该参数在 $(d/2,d]$ 的轨道归为一组。
+
+\pp{05\quad 核的三个估计}{质量、最大密度和回推后的距离}
+记 $\psi_a(\xi,s)$ 为不转换的流，速度 $b-a$。在同一时刻，任意两条同族线的间距不减。设 $K_d(\eta,s;\xi)$ 表示第 4 页这一组在时刻 $s$ \textbf{已经转换}的两分量密度之和，初始方向 $a$ 略去。则
+\[
+ \int K_d\da\le (d/r_0)^{1/4},\qquad
+ \|K_d\|_\infty\le C r_0^{-1/4}d^{-3/4}.                         \tag{7}
+\]
+第一式来自未转换比例。对第二式，先看恰好转换一次的项。改变转换时刻，终点对时刻的导数绝对值为两个速度之差 $2$ 乘以后段流导数，至少为 $2$，符号固定。换元时密度至多为 $p(r)/(8r)$，其中 $r$ 是转换时的余量。
+
+在这一档内继续转换，对已经换过的部分沿线积分，最大密度至多再乘 $\exp(\int k\ds)\le2^{1/4}$。离开这一档后没有该组的新输入，由最大值原理延续 (7)。上述换元也可直接用两条轨道的间距比较，允许漂移在延拓端点只有 Lipschitz 正则性。
+
+\sect{在入口坐标量距离}
+记 $\xi_a(\eta,s)=\psi_a(\cdot,s)^{-1}(\eta)$。若 $K_d$ 在 $(\eta,s)$ 有贡献，则
+\[
+                         |\xi-\xi_a(\eta,s)|\le 2d .             \tag{8}
+\]
+从该点往过去，一条路始终走 $a$ 族，另一条按实际转换经过的方向走。反向漂移不扩大距离，方向不同至多每单位时间增加 $2$。在第一次转换以前方向相同，故只计长度至多 $d$ 的一段。
+
+\lead{比较同一方向的两个初始点 $\xi,\xi'$。若两组在同一点相遇，必有 $|\xi-\xi'|\le 2d+2d'$。估计中不出现正向流导数的上界。}
+
+\pp{06\quad 速度导数}{两个入射点必须在同一尺度内相遇}
+先固定一个入口方向，将各组已转换密度对 $\dd\mu_a$ 积分后相加。计算平方积分时，设 $e\le d$，将大尺度组取上确界，小尺度组取一次积分。由 (7)、(8)，
+\[
+ \int K_d(\eta,s;\xi)K_e(\eta,s;\xi')\da
+       \le C r_0^{-1/2} d^{-3/4}e^{1/4}\ind_{\{|\xi-\xi'|\le4d\}}.
+\]
+先对 $e$ 求和得 $C r_0^{-1/2}d^{-1/2}$ 乘同一指示函数。再对 $d$ 求和得
+\[
+ C r_0^{-1/2}|\xi-\xi'|^{-1/2}\ind_{\{|\xi-\xi'|\le 4r_0\}} .
+\]
+用非负积分换序，分别对两个方向应用此式。尚未转换部分的二次范数至多为 $p(r)$ 乘入口二次范数，由流膨胀即可得到。对每份光滑数据，这一项趋于零。
+
+在 $r=0$，$\dd\eta=v\dd x,\ A=v'/v$，因为 $V_{tt}=0$ 于图上。$A=(F_++F_-)/2$，故取极限并限制在 $J$ 上得到
+\[
+            L(J)=\int_{\eta(J,0)} A(\eta,0)^2\da
+                  \le C r_0^{-1/2}\sum_a\cR(\mu_a).
+\]
+极限也可先在 $J$ 的紧内区按固定 $x$ 取，再令内区增至 $J$。
+
+\sect{只用一次范数}
+记 $E_p=(\sum_a\int|F_a(\eta,r_0)|^p\da)^{1/p}$，其中 $F_a$ 的第二个自变量取 $r$。将 (7) 在 $d\le l$ 取一次积分，在 $d>l$ 取最大密度，得对任意长为 $l$ 的可测集 $S$，
+\[
+        \int_{S\cap\eta(J,0)}|A(\eta,0)|\da\le C r_0^{-1/4}E_1 l^{1/4}.
+                                                                    \tag{9}
+\]
+这里及下文 $A(\eta,0)$ 的第二变量为 $r$。$l>r_0$ 时只需质量界。
+
+\pp{07\quad 图的倾斜}{固定横坐标时相对速度恰好抵消}
+在 $J$ 上固定 $x$。相应轨道 $\eta_x(s)=\eta(x,r_0-s)$ 的速度是 $b-h/\pi$，夹在两族之间。由 (5) 得
+\[
+ W(x)=\int_0^{r_0}
+        \sum_{a=\pm1}\frac{1-a h/\pi}{2\sqrt{2r}}\,
+                  F_a(\eta_x(r_0-r),r)\dr .                     \tag{10}
+\]
+这里 $F_a$ 按 $(\eta,r)$ 书写。事实上 $V_x=-h/\sqrt{2r}$，而
+$\partial_r(h/\sqrt{2r})|_x=(A+(h/\pi)B)/\sqrt{2r}$。
+
+对每个入口方向及初始位置 $\xi$，用 $P_d(x;\xi)$ 表示以下两项非负核之和。第一项把 (7) 中两分量分别代入 (10)，积所有已发生该组首次转换的时刻。第二项用 $d/2<r\le d$ 时的未转换部分。这样每个时刻的每份质量恰被计算一次。则
+\[
+ \|P_d\|_\infty\le C r_0^{-1/4}d^{-1/4},\qquad
+       \int_J P_d\dY\le C m^{-2}r_0^{-1/4}d^{3/4}.             \tag{11}
+\]
+因为 $j_0$ 是 $\pi+h$ 和 $\pi-h$ 的调和平均数，故 $j_0\ge m$。已转换部分用 (7) 乘 $\int_0^d r^{-1/2}\dr$，并用
+$\dd Y=\dd x/v\le m^{-2}\dd\eta(\cdot,r)$。未转换部分的一次积分同理。
+
+\sect{未转换部分的逐点值}
+固定 $x$，在时刻 $s$ 将 $\eta_x(s)$ 沿 $a$ 族拉回入口，所得标签为 $\xi(s)$。若 $J_a=\partial_\xi\psi_a$，则
+\[
+         |\xi'(s)|=\frac{1-a h/\pi}{J_a} .
+\]
+导数符号固定。未转换密度等于 $p(r)$ 乘入口密度除以 $J_a$。在 (10) 中由 $s$ 换到 $\xi(s)$ 时两个因子完全抵消，核只剩 $p(r)/(2\sqrt{2r})$。这证明了 (11)，无需以 $1-|h|/\pi$ 的下界作除数。
+
+\pp{08\quad 图的倾斜}{四点直径给出的对数}
+从 $x$ 的终点 $\eta(x,0)$，沿原入口方向 $a$ 一直回推到 $s=0$，记标签为 $\xi_*(x)$。从 (10) 的贡献时刻到终点改走固定 $x$ 的路径。对已转换部分，路径偏离原方向的时间至多 $d$。对未转换部分，改走固定 $x$ 时也只剩至多 $d$。由 (8) 的证明，
+\[
+              P_d(x;\xi)\ne0\ \Longrightarrow\
+                               |\xi-\xi_*(x)|\le2d.               \tag{12}
+\]
+流可延至 $r=0$，因为对当前固定的光滑解 $h=O(\sqrt r)$，(5) 中 $c_\eta$ 有界。此定性事实不进入估计常数。
+
+在同一入口方向下，将四个尺度排为 $d_1\ge d_2\ge d_3\ge d_4$。将前三项取上确界，最后一项取一次积分，(11)、(12) 给出
+\[
+ \int_J\prod_{i=1}^4 P_{d_i}(x;\xi_i)\dY
+  \le \frac{C}{m^2r_0}
+    \frac{d_4^{3/4}}{(d_1d_2d_3)^{1/4}}\ind_{\{\diam\{\xi_i\}\le4d_1\}} .
+\]
+固定 $d_1$，依次对 $d_4,d_3,d_2$ 求和，所得几何级数的指数为 $3/4,1/2,1/4$。最后只剩满足直径限制的 $d_1$ 的个数。对四个初始位置积分，两族分别估计后用 $(x+y)^4\le8(x^4+y^4)$ 即得 (4)。\done
+
+\sect{一次范数对应的弱型}
+若 $S\subset J$ 的 $Y$ 测度为 $l$，按 $d\le m^2l$ 和 $d>m^2 l$ 分别用 (11) 的一次积分和逐点界，得
+\[
+             \int_S |W|\dY\le C m^{-1/2}r_0^{-1/4}E_1 l^{3/4}.
+                                                                    \tag{13}
+\]
+(9)、(13) 都无需入口的二次积分。两条弱型估计在第 14 页将单独用于延拓。
+
+\pp{09\quad 范数形式}{二次范数只在速度导数平方项中按一次方出现}
+对 $E_1>0$ 令 $Q=\sqrt{r_0}E_2/E_1$，$\log_+ q=\max(0,\log q)$。有
+\[
+ \begin{aligned}
+ L(J)&\le C r_0^{-1/2} E_1 E_2,\\
+ \int_J |W|^4\dY&\le C m^{-2}r_0^{-1}E_1^4(1+\log_+Q),\\
+ G(J)&\le C m^{-2/3}r_0^{-1/3}E_1^{4/3}(1+\log_+Q).
+ \end{aligned}                                                     \tag{14}
+\]
+若 $E_1=0$ 则三项为零。
+
+\sect{两点和四点}
+对 (3) 的两点核，以 $l=(E_1/E_2)^2$ 为界。距离小于 $l$ 时，按位移积分，两密度的乘积积分由 $E_2^2$ 控制，总计至多 $C\sqrt l E_2^2$。其余至多 $l^{-1/2}E_1^2$。对四点核，直径至多 $q$ 的四元组质量不超过
+\[
+             E_1\min(E_1,\sqrt{2q}E_2)^3.
+\]
+对 $0<q<4r_0$ 用 $\dd q/q$ 积分，再加 $E_1^4$ 即可。
+
+\sect{速度的临界幂}
+于零点图，$G(J)=\int |A|^{4/3}v^{-2/3}\da$。由 (6) 的一次和二次收缩及 (9)，$|A|>\tau$ 的 $\eta$ 测度至多
+\[
+   C\min\{E_1/\tau,\ (r_0^{-1/4}E_1/\tau)^{4/3},\ E_2^2/\tau^2\}.
+\]
+二次收缩由 (6) 乘 $F_a$ 后相加，交换项和漂移项均非正。将 $\tau$ 除以 $E_1/r_0$，新变量记作 $q$，测度界成为 $Cr_0\min(q^{-1},q^{-4/3},Q^2q^{-2})$。在 $1,\ \max(1,Q^3)$ 处分段积分即得 (14)。
+
+\pp{10\quad 从底弧到入射弧}{流导数的凸性与有符号恒等式}
+在正值部分，从类空底弧 $t=\beta(\xi)$ 走到第 3 页的入口 $u=\rho$，记入口为 $t=\tau(x)$。这里 $|u_0\beta'|<1$，下标 $0$ 表示底弧值。要求入口每一点沿两族反推均能在本正值区内回到底弧。用下标 $1$ 表示入口值。沿
+\[
+ \dot x=-a u,\qquad x(\beta(\xi),\xi)=\xi
+\]
+记 $H=\partial_\xi x|_t$，则 $H_0=1+a u_0\beta'>0,\ \dot H=-a w H$。本页的 $H$ 仅表示流导数。沿线写 $p=r_a,\ q=r_{-a},\ B_*=H/\sqrt u$。由\seight 第 15 页，
+\[
+ \dot u=u q,\quad \dot p=-(p+q)q/2,\quad
+ \dot Y_a=p(Y_a-Y_{-a})/2,\quad \dot w=Y_{-a}.
+\]
+因此
+\[
+ \dot B_*=-pB_*/2,\qquad
+ \ddot B_*=(p^2+pq+q^2)B_*/4\ge0,\qquad
+ (B_*Y_a)^{\boldsymbol{\cdot}}=\dot B_*\dot w .                  \tag{15}
+\]
+
+\lead{\textbf{引理 C}\quad 以 $\omega_a$ 表示该条线段上 $w$ 的振荡，则
+\[
+ |B_{*,1}Y_{a,1}-B_{*,0}Y_{a,0}|
+      \le \frac{\omega_a}{2}
+       \big[B_{*,0}(r_{a,0})_++B_{*,1}(-r_{a,1})_+\big].
+                                                                    \tag{16}
+\]}
+
+分部积分，右边原为 $[\dot B_*w]_0^1-\int\ddot B_* w\dt$。可从 $w$ 减去最大最小值的中点。由凸性，系数绝对值之和等于
+\[
+ |\dot B_{*,1}|+|\dot B_{*,0}|+\dot B_{*,1}-\dot B_{*,0}
+       =2(\dot B_{*,1})_++2(-\dot B_{*,0})_+ .
+\]
+乘 $\omega_a/2$ 即得 (16)。\done
+
+这一估计在 $r_a$ 变号时仍适用。由于 $B_*>0$ 且 $\dot B_*$ 不减，$r_a$ 的正值段只能在负值段之前，中间允许有零区间。
+
+\pp{11\quad 推回上一张底弧}{入口密度分为推前测度和有界误差}
+记 $\Psi_a$ 为由底弧标签 $\xi$ 到入口坐标 $\eta$ 的同族映射。只在给定入口弧反推到的标签区间上定义。用 $\tau'=w/\pi$、$h=\rho w$ 及 (5)，有
+\[
+ \begin{aligned}
+ \Psi_a'&=\frac{j_0 H_1}{1+a\rho\tau'}=(\pi-a h)H_1,\\
+ F_a&=-Y_{a,1}/(\pi-a h),\qquad
+ \dd\mu_a=(1+a\rho\tau')|Y_{a,1}|\dx .
+ \end{aligned}                                                     \tag{17}
+\]
+这里 $\pi,h,j_0$ 均在入口取值。第一式也说明映射可逆。定义
+\[
+ \begin{aligned}
+ \dd\nu_a(\xi)&=\sqrt{\rho/u_0}\,(1+a u_0\beta')
+        \left(|Y_{a,0}|+\tfrac12\omega_a(r_{a,0})_+\right)\df,\\
+ D_a&=\sup_\xi\omega_a/(2\rho),\qquad
+ \lambda_a=(\Psi_a)_\#\nu_a .
+ \end{aligned}
+\]
+推前的含义为 $\lambda_a(S)=\nu_a(\Psi_a^{-1}(S))$。由于 $r_{a,1}=-(\pi-a h)/\rho$，(16) 乘 $\sqrt\rho$ 后得到
+\[
+                         \dd\mu_a\le\dd\lambda_a+D_a\dd\eta .       \tag{18}
+\]
+后一项不含速度下界。这个不等式逐条线使用底弧上的二阶导数，沿线只用一阶量。
+
+\sect{距离变化的精确表达式}
+由 (15) 和 (17)，
+\[
+ \Psi_a'=(\pi-a h)\sqrt{\rho/u_0}\,(1+a u_0\beta')
+                  \exp\left(-\tfrac12\int_{\rm 线} r_a\dt\right). \tag{19}
+\]
+因此在 (3) 中可直接用 $|\Psi_a(\xi)-\Psi_a(\xi')|$。若一律以下界 $\inf\Psi_a'$ 估计，则连没有显著底弧质量的标签也会影响结论。
+
+\pp{12\quad 局部上界}{仅计算同族标签之间的距离}
+以下在同一方向写 $\mu,\nu,\lambda,D_a$，令 $P_a=\mu(\R)+\nu(\R)$。由 (18) 得
+\[
+ \begin{aligned}
+  \cR(\mu)&\le \cR(\lambda)+C\sqrt{r_0}D_a P_a,\\
+  \cH(\mu)&\le \cH(\lambda)+C r_0 D_a P_a^3 .
+ \end{aligned}                                                     \tag{20}
+\]
+确实，在张量积中依次将 $\mu$ 换成 $\lambda$，每一步的差从上方由 $D_a\dd\eta$ 控制。固定其余点，对这一个变量积分时，两点核的积分至多为 $C\sqrt{r_0}$。四点核由该变量与任一固定点的距离代替直径后积分至多为 $C r_0$。其余变量只取总质量。
+
+\sect{保留距离的估计}
+将 (20) 代入 (4)，再用 (2)。在覆盖 $I_j$ 的各段 $J$ 上求和，有
+\[
+ \begin{aligned}
+ \cM_j\le C\sum_J\bigg\{&
+      \int_J |w_{\rm in}|^4\dY+
+      \sum_{a=\pm1}\bigg[
+       \frac{\cR(\lambda_a)}{\sqrt{r_0}}
+         +\frac{\cH(\lambda_a)}{m^2 r_0}
+         +D_a\left(P_a+\frac{P_a^3}{m^2}\right)\bigg]\bigg\}.
+ \end{aligned}                                                     \tag{21}
+\]
+各段允许采用不同的入口。右端 $\mu_a$ 的总质量可由 (18) 取整个入口弧估计，也可直接用\sseven 式 (24)。
+
+若只知 $\Psi_a'\ge\delta>0$，将 (3) 的截断距离 $d_0$ 改成 $d_0/\delta$，记新核积分为 $\cR_*,\cH_*$。则
+\[
+       \cR(\lambda_a)\le\delta^{-1/2}\cR_*(\nu_a),\qquad
+       \cH(\lambda_a)\le\cH_*(\nu_a).
+\]
+可见压缩对两项的影响不同。对数核扩大截断距离时，若 $\delta<1$，新增部分至多为 $(1+|\log\delta|)\nu_a(\R)^4$。速度导数平方项还要付出 $\delta^{-1/2}$。
+
+\pp{13\quad 定理 A 的证明}{从一般紧支光滑初值取到入口数据}
+取 $\gamma_j\le t_{j+1}\le T$。这里直接使用\sseven 第 13 至 16、27 至 30 页已完成的归纳。为说明指数次数，记
+\[
+       N_0=D,\qquad N_i=\exp(N_{i-1}^{C_*})\quad(i\ge1)
+\]
+并取充分大的统一绝对常数 $C_*$。从第 $j-1$ 张图后的底弧到第 $j$ 张图前的入口，令 $P=N_j$。该稿的结论给出至多 $P^C$ 个第 3 页的区间覆盖 $I_j$，每个满足
+\[
+   m^{-1}+\rho+\rho^{-1}+\sup_{\rm 入口}(\pi+|w_{\rm in}|)
+              + E_1+\log(2+E_2)\le P^C.                          \tag{22}
+\]
+具体而言，入口高度和速度见该稿 (4)、(28)。其第 15 页将各反向区的入口弧向两端加宽，再用第 27 页的网格，故零点图上保留的区间在每一高度都可沿固定 $x$ 回到入口。入口上 (17) 将一次积分直接化为该稿 (25) 的第一项，二次积分只多用 $\pi\pm h$ 的下界。该稿 (25) 第二项给出的双指数在取对数后正好符合 (22)。初始零集附近用该稿 (43)，不会在 $N_1$ 前另加一层指数。
+
+\sect{分别求和}
+因 $|J|_Y\le2R/m$，由 (14)、(22) 和区间数，
+\[
+         H_j+G_j+\log(2+L_j)\le N_j^C .
+\]
+这里 $E_1$ 很小时用 $x^\alpha\log(1/x)$ 在 $(0,1]$ 有界，$\alpha>0$。结合 (2)，左侧的 $L_j$ 可换成 $\cM_j$。增大固定幂 $b>C+C_*+2$ 后，$N_{i+1}^b\le\exp(N_i^b)$，且 $N_{i+1}\ge 2N_i$。于是
+\[
+ \log(2+\cM[N])+H[N]+G[N]\le\sum_{j=N}^{2N-1}N_j^C
+       \le N_{2N-1}^b\le E_{2N-1}(D^b).
+\]
+这就证明了 (1)。\done
+
+\pp{14\quad 另一个累计判据}{只传递入口的一次积分}
+沿用第 13 页的有限覆盖，也可换成任意第 3 页的有限覆盖 $\mathcal J_j$。记
+\[
+ B_j=\max_{J\in\mathcal J_j}\|w_{\rm in}\|_\infty,\qquad
+ C_J=\frac{E_1}{\sqrt m\,r_0^{1/4}},\qquad
+ A_j=B_j+\left(\sum_{J\in\mathcal J_j}C_J^{4/3}\right)^{3/2}.
+\]
+\lead{\textbf{定理 D}\quad 每次返回必有 $\Delta_j A_j\ge c$。因而若对每个有限 $T$ 能选取覆盖使
+\[
+              \sum_{j=N}^{2N-1} A_j=O_{f,T}(N^2\log(N+1))
+                    \qquad(t_{2N}\le T),                         \tag{23}
+\]
+则排除有限时间累积。该判据直接在入口上取值，不含 $\Psi_a'$ 的倒数或入口二次范数。}
+
+在 $J$ 上由 (13) 得 $\|W\|_{4,\infty;\dd Y}\le C C_J$。又 $v'=v A$ 且 $\dd Y=v^{-2}\dd\eta$。在 $l\le v<2l$ 上由 (9)，$|v'|>\tau$ 的 $Y$ 测度至多
+\[
+              C l^{-2}(r_0^{-1/4}E_1 l/\tau)^{4/3}.
+\]
+对 $l=2^k m,\ k\ge0$ 求和，得 $\|v'\|_{4/3,\infty;\dd Y}\le C C_J$。用分布函数在覆盖上相加，令 $K=(\sum C_J^{4/3})^{3/4}$。对 $I_j$ 内任一 $Y$ 长度至多 $16\Delta_j^2$ 的短弧，两项弱范数分别至多 $C K$ 和 $C(K+\sqrt{\Delta_j}B_j)$。后一项用了 $\ell^4$ 范数至多为 $\ell^{4/3}$ 范数，并加回入口斜率。
+
+由\seight 定理 B、C，$1\le C(\Delta_j K^2+\Delta_j^2 B_j^2)$。因 $B_j,K\ge0$，这给出所称下界。若有 (23)，则 $t_{2N}-t_N\ge cN^2/\sum A_j$，取 $N=2^k$ 求和即得结论。\done
+
+(22) 只给出 $A_j\le N_j^C$。第 15 至 18 页检验放弃二次范数后，能否仍由入口总质量控制强积分。
+
+\pp{15\quad 零初速度下的集中例子}{固定一次返回，同时检验两种核}
+\lead{\textbf{定理 E}\quad 存在支集包含在同一紧集内的非负 $f_\epsilon\in C_c^\infty(\R)$，
+\[
+ \sup_{0<\epsilon<\epsilon_0}
+    \left(\|f_\epsilon\|_{C^1}+\|f_\epsilon''\|_1\right)<\infty ,
+\]
+使零初速度的逐段解在第一次穿零图的一段 $J$ 上满足
+\[
+   L(J)\asymp\epsilon^{-1/2},\qquad
+   G(J)\asymp H(J)\asymp\log(1/\epsilon).                         \tag{24}
+\]
+这里 $J$ 可固定，图上速度及倒数一致有界，返回时间一致有界。该段 $v'$ 的弱 $L^{4/3}$ 和 $v\gamma'$ 的弱 $L^4$ 范数也一致有界。}
+
+\sect{先取一个局部解}
+用坐标 $\zeta$ 定义
+\[
+ x(\zeta)=\int_0^\zeta e^{-s^2/2}\ds,\qquad
+ F(x(\zeta))=e^{-\zeta^2/2}.
+\]
+有 $F'=-\zeta,\ FF''=-1$。取 $\alpha''=-\alpha^3,\ \alpha(0)=1,\ \alpha'(0)=0$，则 $\bar U=\alpha(t) F(x)$ 是真解。记 $\alpha$ 的首次零点为 $t_*$。由 $2(\alpha')^2=1-\alpha^4$，从原点出发的两条特征在 $t_*$ 时到达
+\[
+  \zeta=\pm l_*,\qquad l_*=\int_0^{t_*}\alpha\dt=\pi/(2\sqrt2).
+\]
+
+\sect{初值的改动}
+取非负光滑截断 $\chi$ 支于 $|\zeta|<7$，在 $|\zeta|\le6$ 恒为一。取非负 $\kappa\in C_c^\infty((-1,1))$，积分一，$\kappa_\epsilon=\epsilon^{-1}\kappa(\cdot/\epsilon)$。令
+\[
+               f_\epsilon=\chi\,[F+\delta(x_+*\kappa_\epsilon)] ,
+\]
+在外部补零，卷积用 $x$ 坐标。$\delta>0$ 足够小但与 $\epsilon$ 无关。二阶导数中的尖峰为 $\delta\kappa_\epsilon$，故初值满足所列范数界。
+
+\pp{16\quad 定理 E 的证明}{在严格双曲区域内分离两份脉冲}
+先取固定小 $\rho>0$，令 $t_\rho<t_*$ 满足 $\alpha(t_\rho)=\rho/2$。在
+\[
+  0\le t\le t_\rho,\qquad |\zeta|\le6-2\int_0^t\alpha(s)\ds
+\]
+内背景解有正下界。对充分小的 $\delta$，扰动解与背景解的 $C^1$ 距离至多 $C_\rho\delta$，一致于 $\epsilon$。
+
+为验证此点，令 $R_a=u_t+a u w$。用 $\dot R_a=a wR_{-a}$ 沿速度 $-a u$ 的线比较，另沿竖线用 $u_t=(R_++R_-)/2$。在 $|\bar U-u|\le\bar U/2$ 及 $|R_a-\bar R_a|\le1$ 的范围内，系数对 $(u,R_+,R_-)$ 一致 Lipschitz，速度差只乘背景的有界导数。反向线留在上述区域内，因为 $u/F\le3\alpha/2$。初始差为 $O(\delta)$，积分不等式及连续性给出所称估计。这里可用\ret 的逐段解，正下界阻止这一区域遇到首次零点。
+
+\sect{沿两族分别搬运初始尖峰}
+令 $P_a$ 沿各自的线满足
+\[
+     \dot P_a=r_a P_a/2,\qquad P_a|_{t=0}=a f_\epsilon\delta\kappa_\epsilon .
+\]
+则 $Y_a=P_a+O_\rho(1)$。确实，余项的初值一致有界，方程右端除余项的有界系数线性组合外只有 $-r_aP_{-a}/2$。同族流导数因 $|w|$ 有界而上下有界。沿一条异族线，另一族的初始标签按固定方向变化，速率为 $2u$ 除以另一族流导数，有正下界。穿过脉冲的时间至多 $C_\rho\epsilon$，而脉冲高度至多 $C_\rho\delta/\epsilon$。具体而言，若 $D(t)$ 表示截面上两份余项绝对值的最大值，则
+\[
+                 D(t)\le C_\rho+C_\rho\int_0^t D(s)\ds .
+\]
+由 Gronwall 不等式即得余项界。
+
+故在靠近 $\zeta=l_*$ 的一个小邻域，入口 $u=\rho$ 只见从 $x=0$ 向右的那份脉冲。下一页固定邻域及参数的次序。
+
+\pp{17\quad 定理 E 的证明}{入口宽度和流导数的一致控制}
+先以 $\zeta=l_*$ 为中心取紧含于 $(0,2)$ 的闭区间，分段用 $\zeta$ 坐标。当 $\rho$ 足够小时，背景解在此区间的下降入口存在，时间一致趋于 $t_*$，$\pi\pm h$ 介于固定正数 $m$ 和 $M$ 之间。两份背景特征的中心在最后这段时间分别接近 $\pm l_*$。入口至零点两侧内缩边的 $x$ 位移至多 $r_0/m$。可先取 $\rho$ 小，使所选区间的中心到端点的距离远大于这些位移，并使右行特征与入口的交点留在中间四分之一内。再固定充分小的 $\delta$，由第 16 页的比较和横截性，这些性质仍成立，允许略放宽 $m,M$。固定中间一半作为 $J$。由位移界，右行中心的不转换轨道到零时仍在 $J$ 内部，离两端有固定余量。下文只用充分小的 $\epsilon$。
+
+由 (17)，一个方向的 $F_a$ 在入口上是定号脉冲加一致有界的余项，另一方向一致有界。脉冲支于某标签 $\xi_0$ 的 $C\epsilon$ 邻域，质量在两个正常数之间，高度至多 $C/\epsilon$。这是因为入口与初始标签间的导数由 (17) 上下控制，沿线的乘子也有双边界。在脉冲支集所在的小区间内余项的一次积分至多为 $C\epsilon$。因此 $c\le E_1\le C,\ E_2\le C/\sqrt\epsilon$。由 (14) 即得 (24) 的上界，第 14 页的弱型估计同样适用。
+
+\sect{为何正向膨胀也一致有界}
+(10) 若只积至当前 $r>0$，则 (11) 的逐点界仍成立，且只有 $d\ge r$ 才有贡献。因此
+\[
+  |V_x|\le C(1+r^{-1/4}),\qquad
+  |h|\le C r^{1/4},\qquad
+  \int_0^{r_0}\|b_\eta\|_\infty\dr\le C .                        \tag{25}
+\]
+这里对当前截面上每点，固定 $x$ 反推仍在内缩域内，最后用 (5)。因而不转换的流导数一致介于 $1$ 和某个常数之间。此处常数可依赖已选定的 $\rho$ 及 $\delta$ 的小上界。若 $\delta$ 再减小，脉冲质量的双边界相应改为 $c\delta,C\delta$，(25) 中的上界不变。
+
+\pp{18\quad 定理 E 的证明}{对每个尺度保留一部分同号质量}
+在 (6) 中固定真实漂移，分开传播脉冲和余项。余项的最大密度不增，在 (10) 中贡献也一致有界。脉冲可同时变号使之非负，它对 $A$ 及 (10) 的各项贡献均非负。记 $\eta_*$ 为中心 $\xi_0$ 沿不转换轨道到零的终点。
+
+\sect{速度的两个下界}
+取 $C_1\epsilon\le d\le d_*$，其中 $C_1$ 充分大，固定 $d_*<r_0/3$ 充分小，使下述环带均留在 $\eta(J,0)$ 内。保留首次转换余量在 $[d,2d]$、随后直到 $r=d/4$ 都不再转换的质量，以后任意。其质量至少 $c d^{1/4}$，因为首次转换概率由 $p(2d)-p(d)$ 给出，而再保持方向的比例有绝对正下界。终点在
+\[
+                           c d\le|\eta-\eta_*|\le C d .
+\]
+确实，相对原方向的速度差总同号，大小为 $0$ 或 $2$，且有至少 $3d/4$ 的时间取 $2$。用 $b_\eta\ge0$ 及 (25)，再吸收初始宽度即得。可先截在 $0<r<d/4$ 再取极限，略放宽环带。减去有界余项的 $O(d)$ 后，环带上 $\int |A|\da\ge c d^{1/4}$。Hölder 不等式给出 $\int A^2\da\ge c d^{-1/2}$ 和 $\int |A|^{4/3}\da\ge c$。前者取最小尺度，后者按固定大倍率取不交环带求和。
+
+\sect{斜率下界}
+令 $x_0(r)$ 为中心不转换轨道的物理位置，$|\dd x_0/\dr|=1/|\pi\pm h|$ 有固定上下界且方向不变。先固定 $r_*\in[d,2d]$，取 $x=x_0(r_*)$。第 7 页的回推标签满足 $\xi(r_0-r_*)=\xi_0$。令 $r$ 变化，它在 $r\in[d/2,3d]$ 的变化速率有正下界，由 (25) 和 $\pi\pm h$ 的双边界即知。故扫过整个脉冲，以 $p(r)/(2\sqrt{2r})$ 为核积分，未转换项至少贡献 $c d^{-1/4}$。扣除有界项后，在长至少 $c d$ 的区间上仍有 $|v\gamma'|\ge c d^{-1/4}$。按不交尺度求和即得 (24)。\done
+
+\pp{19\quad 入口的临界范数}{速度导数平方项的第二指数}
+设 $g_a=|F_a(\cdot,r_0)|$，$n_g(t)=|\{g>t\}|$。本页取 Lorentz 范数的等价写法
+\[
+  \|g\|_{4/3,q}^q=\int_0^\infty [t\,n_g(t)^{3/4}]^q\,\frac{\dt}{t},
+                    \qquad 1\le q<\infty .
+\]
+则有
+\[
+                L(J)\le C r_0^{-1/2}\sum_a\|g_a\|_{4/3,2}^2.     \tag{26}
+\]
+确实，长度分别为 $l,L$ 的两个可测集（$l\le L$）对两点核的积分至多为 $C l\sqrt L$，固定一点后以距离 $L$ 分段即可。将密度按超水平集积分，取 $T_k=\{t:2^k<n_g(t)\le2^{k+1}\}$ 和 $b_k=2^{3k/4}|T_k|$。则
+\[
+ \cR(g\dd\eta)\le C\sum_{k,l}2^{-|k-l|/4} b_k b_l
+      \le C\sum b_k^2\le C\int_0^\infty t n_g(t)^{3/2}\dt .
+\]
+最后一步用了 $\int_{T_k}t\dt\ge |T_k|^2/2$。代入 (4) 得证。
+
+\sect{任何有限的第二指数 $q>2$ 都不够}
+在第 15 页将 $\delta\kappa_\epsilon$ 这份二阶导数换成
+\[
+   \delta K^{-1/q}\sum_{k=1}^K e_k^{1/4}\kappa_{e_k},
+       \qquad e_k=e_*2^{-k},
+\]
+即以同样线性组合替换初值扰动。总质量至多 $C\delta$，$e_*$ 固定充分小。在 $e_{k+1}<|x|\le e_k$ 上，尖峰高度至多 $C K^{-1/q} e_k^{-3/4}$，最内区用第 $K$ 项的同类界。将相邻两级高度之间的分布函数以 $2e_k$ 控制，每一档对范数的 $q$ 次方至多贡献 $C/K$。加上有界余项，得 $\|f''\|_{4/3,q}\le C_q$，由 (17) 和第 16 页的有界余项也有 $\|g_a\|_{4/3,q}\le C_q$。
+
+第 16 页的横截估计对每个脉冲各用自己的宽度，对各项求和的代价由总质量控制。固定同一真实漂移，分别传播这些同号脉冲。对每个取第 18 页的 $d=C_1 e_k$，在 $0<r<C_1e_K/4$ 时该项于环带的质量至少为 $cK^{-1/q} e_k^{1/4}$，平方积分至少为 $c K^{-2/q}$。同号相加只增加交叉项。对和扣除有界余项后再令 $r\downarrow0$，得 $L(J)\ge c K^{1-2/q}-C$。
+
+\pp{20\quad 入口的临界范数}{两项对数损失的最小幂次}
+对 $\theta\ge0$ 写
+\[
+        B_\theta(g)=\int g\,[1+\log_+g]^\theta\da .
+\]
+固定 $r_0,m$ 及入口长度上界时，有
+\[
+ \begin{aligned}
+ G(J)^{3/4}&\le C\left(1+\sum_a B_{3/4}(g_a)\right),\\
+ \|W\|_{4;\dd Y}&\le C\left(1+\sum_a B_{1/4}(g_a)\right).
+ \end{aligned}                                                     \tag{27}
+\]
+证明时固定真实系数和测度，(6)、(10) 对输入是线性的。对任意有界可测输入可在 $r>0$ 截断，终端的速度项用 $A(\cdot,r)$ 的 $L^{4/3}(\dd\eta)$ 范数。第 9 页证明中的 (9) 对已转换部分原样成立，未转换部分至多有 $p(r)$ 倍的入口 $L^{4/3}$ 范数，最后单独令它趋零。斜率项直接用 (11)、(12)。
+
+对单个方向的绝对值为一、支集测度为 $l$ 的输入，(14) 中取 $E_1=l,\ E_2=\sqrt l$。两项的相应范数至多 $C l(1+\log_+(r_0/l))^\theta$，其中 $\theta=3/4,1/4$。故按 $g$ 的超水平集分解，用积分三角不等式后只需估计
+\[
+         \int_0^\infty n_g(t)(1+\log_+(r_0/n_g(t)))^\theta\dt .
+\]
+当 $n_g(t)=0$ 时被积函数取零。在 $0<n_g(t)< r_0(1+t)^{-2}$ 处，被积函数至多为 $C r_0(1+t)^{-2}(1+\log(1+t))^\theta$。其余用 $C n_g(t)(1+\log(1+t))^\theta$，换序即得 (27)。
+
+\sect{较小的幂次}
+在第 15 页改取 $\delta=\delta_0[\log(1/\epsilon)]^{-\beta}$，$\beta\ge0$。入口两份密度和 $|f_\epsilon''|$ 的相应 $B_\beta$ 一致有界。在第 18 页仅取 $C_1\epsilon\le d\le\sqrt\epsilon$，脉冲质量下界各乘 $\delta$，仍压过有界余项。因此 $G(J)\ge c\delta^{4/3}\log(1/\epsilon)$，$\int_J |W|^4\dY\ge c\delta^4\log(1/\epsilon)$。这分别排除 $\beta<3/4$ 和 $\beta<1/4$。
+
+\pp{21\quad 回到累计估计}{在一段短弧上需要多少入射质量}
+第 14 页用了整个入口的一次积分。若返回很快，还可以只检验两个短区间。设 $J$ 是第 3 页的一块，$J'\subset J$，$Y$ 长度至多 $16\Delta_j^2$，图上 $\sup_{J'}v\le M$。将 $\eta(J',0)$ 沿每一族不转换的流拉回入口，向两端各扩大 $2r_0$，得到 $S_a$。由于反向流不扩大距离，
+\[
+                  |S_a|\le 16M^2\Delta_j^2+4r_0 .
+\]
+由 (8)、(12)，在 $J'$ 上估计 (9)、(13) 时，$E_1$ 均可换成
+$E_{\rm loc}=\sum_a\mu_a(S_a)$。未转换的终端质量为零，故这一替换同时适用于两个弱范数。
+
+若 $J'$ 是按\seight 定理 B、C 选出的短弧，满足 $\Delta_j D_*(J')^2\ge c$，则第 14 页的证明直接给出
+\[
+      1\le C\left(\Delta_j^2\|w_{\rm in}\|_{\infty,J'}^2
+                              +\frac{\Delta_j}{m\rho}E_{\rm loc}^2\right).
+                                                                    \tag{28}
+\]
+此处 $D_*$ 为该稿第 12 页将两项差分范数各自与对应的弱范数取小后合成的量。只需取到上确界的一半，且这里要求同一块覆盖该短弧。特别地，若 $M\Delta_j\le\rho$ 且入口斜率项充分小，(18) 表明
+\[
+     \sum_a\left[\nu_a(\Psi_a^{-1}(S_a))+C\rho\sup_\xi\omega_a\right]
+                         \ge c\sqrt{m\rho/\Delta_j}.
+\]
+这条限制只涉及被两段入口捕获的质量，推回时无须给流导数设下界。
+
+\sect{结论范围}
+第 15 至 20 页的例子说明，即使从零初速度出发，固定 $C^1$ 和 $\|f''\|_1$ 的上界也不能控制首次穿零图上的三个强积分。它改变了初值，且没有固定 $H^2$ 上界。对于同一份初值的连续多层，(21) 尚缺压缩后两点积分的累计估计，(23) 尚缺入射质量与尺度的联合估计。本文未判定一维原题。
+\label{end}
+\end{document}

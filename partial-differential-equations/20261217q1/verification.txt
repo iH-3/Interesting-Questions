@@ -1195,3 +1195,50 @@ leading principal minor 1 PASS
 leading principal minor 2 PASS
 leading principal minor 3 PASS
 61 exact checks passed
+
+=== verify_wave_1d_incoming_trace.py.out ===
+trace window PASS
+inverse jets PASS
+inverse equations PASS
+drift derivative PASS
+fixed x integrand PASS
+projection along fixed x PASS
+two speeds -1 PASS
+transverse factor -1 PASS
+flux pullback -1 PASS
+entrance error -1 PASS
+flow derivative -1 PASS
+convexity -1 PASS
+signed transport -1 PASS
+first integral variation -1 PASS
+integrated signed variation -1 PASS
+two speeds 1 PASS
+transverse factor 1 PASS
+flux pullback 1 PASS
+entrance error 1 PASS
+flow derivative 1 PASS
+convexity 1 PASS
+signed transport 1 PASS
+first integral variation 1 PASS
+integrated signed variation 1 PASS
+switch law PASS
+one dyadic band PASS
+quadratic interaction PASS
+quadratic summation PASS
+weak velocity balance PASS
+quartic diagonal PASS
+weak slope balance PASS
+vertical unswitched term PASS
+velocity measure conversion PASS
+ordered quartic exponents PASS
+Lorentz matrix, d<=e PASS
+background derivatives PASS
+background oscillator PASS
+optical travel PASS
+annular mass PASS
+annular L PASS
+annular G PASS
+annular H PASS
+multiscale lower bound PASS
+endpoint logarithms PASS
+44 exact checks passed
