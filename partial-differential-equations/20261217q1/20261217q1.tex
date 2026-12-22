@@ -2609,4 +2609,71 @@ $M$ 恰在 $P_+P_-<0$ 时为正，在通常能量等式中完全抵消。沿两�
 
 \paragraph{把锥顶截在奇时以前}
 第 15、16 页从 $I(\delta_j)$ 内任一光滑点回看。起始能量、两侧分向通量、源项两部分、异号区积分及内部各零图的能量总和，与以 $T$ 为顶的区域相比，相对误差均至多 $C\theta^{j-i}$。这说明光滑截断的收支主项与净流失相容。仍须研究两族之间的有符号误差，尚未排除 $\kappa\le19/10$ 的全部情形，一维原题未决。
+
+\newpage
+\paragraph{第 93 稿\quad 特征交点的有符号能量差与逐层伸缩}
+仍设 $T<\infty,\ \kappa\le19/10$。利用第 92 稿的末端单射，固定一条无限穿零路径的末端。完整可达区域的左右边界为 $L'=u,\ R'=-u$，其中 $u=|U|$。在固定早截面从左向内量正族标签 $a$，从右向内量负族标签 $b$。记两线交点为 $P(a,b)$。$P(0,0)$ 是末端。
+
+\paragraph{只留下两侧共同决定的量}
+记从早截面至交点沿两侧的 $\int Y(Y')^2\,\mathrm dt$ 之和为 $G$，$Y$ 为各侧的 $u$。对标签矩形 $[0,a]\times[0,h]$ 及其时空像 $\mathcal R$，定理 A 给
+\[
+ W_h(a)=G(a,h)-G(a,0)-G(0,h)+G(0,0)
+        =\iint_{\mathcal R} S\,\mathrm dx\,\mathrm dt,\qquad
+ S=-2UU_tU_x^2 .
+\]
+分上升、下降计算时还有零图上的跳跃。两者合并后跳跃完全抵消。
+
+\paragraph{保留右边界的实际伸缩}
+以 $t_l$ 为右边界第 $l$ 根，$v_l=|U_t|$，$\delta_l=T-t_l$，$H_l=\delta_l^2v_l^3$。该族从早截面向未来的位置导数为 $J(t)$，写 $c_l=J(t_l)v_l^2$。将 $t_l$ 的完整横段分别沿两族回推至早截面，记长度为 $a_l,b_l$。有 $b_l c_l\asymp H_l$。取 $b_{n+1}<h\le b_n$，$n-m$ 足够大。定理 B、C 证明
+\[
+ \operatorname{Var}^{\pm}_{[0,a_m]}(W_h/h)
+       \asymp\sum_{l=m}^{n}c_l,\qquad
+ \frac{W_h(a_m)}h=\int_{t_m}^{t_n} J S\,\mathrm dt
+     +O\left(\sum_{l=m}^{n}c_l(h/b_l)^{1/16}\right).
+\]
+积分沿右边界取值。两种变差都有下界，因为每个根间段都能找到两个有固定归一宽度、源项有相反严格符号的子段。
+
+\paragraph{何时有一致极限}
+置 $D=u_t^2-3u^2u_x^2$，$p=u_t+u u_x$。沿右边界 $(Jup)'=JD$，$(Jp^2)'=JS+Ju_xD$。因此每层 $\int JD\,\mathrm dt=0$，且
+\[
+ \int_{t_l}^{t_{l+1}}JS\,\mathrm dt
+   = c_{l+1}-c_l-d_l,\qquad
+ d_l=\int_{t_l}^{t_{l+1}}J(u_x-\gamma_l)D\,\mathrm dt
+\]
+与常数 $\gamma_l$ 无关。定理 D、E 证明，差商一致收敛恰好要求 $c_l\to0$ 且 $\sum d_l$ 收敛。其总变差一致有界恰好要求 $\sum c_l<\infty$。
+
+\newpage
+\paragraph{第 93 稿续\quad 两侧流出量的差与和}
+记 $\mathcal D_l$ 为相邻两张零图之间的完整区域，左、右边的流出量分别为 $F_{L,l},F_{R,l}$。沿用第 92 稿的零图能量 $\mathcal E_l$。两族方程给出
+\[
+ \iint_{\mathcal D_l}u_xD\,\mathrm dx\,\mathrm dt=F_{L,l}-F_{R,l},\qquad
+ \mathcal E_l-\mathcal E_{l+1}
+    =F_{L,l}+F_{R,l}-\iint_{\mathcal D_l}S\,\mathrm dx\,\mathrm dt .
+\]
+定理 F、H 表明，对 $u_x$ 扣去任一只随一族标签变化的函数后，再乘 $D$ 取绝对值积分，其下确界仍与 $H_l$ 同阶。
+
+\paragraph{每个过去截断上都有非负的积分}
+由 $(up)_t-(u^2p)_x=D$，将本层截在 $P(A,B)$ 的过去。定理 G 给
+\[
+ \iint_{\mathcal D_l\cap\{a\ge A,\ b\ge B\}} D\,\mathrm dx\,\mathrm dt
+       =\tfrac23 Y_l(A,B)^3 .
+\]
+交点在本层时 $Y_l$ 为该点的 $u$，其余为零。取完整层时积分为零。
+
+\paragraph{从截面恢复两侧的共同部分}
+令 $\Omega_m=\bigcup_{l\ge m}\mathcal D_l$。记 $M_j=\tfrac23Y_j^3$，其中 $Y_j$ 是左、右边界各自第 $m$ 根以后的 $u$，此前置零。水平截面上 $u^2,D$ 的积分记为 $A_0(t),B_0(t)$。定理 I 给出
+\[
+ P_0=M_L+M_R=\tfrac45\left(\int_{t_*}^t B_0(z)\,\mathrm dz-\tfrac12 A_0'(t)\right),
+ \qquad C_m=\tfrac16\int_{t_*}^T\frac{(P_0')^2}{P_0}\,\mathrm dt\asymp H_m .
+\]
+从 $m$ 起两侧流出总和为 $C_m+Q_m$。取 $d_l^*$ 为右边界第 $l$ 根至左边界最近根的时间差的绝对值除以 $\delta_l$。定理 J 给出固定的 $j_0$ 和 $c>0$，使
+\[
+ \begin{aligned}
+ \mathcal E_m+\iint_{\Omega_m} S\,\mathrm dx\,\mathrm dt-C_m
+   &= Q_m=\tfrac16\int_{t_*}^T
+    \frac{(M_L'M_R-M_R'M_L)^2}{M_LM_R P_0}\,\mathrm dt\\
+   &\ge c\sum_{l\ge m+j_0} H_l(d_l^*)^2 .
+ \end{aligned}
+\]
+分母为零时取零。左端若为 $o(H_m)$，则往后每个固定偏移 $j\ge j_0$ 都有 $d_{m+j}^*\to0$。现有估计尚不能把左端压到右端所需的下界以下，持续净流失和 $\kappa\le19/10$ 下的一维 I 型奇性仍未排除。
 \end{problemnote}

@@ -1541,3 +1541,8 @@ Positive and negative sums -1114490850 -964014146
 Integral numerator and denominator -2078504996 819200000
 C_plus - C_minus > -2.538 PASS
 Logarithms, Jacobian exponent 999/1000 and flux convolution PASS
+
+=== verify_wave_1d_corner_balance.py.out ===
+Both characteristic laws (20), (24), graph and edge terms (25)-(27) PASS
+Corner inclusion, scale c=H/b for b=r/J, cut (16) and layer signs PASS
+Horizontal reconstruction (30), flux sum (31) and density in (32) PASS

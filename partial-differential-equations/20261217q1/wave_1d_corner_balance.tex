@@ -1,0 +1,560 @@
+% !TeX program = xelatex
+% 20261217q1, 第 93 稿. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程：特征交点的有符号能量差与逐层伸缩},pdfsubject={20261217q1 特征交点的有符号能量差与逐层伸缩}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 93 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 22 日\qquad 特征交点的有符号能量差与逐层伸缩}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/e5d1041626801e466c87caa0f030eb432adf269a/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dtau}{\,\dd\tau}
+\newcommand{\lasts}{\old{wave_1d_switching}{第 90 稿}}
+\newcommand{\review}{\old{20261217q1_review_87}{第 87 稿后研判}}
+\newcommand{\vlast}{\old{wave_1d_limit_rigidity}{第 89 稿}}
+\newcommand{\lay}{\old{wave_1d_weighted_layers}{第 85 稿}}
+\newcommand{\prior}{\old{wave_1d_opposite_transfer}{第 91 稿}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\prev}{\old{wave_1d_signed_flux}{第 92 稿}}
+\newcommand{\pos}{\operatorname{Var}^{+}}
+\newcommand{\negv}{\operatorname{Var}^{-}}
+\newcommand{\ddm}{\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 93}{特征交点的有符号能量差与逐层伸缩}
+设 $U_{tt}=U^2U_{xx}$，$U(x,0)=f(x)\in C_c^\infty(\R)$，$U_t(x,0)=0$。问是否总有整体光滑解。本文假定最大光滑时间 $T<\infty$，且
+\[
+              \kappa=\limsup_{t\uparrow T}(T-t)\|U_x\|_\infty
+                     \le 19/10 .
+\]
+固定一条无限穿零路径的末端。这样的路径由\old{wave_1d_return}{第 16 稿}给出。以两条物理特征为侧边，回看该末端的完整可达区域。\prev 定理 G 比较了把锥顶截在光滑点以前、以后的能量。本文同时移动两条侧边，取四个交点对应的混合差，消去只依赖一侧的项。
+
+\sect{结果}
+在右侧边的第 $l$ 根记剩余时间为 $\delta_l$，穿零速度模为 $v_l$，$r_l=\delta_l^2v_l$，$H_l=r_lv_l^2$。从固定早截面沿右边界这一族向未来走，至该根的位置导数记为 $J_l$。
+
+\lead{向内移动右边界，在早截面上移动量为 $h$，使新线在第 $n$ 层附近离开完整区域。再移动另一边，从第 $m$ 层看到末端。两侧总流出能量的混合差，其正变差和负变差各自都与
+\[
+                         h\sum_{l=m}^n J_l v_l^2
+\]
+同阶。这里 $n-m$ 只需超过固定常数。左、右可以互换。}
+
+因而除以 $h$ 后能否在末端保持有界变差，恰由一条实际边界线上的级数决定。第 21 至 24 页从水平截面恢复两侧流出量的一部分，分离两侧穿零不同步的代价。尚未排除持续净流失。
+
+\pp{02\quad 标签与方向}{把同一个末端固定下来}
+沿原时间记 $u=|U|$，固定充分晚的 $t_*<T$。用 $I(t)=[L(t),R(t)]$ 表示第 92 稿的完整截面，本稿改用原时刻作参数。$L'=u,\ R'=-u$，两者在 $T$ 到达同一个点。由\prev 定理 C 同族末端单射，两条线都由末端确定。取右边界本身作参考路径，它无限穿零，记其各根为 $t_l=T-\delta_l$。
+
+设 $d=R(t_*)-L(t_*)$。从 $L(t_*)+a$ 出发的正向线与从 $R(t_*)-b$ 出发的负向线分别记为 $X_+(a,t),X_-(b,t)$，速度为 $\pm u$。对 $a,b\ge0,\ a+b\le d$ 记交点为 $P(a,b)$，包括 $P(0,0)$ 为末端。
+
+\sect{为何可以取整个三角形}
+两线开始时有序。如果在 $T$ 前未相遇，则末端仍须保持该次序；但正向线的末端不小于公共末端，负向线的不大于，且有正标签时至少一个严格。相遇后两线分开，因相对速度非负，区域内的零均横截。交点唯一。反之区域内任一点都能沿两族回到早截面。由保序性和连续依赖，标签与交点互相连续，含末端取极限的情形。
+
+\sect{两个标签长度}
+以 $a(t),b(t)$ 表示由 $I(t)$ 分别沿正、负族回到 $t_*$ 的区间长度。于是
+\[
+      P(a(t),0)=(R(t),t),\qquad P(0,b(t))=(L(t),t).
+\]
+二者连续严格下降到零。确实，两端的异族线横截穿行，只在孤立的根处相对速度为零。写 $a_l=a(t_l),\ b_l=b(t_l)$。只取充分晚的 $m$，使下文所有矩形都落在标签三角形内。
+
+\pp{03\quad 伸缩和宽度}{把实际流的导数留在估计中}
+设 $J(t)=-\partial_b X_-(0,t)$，$J_l=J(t_l)$。从第 91、92 稿直接使用以下估计。这里 $\asymp$ 的常数与所有晚层编号无关。取 $t_l\le t\le t_{l+1}$，在 $I(t)$ 上
+\[
+ \begin{gathered}
+ T-t\asymp\delta_l,\quad |I(t)|\asymp r_l,\quad
+ u\le C\delta_l v_l,\qquad |U_t|+|UU_x|\le C v_l,\\
+ H_j/H_l\le C(0.923)^{j-l},\qquad r_j/r_l\le C(0.034)^{j-l}
+                                      \quad(j\ge l).
+ \end{gathered}\tag{1}
+\]
+相邻尺度双向可比，每层由两侧穿过的图号与 $l$ 相差有界。见\prior 式 (23)、\prev 式 (2)、(3)。
+
+\sect{窄带有双侧宽度界}
+对 $0<h\le b(t)$ 记 $w(t,h)=R(t)-X_-(h,t)$。由\prev 定理 F 及短时间 Lipschitz 比较，
+\[
+ \begin{aligned}
+ J(t)&\asymp J_l,\qquad b(t)\asymp b_l\asymp r_l/J_l,\\
+ w(t,h)&\asymp h J_l,\qquad
+ w(t,h)=hJ(t)\{1+O((h/b_l)^{1/16})\}.
+ \end{aligned}\tag{2}
+\]
+为说明中间时刻的使用，从 $t$ 回到 $t_l$，流导数在两个正常数之间，再用该稿定理 F 即得可比性。对误差项还需这段短流的对数导数差，第 92 稿第 14 页的积分估计对任意子段均成立，故仍有同一指数。求逆并在 $[0,h]$ 积分给 (2)。
+
+同理 $a_{l+1}\asymp a_l$。由回推映射的统一畸变及\prev 式 (11)，
+\[
+      a_j/a_l+b_j/b_l\le C\theta^{j-l},\qquad
+                \theta=0.034^{1/1000}<1,\qquad j\ge l .           \tag{3}
+\]
+
+\pp{04\quad 四个交点}{边界通量的混合差恰是有符号内量}
+对交点 $P(a,b)$，从早截面至交点沿两侧分别取沿值 $Y=u(X,t)$，置
+\[
+ G^\nu(a,b)=\sum_{\text{两侧}}\int Y(\nu Y')_+^2\dt,\qquad
+ G=G^++G^-,\quad \nu=\pm1 .
+\]
+写 $\Delta_{A,B}G=G(A,B)-G(A,0)-G(0,B)+G(0,0)$。一般矩形也用同样的右上、左下相加，另两角相减。用 $\mathcal R$ 表示该标签矩形的时空像，置
+\[
+ \begin{aligned}
+ S&=-2UU_tU_x^2,\quad
+ M=\tfrac12|u_x|(u|u_x|-|u_t|)_+(3u|u_x|+|u_t|),\\
+ D_\nu&=(-\nu S)_++M,\qquad
+ Z(\mathcal R)=\sum_k\int_{\Gamma_k\cap\mathcal R}|U_t|^2\dx ,
+ \end{aligned}
+\]
+其中 $\Gamma_k$ 是完整区域内第 $k$ 张零图的截弧。
+\lead{定理 A\quad 包括以末端为角的矩形在内，
+\[
+      \Delta G^\nu=\nu\left[ Z(\mathcal R)-
+                   \iint_{\mathcal R}D_\nu\dx\dt\right],\qquad
+      \Delta G=\iint_{\mathcal R} S\dx\dt .                       \tag{4}
+\]}
+由\prev 式 (4)，分量能量的散度在两根之间为 $-\nu D_\nu$，越根时的时间跳跃为 $\nu|U_t|^2$，空间通量在图上为零。将每个交点以下的锥积分，早截面贡献是两端原函数之差，混合差为零。四个锥的指示函数按相同符号相加，正好只剩矩形。零图同侧边的交点为零测集。早截面若含根取未来侧的迹。由\prev 定理 G 及第 16 页，末端处截面能量趋零，各项均绝对可积，故公式保留。
+
+\pp{05\quad 横切一条窄带}{变差的双向估计}
+固定 $0<h\le b_m$。将 $a$ 作为变量，写
+\[
+  W_h(a)=\Delta_{a,h}G,\qquad
+  W_h^\nu(a)=\nu\Delta_{a,h}G^\nu,\qquad
+  b_{n+1}<h\le b_n .
+\]
+它们在零点都取零值。对连续函数 $W$，$\operatorname{Var}^\pm W$ 是将分割的相邻增量乘 $\pm1$ 后取正部、求和、再对分割取上确界。
+\lead{定理 B\quad 存在固定整数 $N_0$。对 $n\ge m+N_0$，在 $[0,a_m]$ 上，$W=W_h,W_h^+,W_h^-$ 各自都满足
+\[
+       \operatorname{Var}^+ W\asymp\operatorname{Var}^- W
+          \asymp h\sum_{l=m}^n J_l v_l^2
+          \asymp \sum_{l=m}^n H_l\,\frac{h}{b_l}.                 \tag{5}
+\]
+两个符号的下界在同一条宽为 $h$ 的标签带内取得。}
+
+\sect{相减后要重新证明下界}
+由 (4) 得 $W_h=W_h^+-W_h^-$。两分量中的零图质量完全消去。即使已经知道两个分量各自的变化很大，对总流出量仍须研究 $S$ 在同一条带里能否多次改变符号。下文先在一条实际边界上证明两种符号均有代价，再将它们传给标签矩形。
+
+\sect{为什么要保留 $J_l$}
+第 92 稿的单向估计用统一幂次代替各层实际伸缩。现在把 (5) 除以 $h$，所得量为各层 $J_l v_l^2$ 之和。即使 $\sum H_l$ 已收敛，这里仍多出 $1/b_l$，不能直接求和。
+
+\pp{06\quad 变差上界}{分出早端、窄带和完整尾段}
+记 $\mathcal R(a,h)$ 为标签 $[0,a]\times[0,h]$ 的时空像。设 $P(a_m,h)$ 的时刻为 $\tau_0$，$P(0,h)$ 的时刻为 $\tau_1$。则 $\tau_0\le t_m$，$t_n\le\tau_1<t_{n+1}$。由保序性，$\mathcal R(a_m,h)$ 有三段：
+\begin{itemize}
+\item 在 $[\tau_0,t_m]$ 上，位于 $X_-(h,t)$ 与 $X_+(a_m,t)$ 之间；
+\item 在 $[t_m,\tau_1]$ 上，恰为 $[X_-(h,t),R(t)]$；
+\item 在 $[\tau_1,T)$ 上，恰为完整截面 $I(t)$。
+\end{itemize}
+早段包含在 $t_{m-C_0}\le t\le t_m$，$C_0$ 为固定整数。事实上正向线从 $P(a_m,h)$ 走到 $R(t_m)$；若早于 $t_{m-C_0}$，它在 $t_{m-C_0}$ 的位置既贴近左端，又贴近右端。前者因其位于由 $I(t_m)$ 回推的正族窄带，后者因同点位于负族窄带。由\prev 式 (11) 取大 $C_0$，不可能。
+
+\sect{图与体积分}
+在 $[t_l,t_{l+1}]$ 内 $|S|+M\le C v_l^2/\delta_l$。早段和中段的带宽至多 $ChJ_l$，故每段体积分至多 $ChJ_lv_l^2$。在同一时段遇根时，交点横坐标对标签的导数的模仍至多 $C J_l$，因为碰图时刻的导数乘以零速度。图号数有界，故图项有相同上界，详见\prev 第 12 页。
+
+完整尾段三项总和至多 $CH_n$，由 $h\asymp b_n$ 可吸收。相邻 $J_l,v_l$ 双向可比，早段也可吸收。对任一分割，各小矩形内部互不相交。由 (4) 得 (5) 的全部上界。
+
+\pp{07\quad 在边界线上先看符号}{两根之间有两段符号相反的源项}
+以下在第 $l$ 层用 $r_l,\delta_l,v_l\delta_l$ 归一横距、时间和振幅，记有符号解为 $V$，归一横坐标和时间为 $y,z$。固定层数的稍大窗口上 $V,V_z,V_y$ 有统一界。沿完整截面有
+\[
+     |V|+|V_z|\ge c,\qquad
+     V_z,\ VV_y\ \text{具有一致的 }1/8\text{ 阶连续模}.             \tag{6}
+\]
+首项由\prev 式 (2) 及 $A$ 的比较。第二项的空间估计见该稿第 13、14 页，证明中对两族分别估计了 $V_z\pm VV_y$。时间方向沿相应特征走，两个传递式的右端有界，再用空间比较。若需增大时间窗，从任一点向过去仍在完整区域内，取固定层数后必穿零。也可先沿竖线向过去再比较同一截面。
+
+\sect{边界上的严格下界}
+存在固定 $c>0$，每个 $(t_l,t_{l+1})$ 内有两个子段，各长至少 $c\delta_l$，离两端至少 $c\delta_l$，其上分别有
+\[
+     S(R(t),t)\ge c v_l^2/\delta_l,\qquad
+     S(R(t),t)\le-c v_l^2/\delta_l .                              \tag{7}
+\]
+证明用归一后的紧性。否则取反例序列，沿右线取极限。两根间的归一时长有正下界和有限上界，内部沿值 $Y=|V|$ 严格正。确实沿值收敛，在可能的内部零处 $VV_y$ 趋零，竖导数由 (6) 非零，有符号解 $V$ 的沿值必横截变号，和开段定号矛盾。
+
+在开段改取正号，沿归一右线置 $p=u_z+u u_y,\ q=u_z-u u_y$，这里 $u$ 暂指 $|V|$。它们连续到两根，起点同正，终点同负。内部有 $Y'=q,\ p'=u_y q$，可由一致收敛传递。
+
+\pp{08\quad 靠近一条边界时}{横切时间的偏移至多为宽度的平方根}
+若极限上始终没有负的 $S$，则 $u_z>0$ 时必有 $u_y=0$。从起点开始在 $u_z>0$ 的区间，$p=q=u_z$，且 $p'=0$，故该区间不可能结束。这和终点同负矛盾。同理由终点倒推排除始终没有正的 $S$。在严格符号点附近取小段再传回，即得 (7)。
+
+\sect{窄带中怎样比较}
+记 $\varepsilon_l=h/b_l$。对 $l$ 满足 $\varepsilon_l$ 充分小，在第 $l$ 层内带的归一宽度及在邻近固定层数内的归一宽度均为 $O(\varepsilon_l)$。用 (6) 可知 $S,D_\nu$ 除以 $v_l^2/\delta_l$ 后在此具有 $1/8$ 阶连续模。对 $S$ 用
+\[
+ \Delta(VV_y^2)=(V_{y,1}+V_{y,2})\Delta(VV_y)
+                             -V_{y,1}V_{y,2}\Delta V .
+\]
+对于 $M$，小振幅时由 (6) 有 $M=0$，其余区域可以除以 $|V|$。
+
+从带中 $(x,t)$ 沿正向线至右边界，记相交时刻为 $\widehat t$，即其正族标签为 $a(\widehat t)$。则
+\[
+         0\le\widehat t-t\le C\delta_l\sqrt{\varepsilon_l}.        \tag{8}
+\]
+事实上两线距离的减少速率至少为右边界的沿值。该沿值在任意充分小归一时长 $d_0$ 上的积分至少为 $c d_0^2$。这是因为小振幅时导数的模有正下界，每个小振幅段除两端外含一根，固定窗口根数有界，故 $|V|\le a$ 的时长至多 $Ca$。取 $a$ 为 $d_0$ 的小倍数即可。由初始距离界得 (8)。同一论证给第 6 页 $t_m-\tau_0\le C\delta_m\sqrt{\varepsilon_m}$。
+
+\pp{09\quad 每层的正负变差}{先分离源项，再分离穿零图}
+固定足够大的整数 $L_0$。在 $m\le l\le n-L_0$，由 (3) 可使 $\varepsilon_l$ 一致足够小。取 (7) 中任一小段的中间一半，记端点为 $p_0<p_1$。以 $a(p_1),a(p_0)$ 横切标签带 $0\le b\le h$。由 (8)，时空像仍在原来的小段内，并覆盖其中长度至少 $c\delta_l$ 的整段带宽。由 (6)、(7)，整个小矩形上的源项都保持原符号和下界。因此
+\[
+ \pm\{W_h(a(p_0))-W_h(a(p_1))\}\ge c hJ_l v_l^2                 \tag{9}
+\]
+分别成立。对 $W_h^\nu$ 取 $-\nu S>0$ 的那一段，那里无根，$D_\nu\ge |S|$，得到负增量下界。
+
+\sect{正增量来自一整条短弧}
+对 $m+1\le l\le n-L_0$ 在 $t_l$ 前后各取 $\rho\delta_l$，其中 $\rho>0$ 充分小且固定，以两时刻对应的 $a$ 横切。每个负族标签 $b\in[0,h]$ 在此间恰过一次 $\Gamma_l$。确实，两线相距 $O(\varepsilon_l r_l)$，由横截性，根的时间差至多 $C\varepsilon_l\delta_l$，由 (8) 其正族标签落在所取范围内。碰图位置导数的模与 $J_l$ 可比，故图项至少为 $c h J_lv_l^2$。
+
+体积分至多 $C(\rho+\sqrt{\varepsilon_l})hJ_lv_l^2$。先取小 $\rho$，再取大 $L_0$，即得 $W_h^\nu$ 的正增量下界。各层的这些根邻域可以互不相交。每一种变差分别用相应的分割，缺少的首尾固定层数由相邻量可比来吸收。取 $N_0>L_0+2$ 即证定理 B。
+
+\pp{10\quad 保留符号的一阶项}{从窄带积分回到一条边界}
+以下设 $n\ge m+N_0$，写
+\[
+ \begin{gathered}
+ c_l=J_lv_l^2,\qquad
+ E_{mn}(h)=\sum_{l=m}^n c_l(h/b_l)^{1/16},\\
+ \mathcal L_{mn}(f)=\int_{t_m}^{t_n}J(t)f(R(t),t)\dt .
+ \end{gathered}
+\]
+\lead{定理 C\quad 对 $f=S,(\pm S)_+,D_\nu$ 有
+\[
+ \frac1h\iint_{\mathcal R(a_m,h)} f\dx\dt
+       =\mathcal L_{mn}(f)+O(E_{mn}(h)).                          \tag{10}
+\]
+特别地，取 $f=S$，左端正是 $W_h(a_m)/h$。此外
+\[
+ \frac1h\operatorname{Var}^{\pm}_{[0,a_m]}W_h
+       =\mathcal L_{mn}((\pm S)_+)+O(E_{mn}(h)).                  \tag{11}
+\]}
+
+按第 6 页分段。在中段的第 $l$ 层，由 (2) 将带宽除以 $h$ 换成 $J(t)$，损失至多 $Cc_l\varepsilon_l^{1/16}$。第 8 页的连续模说明，以边界值代替带中各点的值，损失至多 $Cc_l\varepsilon_l^{1/8}$。早端由 (8) 至多贡献 $Cc_m\sqrt{\varepsilon_m}$。从 $t_n$ 到末端，全部积分除以 $h$ 至多为 $CH_n/h\le Cc_n$。因 $\varepsilon_n\asymp1$，这也可吸收。得 (10)。
+
+\sect{切口可放在层内}
+把 $a_m$ 换成 $a(t)$，$t_m\le t\le t_{m+1}$，右端积分下限相应换成 $t$，(10) 仍成立。只需在第 8 页将早段的相交时刻改为 $t$。当 $t$ 恰为根时，所用的平方根时间界仍一致有效。
+
+\pp{11\quad 对正负部逐一取极限}{投影到标签轴会丢失多少变差}
+由 (4)，$W_h$ 的增量测度是带内 $S\dx\dt$ 在正族标签轴上的推前，限制在 $[0,a_m]$ 上。它没有原子，因为一个正族标签只对应一条曲线。故其正、负质量各自不超过先取相应的正、负部再投影所得的质量。
+
+反过来，设 $t(a)$ 为 $a(t)$ 的反函数。以标签集
+\[
+                 \{a:\ \pm S(R(t(a)),t(a))>0\}
+\]
+检验相应的变差。这里用了连续有界变差函数的正变差等于其增量测度在所有 Borel 集上的上确界，这也可用有限个区间逼近得到。投影前后若有损失，该点的 $|S|$ 不超过其与右边界相应值之差。由 (6)、(8) 及第 8 页的乘积估计，这个差至多为
+\[
+                         C\frac{v_l^2}{\delta_l}\eps_l^{1/16}
+                      \qquad (m\le l\le n-L_0).
+\]
+确实相应边界点的时刻为 $\widehat t$，归一空间差亦至多 $C\sqrt{\eps_l}$。早端和最后固定层数照第 10 页估计。相邻 $c_l,b_l$ 双向可比，故总损失除以 $h$ 至多为 $CE_{mn}(h)$。这证明了 (11)。
+
+\sect{一个跨层的误差界}
+由 (3)，取 $\xi=\theta^{1/16}<1$，有
+\[
+            E_{mn}(h)\le C\sum_{l=m}^n c_l \xi^{n-l}.              \tag{12}
+\]
+所以只要 $c_l\to0$，即使 $\sum c_l$ 发散，误差也一致趋零。证明只需将上式分成有限首段和尾段，对尾段用 $\sup c_l$ 乘几何级数。若 $c_n$ 不趋零，则不能把截断所在层的误差直接略去。
+
+\pp{12\quad 分量的导数}{零图在一阶极限中留下原子}
+取任一远离末端的开标签区间，闭包包含在 $(0,d)$ 内。在其上令 $h\downarrow0$，用紧支连续函数检验。用 $a_\#$ 表示从边界时间 $t$ 经 $a(t)$ 推前，$\delta_{a_l}$ 表示点质量。由 (4) 得
+\[
+ \begin{aligned}
+   \dd(W_h/h)&\ \longrightarrow\ a_\#(JS\dt),\\
+   \dd(W_h^\nu/h)&\ \longrightarrow\
+         \sum_l c_l\delta_{a_l}-a_\#(JD_\nu\dt).
+ \end{aligned}\tag{13}
+\]
+等式右侧的函数均沿 $R$ 取值，$l$ 取所涉及的全部根。两行的正、负变差测度也各自收敛到对应极限的正、负部。
+
+\sect{证明}
+只在紧时间窗上计算。窄带宽度除以 $h$ 一致趋于 $J$，带内正族标签一致趋于相同时刻的边界标签。故体积分立即给出相应的弱极限。对图项，右边界过根时，负族流碰图位置对 $b$ 的导数为 $-J_l$，穿零速度模趋于 $v_l$，相应标签趋于 $a_l$。故一段短弧的质量除以 $h$ 趋于 $c_l$。紧窗内只有有限多根。
+
+第一行将 $S$ 的两种符号分别推前，极限因 $a(t)$ 单射而互相奇异。第二行的点质量和无原子的体积分也互相奇异。这就给出正负部各自的收敛。具体地，取任一子列的正负部弱极限，它们分别不超过上述两个非负极限，且两者之差已经确定。互相奇异迫使二者都取到上界。
+
+\lead{分量的原子相减后全部消失。由 (7)，相减后留下的连续部分在每一层仍有正、负两种质量，且各自与 $c_l$ 同阶。}
+
+\pp{13\quad 末端处的判别}{一致收敛与有界变差的条件}
+置 $s_l=\int_{t_l}^{t_{l+1}} JS\dt$，仍沿右边界积分。固定充分大的 $m$。
+\lead{定理 D\quad 在 $[0,a_m]$ 上有下列两个充要条件。
+\begin{itemize}
+ \item $W_h/h$ 在 $h\downarrow0$ 时一致收敛，当且仅当
+ \[
+                  c_l\longrightarrow0,\qquad
+                  \sum_{l=m}^\infty s_l\ \text{收敛}.              \tag{14}
+ \]
+ \item $W_h/h$ 的总变差一致有界，当且仅当 $\sum_{l=m}^\infty c_l<\infty$。这一变差判据也分别适用于 $W_h^\nu/h$。
+\end{itemize}}
+在 (14) 下，极限在 $a=0$ 为零，其余各点为
+\[
+                       \Phi(a(t))=\int_t^T JS\dt .                 \tag{15}
+\]
+积分按时间取广义极限。若 $\sum c_l<\infty$，(11) 的两种变差各自收敛到 $\int_{t_m}^T J(\pm S)_+\dt$。若级数发散，三种差商的正、负变差各自趋向无穷。
+
+\sect{证明}
+变差结论直接由 (5)、(11)、(12) 得到。若一致收敛，则极限连续且在零处为零。对每个 $l\ge m$，在 (9) 中令 $h$ 趋零，极限在 $[a_{l+1},a_l]$ 上的振幅至少为常数乘 $c_l$，所以 $c_l\to0$。由 (10)、(12) 在 $a_m$ 的展开，得到级数收敛。
+
+反之，单层内任一部分的 $\int J|S|\dt$ 至多 $Cc_l$，故 (14) 保证 (15) 一致收尾。对 $t\le t_{n-N_0}$ 用第 10 页的层内切口和 (12)。对余下的 $a$，由 (5) 从 $n-N_0$ 开始估计，差商至多为 $C\sum_{l=n-N_0}^n c_l=o(1)$。得一致收敛。
+
+\pp{14\quad 只看一条侧边}{另一族的交点怎样截掉这条线的通量}
+记 $G_L,G_R$ 为 $G$ 中沿正、负族的两项。取 $W_{L,h}=\Delta_{a,h}G_L$，$W_{R,h}=\Delta_{a,h}G_R$。在非零处写
+\[
+ p=u_t+u u_x,\quad q=u_t-u u_x,\quad B(b,t)=-\partial_b X_-(b,t).
+\]
+$p^2,q^2$ 以 $U_t^2$ 连续延至根。以 $t_{ab}$ 表示交点时刻。定义
+\[
+ K_h(a)=\int_{t_{ah}}^{t_{a0}}(u p^2)(X_+(a,t),t)\dt .
+\]
+它是同一条正族线上被截掉的量。特别地 $K_h(0)$ 是左边界自 $b(t)=h$ 起的全部尾通量。
+\[
+ \begin{aligned}
+ W_{L,h}(a)&=K_h(0)-K_h(a),\\
+ K_h(a)&=\tfrac12\int_0^h B(b,t_{ab})\,p^2(P(a,b))\,\dd b .
+ \end{aligned}\tag{16}
+\]
+沿固定正族线，$b'(t)=-2u/B$，这证明第二式。换元可逐段进行，根处的零速度已经消去。若 $a=0$，先截在 $T$ 以前，再取单调极限。
+
+\sect{一端光滑，另一端趋向奇时}
+对固定 $a>0$，$K_h(a)/h\to J(t(a))p^2(R(t(a)),t(a))/2$。相反，由 (1) 及左边界根附近的通量下界，有
+\[
+       K_h(0)\asymp H_n,\qquad K_h(0)/h\asymp c_n .                \tag{17}
+\]
+上界按层求和。下界可在 $t_{n+1}$ 后取左边界一个完整的根间段，两端根号与 $n$ 只差固定常数。由 (6) 在首根后固定归一时长上 $p$ 远离零，$u$ 至少线性增长，给出所需下界。
+
+\pp{15\quad 左边界尾通量}{有限的非零一阶极限不可能出现}
+\lead{定理 E\quad 固定 $0<a\le a_m$。$W_{L,h}(a)/h$ 有有限极限，当且仅当 $c_n\to0$。此时在整个 $[0,a_m]$ 上一致收敛，极限为
+\[
+       -\tfrac12 J(t(a))p^2(R(t(a)),t(a))\quad(a>0),
+       \qquad 0\quad(a=0).                                       \tag{18}
+\]
+特别地，两侧各自的混合差商同时一致收敛，当且仅当 (14) 成立。}
+
+证明的关键是排除 $K_h(0)/h$ 有正的有限极限。对每个晚 $n$，取第 14 页所说的左边界完整根间段。沿此段 $u$ 从零升起再回到零，故在内点有 $p=0$。由 (6) 及根附近的横截性，该点的 $u\ge c\delta_n v_n$。给定任意小的 $\eta>0$，在附近可取长度至少 $c_\eta\delta_n$ 的一段，其上
+\[
+                   |p|\le\eta v_n,\qquad u\ge c\delta_n v_n .
+\]
+此段 $b(t)$ 的像记为 $[h_1,h_2]$。由 (2) 的流导数比较，在整段有 $B\asymp J_n$，所以
+\[
+ \begin{gathered}
+       h_1\asymp h_2\asymp b_n,\quad h_2-h_1\ge c_\eta b_n,\\
+   \frac{K_{h_2}(0)-K_{h_1}(0)}{h_2-h_1}
+       \le C\eta^2 c_n\le\tfrac12 K_{h_2}(0)/h_2 .
+ \end{gathered}\tag{19}
+\]
+末步据 (16)、(17) 先固定足够小的 $\eta$，其中比较常数与 $\eta$ 无关。若 $K_h(0)/h$ 有有限极限，则左侧割线斜率趋于同一值。由 (19) 该值只能为零。结合 (17) 及 $a>0$ 的光滑端极限，得所述必要性。
+
+\pp{16\quad 逐侧比较}{净误差中可以消去的部分}
+反过来若 $c_l\to0$，则 (16) 中的 $B p^2$ 在整个标签角连续延拓，末端值为零。事实上交点时刻落在第 $l$ 层时，由 (1)、(2) 的导数比较，$B p^2\le Cc_l$，趋近标签原点时 $l\to\infty$。由一致连续性即得 (18) 的一致收敛。用 $W_{R,h}=W_h-W_{L,h}$ 和定理 D 得定理 E 的最后一句。
+
+\sect{把伸缩与有符号积分分开}
+在右边界上写 $w=u_x$。在各开段内沿边界求导，
+\[
+ J'=-wJ,\quad u'=q,\quad p'=wq,\quad
+                (Jp)'=-2Ju w^2,\qquad JS=u_t(Jp)' .
+\]
+因此每层的 $s_l$ 是 $-u_t$ 对正测度 $2Ju w^2\dt$ 的积分。该测度总质量恰为 $J_lv_l+J_{l+1}v_{l+1}$。两端的 $p$ 从 $v_l$ 到 $-v_{l+1}$，但 $u_t$ 不等于 $p$。
+
+置 $D=u_t^2-3u^2w^2$。直接求导得
+\[
+   (Jup)'=JD,\qquad (Jp^2)'=JS+JwD .                              \tag{20}
+\]
+对每层任取常数 $\bar w_l$，由 $u$ 两端为零有
+\[
+ \int_{t_l}^{t_{l+1}} JD\dt=0,\quad
+ s_l=c_{l+1}-c_l-d_l,\qquad
+ d_l=\int_{t_l}^{t_{l+1}}J(w-\bar w_l)D\dt .                     \tag{21}
+\]
+这里 $D$ 与第 4 页的 $D_\nu$ 不同。$d_l$ 只计空间斜率与两项平方差在同层内的共同变化。反射 $x\mapsto-x$ 后结论适用于左侧，斜率相应反号。
+
+\pp{17\quad 跨层相消后}{逐层减去任意常数仍有多大代价}
+由 (10)、(21) 得到保留符号的公式
+\[
+  \frac{W_h(a_m)}h
+       =c_n-c_m-\sum_{l=m}^{n-1} d_l + O(E_{mn}(h)).              \tag{22}
+\]
+在 $c_l\to0$ 时，(14) 中只剩 $\sum d_l$ 的收敛问题。下面说明逐层选择常数再取绝对值，不能缩小所要估计的量级。
+
+\lead{定理 F\quad 沿右边界一致有
+\[
+       \inf_{\gamma\in\R}
+          \int_{t_l}^{t_{l+1}}J\, |w-\gamma|\,|D|\dt
+                      \asymp c_l .                                \tag{23}
+\]}
+上界取零。反设下界失败。按第 7 页归一后，$J/J_l$ 有统一正下界，$D/v_l^2$ 在起点后固定长度的段上远离零。由于 $\delta_l w$ 有界，所取的 $\delta_l\gamma$ 也必须有界。取子列使其趋于常数 $k$，并沿用第 7、8 页的极限，在开段内将归一后的 $u,u_t,w,p,q,D$ 仍记为原字母。每个紧子段上各量一致收敛，因 $u>0$ 可以从 $u w$ 恢复 $w$。于是
+\[
+                  (w-k)D=0,\qquad u'=q,\qquad p'=wq .
+\]
+考察 $u_t$ 的任一零点。若 $w\ne0$，则附近 $D<0$，故 $w=k$，$u_t=p-ku$ 恒定，因而在该邻域恒为零。
+
+若 $w=0$ 且 $k\ne0$，则附近 $D=0$，故 $|u w|\le |p|/(\sqrt3-1)$。若 $k=0$，每一点或者 $w=0$ 或者 $D=0$，同一估计仍成立。于是 $|p'|\le C|p|$，由该点 $p=0$ 知附近 $p=u_t=0$。所以 $u_t$ 的零点集在开段内又开又闭。这与两端异号矛盾，证明了 (23)。
+
+\pp{18\quad 两族的共同约束}{同一个余项在整层测量什么}
+现在令 $w=u_x$，$D=u_t^2-3u^2w^2$ 为时空函数。两族分别满足
+\[
+ \begin{aligned}
+ (p^2)_t-(u p^2)_x&=S+wD,& (up)_t-(u^2p)_x&=D,\\
+ (q^2)_t+(u q^2)_x&=S-wD,& (uq)_t+(u^2q)_x&=D .
+ \end{aligned}                                                   \tag{24}
+\]
+第一列的时间分量在根处均连续，第二列的时间分量在根处为零。因此没有跨图原子。对第 4 页任一矩形积分得
+\[
+ 2\Delta G_L=\iint_{\mathcal R}(S+wD)\dx\dt,\qquad
+ 2\Delta G_R=\iint_{\mathcal R}(S-wD)\dx\dt .                     \tag{25}
+\]
+早截面项仍各自消去。左侧边流出 $2up^2$，右侧边流出 $2uq^2$。由 (1)，$|wD|$ 每层积分至多 $CH_l$，末端可取极限。
+
+\sect{回到相邻两张零图}
+沿用\prev 的 $\D_l,\EE_l$，即第 $l$、$l+1$ 张零图间的完整区域和第 $l$ 张图的 $\int |U_t|^2\dx$。令 $F_{L,l},F_{R,l}$ 为该层左、右边界的 $\int up^2\dt,\int uq^2\dt$。积分 (24) 得
+\[
+ \begin{aligned}
+  \iint_{\D_l} D\dx\dt&=0,\\
+  \iint_{\D_l}(w-\gamma)D\dx\dt&=F_{L,l}-F_{R,l},\\
+  \EE_l-\EE_{l+1}&=F_{L,l}+F_{R,l}-\iint_{\D_l}S\dx\dt .
+ \end{aligned}                                                   \tag{26}
+\]
+第一行用左侧边的 $2u^2p=\tfrac23(u^3)'$，积分的两端皆为根。第二行对任何常数 $\gamma$ 成立，因两族的图上项相同。
+
+\pp{19\quad 在任意交点截断}{平方差在每个过去区域中的确切符号}
+令 $a,b$ 同时表示时空点的标签。给定 $A,B\ge0$，$A+B\le d$，把 $\D_l$ 截在 $P(A,B)$ 的因果过去，即保留 $a\ge A,\ b\ge B$。记 $Y_l(A,B)$ 在交点位于本层时为此点的 $u$，在别层时为零。本层包含两条物理侧边上的对应部分。
+\lead{定理 G\quad 对所有充分晚的 $l$ 和每个交点都有
+\[
+ \iint_{\D_l\cap\{a\ge A,\ b\ge B\}}D\dx\dt
+                   =\tfrac23 Y_l(A,B)^3\ge0 .                    \tag{27}
+\]
+因此若 $f,g$ 是 $[0,d]$ 上在零处消失的连续可微函数，则
+\[
+ \iint_{\D_l} f(a)g(b)D\dx\dt
+       =\tfrac23\iint_{A+B\le d}Y_l(A,B)^3 f'(A)g'(B)\,\dd A\,\dd B .
+                                                                    \tag{28}
+\]
+特别地，对两项同为递增的权，结果非负。}
+
+证明只需把 (24) 中 $up$ 的等式用于截后区域。上下的零图不给通量，速度为 $-u$ 的边也不给通量。速度为 $+u$ 的边从第 $l$ 根开始，若在本层结束就留下 $\tfrac23 u^3$，若到达下一根则通量为零。若交点恰落在图上，取连续极限。第 $l$ 层晚于早截面，因而没有早截面项。这证明了 (27)，对两个标签积分即得 (28)，三角形外取零。
+
+\sect{这个正量不会逐层退化}
+(27) 左端对交点取上确界与 $\delta_l H_l$ 同阶。上界由 (1)，下界在右侧边界从第 $l$ 根出发，走固定小的归一时长，由 (6) 知 $u\ge c\delta_l v_l$。完整层上两种符号的 $D$ 积分因而均与 $\delta_l H_l$ 同阶。
+
+\pp{20\quad 允许每条特征单独选常数}{单族标签仍不能吸收斜率变化}
+\lead{定理 H\quad 在整层上，即使允许扣去任意只依赖一族标签的可测函数，仍有
+\[
+   \inf_g\iint_{\D_l}|w-g(b)|\,|D|\dx\dt\asymp H_l,\qquad
+   \inf_f\iint_{\D_l}|w-f(a)|\,|D|\dx\dt\asymp H_l .              \tag{29}
+\]}
+上界取零。证明第一项下界。固定小常数 $\epsilon>0$，考虑 $0\le b\le\epsilon b_l$ 的负族线。由 (2) 与相邻尺度可比，若 $\epsilon$ 足够小，它们在 $[t_{l-1},t_{l+2}]$ 始终在区域内，离右侧边界至多 $C\epsilon r_l$，且 $B(b,t)\asymp J_l$。由横截性和 (6)，每条线分别在 $t_l,t_{l+1}$ 的小邻域内穿过相应零图，时刻偏差至多 $C\epsilon\delta_l$。
+
+在这两根之间，(23) 对此线仍一致成立，把 $J$ 改成 $B$。确实，第 17 页的证明只用根间时间双侧可比、开段定号、两端归一速度模的正下界和 (6)。若沿这批线取反例序列，开段极限内部无零仍由第 7 页的横截变号论证保证。沿线 $B'=-w B$，所以 (20) 也保持。对任意 $g$，沿每条线至少付出 $c c_l$，按 $b$ 积分得下界 $c\epsilon b_l c_l\asymp H_l$。这里用的是定时换元 $\dx=B|\dd b|$。反射即得第二项。
+
+\sect{有符号积分却完全不受上述扣除的影响}
+在证明所取的整条根间段上，$\int BD\dt=0$。因此仅在这批线中扣去任意有界 $g(b)$，其有符号总积分精确不变。此处要求所积分的是完整根间段。若线先从另一侧离开，就要计入 (27) 的端点值。
+
+\pp{21\quad 取连续多层}{从交点积分恢复两侧流出量的和}
+固定充分晚的 $m$，令 $\Omega_m=\bigcup_{l\ge m}\D_l$，忽略零测集。令 $Y_L,Y_R$ 分别为左右边界的 $u$，在各自第 $m$ 根之前置零。记
+\[
+   M_j(t)=\tfrac23Y_j(t)^3\quad(j=L,R),\qquad P_0=M_L+M_R .
+\]
+由 (27)，$M_L,M_R$ 恰是将 $\Omega_m$ 截在对应边界点的过去所得的 $D$ 积分。这里在标签轴上取交点，另一坐标为零。记
+\[
+ A_0(t)=\int_{\Omega_m(t)}u^2\dx,\qquad
+ B_0(t)=\int_{\Omega_m(t)}D\dx ,
+\]
+$\Omega_m(t)$ 表示水平截面。
+\lead{定理 I\quad 两侧交点积分之和完全由水平截面恢复。在 $t<T$ 有
+\[
+        P_0(t)=\tfrac45\left(\int_{t_*}^t B_0(z)\,\dd z
+                                      -\tfrac12 A_0'(t)\right).  \tag{30}
+\]
+令 $F_m=\sum_{l\ge m}(F_{L,l}+F_{R,l})$。以下分母为零时被积函数置零，所有时间积分从 $t_*$ 到 $T$。则
+\[
+ \begin{aligned}
+ F_m&=C_m+Q_m,\qquad C_m=\tfrac16\int\frac{(P_0')^2}{P_0}\dt,\\
+ Q_m&=\tfrac16\int
+ \frac{(M_L'M_R-M_R'M_L)^2}{M_LM_R P_0}\dt\ \ge0,\\
+ C_m&\asymp H_m,\qquad 0\le Q_m\le C H_m .
+ \end{aligned}                                                   \tag{31}
+\]}
+这里 $C_m$ 表示由总量决定的积分。$Q_m$ 测量两侧比例的变化。这次对 (26) 中的流出量之和作分解，和两侧通量之差有不同的含义。
+
+\pp{22\quad 定理 I 的证明}{同一时刻同时比较左右边界}
+由 (24) 第二列平均得
+\[
+            (uu_t)_t-(u^3u_x)_x=D .
+\]
+截在时刻 $t$，起始图上没有通量。两侧的通量为 $Y_j^2Y_j'$。因此
+\[
+ \int_{t_*}^t B_0(z)\,\dd z
+    =\int_{\Omega_m(t)} uu_t\dx+\tfrac13\sum_jY_j^3,\qquad
+ A_0'=2\int_{\Omega_m(t)}uu_t\dx-\sum_jY_j^3 .
+\]
+第二式也可先在分布意义下计算，图上 $u^2=0$，右端连续。消去横段积分得 (30)。由于 $M_j'=2Y_j^2Y_j'$，
+\[
+            \tfrac16\frac{(M_j')^2}{M_j}=Y_j(Y_j')^2 .
+\]
+相加后通分即得 (31)。即使只有一侧进入 $\Omega_m$，等式也成立，另一侧此时为零。由 (1) 按层求和得 $F_m\le C H_m$。
+
+\sect{水平截面已经给出同阶下界}
+两侧第 $m$ 根中较早者以前 $P_0=0$。到右边界的第 $m$ 根后固定小的归一时长，$P_0\ge c(\delta_m v_m)^3$。这段时间总长至多 $C\delta_m$。因 $C_m=\tfrac23\int |(\sqrt{P_0})'|^2\dt$，用积分 Cauchy 不等式即得 $C_m\ge c H_m$。平方根的绝对连续性也可由它是两项 $\sqrt{M_j}$ 的欧氏范数看出。
+
+\sect{等号条件}
+在两侧均正的每一连通段上，$Q_m$ 的密度恒为零恰指 $Y_L/Y_R$ 保持常数。若 $Q_m=0$，在两侧均开始以后的任一根处，另一侧也必须为零，否则相邻开段的常数比例无法延至该根。因此两列根在共同的时间尾段重合，各相邻共同根间沿值成比例。单层的两个开段若不交，不能由密度为零断言两根同步，故这里使用整个尾段。
+
+\pp{23\quad 穿零时间的偏差}{不同步时至少有多少额外流出}
+设 $j_0$ 为充分大的固定整数。对 $l\ge m+j_0$ 令
+\[
+       e_l=\frac{Y_L(t_l)}{\delta_l v_l},\qquad
+       d_l^*=\frac{\operatorname{dist}(t_l,\{t:Y_L(t)=0\})}
+                        {\delta_l}.
+\]
+此时两侧均已越过第 $m$ 根。$e_l\asymp d_l^*$，因为二者一致有界，小振幅时由 (6) 沿值的有符号导数模有正下界，且各层沿值的一阶导数有上界。具体地，若 $e_l$ 小，朝振幅减小的方向走至多 $Ce_l\delta_l$ 即遇根。反向比较只须在 $d_l^*$ 小时使用短时 Lipschitz 界。
+
+\lead{定理 J\quad 有与 $m$ 无关的常数 $c>0$，使
+\[
+              Q_m\ \ge\ c\sum_{l\ge m+j_0} H_l(d_l^*)^2 .         \tag{32}
+\]
+左右可以互换。}
+
+在 $Y_L,Y_R$ 同正时，(31) 中 $Q_m$ 的密度是
+\[
+      \frac{Y_LY_R}{Y_L^3+Y_R^3}
+                       (Y_LY_R'-Y_RY_L')^2 .
+\]
+当 $e_l>0$，取 $t=t_l+z\delta_l$，$0<z<\epsilon e_l$，其中 $\epsilon>0$ 是固定小常数。由 (6) 及根处速度，
+\[
+ Y_R\asymp z\delta_l v_l,\quad Y_R'\ge c v_l,\quad
+ Y_L\asymp e_l\delta_l v_l,\quad |Y_L'|\le C v_l .
+\]
+令 $\epsilon$ 足够小，得 $Y_R|Y_L'|\le Y_LY_R'/2$。故密度至少为 $cY_R v_l^2$，此段积分至少为 $c H_l e_l^2$。各段都落在相应根间段内。相加即证。若 $e_l=0$ 则无需估计该项。
+
+\pp{24\quad 结论与限度}{怎样用水平截面检验持续净流失}
+\sect{从四个交点到尾段能量}
+定理 A 至 E 把第 92 稿定理 G 的误差分成可直接相消的端点差和层内的有符号积分。一致一阶极限需要且只需要 $c_l\to0$ 和 $\sum d_l$ 收敛。有界变差则恰好要求 $\sum c_l<\infty$。没有从原始光滑性假定末端处存在这些导数。
+
+定理 F 至 H 说明，将斜率按层或按一族标签近似，再对误差取绝对值，仍会付出同阶代价。$wD$ 的有符号积分只测量两侧流出量之差。要检验净流失，须同时利用流出量的和。
+
+\sect{一个只含内部量与起始图数据的必要条件}
+对 $\Omega_m$ 内的 $S$ 积分。把 (26) 加至末端，用 $\EE_l\to0$ 和定理 I、J 得
+\[
+ \boxed{\displaystyle
+  \EE_m+\iint_{\Omega_m} S\dx\dt-C_m
+         =Q_m\ \ge\ c\sum_{l\ge m+j_0} H_l(d_l^*)^2 .}           \tag{33}
+\]
+左端由零图上的速度、水平截面上的 $u^2,D$ 及内部源项完全确定。它必须非负。若沿某列 $m$ 左端为 $o(H_m)$，则对每个固定 $j\ge j_0$，$d_{m+j}^*\to0$，因为 $H_{m+j}\asymp H_m$。反过来，单有穿零同步仍不保证两侧沿值成比例。
+
+\sect{下一步}
+可从 (30) 的内部表达式给 $C_m$ 作下界，直接同 $\EE_m+\iint S$ 比较。若在任一充分晚层得到严格超过后者的下界，或所得余量小于 (32) 要求的代价，即可导出矛盾。现有同阶估计不能确定这一严格比较。
+
+\lead{本稿没有证明 $\kappa\le19/10$ 时不存在 I 型有限时奇性。持续净流失尚未排除，一维整体光滑性问题仍未解决。}
+\label{end}
+\end{document}

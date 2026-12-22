@@ -8,6 +8,30 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 93 稿　特征交点的有符号能量差与逐层伸缩
+
+[研究稿](wave_1d_corner_balance.pdf)（24 页，[TeX](wave_1d_corner_balance.tex)，[精确核验](verify_wave_1d_corner_balance.py)）。从第 92 稿定理 G 出发，设 $T<\infty,\ \kappa=\limsup_{t\uparrow T}(T-t)\|U_x\|_\infty\le19/10$。固定无限穿零路径的末端，记 $u=|U|$。
+
+**交点误差。** 在早截面从左、右两端向内量标签 $a,b$。记两族特征至交点的流出量之和为 $G(a,b)$。定理 A 至 E 对四个交点作差。在标签矩形 $[0,a]\times[0,h]$ 的时空像 $\mathcal R$ 上有
+
+$$
+ W_h(a)=G(a,h)-G(a,0)-G(0,h)+G(0,0)
+       =\iint_{\mathcal R} S\,\mathrm dx\,\mathrm dt,\qquad S=-2UU_tU_x^2 .
+$$
+
+设右边界第 $l$ 次穿零的速度模为 $v_l$，相应的位置导数为 $J_l$。从第 $m$ 层看到末端，宽 $h$ 的标签带在第 $n$ 层内到达左侧。若 $n-m$ 充分大，$W_h/h$ 的正负变差各自与 $\sum_{l=m}^n J_lv_l^2$ 同阶。有界变差恰好要求这一正项级数收敛。一致收敛的判据见第 13、16、17 页。
+
+**两侧之差与两侧之和。** 设 $D=u_t^2-3u^2u_x^2$。定理 F 至 H 表明，整层的 $\iint u_xD$ 等于左、右流出量之差。任取两族交点，以它的过去截取该层，$D$ 在截后区域的积分非负，交点在该层时恰等于该点的 $\tfrac23u^3$。
+
+**连续多层的穿零偏差。** 记从第 $m$ 张零图到末端的区域为 $\Omega_m$，图上能量为 $\mathcal E_m$。定理 I、J 将两侧流出量之和写成 $C_m+Q_m$。$C_m$ 由水平截面上 $u^2,D$ 的积分恢复，$Q_m$ 度量左右沿值比例的变化。第 24 页式 (33) 给出
+
+$$
+ \mathcal E_m+\iint_{\Omega_m}S\,\mathrm dx\,\mathrm dt-C_m
+      =Q_m\ge c\sum_{l\ge m+j_0} H_l(d_l^*)^2 .
+$$
+
+这里 $H_l=\delta_l^2v_l^3$，$d_l^*$ 是右侧第 $l$ 根到左侧最近根的时间距离除以剩余时间 $\delta_l$。若左端为 $o(H_m)$，则每个固定 $j\ge j_0$ 都有 $d_{m+j}^*\to0$。尚未得到排除持续净流失的严格比较，$\kappa\le19/10$ 下的 I 型奇性仍未排除。
+
 ## 第 92 稿　两族特征的能量分解与末端映射
 
 [研究稿](wave_1d_signed_flux.pdf)（16 页，[TeX](wave_1d_signed_flux.tex)，[精确核验](verify_wave_1d_signed_flux.py)）。从第 91 稿定理 E 出发，仍假设 $T<\infty,\ \kappa=\limsup_{t\uparrow T}(T-t)\|U_x\|_\infty\le19/10$。
@@ -1693,11 +1717,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[九十五页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[九十七页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 92 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 93 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1752,8 +1776,9 @@ $$
 | 如何在同一条路径上提高临界斜率下界 | [第 90 稿](wave_1d_switching.pdf)第 4 至 9 页给出换向不等式和路径超额，第 10 至 14 页定位超限区域并限制最早时刻的比例。 |
 | 换到另一族后怎样控制连续多层 | [第 91 稿](wave_1d_opposite_transfer.pdf)第 2 至 8 页传递负分量并估计原解，第 9 至 15 页比较路径和实际能量。 |
 | 两族能量如何交换，同族能否汇到同一末端 | [第 92 稿](wave_1d_signed_flux.pdf)第 3 至 5 页拆分单层能量，第 6 至 9 页证明末端单射，第 10 至 16 页控制累计通量和光滑截断误差。 |
+| 交点误差和穿零不同步怎样影响能量 | [第 93 稿](wave_1d_corner_balance.pdf)第 4 至 13 页计算混合差和正负变差，第 16 至 20 页分离两侧流出之差，第 21 至 24 页分解两侧之和并证明穿零偏差下界。 |
 
-七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[九十五页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[九十七页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1849,6 +1874,7 @@ $$
 | 90 | [两族特征的换向与穿零代价](wave_1d_switching.pdf)（14 页） | [TeX](wave_1d_switching.tex) | [程序](verify_wave_1d_switching.py) |
 | 91 | [异族特征与连续穿零的能量衰减](wave_1d_opposite_transfer.pdf)（15 页） | [TeX](wave_1d_opposite_transfer.tex) | [程序](verify_wave_1d_opposite_transfer.py) |
 | 92 | [两族特征的能量分解与末端映射](wave_1d_signed_flux.pdf)（16 页） | [TeX](wave_1d_signed_flux.tex) | [程序](verify_wave_1d_signed_flux.py) |
+| 93 | [特征交点的有符号能量差与逐层伸缩](wave_1d_corner_balance.pdf)（24 页） | [TeX](wave_1d_corner_balance.tex) | [程序](verify_wave_1d_corner_balance.py) |
 
 ## 编译与复核
 
@@ -2468,7 +2494,7 @@ python3 verify_wave_1d_folds_rigidity.py
 
 程序核验 44 个符号恒等式、4,096 种相邻层标记和 4,096 组历时取值。内容包括等振幅通量、切线参数映射、沿线速度和流导数、放大极限中的微分恒等式及带权能量。几何、紧性及极限论证见正文。
 
-第 84、87 稿后研判及第 85、86、88 至 92 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
+第 84、87 稿后研判及第 85、86、88 至 93 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
 
 ```sh
 xelatex -halt-on-error 20261217q1_review_84.tex
@@ -2500,6 +2526,9 @@ python3 verify_wave_1d_opposite_transfer.py
 xelatex -halt-on-error wave_1d_signed_flux.tex
 xelatex -halt-on-error wave_1d_signed_flux.tex
 python3 verify_wave_1d_signed_flux.py
+xelatex -halt-on-error wave_1d_corner_balance.tex
+xelatex -halt-on-error wave_1d_corner_balance.tex
+python3 verify_wave_1d_corner_balance.py
 ```
 
 程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。
@@ -2510,7 +2539,9 @@ python3 verify_wave_1d_signed_flux.py
 
 第 92 稿核验两种符号的收支及移动边界通量、伸缩微分式和对数比较，并用 16,384 格整数证书验证每次跨零的损失上界。
 
-[八十七组核验输出](verification.txt)
+第 93 稿核验四角差的指示函数、两族传递式和图上通量、截面积分恢复公式、两侧流出量分解及式 (32) 所用的密度。几何、变差极限与穿零偏差下界由正文证明。
+
+[八十八组核验输出](verification.txt)
 
 ## 一维数值试验
 
