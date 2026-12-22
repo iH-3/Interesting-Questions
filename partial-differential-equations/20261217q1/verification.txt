@@ -1546,3 +1546,8 @@ Logarithms, Jacobian exponent 999/1000 and flux convolution PASS
 Both characteristic laws (20), (24), graph and edge terms (25)-(27) PASS
 Corner inclusion, scale c=H/b for b=r/J, cut (16) and layer signs PASS
 Horizontal reconstruction (30), flux sum (31) and density in (32) PASS
+
+=== verify_wave_1d_tail_moments.py.out ===
+Moment laws (8), speed conversion, weights (19) and energy law (29) PASS
+Variance separation (10) and nonzero-branch identity (30) PASS
+Flux deficit (1), transport (24), both balances (26) and width ratio (31) PASS

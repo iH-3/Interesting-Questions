@@ -2676,4 +2676,77 @@ $M$ 恰在 $P_+P_-<0$ 时为正，在通常能量等式中完全抵消。沿两�
  \end{aligned}
 \]
 分母为零时取零。左端若为 $o(H_m)$，则往后每个固定偏移 $j\ge j_0$ 都有 $d_{m+j}^*\to0$。现有估计尚不能把左端压到右端所需的下界以下，持续净流失和 $\kappa\le19/10$ 下的一维 I 型奇性仍未排除。
+
+\newpage
+\paragraph{第 94 稿\quad 截面矩与两侧穿零同步的能量判据}
+仍设 $T<\infty,\ \kappa\le19/10$，考察第 93 稿式 (33) 的余项
+\[
+             Q_m=\mathcal E_m+\iint_{\Omega_m} S\,\mathrm dx\,\mathrm dt-C_m .
+\]
+记 $s=T-t,\ \tau=\log(T/s)$，共同末端为 $y$，完整截面 $I(t)=[L(t),R(t)]$。两侧的 $u=|U|$ 沿值为 $Y_L,Y_R$，横距为 $W_L=y-L,\ W_R=R-y$。定义
+\[
+ X_j=sY_j/W_j,\qquad A_j=s N_{2,j}/W_j^2,\qquad
+ B_j=s^2 N_{3,j}/W_j^3,\qquad N_{k,j}=\int_t^T Y_j^k\,\mathrm dz .
+\]
+以 $K(t)$ 表示 $t<z<T,\ x\in I(z)$。对 $k=2,3$，取 $\sigma_L=-1,\sigma_R=1$，有
+\[
+ 2N_{k,j}=\int_{I(t)}u^{k-1}\,\mathrm dx+
+  \iint_{K(t)}\big((k-1)u^{k-2}u_t+\sigma_j k u^{k-1}u_x\big)\,\mathrm dx\,\mathrm dz .
+\]
+
+\paragraph{余项为小量的充要条件}
+以 $t_m=T-\delta_m$ 为右侧第 $m$ 根，$H_m=\delta_m^2v_m^3$。写
+\[
+ \mathcal M_m=\sup_{t\ge t_m}(|A_L-A_R|+|B_L-B_R|),\quad
+ \mathcal O_m=\sup_{0<r\le\delta_m}
+      \operatorname{osc}_{r/2\le T-t\le r}\log(W_L/W_R) .
+\]
+第 94 稿定理 A 证明
+\[
+ Q_m=o(H_m)\quad\Longleftrightarrow\quad
+ \mathcal M_m\longrightarrow0\quad\Longleftrightarrow\quad
+ \mathcal O_m\longrightarrow0 .
+\]
+特别地，对 $n\ge m$ 有
+\[
+ C_n\ge\mathcal E_n+\iint_{\Omega_n}S\,\mathrm dx\,\mathrm dt
+                -C H_n\min(\mathcal M_m,\mathcal O_m)^{1/9}.
+\]
+
+\paragraph{方差下界}
+由反复横截穿零，$B_j-A_j^2\ge c>0$。对数时间中
+$\dot A=(2X-1)A-X^2,\ \dot B=(3X-2)B-X^3$。若两侧的矩相等而归一速度不同，则 $(X_L-X_R)^2=12(B_L-A_L^2)$。这一固定间隔与两侧反复穿零、速度差连续不相容。用向前差商定量化，得到 $\sup_{t\ge t_m}|X_L-X_R|\le C\sqrt{\mathcal M_m}$。再用根附近的斜率界及开根间段的导数连续模，得到上述 $C_n$ 下界。
+
+\newpage
+\paragraph{第 94 稿续\quad 由余项反推多层匹配}
+设 $l\ge m+J$，$J$ 充分大且固定。第 9 至 11 页证明
+\[
+ \sup_{t_l\le t\le t_{l+1}}|X_L-X_R|\le C(Q_m/H_l)^{1/4}.
+\]
+先用第 93 稿的偏差下界在时间上配对根。令 $\eta^2=Q_m/H_l$，归一后记左右沿值为 $f,g$，$d$ 为到较近右根的距离。在 $d\ge C\eta$ 上有
+\[
+             \int\frac{(fg'-gf')^2}{d}\,\mathrm dz\le C\eta^2 .
+\]
+积分 $(f/g)'$，再用端点的 Lipschitz 界，得整个根间段上 $f=\lambda_l g+O(\eta)$。在距根 $\sqrt\eta$ 处用二次余量的展开，得到相邻段的比例差。对未来各层求和时，权 $r_l H_l^{-1/4}=\delta_l^{4/3}H_l^{1/12}$ 几何衰减。定理 B 还用另一族的传递式，证明每个固定层数的窗口中两侧特征伸缩倍率之比的对数为 $O(\eta^{1/4})$。在 $Q_m=o(H_m)$ 时，每个放大极限在所有固定窗口上有同一个沿值比例。
+
+\paragraph{直接使用内部源项}
+令 $F_j(t)=\int_t^T Y_j(Y_j')^2\,\mathrm dz$，$E_j=s^4 F_j/W_j^3$。两族能量律给
+\[
+ \begin{aligned}
+ F_L+F_R&=\int_{I(t)}(u_t^2+u^2u_x^2)\,\mathrm dx
+                    +\iint_{K(t)} S\,\mathrm dx\,\mathrm dz,\\
+ F_L-F_R&=2\int_{I(t)}u u_t u_x\,\mathrm dx
+                  +\iint_{K(t)} u_x(u_t^2-3u^2u_x^2)\,\mathrm dx\,\mathrm dz .
+ \end{aligned}
+\]
+定理 C 证明 $Q_m=o(H_m)$ 也等价于 $|A_L-A_R|+|E_L-E_R|\to0$。两侧二次积分一致先迫使极限的根重合，归一流出量的正下界再排除两根之间的分离。
+
+\paragraph{仍未解决的估计}
+横距比判据还可写成一个有符号积分的振幅条件
+\[
+ B_*(t)=\frac{1}{|I(t)|}\iint_{K(t)}u_x\,\mathrm dx\,\mathrm dz
+     =\frac{W_R-W_L}{W_R+W_L},\qquad
+ \lim_{r\downarrow0}\operatorname{osc}_{r/2\le T-t\le r}B_*(t)=0 .
+\]
+目前不能从一般紧支光滑初值推出这一极限。即使获得同步，仍需排除成比例的共同振荡。$\kappa\le19/10$ 下的 I 型奇性尚未排除。
 \end{problemnote}

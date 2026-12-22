@@ -1,0 +1,505 @@
+% !TeX program = xelatex
+% 20261217q1, 第 94 稿. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程：截面矩与两侧穿零同步的能量判据},pdfsubject={20261217q1 截面矩与两侧穿零同步的能量判据}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 94 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 22 日\qquad 截面矩与两侧穿零同步的能量判据}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/767d5421ebfdc8e5afd9634a2b3b9c31903c3356/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dtau}{\,\dd\tau}
+\newcommand{\lasts}{\old{wave_1d_switching}{第 90 稿}}
+\newcommand{\review}{\old{20261217q1_review_87}{第 87 稿后研判}}
+\newcommand{\vlast}{\old{wave_1d_limit_rigidity}{第 89 稿}}
+\newcommand{\lay}{\old{wave_1d_weighted_layers}{第 85 稿}}
+\newcommand{\prior}{\old{wave_1d_opposite_transfer}{第 91 稿}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\prev}{\old{wave_1d_signed_flux}{第 92 稿}}
+\newcommand{\pos}{\operatorname{Var}^{+}}
+\newcommand{\negv}{\operatorname{Var}^{-}}
+\newcommand{\ddm}{\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\corner}{\old{wave_1d_corner_balance}{第 93 稿}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 94}{截面矩与两侧穿零同步的能量判据}
+设 $U_{tt}=U^2U_{xx}$，$U(x,0)=f(x)\in C_c^\infty(\R)$，$U_t(x,0)=0$。问是否总有整体光滑解。本文假定最大光滑时间 $T<\infty$，且
+\[
+              \kappa=\limsup_{t\uparrow T}(T-t)\|U_x\|_\infty
+                     \le 19/10 .
+\]
+固定一条无限穿零路径的末端 $y$。记其完整可达截面为 $[L(t),R(t)]$，左右两边到末端的横距为 $W_L=y-L,\ W_R=R-y$。\corner 第 24 页式 (33) 给出的非负余项为
+\[
+        Q_m=\EE_m+\iint_{\Om_m} S\dx\dt-C_m,\qquad
+                    S=-2UU_tU_x^2 .
+\]
+这里 $\EE_m$ 为第 $m$ 张零图的能量，$\Om_m$ 为该图到末端的区域。$C_m$ 可由水平截面恢复。记右边界第 $m$ 根的剩余时间、穿零速度模为 $\delta_m,v_m$，置 $H_m=\delta_m^2v_m^3$。
+
+\sect{本稿的判据}
+\lead{在同一份原解上，$Q_m=o(H_m)$ 当且仅当
+\[
+   \lim_{r\downarrow0}\ \osc_{\,r/2\le T-t\le r}
+                  \log\frac{W_L(t)}{W_R(t)}=0 .
+\]
+还有一个等价条件，只需比较第 4 页给出的两对二次、三次积分。第 6 至 8 页用它们从下方估计 $C_m$，第 9 至 11 页证明逆向估计。}
+
+若任一条件成立，则每个固定层数的晚期窗口上，两侧穿零时刻渐近匹配，沿值接近同一倍数，特征位置导数在窗口内的增长倍率也渐近相同。第 15 至 17 页证明判据中的三次积分也可换成实际能量。
+
+仅有 $W_L/W_R$ 的双侧界仍不足以应用判据。本稿尚未排除这个比值在固定倍数的时间窗中持续振荡，亦未排除上述 I 型奇性。
+
+\pp{02\quad 从第 93 稿式（33）出发}{在相同的原时刻比较两侧}
+令 $s=T-t,\ \tau=\log(T/s)$，点表示 $\tau$ 导数。仍取 $u=|U|$，分别沿 $L'=u,\ R'=-u$ 取值 $Y_L,Y_R$。本稿 $Y_j$ 总指实际沿值。由共同末端，
+\[
+ W_j(t)=\int_t^T Y_j(z)\,\dd z\quad(j=L,R).
+\]
+记两侧第 $m$ 张零图的交点时刻为 $t_{L,m},t_{R,m}$，写 $t_m=t_{R,m}$，$b_m=\max(t_{L,m},t_m)$。沿用\corner 第 21 至 24 页的
+$\EE_m=\int_{\Gamma_m}|U_t|^2\dx$。在 $C_m$ 中只将两侧各自第 $m$ 根以后的沿值计入，记
+\[
+ P_m=\tfrac23\sum_{j=L,R}Y_j^3\ind_{\{t\ge t_{j,m}\}},\qquad
+ C_m=\tfrac16\int_{t_*}^T\frac{(P_m')^2}{P_m}\dt .
+\]
+$t_*$ 为固定早截面。由该稿定理 I 及式 (33)，
+\[
+ \begin{aligned}
+ C_m&\asymp H_m,\qquad 0\le Q_m\le C H_m,\\
+ Q_m&=\int_{b_m}^T q(t)\dt,\qquad
+ q(t)=\frac{Y_LY_R}{Y_L^3+Y_R^3}(Y_LY_R'-Y_RY_L')^2 .
+ \end{aligned}\tag{1}
+\]
+分母为零处取零。穿零点的导数只需在积分意义下取值。两侧中仅一侧已越过第 $m$ 根时，这一侧的流出量全部进入 $C_m$，不贡献 $Q_m$。
+
+\sect{为何用共同的水平时刻}
+右侧第 $l$ 根附近最近的左侧根，未必也在第 $l$ 张图。以下只在 $b_m$ 以后使用 (1) 的密度。逆向比较允许先向后走固定层数，再在共同时间窗内配对，不预设两侧的图号相同。
+
+\pp{03\quad 统一估计}{每侧横距都与截面长度同阶}
+记 $I_l=[t_l,t_{l+1}]$，$r_l=\delta_l^2v_l$。此处 $I_l$ 是时间段，空间截面记作 $I(t)$。由\prior 式 (22)、(23)，\prev 式 (2) 及\corner 第 3、7 页，对 $t\in I_l$ 有
+\[
+ \begin{gathered}
+ s\asymp\delta_l,\quad |I(t)|\asymp r_l,\quad
+ u\le C\delta_l v_l,\quad |U_t|+|UU_x|\le C v_l,\\
+ r_{l+k}\le C(0.034)^k r_l,\qquad H_{l+k}\le C(0.923)^k H_l
+                 \quad(k\ge0).
+ \end{gathered}\tag{2}
+\]
+任意固定层数内 $\delta,r,v,H$ 分别双向可比。两侧在同一时刻的编号差有界。归一时间取 $\delta_l$，空间取 $r_l$，振幅取 $\delta_l v_l$。每个固定层数的窗口中，两侧的有符号沿值及其导数一致有界，导数有一致 $1/8$ 阶连续模。这用\corner 式 (6) 中的 $U_t,UU_x$ 估计，小振幅处速度改用 $\pm |U|$ 时，乘积在根处为零。归一振幅充分小时，有符号沿值的导数模有正下界。
+
+\sect{根与宽度}
+因此每侧相邻根的归一时间距有正下界。由图号差有界，往未来走固定层数可取到两侧各自的一整个根间段。在任意这样的段上，归一沿值与距两端较近者的归一时间距离可比。事实上在小振幅处沿值单调并以有下界的速率趋向一端的根，其余位置用振幅的正下界即可。
+
+在未来这样一段上积分给出 $W_j$ 的下界，上界用 $W_L+W_R=|I(t)|$。故在 $I_l$ 上
+\[
+         W_j\asymp r_l,\qquad
+     X_j:=sY_j/W_j\le C,\qquad \dot{\log W_j}=-X_j .              \tag{3}
+\]
+$X_j$ 在对数时间中一致 Lipschitz，在开根间段中 $\dot X_j$ 有一致 $1/8$ 阶连续模，直接对商求导可得。固定长度的对数时间窗只涉及有界层数。
+
+\pp{04\quad 二次与三次积分}{把判据写成内部量}
+以 $K(t)$ 表示 $t<z<T,\ x\in I(z)$ 的区域。取 $\sigma_L=-1,\sigma_R=1$。对 $k=2,3$ 定义
+\[
+ N_{k,j}(t)=\tfrac12\left[\int_{I(t)}u^{k-1}\dx+
+    \iint_{K(t)}\left((k-1)u^{k-2}u_t+\sigma_j k u^{k-1}u_x\right)
+                                 \dx\,\dd z\right].              \tag{4}
+\]
+则
+\[
+ N_{k,j}=\int_t^T Y_j^k\,\dd z,\qquad
+        A_j=\frac{s N_{2,j}}{W_j^2},\qquad B_j=\frac{s^2 N_{3,j}}{W_j^3}.
+                                                                    \tag{5}
+\]
+事实上对 $\int_{I(z)}u^{k-1}\dx$ 求导，出现两端的 $-Y_L^k-Y_R^k$。再用 $\int_{I(z)}(u^k)_x\dx=Y_R^k-Y_L^k$ 分离两侧。$u$ 局部 Lipschitz，越根无跳跃。由 (2)，$k=2,3$ 时各层的绝对积分分别至多为 $Cr_l^2/\delta_l$、$Cr_l^3/\delta_l^2$，二者均可求和，因
+\[
+     r_l=\delta_l^{4/3}H_l^{1/3}.
+\]
+同样，末端横段积分趋零。故 (4) 只用了内部一阶量和一个水平截面。
+
+\sect{宽度与矩}
+$A_j,B_j$ 分别是 $sY_j(z)/W_j(t)$ 对概率测度 $Y_j(z)\,\dd z/W_j(t)$ 的一阶、二阶矩。这里 $s=T-t$ 在积分中固定。由 (2)、(3)，
+\[
+          c\le A_j,B_j\le C,\qquad B_j-A_j^2\ge c>0 .             \tag{6}
+\]
+上界由上述求和，下界取第 3 页的完整根间段。在首根附近固定两个分开的短段，归一沿值分别落在两个距离有正下界的正区间内。每段的概率有正下界。对两个独立取值用差的平方的一半表示方差，即得 (6)。
+
+\pp{05\quad 主定理}{三个等价的消失条件}
+定义以下四个尾段上确界。前三个的变量为时间，最后一个的变量为图号。
+\[
+ \begin{aligned}
+ \MM_m&=\sup_{t_m\le t<T}\left(|A_L-A_R|+|B_L-B_R|\right),\\
+ \XX_m&=\sup_{t_m\le t<T}|X_L-X_R|,\qquad
+           h=\log(W_L/W_R),\\
+ \OO_m&=\sup_{0<r\le\delta_m}\osc_{\,r/2\le T-t\le r}h,\qquad
+ \ZZ_m=\sup_{l\ge m} Q_l/H_l .
+ \end{aligned}
+\]
+$\osc$ 表示上确界减下确界。所有量均一致有界。
+\lead{定理 A\quad 存在固定整数 $J$ 和常数 $C$，使充分晚时
+\[
+ \begin{aligned}
+ \MM_m+\OO_m&\le C\XX_m,\qquad
+ \XX_m\le C\min(\MM_m^{1/2},\OO_m^{1/2}),\\
+ \ZZ_{m+J}&\le C\XX_m^{2/9},\qquad
+ \XX_{m+J}\le C\ZZ_m^{1/4}.
+ \end{aligned}\tag{7}
+\]
+因而 $Q_m=o(H_m)$，$\MM_m\to0$，$\OO_m\to0$ 三者等价。}
+
+\sect{判据的内容}
+只用 (4) 的四个积分即可检验两个归一矩是否匹配。也可以完全不用体积分，只比较两个横距在每个剩余时间减半的区间中是否保持近似固定的比例。允许这个比例随时间窗缓慢改变。
+
+取尾段上确界是为了判定整列极限。若只控制某一个 $Q_m$，第 9 至 11 页仍给出该层以后的估计，其中要保留各自的 $H_l$，单层估计不直接给出整个尾段的一致小量。
+
+\pp{06\quad 两个矩为什么足够}{方差排除了另一种分支}
+由 (5) 在对数时间中求导得到
+\[
+       \dot A_j=(2X_j-1)A_j-X_j^2,\qquad
+       \dot B_j=(3X_j-2)B_j-X_j^3 .                               \tag{8}
+\]
+设 $\epsilon=\MM_m$ 充分小。两个矩的导数都一致 Lipschitz，这是 (3)、(6)、(8) 的直接推论。用步长 $\sqrt\epsilon$ 的向前差商，得到导数的左右差至多为 $C\sqrt\epsilon$。$\epsilon=0$ 时直接求导。写 $x=X_L,\ y_1=X_R,\ a=A_L,\ b=B_L$，则
+\[
+ \begin{aligned}
+ |x-y_1|\,|2a-x-y_1|&\le C\sqrt\epsilon,\\
+ |x-y_1|\,|3b-x^2-xy_1-y_1^2|&\le C\sqrt\epsilon .
+ \end{aligned}                                                   \tag{9}
+\]
+若两个乘积都为零而 $x\ne y_1$，则 $(x-y_1)^2=12(b-a^2)$，由 (6) 必有固定正间隔。
+
+\sect{定量分离}
+更一般地，因所有量有界，
+\[
+ |x-y_1|\cdot\left|12(b-a^2)-(x-y_1)^2\right|
+                                      \le C\sqrt\epsilon .        \tag{10}
+\]
+这用 $4(x^2+xy_1+y_1^2)-3(x+y_1)^2=(x-y_1)^2$。若 (6) 中的方差下界为 $c$，则 $|x-y_1|\le\sqrt{6c}$ 时必有 $|x-y_1|\le C\sqrt\epsilon$。在任一未来左根处 $x-y_1\le0$，在任一未来右根处 $x-y_1\ge0$。所以连续函数 $x-y_1$ 在所考察的尾段取过零，无法越过被排除的间隔。得 $\XX_m\le C\sqrt{\MM_m}$。
+
+同一证明只需覆盖当前时刻、其后两侧各一个根以及向前差商所需的时间。故用固定长度的稍大对数时间窗测量矩差，也能控制当前的 $|X_L-X_R|$。
+
+\pp{07\quad 从横距返回截面矩}{不需要时间方向的高阶导数}
+由 $\dot h=X_R-X_L$，得 $\OO_m\le(\log2)\XX_m$。反过来在任意起点用长度至多 $\log2$ 的向前差商估计 $\dot h$。取步长 $\sqrt{\OO_m}$，由导数的 Lipschitz 界得 $\XX_m\le C\sqrt{\OO_m}$。只需对小 $\OO_m$ 作此估计。
+
+\sect{未来积分的稳定性}
+写 $\eta=\XX_m$。由 (2)、(3)、\prior 式 (22)，对 $r\ge0$，以对数时间作自变量有
+\[
+ D_j(r):=\frac{W_j(\tau+r)}{W_j(\tau)}
+       =\exp\left(-\int_0^r X_j(\tau+z)\,\dd z\right)
+       \le C e^{-1.34 r}.
+\]
+当两个时刻落在层内时只需用相邻尺度比较。两个指数之差至多 $r\eta$，从而
+\[
+           |D_L-D_R|\le C r\eta\exp(-1.34r).
+\]
+直接换元得
+\[
+ \frac{s^{k-1}N_{k,j}}{W_j^k}
+   =\int_0^\infty \exp((k-1)r)\,D_j(r)^k X_j(\tau+r)^k\,\dd r .
+\]
+两侧相减后对 $k=2,3$ 的被积函数之差均至多为
+$C\eta(1+r)\exp(-(1+0.34 k)r)$，从而 $\MM_m\le C\XX_m$。
+
+\sect{判据的一项直接推论}
+若 $h(t)$ 在 $T$ 有极限，或在对数时间中的导数平方可积，便有 $\OO_m\to0$。后一项由每个长度为 $\log2$ 的窗口上的 Cauchy 不等式得到。不要求预先知道两边的归一速度是否可比较。仅有 $h$ 有界仍不够。
+\pp{08\quad 估计内部源项与共同部分之差}{从水平截面给出带余量的下界}
+取 $d=\XX_m$ 充分小。由 (3)，在 $I_l$，$l\ge m$ 上
+\[
+ Y_j=\frac{W_j}{s}X_j,\qquad
+ Y_j'=\frac{W_j}{s^2}\left[\dot X_j+(1-X_j)X_j\right].
+\]
+令 $z=\max(X_L,X_R)$。由 (1)、(3)，
+\[
+ q\le C\delta_l v_l^3\min(X_L,X_R),\qquad
+ q\le C\delta_l v_l^3
+       \left(z|\dot X_L-\dot X_R|^2+\frac{d^2}{z}\right).        \tag{11}
+\]
+第二式只用在 $z>0$ 处。确实，除去 $W_LW_R/s^3$ 后，行列式的模至多为 $C(z|\dot X_L-\dot X_R|+d)$。
+
+取 $h_0=d^{8/9}$。若 $z\le C_0 h_0$，用第一式。否则取 $C_0$ 足够大，两个 $X_j$ 在其后长度 $h_0$ 的对数时间段上都严格为正。由第 3 页的导数连续模和向前差商，
+\[
+     |\dot X_L-\dot X_R|\le C(d/h_0+h_0^{1/8})\le C d^{1/9}.
+\]
+两种情形均有 $q\le C\delta_l v_l^3 d^{2/9}$。当 $d=0$ 时直接代入。积分并按 (2) 求和，因 $b_n\ge t_n$，对每个 $n\ge m$ 得到
+\[
+ \boxed{\displaystyle
+ C_n\ \ge\ \EE_n+\iint_{\Om_n}S\dx\dt
+               -C H_n\min\{\MM_m^{1/9},\OO_m^{1/9}\}.}          \tag{12}
+\]
+这证明了 (7) 中从 $\XX$ 到 $\ZZ$ 的估计，且此方向不必平移层号。式 (12) 的误差没有把正负源项分别取绝对值。要让它成为小量，仍须控制矩差或横距比。
+
+\pp{09\quad 从能量差反推两侧匹配}{先配对根，暂不比较图号}
+取 $J$ 充分大且固定。对 $l\ge m+J$，$I_l$ 连同前后固定层数的窗口都在 $b_m$ 以后。窗口取大到包含两侧各自相邻的若干根。按第 3 页的单位归一，记左右沿值为 $f,g$，时间为 $z=(t-t_l)/\delta_l$，右侧两根为 $0,D$，$D\asymp1$。置
+\[
+ \eta_l=(Q_m/H_l)^{1/2},\qquad
+ \mathcal W=f g'-g f' .
+\]
+这里撇为 $z$ 导数。由 (1)，在此窗口上
+\[
+      \int \frac{fg}{f^3+g^3}\mathcal W^2\,\dd z\le\eta_l^2 .     \tag{13}
+\]
+只需处理 $\eta_l$ 足够小的层。若 $g$ 在一点为零，那里 $f=e>0$，取该点之后长度 $\epsilon e$ 的一段。由横截性与统一导数界，在距起点 $r$ 处 $g\asymp r,\ g'\ge c,\ f\asymp e$，且 $|\mathcal W|\ge c e$。故 (13) 左端至少为 $ce^2$。于是 $e\le C\eta_l$。由第 3 页的小振幅估计，距此根 $C\eta_l$ 内存在左根，反向也一样。
+
+相邻根距有统一正下界，因此在稍小窗口内这给出保序的一一配对。特别地 $0,D$ 配到相邻左根 $\alpha,\beta$，有
+\[
+                   |\alpha|+|\beta-D|\le C\eta_l .               \tag{14}
+\]
+两边可能相差一个固定的编号偏移。取 $d(z)=\min(z,D-z)$。由第 3 页，在 $0<z<D$ 且 $d(z)\ge C_1\eta_l$ 的部分有
+$f\asymp g\asymp d(z)$。这里 $C_1$ 足够大。后文所有常数均可不依赖于所配的层。
+
+\pp{10\quad 一个比例怎样越过根}{由行列式转为沿值和速度估计}
+取 $\lambda_l=f(D/2)/g(D/2)$，它在固定的正区间内。在上述中段 (13) 给
+\[
+        \int\frac{\mathcal W^2}{d(z)}\,\dd z\le C\eta_l^2,\qquad
+   \left|\frac{f(z)}{g(z)}-\lambda_l\right|
+     \le C\eta_l\left|\int_{D/2}^{z}d(r)^{-3}\,\dd r\right|^{1/2}
+     \le C\eta_l/d(z).                                           \tag{15}
+\]
+用的是 $(f/g)'=-\mathcal W/g^2$。靠端点两段用 (14) 和 Lipschitz 界，得到
+\[
+              \sup_{[0,D]}|f-\lambda_l g|\le C\eta_l .           \tag{16}
+\]
+
+\sect{根旁有二次余量}
+在任一侧用带符号的斜率 $w$，约定右侧取 $u_x$、左侧取 $-u_x$，这里用归一变量。沿值记为 $Y$，令 $q_1=Y'=u_t-u w$，$p=u_t+u w$，满足
+\[
+ p'=wq_1,\quad p-q_1=2Yw,\quad |w|\le C .
+\]
+从本侧任一根 $z_0$ 向一边积分，若归一速度模为 $v$，便有
+\[
+    Y=v|z-z_0|+O(|z-z_0|^2),\quad
+    Y'=v\sgn(z-z_0)+O(|z-z_0|).                                  \tag{17}
+\]
+在距右根 $\sqrt{\eta_l}$ 处使用 (14)、(16)、(17)，两端配对根的速度模之比为 $\lambda_l+O(\sqrt{\eta_l})$。相邻段共享配对根，故
+\[
+     |\lambda_{l+1}-\lambda_l|
+                    \le C(\sqrt{\eta_l}+\sqrt{\eta_{l+1}}).       \tag{18}
+\]
+若 $\eta_l=0$，(15) 直接给出恒定比例，取单侧导数即可。
+
+\pp{11\quad 全尾段求和}{比例允许逐层变化，误差仍可相加}
+若某层 $\eta_l$ 不够小，就在该层置 $\lambda_l=1$。增大固定常数后 (16)、(18) 对全部 $l\ge m+J$ 成立，因为归一振幅和所选比例有统一上界。对任意 $t\in I_l$，积分 (16)，用 (18) 把后面各层的比例都换成 $\lambda_l$，得到
+\[
+ \begin{aligned}
+ |W_L(t)-\lambda_lW_R(t)|
+ &\le C\sum_{i\ge l} r_i
+       \left(\sqrt{\eta_i}+\sum_{k=l}^i\sqrt{\eta_k}\right)\\
+ &\le C\sum_{k\ge l} r_k\sqrt{\eta_k}
+ \le C r_l(Q_m/H_l)^{1/4}.
+ \end{aligned}                                                   \tag{19}
+\]
+第一步用 (16) 与平凡界的较小者。第二步交换非负和并用 (2)。最后一步特别需要核对层权
+\[
+         r_k H_k^{-1/4}=\delta_k^{4/3}H_k^{1/12}.
+\]
+右端从 $l$ 起的和至多为首项的固定倍数。故后面的 $H_k$ 即使很小，也不要求 $Q_m/H_k$ 全部很小。
+
+\sect{回到一层的两个速度}
+由 (3)、(16)、(19) 得
+\[
+   \sup_{t\in I_l}|X_L-X_R|\le C(Q_m/H_l)^{1/4}
+                       \qquad(l\ge m+J).                          \tag{20}
+\]
+对每个 $l\ge m+J$，在此式把起始层改成 $l-J$，利用 $H_{l-J}\asymp H_l$ 得 $\XX_{m+J}\le C\ZZ_m^{1/4}$。这完成了定理 A 的证明。
+
+\lead{式 (20) 只用一个 $Q_m$。若沿某列 $Q_m=o(H_m)$，则从第 $m+J$ 层起，向后任取固定层数，两个归一速度之差一致趋零。}
+
+\pp{12\quad 连续多层的同步}{在同一时间窗内确定一个比例}
+取任意固定 $k\ge0$，在 $I_l,\ldots,I_{l+k}$ 上用第 $l$ 层的单位归一。设 $l\ge m+J$，$\eta=(Q_m/H_l)^{1/2}$ 充分小。常数可依赖 $k$。以下将各层沿值统一记作 $f,g$。
+\lead{定理 B\quad 在所取窗口中，两侧的根按时间配对，归一时差为 $O(\eta)$。取 $\lambda=W_L(t_l)/W_R(t_l)$，则
+\[
+ \sup |f-\lambda g|+\sup |W_L/W_R-\lambda|
+            \le C_k\sqrt{\eta}.
+                                                                    \tag{21}
+\]
+各对根的左、右速度模之比也是 $\lambda+O_k(\sqrt{\eta})$。对任意子时段 $[t',t'']$，沿两条边界从 $t'$ 到 $t''$ 的同族流位置导数 $J_L,J_R$ 满足
+\[
+                |\log(J_L/J_R)|\le C_k\eta^{1/4}.                \tag{22}
+\]}
+配对允许端点附近的对应根在窗口外侧。由 (14)、(17)、(18)、(19)，各层所取 $\lambda_i$ 和相应速度比均与 $\lambda$ 相差 $O_k(\sqrt\eta)$，且任一时刻的横距比满足同样的界。用 (16) 即证 (21)。下面证明斜率估计，它需要用方程传递另一族的导数。
+
+\sect{单个根间段}
+只需研究第 10 页的 $[0,D]$，仍用该页的记号，取 $c_0=\lambda_l$。由 (15)、(16)，在 $d\ge h_0=\sqrt\eta$ 有
+\[
+        |f'-c_0g'|\le C(\eta+|\mathcal W|)/d,\qquad
+                    \int \mathcal W^2/d\,\dd z\le C\eta^2 .      \tag{23}
+\]
+对 $\eta>0$ 充分小，这一段位于两个根间开段的交集内。
+
+\pp{13\quad 另一族导数的传递}{两侧特征的伸缩倍率}
+用 $p_f,p_g$ 表示第 10 页对 $f,g$ 定义的 $p$。由该页的传递式，
+\[
+        \left(\frac{p}{\sqrt Y}\right)'
+                   =-\frac{(Y')^2}{2Y^{3/2}} .                   \tag{24}
+\]
+初端 $z=h_0$，有 $p_f-c_0p_g=O(h_0)$，因为两根相距 $O(\eta)$、速度比误差 $O(\sqrt\eta)$，且各自的 $p'$ 有界。用 $|f-c_0g|\le C\eta$，得到
+\[
+        |p_f/\sqrt f-\sqrt{c_0}\,p_g/\sqrt g|
+                        \le C(\sqrt{h_0}+\eta h_0^{-3/2}).
+\]
+从这里积分 (24)，两导数之差的绝对积分由 (23) 至多为
+\[
+ C\int_{h_0}^{D-h_0}(\eta+|\mathcal W|)d^{-5/2}\,\dd z
+                   \le C\eta h_0^{-3/2}.
+\]
+含 $\mathcal W$ 的项用 Cauchy 不等式，另一因子的平方积分为 $\int d^{-4}\,\dd z$。乘回 $\sqrt f$ 得 $|p_f-c_0p_g|\le C\eta^{1/4}\sqrt d$，其中还用了 $\eta/d\le\eta^{1/4}\sqrt d$。
+
+\sect{还原斜率}
+由 $2Y w=p-Y'$，
+\[
+ |w_f-w_g|\le C\left(\eta^{1/4} d^{-1/2}
+                           +(\eta+|\mathcal W|)d^{-2}\right).
+\]
+积分后至多为 $C(\eta^{1/4}+\eta/h_0)$。两端删去的短段用斜率界，另付 $O(h_0)$。恢复物理单位，此积分正是 $\int|u_x(L,t)+u_x(R,t)|\dt$。由流导数公式即得 (22)。当 $\eta=0$ 时可在各估计中用任意小的正上界再取极限。
+
+\pp{14\quad 同步极限的约束}{极限中的比例不能逐层重选}
+若 $Q_m/H_m\to0$，在任意趋向末端的右根序列 $t_l$ 上，以第 $l$ 层单位放大，横坐标中心取共同末端 $y$。由 (2)、(3) 可先取子列使
+\[
+                     W_L(t_l)/W_R(t_l)\longrightarrow c_*>0 .
+\]
+对任意固定前后层数，可将第 12 页的起算层移到该窗前面 $J$ 层。由于固定层距的 $H$ 可比，(21) 在整个窗口成立，比例仍趋于 $c_*$。因此对角取极限后，在所有这些窗口上同时有
+\[
+    Y_L=c_*Y_R,\qquad y-L=c_*(R-y) .                             \tag{25}
+\]
+这里沿用原记号表示归一后的量。归一后的 $y$ 为零。若取有符号解，两侧的相对符号在开根间段上固定，且横截穿零使两者同时变号。故有符号比例为同一个 $c_*$ 或 $-c_*$。这不要求原解在所有子列上有同一个比例。
+
+\sect{非零段中的一阶数据}
+在每个开根间段中，(24) 使
+$p_L/\sqrt{Y_L}-\sqrt{c_*}\,p_R/\sqrt{Y_R}$ 恒定。由
+$p-Y'=O(Y)$，它在共同根端趋于零。因此
+\[
+     u_t(L,t)=c_*u_t(R,t),\qquad u_x(L,t)=-u_x(R,t) .
+\]
+上述一阶极限可直接由第 3 页的连续模在任一紧的非零子段取得，因该处能用 $u u_x$ 除以 $u$。两侧的相应伸缩倍率由 (22) 相同。
+
+\lead{这些结论只给出特征边界上的数据。尚未得到 $c_*=1$，也不能用一条特征上的数据直接证明整个区域反射对称。第 89 稿的唯一性使用的是一段横截零图上的数据。}
+
+\pp{15\quad 用能量替代三次积分}{怎样直接检验内部源项}
+取同一水平时刻 $t$，定义
+\[
+ F_j(t)=\int_t^T Y_j(Y_j')^2\,\dd z,\qquad
+ E_j(t)=s^4 F_j(t)/W_j(t)^3,\qquad j=L,R .
+\]
+它们不从第 $m$ 张图起算。设 $e=u_t^2+u^2u_x^2$，$D_0=u_t^2-3u^2u_x^2$。由\corner 式 (24)，
+\[
+ \begin{aligned}
+ F_L+F_R&=\int_{I(t)}e\dx+\iint_{K(t)} S\dx\,\dd z,\\
+ F_L-F_R&=2\int_{I(t)}u u_tu_x\dx
+                      +\iint_{K(t)}u_xD_0\dx\,\dd z .
+ \end{aligned}\tag{26}
+\]
+确实，从 $t$ 到末端分别积分两族的平方律，末截面项由 (2) 趋零。各侧从一个未来完整根间段得到流出下界，故 $F_j\asymp H_l$ 于 $I_l$。由 $r_l^3=\delta_l^4 H_l$ 得 $0<c\le E_j\le C$。
+
+\lead{定理 C\quad 在定理 A 中，可将 $\MM_m\to0$ 改成
+\[
+         |A_L-A_R|+|E_L-E_R|\longrightarrow0\quad(t\uparrow T).
+                                                                    \tag{27}
+\]
+其中 $A_j$ 由 (4) 取 $k=2$ 得到，$E_j$ 用 (26) 计算。}
+
+\sect{必要性}
+设 $l\ge m+J$。在 $I_l$ 上，从任意时刻积到该段末端，左、右流出量的差（右项先乘 $\lambda_l^3$）至多为 $C H_l\sqrt{\eta_l}$。确实，归一后 $|f-c_0g|\le C\eta_l$，且 $\int|f'-c_0g'|\le C\sqrt{\eta_l}$，后者在两端用有界性，中间用 (23) 及 Cauchy 不等式。若 $\eta_l$ 大，直接用平凡界。
+
+\pp{16\quad 定理 C 的证明}{二次积分先排除单侧穿零}
+对第 15 页的误差使用 (19) 的求和论证，改用权 $H_i$。由于
+$\sum_{i\ge l}H_i^{3/4}\le C H_l^{3/4}$，得到
+\[
+ \sup_{t\in I_l}|F_L-\lambda_l^3 F_R|
+     \le C H_l(Q_m/H_l)^{1/4},\qquad
+ \sup_{t\in I_l}|E_L-E_R|\le C(Q_m/H_l)^{1/4}.                    \tag{28}
+\]
+第二式还用了 (19)。取 $m=l-J$，再用定理 A，得必要性。
+
+\sect{反设 (27) 成立而 $\XX_m$ 不趋于零}
+取一列趋于正无穷的对数时刻，使 $|X_L-X_R|$ 在该处有固定正下界。平移这列时刻到零，在任意紧窗上取极限。记两个 $X$ 的极限为 $x_1,x_2$，共同的 $A,E$ 极限为 $a,e_0$。紧性来自第 3 页及 (8) 和下式
+\[
+ \dot E_j=(3X_j-4)E_j-X_j Z_j^2,\qquad
+                   Z_j=\dot X_j+X_j-X_j^2 .                     \tag{29}
+\]
+这是由 $F_j'=-Y_j(Y_j')^2$ 得到的，导数在根外有界。式 (8) 以连续右端传递，故 $a$ 连续可微。式 (29) 在两侧均正的每个紧子段上由导数的连续模传递，且 $e_0\ge c$。
+
+两边的极限都有向两端延伸的离散根列。在根处有形如 $\alpha|\tau-\tau_0|+O(|\tau-\tau_0|^2)$ 的展开，$\alpha\ge c$。这由 (17)、(3) 及对数时间中的根距上下界得到，小振幅处的横截性排除额外的零点。若某根只有一侧为零，则其邻域内 $x_1\ne x_2$，相减 (8) 得 $2a=x_1+x_2$。右端有非零的单侧导数跳跃，与左端连续可微矛盾。
+
+\pp{17\quad 用能量阻止比例分离}{共同根之间仍须一致}
+取极限中任意两个相邻共同根。因 $a\ge c>0$，在首根后的一段内不可能有 $2a=x_1+x_2$，故 $x_1=x_2$。若随后有不相等的点，设 $\tau_0$ 为本开段内这些点的下确界。记
+\[
+                   m_0=(x_1+x_2)/2,\qquad d=(x_1-x_2)/2 .
+\]
+此处 $d(\tau_0)=\dot d(\tau_0)=0$，因为两者在正值开段中连续可微，且此前已相等。
+
+\sect{在 $d\ne0$ 的开集上计算}
+由 (8) 有 $m_0=a$ 以及
+\[
+           \dot m_0=m_0^2-m_0-d^2 .
+\]
+所以 (29) 中两个 $Z$ 的平均和半差为
+\[
+        P=-2d^2,\qquad B=\dot d+(1-2m_0)d .
+\]
+将两份 $e_0$ 的微分式相减，在这个开集上除以 $2d$ 得
+\[
+             3e_0=P^2+B^2+2m_0PB/d
+                    =4d^4+B^2-4m_0 d B .                         \tag{30}
+\]
+沿 $d\ne0$ 的点趋向 $\tau_0$。右端趋于零，与 $e_0\ge c$ 矛盾。故相邻根之间处处相等。根列向两端延伸，遂有 $x_1=x_2$ 在全轴成立，违背取列时的正下界。这就证明了定理 C。
+
+\lead{式 (27) 是与内部源项直接有关的充要条件。二次积分匹配把两个速度限制在相等或互补两种情形。两族实际能量的正下界排除了从相等情形转入另一情形。证明没有要求端点流出量的差趋于零，比较时须分别除以各自的横距三次方。}
+
+\pp{18\quad 剩下的空间问题}{把能量小量化为有符号积分的振幅}
+定义
+\[
+        B_*(t)=\frac1{|I(t)|}\iint_{K(t)}u_x\,\dd x\,\dd z .
+\]
+直接横向积分，再沿两侧积分，得到
+\[
+       B_*=\frac{W_R-W_L}{W_R+W_L}=-\tanh(h/2).                   \tag{31}
+\]
+因 (3) 给出 $|h|\le C$，此变换在所需范围内双向 Lipschitz。因此定理 A 中 $\OO_m\to0$ 也等价于
+\[
+           \lim_{r\downarrow0}\osc_{r/2\le T-t\le r} B_*(t)=0 .
+                                                                    \tag{32}
+\]
+只有一项有符号的斜率积分。不须先知道该积分归一后是否有唯一极限。
+
+\sect{若余项不小}
+若存在 $\epsilon>0$ 和 $m_i\to\infty$ 满足 $Q_{m_i}\ge\epsilon H_{m_i}$，则在各 $t_{m_i}$ 之后的固定层数内必有一个剩余时间减半的窗口，使 $B_*$ 的振幅至少为 $c_\epsilon>0$。事实上由 (1)、(2) 可先选固定 $k$，使 $t_{m_i+k}$ 后的贡献至多为 $\epsilon H_{m_i}/2$。在前 $k$ 层用第 8 页的局部估计，得到 $|X_L-X_R|$ 在该段或其后一单位对数时间内有固定正下界。由 $\dot h=X_R-X_L$ 及一致 Lipschitz 界，$h$ 在某段长度至多 $\log2$ 的时间内有固定振幅。再用 (31) 即证。
+
+\sect{下一步}
+式 (12) 与 (32) 把需要的上界落实为同一空间积分在相邻时刻的变化。已有斜率和宽度界直接给出的只是 $B_*$ 有界。仍须排除上述固定振幅的反复出现。即使 (32) 成立，第 14 页所述的成比例共同振荡也还需要独立排除。
+
+\lead{本稿尚未从任意紧支光滑初值推出 $Q_m=o(H_m)$。$\kappa\le19/10$ 下的 I 型有限时奇性和一维整体光滑性问题仍未解决。}
+\label{end}
+\end{document}
