@@ -1573,3 +1573,10 @@ Characteristic chart, mixed potential and upper comparison PASS
 Positive model kernel and boundary identity PASS
 Signed rays and quadratic defect balance PASS
 23 symbolic equalities verified
+
+=== verify_wave_1d_section_defect.py.out ===
+Comparison, section constraint, time budget and ray equations PASS
+Centered transport through order four PASS
+Root chart and first-order system PASS
+Fourier columns, crossing matrix and physical variances PASS
+56 exact symbolic equalities verified

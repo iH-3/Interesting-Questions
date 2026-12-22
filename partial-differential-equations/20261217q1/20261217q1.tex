@@ -2836,4 +2836,31 @@ $\dot A=(2X-1)A-X^2,\ \dot B=(3X-2)B-X^3$。若两侧的矩相等而归一速度
  V_{tt}=\partial_x(V^2 V_x)-2V V_x^2-2\operatorname{sgn}(V)D,\qquad D\ge0 .
 \]
 第 16 页给出 $D$ 与时间导数平方的弱极限之间的等式。弱平方界尚不足以直接删去 $D$，一维整体光滑性及 $\kappa\le1.9$ 的目标仍未解决。
+\newpage
+\paragraph{第 98 稿\quad 单次回返的截面判据与放大极限的缺陷传递}
+在 $U\ne0$ 处置 $u=|U|,\ k=|u_x|,\ \ell=u_t/u$，在 $k>0$ 处令 $L=\partial_t+\operatorname{sgn}(u_x)u\partial_x$。对固定 $a\le1/3$ 只测量
+\[
+ \Sigma_a=\left\{U\ne0,\ k>0,\ \ell=ak,\
+                  Lk\le\frac{a(1+a)}{1-a}k^2\right\}.
+\]
+若解在 $[0,T)$ 光滑，$T<\infty$，定理 A 证明
+\[
+ \boxed{\text{能延拓过 }T\quad\Longleftrightarrow\quad
+ \limsup_{t\uparrow T}(T-t)\sup_{\Sigma_a(t)} k<\frac1{1-a}.}
+\]
+空集上确界取零。取 $a=0$ 就只需考察 $U_t=0$ 且 $Lk\le0$ 的非零点。
+
+\paragraph{为何同一判据覆盖全部情形}
+若 $T$ 是最大时间，第 90 稿的同一条无限穿零比较路径在第 $j,j+1$ 两根之间必有一点 $B_j(a)\in\Sigma_a$ 满足
+\[
+              (t_{j+1}-t(B_j(a))) k(B_j(a))>1/(1-a).
+\]
+从后根向过去走到首次 $\ell=ak$，令 $m=k-\ell,\ z=k/m$。这一段有 $(1/m)'\le1-z(3-2z)$ 且 $0\le z\le3/2$。由此得上式。定理 B 将一维整体性等价地写成第 4 页的级数发散条件，取 $a=0$ 即可，不依赖未定的奇时。
+
+\paragraph{两种尺度下的共同结论}
+第 97 稿的平方缺陷 $D$ 为两族归一化特征分量方差之和的四分之一。非零区内各族中心化分布沿特征按指数权重演化。一般横截零图上的两侧迹满足
+\[
+ (3-2\sqrt2)D^{\rm in}\le D^{\rm out}\le(3+2\sqrt2)D^{\rm in}.
+\]
+因此若在一个全空间开时间带内 $D=0$，则全域 $D=0$。第 17 页另排除在一段开时间内全空间一致、定号且具有非零常加速度的极限。尚未对一般初值证明级数发散，$\kappa\le1.9$ 的目标也未完成。
 \end{problemnote}

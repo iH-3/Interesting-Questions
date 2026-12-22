@@ -1,0 +1,433 @@
+% !TeX program = xelatex
+% 20261217q1, 第 98 稿. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程：单次回返的截面判据与放大极限的缺陷传递},pdfsubject={20261217q1 单次回返的截面判据与放大极限的缺陷传递}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 98 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 22 日\qquad 单次回返的截面判据与放大极限的缺陷传递}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/c55ccae83a2dbde24c0418d508cd6f54ffb980be/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dtau}{\,\dd\tau}
+\newcommand{\lasts}{\old{wave_1d_switching}{第 90 稿}}
+\newcommand{\ret}{\old{wave_1d_return}{第 16 稿}}
+\newcommand{\lay}{\old{wave_1d_weighted_layers}{第 85 稿}}
+\newcommand{\two}{\old{wave_1d_two_families}{第 87 稿}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\prev}{\old{wave_1d_single_crossing}{第 95 稿}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\nest}{\old{wave_1d_nested_crossing}{第 96 稿}}
+\newcommand{\paths}{\old{wave_1d_path_compactness}{第 88 稿}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\recent}{\old{wave_1d_truncated_slope}{第 97 稿}}
+\newcommand{\scat}{\old{wave_1d_zero_scattering}{第 49 稿}}
+\newcommand{\rig}{\old{wave_1d_limit_rigidity}{第 89 稿}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 98}{单次回返的截面判据与放大极限的缺陷传递}
+设 $U_{tt}=U^2 U_{xx}$，$U(x,0)=f(x)\in C_c^\infty(\R)$，$U_t(x,0)=0$。一维解能否总是整体光滑？设它在 $[0,T)$ 光滑，$0<T<\infty$，暂不要求 $T$ 为最大时间。在 $U\ne0$ 处写
+\[
+ u=|U|,\qquad k=|u_x|,\qquad \ell=u_t/u,\qquad
+ L=\partial_t+\sgn(u_x)u\partial_x\quad(k>0).
+\]
+只在下列集合上测量 $k$，空集的上确界取零。
+\[
+ \Sigma_0=\{U\ne0,\ k>0,\ U_t=0,\ Lk\le0\},\qquad
+ M_0(t)=\sup_{x:(x,t)\in\Sigma_0} k(x,t).
+\]
+\lead{定理 A\quad 不预设任何 I 型界。以下三个命题等价。
+\begin{enumerate}
+ \item 解能光滑延拓过 $T$。
+ \item $M_0$ 在 $T$ 的某个左邻域有界。
+ \item $\displaystyle\limsup_{t\uparrow T}(T-t)M_0(t)<1$。
+\end{enumerate}
+若不能延拓，则在同一条无限穿零路径的每对相邻根间都有一点 $B_j\in\Sigma_0$，且
+\[
+                \sum_{j\ge N}\frac1{k(B_j)}<T-t_N .             \tag{1}
+\]
+这里 $t_j$ 为该路径的第 $j$ 根时刻。}
+
+第 2 至 5 页给出这一规约和 $1.9$ 所要求的额外限制。第 6 至 17 页处理两种放大尺度共同的困难，证明一阶导数的平方缺陷不能在横截零图上单侧产生或消失。原题尚未解决。
+
+\pp{02\quad 原解上的选择}{所有层和所有比值可以共用一条路径}
+若 $T$ 为有限最大时间，由\ret 第 23、24 节，有一条固定竖线在 $T$ 前无限次穿零。初始零点上方为静止线，其余根都横截。允许路径指满足 $|X'|\le |U(X,t)|$ 的绝对连续曲线。取\lasts 第 5、6 页的同一条无限穿零比较路径。复述所用的选择原则。
+
+从一根向过去走，取向过去增加的时间 $s$，令
+\[
+             m=k-\ell,\qquad F_0(m,k)=-m^2+3mk-2k^2 .
+\]
+在每个无零紧段上 $m$ 沿路径局部绝对连续，且
+\[
+ \frac{\dd m}{\dd s}\ge F_0(m,k),\qquad
+ \frac{\dd m}{\dd s}= F_0(m,k)\ \text{在 }k>0\text{ 时}.          \tag{2}
+\]
+事实上 $m$ 是 $-\ell\pm u_x$ 的较大者。网格步首选传递该分量的特征，步末重取较大值只会增加它。紧段上一致连续性使网格求和误差趋零。两分量分离时，在小邻域内整段选择固定，沿原时间即为 $L$。直接微分得
+\[
+          L(\ell-k)=-\ell(\ell+k),\qquad
+          F_0(m,k)=-\ell(\ell+k).
+\]
+平手处只用不等式，不能预设每次换向都光滑。
+
+\sect{为什么可以同时选取}
+从固定竖线上任意晚的根逆行，向未来接回竖线。每个固定编号的根均在可接无限延续的紧集 $E_j$ 中，见\paths 第 3 页。因此在 $[0,T)$ 的紧段作对角选择，根不丢失，(2) 由积分形式保留。若只考察单次实际回返，从指定上端根逆行即可。由\prev 第 2 页，上一根必遇到，编号减一。沿任一这样的开段，$m$ 在向过去的起点趋于正无穷，在终点趋于负无穷。
+
+\pp{03\quad 一族精确截面}{将测量限制在一条等式和一条单侧不等式上}
+固定任意实数 $a\le1/3$。在 $t_j<t<t_{j+1}$ 上取 $s=t_{j+1}-t$。从 $s=0$ 向过去，取 $\ell-ak$ 第一次为零处，记为 $B_j(a)$。在此之前 $\ell-ak<0$，故
+\[
+       m>(1-a)k,\qquad 0\le z:=k/m<1/(1-a)\le3/2 .
+\]
+由 (2)，$(1/m)'\le1-z(3-2z)\le1$，而 $1/m(0+)=0$。故 $m\ge1/s$ 一直到达该点。特别地，终点 $m=(1-a)k>0$，所以 $k>0$。
+
+\sect{首次到达还限制了斜率的导数}
+在该点附近沿原时间走的是 $L$，且 $L(\ell-ak)\le0$。由第 2 页的等式，得到
+\[
+ B_j(a)\in \Sigma_a:=
+ \left\{U\ne0,\ k>0,\ \ell=ak,\
+        Lk\le\frac{a(1+a)}{1-a}k^2\right\}.                       \tag{3}
+\]
+设 $s_j(a)=t_{j+1}-t(B_j(a))$。由 $z$ 连续，终点以前 $z(3-2z)$ 在一小段上严格为正，包括 $a=1/3$ 时。因而
+\[
+             s_j(a)\,k(B_j(a))>\frac1{1-a}.                     \tag{4}
+\]
+取 $a=0$ 并用 $s_j(0)<t_{j+1}-t_j$，即得 (1)。
+
+\lead{以 $M_a(t)=\sup_{\Sigma_a(t)} k$ 代替 $M_0(t)$，定理 A 对每个固定 $a\le1/3$ 都成立，第三项的常数改成 $1/(1-a)$。}
+确实，能延拓则全空间斜率在紧时段有界。反之若不能延拓，记 $b_j=t(B_j(a))$。由 (4) 有
+\[
+                 (T-b_j)M_a(b_j)>1/(1-a),\qquad b_j\uparrow T .
+\]
+故上极限至少为 $1/(1-a)$。$a=0$ 时也可删去 $Lk\le0$，等价性仍成立。
+
+\pp{04\quad 不依赖未知奇时的表述}{用逐层解定义一个数列}
+可把定理 A 写成一个关于初值的级数判据。略去零解。由\ret 的逐层构造，在 $O=\{f\ne0\}$ 上定义各张零图 $\gamma_j(x)$。即使全空间解先在别处终止，任一固定层及其内部斜率仍由逐层解定义。给定正整数 $H$ 和固定 $a\le1/3$，记
+\[
+ K_j(H,a)=\sup\{k(x,t):(x,t)\in\Sigma_a,\ x\in O,\
+               \gamma_j(x)<t<\gamma_{j+1}(x),\ t\le H\}.
+\]
+每项有限。确实只涉及 $\{\gamma_1\le H\}\Subset O$ 上的固定有限层，见\paths 第 3 页。没有所需点时取零。
+\lead{定理 B\quad 固定任意一个 $a\le1/3$ 即可。一维给定初值的解整体光滑，当且仅当对每个正整数 $H$ 都有
+\[
+                      \sum_{j=1}^\infty \frac1{1+K_j(H,a)}
+                               =\infty .                          \tag{5}
+\]}
+
+若解整体光滑，最早零点时刻 $\min_O\gamma_j\to\infty$，固定 $H$ 的各项最终等于一。若最大时间 $T$ 有限，取 $H>T$。用 (4) 中同一条路径给出的点，逐项有
+\[
+ \frac1{1+K_j(H,a)}
+    <(1-a)(t_{j+1}-t_j),\qquad
+ \sum_{j\ge N}\frac1{1+K_j(H,a)}<(1-a)(T-t_N).
+\]
+这证明了两向蕴含。具体地，只要对每个 $H$ 都能在某个调和级数发散的层号集上证明 $K_j(H,0)\le C_H j$，即可排除有限时失效。无须给其余层任何增长界。由\ret 第 29 至 32 节，为判定所有初值，只须在支集为单个闭区间、内部严格为正的光滑初值上证明 (5)。
+
+\pp{05\quad 数值目标对应的限制}{一段从零点到指定截面的时间分配}
+取 $a=1/3$。记 $s_*=s_j(1/3),\ k_*=k(B_j(1/3))$，沿第 3 页的同一段令
+\[
+ e(s)=\frac{m'-F_0(m,k)}{m^2}\ge0,\qquad
+ \mathcal A_j=\frac1{s_*}\int_0^{s_*}
+                  \big[z(3-2z)+e(s)\big]\,\dd s .
+\]
+$e$ 几乎处处只可能在 $k=0$ 时非零。对 $(1/m)'$ 从正下端点积分再令下端点趋零，得到无损失的恒等式
+\[
+             1-\mathcal A_j=\frac{3}{2s_* k_*}>0 .               \tag{6}
+\]
+这里 $z$ 只用沿值 $k,\ell$ 即可算出。设 $T<\infty$ 为最大时间，
+$\kappa=\limsup_{t\uparrow T}(T-t)\|U_x(t)\|_\infty\le 19/10$，令 $\delta_{j+1}=T-t_{j+1}$。因 $(s_*+\delta_{j+1})k_*\le19/10+o(1)$，必有
+\[
+ \limsup_{j\to\infty}
+ \left(\mathcal A_j+\frac{15}{19}\frac{\delta_{j+1}}{s_*}\right)
+                 \le \frac4{19}.                                 \tag{7}
+\]
+事实上比值 $\delta_{j+1}/s_*$ 由 (4) 已有界。对 $1/2\le z\le1$，$z(3-2z)\ge1$，故这些时刻所占比例也至多为 $4/19+o(1)$。
+
+\sect{规约的范围}
+(5) 覆盖全部情况。(7) 只在 $1.9$ 的目标下使用，给出了一个充分的反证目标，即在某个子列上迫使括号的上极限严格大于 $4/19$。尚未证明该不等式。以下研究用放大极限检验这些条件时，如何判断平方项在零图两侧有无损失。不会假设所选的截面点本身具有双侧紧性。
+
+\pp{06\quad 定理 C}{平方缺陷何时可以从整个极限方程中删去}
+取\recent 定理 E 任一种尺度的序列 $V_n\to V$，时间区间记为 $I$。两种选择共同满足第 97 稿第 15 页的局部界。由该稿式 (18)，有局部有界的 $D\ge0$，在 $\{V=0\}$ 上取零，满足
+\[
+ \begin{aligned}
+ V_{tt}&=\partial_x(V^2V_x)-2VV_x^2-2\sgn(V)D,\\
+ V_{n,t}^2&\ \overset{*}{\rightharpoonup}\ V_t^2+|V|D .
+ \end{aligned}                                                     \tag{8}
+\]
+在 $\{V\ne0\}$ 上令 $u=|V|,\ u_n=|V_n|$。定义沿速度 $\sigma u$ 传递的量及其方差
+\[
+ A_{\sigma,n}=\frac{u_{n,t}-\sigma u_n u_{n,x}}{\sqrt{u_n}},
+ \qquad e_\sigma=\overline{A_\sigma^2}-\overline{A_\sigma}^{\,2}.
+\]
+上划线表示局部弱星极限，必要时取公共子列。
+
+\lead{有 $4D=e_++e_-$。在任一非零区域中，各 $e_\sigma$ 沿本族特征保持为零或保持为正。在任一横截零图上，两侧的物理方向迹满足
+\[
+ e_+^{\rm out}-e_-^{\rm out}=e_+^{\rm in}-e_-^{\rm in},\qquad
+ (3-2\sqrt2)D^{\rm in}\le D^{\rm out}\le(3+2\sqrt2)D^{\rm in}.    \tag{9}
+\]
+这里按原时间区分入射与出射。特别地，只要 $D$ 在某个非空开时间段的全空间上几乎处处为零，便在整个 $\R\times I$ 上几乎处处为零。}
+
+第 7 至 9 页证明非零区域的传递。第 10 至 15 页将\scat 的两族振荡计算推广到这里的非水平图，均值可以随位置变化。第 16 页证明全时段结论。式 (9) 是迹之间的关系，不能把它解释成对零集上任意指定函数值的约束。
+
+\pp{07\quad 非零区}{两族分量的振荡在同一点相互独立}
+在紧含于非零区的矩形中写 $A=A_+,\ B=A_-$，以下计算时省略近似下标。用 $D_\pm=\partial_t\pm u\partial_x$，有
+\[
+ D_+ A=-\frac{B^2}{2\sqrt u},\qquad
+ D_- B=-\frac{A^2}{2\sqrt u},\qquad u_x=\frac{B-A}{2\sqrt u}.       \tag{10}
+\]
+这些量在该矩形中一致有界。取所有单项式的公共弱星子列。用有理系数多项式的可数性、正性和一致逼近，在几乎每点得到一个支于固定紧方形的概率分布，期望记为 $\langle\cdot\rangle$。在可数个矩形上作对角选择。
+
+\sect{乘积为何分解}
+任取光滑 $\phi,\psi$。令两个时空向量为 $(f,g)=(\phi(A),u\phi(A))$、$(p,q)=(\psi(B),-u\psi(B))$。由 (10) 两者的散度一致有界。行列式 $fq-gp$ 弱收敛至两个极限向量的行列式。为说明这一点，取内部竖线 $x=x_0$，令 $H=\int_{x_0}^x f(z,t)\,\dd z,\ J=H_t+g$。因 $J_x=f_t+g_x$ 有界且 $J(x_0,t)=g(x_0,t)$，$J,H_t$ 均有界。于是 $H$ 沿子列一致收敛，而
+\[
+ fq-gp=\partial_x(Hq)+\partial_t(Hp)-H(p_t+q_x)-Jp .
+\]
+最后一项可先对 $p$ 作宽度 $\epsilon$ 的空间光滑化。因 $J_x$ 有界，此项对紧支测试的误差为 $O(\epsilon)$。固定 $\epsilon$ 时光滑化的 $p$ 时间导数也有界，故可取极限再令 $\epsilon\to0$。这就证明了行列式结论。
+
+消去共同因子 $-2u$，得 $\langle\phi(A)\psi(B)\rangle=\langle\phi(A)\rangle\langle\psi(B)\rangle$。由连续逼近，两分量的联合分布为乘积。再由 $A-B=-2\sqrt u\,u_x$ 及\recent 第 16 页的 $\mu$ 公式得 $e_++e_-=4D$。
+
+\pp{08\quad 方差的输运}{整份中心化分布由一次指数加权给出}
+写 $a=\langle A\rangle,\ b=\langle B\rangle$，$w=A-a$，$e=e_+=\langle w^2\rangle$，以下未知量均指极限。记 $c=(2\sqrt u)^{-1}$。对光滑近似的 $\phi(A)$ 用散度形式取极限，再由第 7 页分解，有
+\[
+ D_+\langle\phi(A)\rangle
+   =-c\big(\langle B^2\rangle\langle\phi'(A)\rangle
+                       +\langle (A-a)\phi(A)\rangle\big).
+\]
+确实散度另含 $u_x\phi(A)$，减掉极限速度的散度项后正好留下协方差项。特别地 $D_+a=-c(\langle B^2\rangle+e)$。
+
+\sect{沿几乎每条特征的等式}
+非零紧盒上速度 Lipschitz。将散度等式用流的逆标签作测试变量，变换密度为流的标签导数，其时间导数是沿线 $u_x$ 乘该密度。除掉此正因子即得沿线绝对连续代表。这一换元可先用光滑测试逼近紧支 Lipschitz 测试。对可数个单项式同时进行，再用多项式逼近函数及其一阶导数，得到
+\[
+ \frac{\dd}{\dd\theta}\langle f(w)\rangle
+         =e\langle f'(w)\rangle-\langle w f(w)\rangle,\qquad
+ \dd\theta=c\dt .                                                  \tag{11}
+\]
+负族同时交换 $A,B$ 和传播方向，公式相同。
+
+若 $\theta=0$ 时 $w$ 的分布为 $\nu$，置
+\[
+ Z(\theta)=\int e^{-\theta z}\,\dd\nu(z),\qquad
+ \dd\nu_\theta=Z(\theta)^{-1}e^{-\theta z}\,\dd\nu(z).
+\]
+则时刻 $\theta$ 的分布恰是 $z$ 按 $\nu_\theta$ 取样后减去其均值。事实上将 $w$ 减去 $\int_0^\theta e(l)\,\dd l$，(11) 的平移项消失，所余乘法方程用积分因子解出，概率归一化给出 $Z$。故支持直径不变，$e=(\log Z)''$，且 $\dd e/\dd\theta=-\langle w^3\rangle$。
+
+\pp{09\quad 接近零点}{两族方差在横截零图上都有迹}
+在稍加宽的紧时窗上，第 97 稿第 8、15 页给
+\[
+ |V_n|+|V_{n,t}|\le C,\quad |V_n| V_{n,x}^2\le C,\qquad
+        \sup_X\int_J |V_{n,x}(X,t)|\dt\le C\sqrt{|J|}.            \tag{12}
+\]
+前两式在紧空间盒内，末式对所有允许路径成立。故 $|A_n-B_n|\le C$。第 7 页的乘积支持也在该带中，固定另一分量支持内任一点即得每个边缘分布的直径至多 $2C$。因此即使均值趋于无穷，中心化分布仍一致有界，且
+\[
+                  |D_\sigma e_\sigma|\le C e_\sigma/\sqrt u .     \tag{13}
+\]
+
+\sect{图与出发速度的收敛}
+若 $V(x,t)=0$，\recent 第 16 页的展开给出竖导数 $d$。对趋于此点的任意近似点列，沿用该展开即可得 $V_{n,t}\to d$。若 $d=0$，第 97 稿第 15 页的 $N$ 比较使经过该点的近似线上沿值趋零、横移趋零，故整条极限竖线静止。
+
+若 $d\ne0$，缩小邻域并取总符号，使 $0<c_0\le V_{n,t}\le C$。上面的点列结论保证这一点。于是局部根图 $\gamma_n$ 一致趋于 $\gamma$，速度 $v_n(x)=V_{n,t}(x,\gamma_n(x))$ 一致趋于连续的 $v(x)>0$。由空间 $2/3$ 阶界，$\gamma_n$ 一致为 $2/3$ 阶 Hölder 连续。由\recent 第 8 页，从图出发的特征在离图时间 $l$ 有 $u_n\asymp |l|$，$|V_{n,t}-v_n(x_{\rm start})|+|V_nV_{n,x}|\le C\sqrt{|l|}$。
+
+因而 (13) 的系数沿线积分至图有限，$e_\sigma$ 沿几乎每条线有单侧迹，与离图时间 $l$ 处的值相差至多 $C\sqrt{|l|}$。下页说明按零图标签取几乎处处的依据。
+
+\pp{10\quad 以零图上的点为标签}{不要求零图水平，也不要求速度恒定}
+用 $y_n(x)=\int_{x_0}^x v_n(z)\,\dd z$ 标记根，逆为 $x_n(y)$。上标波浪号表示拉回，如 $\widetilde v_n(y)=v_n(x_n(y))$。两侧均从图向外计时，$\epsilon=+$ 表示未来，$\epsilon=-$ 表示过去。改用 $\tau=\epsilon t$，$u_n=\epsilon V_n(x,\epsilon\tau)>0$。标签 $a<b$ 分别发出速度 $+u_n,-u_n$ 的线，取交点 $(X,\tau)$，记
+\[
+ r=b-a,\quad y=(a+b)/2,\quad F=u_n^2,\quad P=X_a,\quad Q=X_b .
+\]
+只用图的紧内段及 $0<r<r_0$，$r_0$ 可统一选小。以下坐标计算省略 $n$。
+
+\sect{交点和流}
+固定同一时刻，同族流对出发标签的导数是 $\exp(\pm\int u_x\,\dd\tau)/\widetilde v$，因为图上速度为零。由 (12) 有统一双向界。较晚一线刚出发时，出发时差为 $O(r^{2/3})$，先行一线横移仅为 $O(r^{4/3})$，故两线间距与 $r$ 可比。此后相向速度与两段离图时间之和可比，故相遇时两段历时均与 $\sqrt r$ 可比。小于固定离图时间的内侧点都能反解两标签。沿同控制的极限流也双 Lipschitz。确实，把极限路径沿近似逆流拉回，位移误差至多为 $C\int|V_n-V|\dt$，见\paths 第 5 页。出发时刻不同可先用速度界校正。
+
+于是极限中零图标签到固定时刻位置的映射仍双 Lipschitz，(13) 的迹可按该标签取。交点映射 $\Phi_n:(y,r)\mapsto(X,t)$ 收敛到相应极限映射。在每个离开 $r=0$ 的小闭条带内，正反换元局部一致 Lipschitz，逆映射也收敛。这由同族流的双向界和交点处相对速度的正下界得到。由\scat 式 (5)，
+\[
+ P=\frac{1+O(r^{1/4})}{2\widetilde v_n(a)},\quad
+ Q=\frac{1+O(r^{1/4})}{2\widetilde v_n(b)},\quad |\det\Phi_n'|=2PQ/\sqrt F .     \tag{14}
+\]
+这里 $2P,2Q$ 分别为两族在交点时刻的标签导数，时间微分在求交时给出因子二。
+
+\pp{11\quad 两侧的共同输入}{控制速度的空间振荡与奇异系数}
+置 $S=u_\tau-u u_x,\ R=u_\tau+u u_x$，$A_1=F_b,\ A_2=-F_a$。由\scat 第 5 页式 (6)，
+\[
+ \begin{gathered}
+ A_1=2QR,\quad A_2=2PS,\qquad
+ F_{ab}=4PQ u_x^2,\qquad A_i|_{r=0}=1,\\
+ S_b=\frac{A_1}{4F}(S-R),\qquad
+ -R_a=\frac{A_2}{4F}(R-S).                                        \tag{15}
+ \end{gathered}
+\]
+由第 9 页出发估计，$S-\widetilde v_n(a), R-\widetilde v_n(b)$ 均为 $O(r^{1/4})$，且 $S-R=O(r^{1/4})$。两足点任取，故 $\widetilde v_n$ 有一致 $1/4$ 阶连续模，(14) 中可把 $a,b$ 同时换成 $y$。由 $F\asymp r$ 和 (12) 得 $F_{ab}=O(r^{-1/2})$。向对角线积分即得
+\[
+      A_i=1+O(\sqrt r),\quad F=r+O(r^{3/2}),\quad
+      A_i/F-1/r=O(r^{-1/2}).                                     \tag{16}
+\]
+
+\sect{线性系统与误差}
+取实值紧支光滑截断 $\chi(y)$，以固定大周期延拓 $L=\chi S,\ M=\chi R$。则
+\[
+ (\partial_r+\tfrac12\partial_y)L=(L-M)/(4r)+E_1,\qquad
+ (\partial_r-\tfrac12\partial_y)M=(M-L)/(4r)+E_2.
+\]
+由 (16) 及 $S-R$ 的界，$\|E_i(r)\|_2\le C r^{-1/4}$。每份光滑解在对角线都有
+\[
+ (L+M)/2=f_n+O_n(r),\qquad
+ (L-M)/2=\epsilon\sqrt r\,g_n+o_n(\sqrt r),
+\]
+其中 $f_n=\chi\widetilde v_n,\ g_n=\chi\widetilde v_n(\gamma_n'\circ x_n)$，见\scat 式 (7)。同一对 $f_n,g_n$ 用于两侧，只改变第二项的符号。
+
+\pp{12\quad 去掉随位置变化的均值}{从零图数据中分离真正的振荡}
+令 $(L^0,M^0)$ 为第 11 页去掉 $E_i$ 后同数据的解。零阶矩阵最大特征值为 $1/(2r)$，两解之差对每个 $n$ 在零端为 $o_n(\sqrt r)$，故
+\[
+ \|(L,M)-(L^0,M^0)\|_2
+       \le C\sqrt r\int_0^r z^{-3/4}\,\dd z\le C' r^{3/4}.         \tag{17}
+\]
+说明所用的 Fourier 估计。取频率 $k\ne0,\ x=\sqrt{|k|r},\ \lambda=\sgn k$。记 $b_j''+x^2 b_j=0$，$b_0,b_1$ 在零点的值与导数分别为 $(1,0),(0,1)$。由\scat 式 (18)，两半和差的 Fourier 系数为
+\[
+ \begin{pmatrix} b_1'&i\lambda b_0'\\-i\lambda x b_1&x b_0\end{pmatrix}
+ \binom{\widehat f_n(k)}{\epsilon|k|^{-1/2}\widehat g_n(k)}.        \tag{18}
+\]
+零模为 $(\widehat f_n(0),\epsilon\sqrt r\,\widehat g_n(0))$。矩阵行列式为 $x$，在 $x\ge1$ 除以 $\sqrt x$ 后它与逆矩阵都有界，见该稿式 (19)。固定小 $r$ 用 (17)、(18) 得
+\[
+ \sup_n(\|f_n\|_{H^{1/4}}+\|g_n\|_{H^{-1/4}})<\infty .
+\]
+取弱极限 $f,g$。其中 $f_n\to f$ 一致，不对 $g$ 作零假设。
+
+\sect{固定输入在减去均值后消失}
+用 $(f,g)$ 解 (18)，将两个原分量各减 $f$ 再除 $r^{1/4}$，所得 $L^2$ 范数随 $r\downarrow0$ 趋零。逐频率成立，非零模的支配量为
+$C(|k|^{1/4}|\widehat f|+|k|^{-1/4}|\widehat g|)$。低频区 $x<1$ 用第一列减 $(1,0)$ 后为 $O(x)$、第二列为 $O(x)$，高频区用上面的界。故可用平方可和性取极限。
+
+\pp{13\quad 高频项的传递}{只让两侧共享的第二份输入变号}
+设 $\mathcal D^\alpha$ 为非零模乘 $|k|^\alpha$、零模置零的算子。由\scat 式 (19)，
+\[
+ b_j(x)=B_j x^{-1/2}\cos(x^2/2-\beta_j)+o(x^{-1/2}),\quad
+ b_j'(x)=-B_j x^{1/2}\sin(x^2/2-\beta_j)+o(x^{1/2}),
+\]
+其中 $B_j>0,\ \beta_j=(2j+1)\pi/8$。置
+\[
+ F_n=B_1\mathcal D^{1/4}(f_n-f),\qquad
+ G_n=B_0\mathcal D^{-1/4}(g_n-g).
+\]
+这两列在 $L^2$ 中弱趋零。用 $Z_n^\epsilon=r^{-1/4}(L-f_n,M-f_n)$，把第一分量平移到起点 $a$，第二分量平移到起点 $b$，即分别在 $y=\xi+r/2,\xi-r/2$ 取值，记为 $\widetilde Z_n^\epsilon$。在非零频率上定义
+\[
+ N=\begin{pmatrix}a_0&b_0\\ b_0&-a_0\end{pmatrix},\qquad
+ a_0=e^{-i\lambda\pi/8},\quad b_0=e^{i\lambda\pi/8},\qquad
+ W_n^\epsilon=N\binom{F_n}{\epsilon G_n}.
+\]
+这里 $a_0,b_0$ 只表示矩阵条目。则
+\[
+ \lim_{r\downarrow0}\limsup_n
+       \|\widetilde Z_n^\epsilon(r)-W_n^\epsilon\|_2=0 .           \tag{19}
+\]
+事实上平移乘子 $e^{\pm ikr/2}$ 消掉 (18) 的振荡相位，剩余两列正是 $N$，见\scat 第 14 页。固定 $r$ 时高频余项为符号趋零的紧乘子，低频有限项用弱收敛，减去的 $r^{-1/4}(f_n-f)$ 也强趋零。固定输入和非线性误差用第 12 页。先取 $n$ 的极限十分重要。
+
+令 $\HH$ 为周期 Hilbert 变换，符号 $-i\sgn k$。由 $N^2=\sqrt2 I$ 得
+\[
+ W_n^+=\begin{pmatrix}\HH&\sqrt2\\ \sqrt2&-\HH\end{pmatrix}
+ W_n^- .                                                          \tag{20}
+\]
+
+\pp{14\quad 从坐标回到物理方差}{换元的雅可比不能直接代入弱极限}
+证明对每个固定截断及两分量 $i=1,2$，
+\[
+ \lim_n\|(W_n^\epsilon)_i\|_2^2
+       =\int\chi(y)^2 e_{\epsilon,i}^{\,0}(y)\,\dd y .             \tag{21}
+\]
+这里 $e_{\epsilon,i}^{\,0}$ 指第 9 页的图上迹，按离图方向编号。可先选两端范数均收敛的子列。取 $\delta<r<2\delta$，用 $\dd y\,\dd r/\delta$，先令 $n\to\infty$ 再令 $\delta\downarrow0$。平移不改分量范数。固定 $\delta$ 时第 13 页的紧乘子误差对 $r$ 可作支配收敛，因为频率界在该闭带上一致。由 (17)、(19)，未平移的 $(Z_n^\epsilon)_i$ 在带上弱极限的均方根为 $o_\delta(1)$，二阶矩的积分则为 (21) 左边加 $o_\delta(1)$。这是因为 $W_n^\epsilon$ 弱趋零，逐层平移仍在带上弱趋零。
+
+\sect{两种测度的比较}
+在带上用密度
+\[
+ B_n=2\widetilde v(y)^2\sqrt r\,|\det\Phi_n'|
+                   =1+O(\delta^{1/4})+o_n(1)                     \tag{22}
+\]
+代替一。第 11 页给 $|Z_n^\epsilon|\le C$，故一次和二次矩的误差均为 $O(\delta^{1/4})+o_n(1)$。对一次矩，这个误差对 $L^1$ 单位球的测试也成立，故新测度下的极限均值仍为 $o_\delta(1)$ 于带上平均 $L^2$。
+
+用新测度作物理换元，固定 $\delta$ 时 $\Phi_n$ 及逆映射一致收敛，边界为零测集，故可对物理一、二次矩分别取弱极限。具体地，连续测试经逆映射复合后在公共内部收敛，外侧用像集指示函数，几乎处处收敛且一致有界。$f_n$ 的减项同样强收敛。新测度的极限密度 $B$ 由 (22) 换成极限映射得到，亦满足该式。这一步通过积分换元完成，无需雅可比逐点收敛。
+
+\pp{15\quad 穿零公式}{两族缺陷的差保持，总量双向可比}
+在物理坐标，$S,R$ 按相应方向等于 $\epsilon\sqrt{u_n}\,A_{\sigma,n}$。减掉强收敛项不改变方差。故第 14 页加权极限分布的条件方差为
+\[
+                  \chi(y)^2\,\frac{u(\Phi(y,r))}{\sqrt r}
+                                    e_\sigma(\Phi(y,r)).
+\]
+这是把一次、二次矩的极限密度各除以 $B$ 后计算的。由 (16) 振幅因子为 $1+O(\sqrt\delta)$。由 (13) 沿线换到足点只差 $O(\delta^{1/4})$，再将 $y\mp r/2$ 换回 $y$ 用局部 $L^1$ 平移连续性即可。乘 $B$ 积分，均值的平方由第 14 页趋零，得 (21)。
+
+\sect{消掉未知的相关项}
+记 $W_n^-=(p_n,q_n)$，均为实值零均值函数。由 (20)，
+\[
+ \begin{aligned}
+ \|(W_n^+)_1\|_2^2&=\|p_n\|_2^2+2\|q_n\|_2^2+2\sqrt2\,c_n,\\
+ \|(W_n^+)_2\|_2^2&=2\|p_n\|_2^2+\|q_n\|_2^2+2\sqrt2\,c_n,
+ \qquad c_n=\int(\HH p_n)q_n\,\dd y .
+ \end{aligned}
+\]
+这里用了 $\HH^*=-\HH$ 及零均值子空间上的等距性。对入射侧，按物理时间向前须交换两个分量。用 (21)、$|c_n|\le\|p_n\|_2\|q_n\|_2$，在标签的 Lebesgue 点缩小 $\chi$ 的支集，得几乎处处
+\[
+ \binom{e_+^{\rm out}}{e_-^{\rm out}}
+ =\begin{pmatrix}2&1\\1&2\end{pmatrix}
+       \binom{e_+^{\rm in}}{e_-^{\rm in}}
+      +2\sqrt2\,c\binom11,\qquad
+ |c|\le\sqrt{e_+^{\rm in}e_-^{\rm in}}.                            \tag{23}
+\]
+每个截断可另取子列，因为 (21) 右端已定。相减、相加即得 (9)。若仅一族有入射缺陷，则两族出射缺陷均严格为正。
+
+\pp{16\quad 传播到任意紧时段}{没有缺陷的一个全空间时间带已经足够}
+令 $F$ 为非负测度 $D\dx\dt$ 的闭支集（相对于极限定义域）。在非零开集中，若 $(x,t)\in F$，则该点在某个 $e_\sigma$ 的闭支集中。由 (13) 及流的双 Lipschitz 性，该族过此点的整段特征都在 $F$ 中，直至遇零或时间边界。这里先在流坐标的矩形内按几乎处处的标签应用 (13)，再取闭支集，故不要求所指特征恰是好标签。
+
+\sect{到达横截零图时仍能继续}
+在第 10 页的图邻域内，某侧非零区中 $e_\sigma$ 的支集正是图上相应迹支集发出的该族特征在此邻域的部分。这由 (13) 的双向积分和标签换元得到。两族的并在图上的闭包对应两迹之和的支集。由 (9)，从任一侧到达的支集点，另一侧也有至少一族可以接上，即使在该点本身没有定义逐点迹。
+
+若 $D$ 不几乎处处为零，则由第 97 稿第 16 页可从一个非零区内的支集点出发。向前、向后均可按上述方法沿支集延长。由该稿式 (17)，紧时间段内路径不能逃至空间无穷远。固定控制的流在每个紧段双 Lipschitz，故路径不可能碰到一条静止竖线。若换族时刻在内部累积，路径有极限点，极限点只能是静止零点或横截根。前者已排除（控制可测，延至该时刻），后者由第 9 页的统一穿零邻域排除。
+
+\lead{因此只要 $D$ 非零，它的支集就包含一条贯穿整个时间域的允许路径，且只须在零图上换族。特别地，任一全空间开时间带上的 $D=0$ 都推出全域 $D=0$。}
+由 (8) 及第 97 稿的平方极限，$D=0$ 等价于 $V_{n,t}$ 和 $V_n V_{n,x}$ 同时在时空局部强 $L^2$ 收敛到对应极限。该结论没有断言任意指定单条特征上的导数也强收敛。
+
+\pp{17\quad 一个排除结果}{纯时间极限不能在全空间保持非零常加速度}
+假设某个开时间段内 $V(x,t)=y(t)>0$ 对所有 $x$ 成立。由 (8)，$e_++e_-=-2y''$。在任一紧内时间段，两族中心化分布有与空间位置无关的支持界。确实，\recent 式 (3) 和均值的表达式给出这一点，细节如下。在固定点附近 $u_n$ 有局部上下界，(3) 给
+\[
+ |A_n-B_n|^2\le C(u_n+|u_{n,t}|).
+\]
+取分布极限，在乘积支持内有 $|A-B|^2\le C(y+\sqrt y\,|A+B|)$。令 $a=y'/\sqrt y$，两均值都为 $a$。有 $|A+B|\le|A-B|+2|B|$，对 $B$ 取期望先用 $|B|\le|B-A|+|A|$，得到 $|A-a|^2\le C'(1+|A|)$（将 $|A-B|$ 的一次项吸收）。对 $B$ 同理。
+
+固定一个适用第 8 页沿线表示的内时刻为 $\theta=0$，$\dd\theta=\dt/(2\sqrt y)$。对两族在 $[-R,R]$ 上的初始中心化分布分别作空间抽样，得到有界区间上概率分布的两份概率测度。取 $R\to\infty$ 的共同弱收敛子列，极限记为 $\Pi_\pm$。特征只是平移，边界误差趋零。由 (11)，几乎处处有
+\[
+ -2y''(t)=G(\theta)=\sum_\pm\int
+       \frac{\dd^2}{\dd\theta^2}\log\!\int e^{-\theta z}\,\dd\nu(z)
+                                      \,\dd\Pi_\pm(\nu).
+\]
+对固定 $\theta$，被积函数关于 $\nu$ 连续。$G$ 在整条实轴上实解析，因为有界支持使内层积分在实轴附近固定宽度的复带内实部为正，在紧集上一致离零。且 $G\ge0$，全轴积分有限，因为每个对数的一阶导数是加权均值的相反数，单调且有统一界。故 $G$ 若在一段上为常数，只能恒为零。取负号后同样排除负值段的非零常加速度。
+
+第 97 稿的两种尺度均有此限制。尚未排除一般极限。对原解，只须证明第 4 页式 (5) 中 $a=0$ 的单一判据。随稿程序核验代数恒等式，紧性、传递与级数论证见正文。
+\label{end}
+\end{document}
