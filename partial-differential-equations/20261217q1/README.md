@@ -8,6 +8,34 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 97 稿　穿零附近的斜率控制与有限时奇性的两种尺度
+
+[研究稿](wave_1d_truncated_slope.pdf)（17 页，[TeX](wave_1d_truncated_slope.tex)，[核验程序](verify_wave_1d_truncated_slope.py)）。记 $W=U_x$，允许路径满足 $|X'|\le |U|$。只在下列区域测量斜率。
+
+$$
+ \mathcal C_\eta=\{|UW|\ge\eta|U_t|\},\qquad
+ S_\eta(t)=\sup_{x:(x,t)\in\mathcal C_\eta}|W(x,t)|,\qquad
+ \kappa_\eta=\limsup_{t\uparrow T}(T-t)S_\eta(t).
+$$
+
+**每次回返的必要条件。** 第 96 稿的 $1.5101$ 下界限制到 $\mathcal C_{1/10}$ 仍成立，限制到 $\mathcal C_1$ 有 $3/2$ 下界。若 $T<\infty$，则 $\kappa_{1/10}\ge1.5101$ 且 $\kappa_1\ge3/2$。这包括 $\kappa=\infty$ 的情形。
+
+**穿零附近的估计。** 固定 $0<\eta<1$。若 $hS_\eta\le1$ 在 $|t-t_0|\le2h$ 成立，则在中间一半 $I$ 上有
+
+$$
+ |W|\le C_\eta\left(h^{-1}+\sqrt{\frac{|U_t|}{h|U|}}\right)\quad(U\ne0),\qquad
+ h\sup_{X,\lambda>0}\lambda^2|\{t\in I:|W(X(t),t)|>\lambda\}|\le C_\eta .
+$$
+
+**同一条路径上的积累。** 若 $T<\infty$，存在一条无限穿零路径，对每个 $0<\eta<1$ 都有无穷多个趋向 $T$ 的分离时段 $J$，其中至少固定比例的时间位于 $\mathcal C_\eta$ 且 $|W|\ge c_\eta/|J|$。定理 D 对任意 $1<p<2$ 给出
+
+$$
+ \kappa_\eta<\infty\quad\Longleftrightarrow\quad
+ \sup_{0<r<T/2,\ X}r^{p-1}\int_{T-2r}^{T-r}|W(X(t),t)|^p\,\mathrm dt<\infty .
+$$
+
+**两种尺度。** 上述条件成立时按剩余时间取得非常数极限，否则按控制区大斜率的倒数取得全时极限。后者若恒为一，沿一条中心特征的归一化斜率在每个紧时段上强 $L^2$ 趋向非零常数。第 16 页式 (18) 保留了非负误差 $D$，并证明时间导数平方的弱极限等于 $V_t^2+|V|D$。一般情形尚不能删去 $D$。**$1.5101\le\kappa\le1.9$、更大的有限 $\kappa$ 及 $\kappa=\infty$ 均未排除。**
+
 ## 第 96 稿　单次穿零的分层积分与斜率下界
 
 [研究稿](wave_1d_nested_crossing.pdf)（11 页，[TeX](wave_1d_nested_crossing.tex)，[精确核验](verify_wave_1d_nested_crossing.py)）。取 $f(y)\ne0$ 的竖线上第 $j+1$ 个零点 $P_*=(y,t_*)$，其中 $j\ge1$。从 $P_*$ 沿 $|X'|\le|U|$ 的路径向过去走到前一个零点，记所有这些开段的并为 $\mathcal W(P_*)$。第 95 稿的单层下界从 $1.50201$ 提高到
@@ -1772,11 +1800,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[一百零一页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[一百零二页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 96 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 97 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1835,8 +1863,9 @@ $$
 | 何时能从内部收支推出穿零同步 | [第 94 稿](wave_1d_tail_moments.pdf)第 4 至 11 页证明截面矩与横距比的充要条件，第 12 至 14 页比较伸缩，第 15 至 18 页给出实际能量判据与有符号斜率积分。 |
 | 一次回返能否直接给出显式斜率下界 | [第 95 稿](wave_1d_single_crossing.pdf)第 3 至 4 页定位短段，第 5 至 9 页推进两端并证明单层定理，第 10 页给出区间核验。 |
 | 同一次回返如何利用整段的斜率限制 | [第 96 稿](wave_1d_nested_crossing.pdf)第 4 页分层积分，第 8 页给出终止条件，第 11 页说明这种比较的限度。 |
+| 穿零处的高斜率能否单独导致失效 | [第 97 稿](wave_1d_truncated_slope.pdf)第 3 至 9 页给出穿零附近的斜率估计，第 10 至 13 页证明路径上的必要下界及等价条件，第 14 至 17 页处理两种放大尺度。 |
 
-七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[一百零一页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[一百零二页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1936,6 +1965,7 @@ $$
 | 94 | [截面矩与两侧穿零同步的能量判据](wave_1d_tail_moments.pdf)（18 页） | [TeX](wave_1d_tail_moments.tex) | [程序](verify_wave_1d_tail_moments.py) |
 | 95 | [单次穿零的特征比较与显式斜率下界](wave_1d_single_crossing.pdf)（10 页） | [TeX](wave_1d_single_crossing.tex) | [程序](verify_wave_1d_single_crossing.py) |
 | 96 | [单次穿零的分层积分与斜率下界](wave_1d_nested_crossing.pdf)（11 页） | [TeX](wave_1d_nested_crossing.tex) | [程序](verify_wave_1d_nested_crossing.py) |
+| 97 | [穿零附近的斜率控制与有限时奇性的两种尺度](wave_1d_truncated_slope.pdf)（17 页） | [TeX](wave_1d_truncated_slope.tex) | [程序](verify_wave_1d_truncated_slope.py) |
 
 ## 编译与复核
 
@@ -2555,7 +2585,7 @@ python3 verify_wave_1d_folds_rigidity.py
 
 程序核验 44 个符号恒等式、4,096 种相邻层标记和 4,096 组历时取值。内容包括等振幅通量、切线参数映射、沿线速度和流导数、放大极限中的微分恒等式及带权能量。几何、紧性及极限论证见正文。
 
-第 84、87 稿后研判及第 85、86、88 至 94 稿使用 Python 3.9 及以上版本与 SymPy。第 87、95、96 稿只用 Python 3 标准库。在本目录运行
+第 84、87 稿后研判与第 85、86、88 至 94、97 稿使用 Python 3.9 及以上版本与 SymPy。第 87、95、96 稿只用 Python 3 标准库。在本目录运行
 
 ```sh
 xelatex -halt-on-error 20261217q1_review_84.tex
@@ -2599,6 +2629,9 @@ python3 verify_wave_1d_single_crossing.py
 xelatex -halt-on-error wave_1d_nested_crossing.tex
 xelatex -halt-on-error wave_1d_nested_crossing.tex
 python3 verify_wave_1d_nested_crossing.py
+xelatex -halt-on-error wave_1d_truncated_slope.tex
+xelatex -halt-on-error wave_1d_truncated_slope.tex
+python3 verify_wave_1d_truncated_slope.py
 ```
 
 程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。
@@ -2617,7 +2650,9 @@ python3 verify_wave_1d_nested_crossing.py
 
 第 96 稿逐段构造比较折线并用整数核验式 (9) 所需的全段不等式、末端积分排除和式 (6) 的加权和。程序只用 Python 3 标准库。
 
-[九十一组核验输出](verification.txt)
+第 97 稿调用第 96 稿的程序复核最大停止参数，并用 SymPy 核验 23 个等式，涉及特征坐标、变系数势与正核、沿线方程和极限方程的平方误差。连续估计、紧性和弱极限论证见正文。
+
+[九十二组核验输出](verification.txt)
 
 ## 一维数值试验
 

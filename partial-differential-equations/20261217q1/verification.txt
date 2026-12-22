@@ -1566,3 +1566,10 @@ Nested levels 50 verified affine pieces 232852
 Smallest and largest stopping r: 2347/250 1251/100
 Integrated gain >= 2226469471/250000000000 > 867/100000
 Single-return lower bound 15101/10000 PASS
+
+=== verify_wave_1d_truncated_slope.py.out ===
+Nested levels 50 verified affine pieces 232852 max r 1251/100 2r/9 139/50 PASS
+Characteristic chart, mixed potential and upper comparison PASS
+Positive model kernel and boundary identity PASS
+Signed rays and quadratic defect balance PASS
+23 symbolic equalities verified

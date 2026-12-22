@@ -2807,4 +2807,33 @@ $\dot A=(2X-1)A-X^2,\ \dot B=(3X-2)B-X^3$。若两侧的矩相等而归一速度
  \int_{C-P}^{r-C}\frac{\mathrm dx}{x^2+(1+3C/2)x+C^2/2} .
 \]
 第 5 至 10 页用这一积分排除时长过短的横段，随稿程序用整数核验比较函数。第 11 页也指出，若 $K=1.9$，沿用上述单调比较和终止条件时，分层求和至多给出 $5/24$，而所需增长超过 $0.34$。仅加密高度划分无法解决这一困难。$1.5101\le\kappa\le1.9$ 仍未排除。
+\newpage
+\paragraph{第 97 稿\quad 穿零附近的斜率控制与有限时奇性的两种尺度}
+设 $W=U_x$，只在一部分时空点测量斜率，记
+\[
+ \mathcal C_\eta=\{|UW|\ge\eta|U_t|\},\qquad
+ S_\eta(t)=\sup_{x:(x,t)\in\mathcal C_\eta}|W(x,t)|,\qquad
+ \kappa_\eta=\limsup_{t\uparrow T}(T-t)S_\eta(t).
+\]
+定理 A 证明前页的下界限制在 $\mathcal C_{1/10}$ 内仍成立。若 $T<\infty$，则 $\kappa_{1/10}\ge1.5101$ 且 $\kappa_1\ge3/2$。
+
+\paragraph{从控制区传到穿零点附近}
+固定 $0<\eta<1$。若 $hS_\eta\le1$ 在 $|t-t_0|\le2h$ 成立，定理 B 在中间一半 $I$ 给出
+\[
+ |W|\le C_\eta\left(h^{-1}+\sqrt{\frac{|U_t|}{h|U|}}\right)\quad(U\ne0),\qquad
+ h\sup_{X,\lambda>0}\lambda^2|\{t\in I:|W(X(t),t)|>\lambda\}|\le C_\eta .
+\]
+这里 $|X'|\le|U|$。第 4 至 7 页先用特征坐标中两分量的共同平均缩小振幅，再用正核估计 $\sqrt{|U|}W$。第 8、9 页把大斜率时间集放入路径上各根的短邻域。
+
+\paragraph{反向估计与放大}
+若 $T<\infty$，定理 C 给一条无限穿零路径，对每个 $\eta\in(0,1)$，在趋向 $T$ 的无穷多个分离时段 $J$ 内，至少固定比例的时间属于 $\mathcal C_\eta$ 且 $|W|\ge c_\eta/|J|$。定理 D 证明对任一 $1<p<2$ 有
+\[
+ \kappa_\eta<\infty\quad\Longleftrightarrow\quad
+ \sup_{0<r<T/2,\ X} r^{p-1}\int_{T-2r}^{T-r}|W(X(t),t)|^p\,\mathrm dt<\infty .
+\]
+定理 E 在有界情形按剩余时间取非常数极限，无界情形按控制区大斜率的倒数取全时极限。后者若恒为一，则沿一条中心特征的归一化斜率在每个紧时段上强 $L^2$ 收敛到非零常数。一般极限方程为
+\[
+ V_{tt}=\partial_x(V^2 V_x)-2V V_x^2-2\operatorname{sgn}(V)D,\qquad D\ge0 .
+\]
+第 16 页给出 $D$ 与时间导数平方的弱极限之间的等式。弱平方界尚不足以直接删去 $D$，一维整体光滑性及 $\kappa\le1.9$ 的目标仍未解决。
 \end{problemnote}
