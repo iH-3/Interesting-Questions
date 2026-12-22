@@ -1489,3 +1489,8 @@ D6: 125301 integer configurations PASS
 D13 5 PASS
 Total symbolic identities: 46
 D15-D18 algebra, exponential bounds, distortion, overlap and contradiction verified.
+
+=== verify_wave_1d_synchrony.py.out ===
+chart 1 2*x - 1 leaves and maximum depth (1, 0)
+chart 2*x - 1 1 leaves and maximum depth (36, 9)
+K = 19/10, decay = 1/1000 PASS

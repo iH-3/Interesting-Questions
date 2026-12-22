@@ -2299,4 +2299,28 @@ $F_{ab}=4X_aX_b u_x^2$，其中 $X$ 为交点位置。右侧在 $r=0$ 附近为 
                    \ge \log 4+\tfrac32+10^{-20}.
 \]
 先把斜率界归一到一。令 $u=|U|$，在已过第 $j$ 张图的区域取两族 $u_t/u\pm u_x$ 的共同最小值 $m$。有 $m'\ge-m^2-\max(3m+2,0)$。积分给前两项。若余量极小，从一族换到另一族并比较两束线的重叠，会在同一片区域强迫方向相反的斜率。第 23 至 25 页给出常数。该估计仍允许间隔按几何级数缩短，一维原题未决。
+\newpage
+\paragraph{第 86 稿\quad 穿零同步与过去截面的归一化长度}
+设 $T=T_{\max}<\infty$，$\kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty<\infty$。
+只用第 84 稿后研判定理 B 的极限 $V$。令 $I_s$ 为从 $(0,1)$ 沿 $|X'|\le|V|$ 向过去到达的横段，$\nu$ 为从中心起不计初点、计入终点的穿零次数。置
+\[
+ A(x,s)=s\max_{s\le l\le 2s}|V(x,l)|,\qquad G=sV,\quad C=s^2V_s.
+\]
+有 $A\asymp |G|+|C|$，$\operatorname{Lip}_x A\le\kappa$。若两点间距小于 $A(x,s)/(2K)$，$K>\kappa$，则实现最大值的时刻两点之间无零。用近似解的穿零编号及对数时间最小零距，沿横段分割即得
+\[
+ |\nu(x,s)-\nu(y,s)|\le C_K\left(1+\left|\int_x^y\frac{\mathrm dz}{A(z,s)}\right|\right).
+\]
+\paragraph{完整截面的估计}
+在 $\tau=\log s$ 下，令 $b=\sigma G_x$，$P=C-bG$。沿 $\dot X=\sigma G$ 有
+\[
+ \dot G=P+(1+2b)G,\qquad \dot P=(2-b)P-2b^2G.
+\]
+取 $\rho_b=[25G^2/4+(P-6G/5)^2]^{-1/2}$，$\rho=\sum_{\sigma=\pm1}\rho_b$，
+$J=\sum_{\sigma=\pm1}\sigma G\rho_b$。第 86 稿第 4、5 页用有理数证书证明，当 $|G_x|\le19/10$ 时两族相加给出 $\partial_\tau\rho+\partial_xJ\le-\rho/1000$，且有严格余量。若 $\kappa\le19/10$，在光滑近似上积分后取极限，因 $|J|\le |G|\rho\le4/5$，得到
+\[
+ \sup_{s\ge1}\int_{I_s}\frac{\mathrm dx}{A(x,s)}<\infty .
+\]
+故穿零次数之差一致有界。对 $s\ge2$，整个截面上 $A\asymp|I_s|$。从任一点沿任意允许路径到 $l\ge s$，有 $A(X(l),l)\ge c(l/s)^\beta A(X(s),s)$，其中 $\beta>0$。
+\paragraph{排除小常数}
+沿中心出发的带符号特征，在两零之间 $z=P/G$ 满足 $\dot z=z-z^2-3bz-2b^2$。若 $\kappa\le k=3-2\sqrt2$，则在 $z\ge0$ 时 $\dot z\ge-(z-(1-3k)/2)^2$，不能从正无穷走到负无穷，矛盾。因此有限最大时间必有 $\kappa>3-2\sqrt2$。同步估计尚未排除共同振荡。
 \end{problemnote}

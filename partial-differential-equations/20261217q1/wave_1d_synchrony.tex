@@ -1,0 +1,234 @@
+% !TeX program = xelatex
+% 20261217q1, study 86. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程的穿零同步与截面长度},pdfsubject={20261217q1 穿零同步与截面长度}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 86 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 22 日\qquad 穿零同步与截面长度}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/d92369b136af32cf976d544862ab71bb171b064b/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 86}{一维退化波方程的穿零同步与截面长度}
+设 $U_{tt}=U^2U_{xx}$，初值 $U(x,0)=f(x)\in C_c^\infty(\R)$，
+$U_t(x,0)=0$。问解是否总能整体光滑存在。假设最大时间 $T$ 有限，记
+\[
+ \kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty<\infty .
+\]
+由\old{20261217q1_review_84}{第 84 稿后研判}定理 B，在趋于末时的穿零点 $(y,b)$ 取
+$\delta=T-b,\ v=|U_t(y,b)|$，令
+\[
+ V_n(x,s)=\frac{\pm U(y+v\delta^2x,T-\delta s)}{v\delta}
+ \longrightarrow V(x,s),\qquad V(0,1)=0,\quad V_s(0,1)=1 .
+\]
+$s$ 增大指向过去。记 $I_s$ 为从 $(0,1)$ 以 $|X'|\le |V|$ 到达的横段，
+\[
+ A(x,s)=s\max_{s\le l\le 2s}|V(x,l)|,\qquad
+ L(s)=\int_{I_s}\frac{\dd x}{A(x,s)} .
+\]
+\lead{定理 A\quad 在任意有限 I 型界下，两条允许路径从中心到 $s$ 的穿零次数之差至多为 $C(1+L(s))$。实际上只需积分两终点之间的部分。
+
+定理 B\quad 若 $\kappa\le19/10$，则 $\sup_{s\ge1}L(s)<\infty$。各条路径穿零次数之差一致有界。对 $s\ge2$，截面上每点的 $A$ 都与整个截面宽度同阶。宽度在固定倍数时间内至少翻倍。
+
+定理 C\quad 有限最大时间必有 $\kappa>3-2\sqrt2$。}
+定理 B 用到第 5 页的有限有理数证书。定理 C 独立于该计算。尚未排除所有 I 型奇性，也未将研判中两次不同的选点当作同一极限。
+
+\pp{02\quad 竖线与特征}{不用空间二阶导数比较尺度}
+以下可取 $K>\kappa$，在每个固定紧时间段，充分晚的近似解满足 $s|V_{n,x}|\le K$。极限有 $s|V_x|\le\kappa$（按空间 Lipschitz 界理解）。研判定理 B 保证没有静止零线，$V_n,V_{n,s},V_n V_{n,x}$ 局部一致收敛，极限的零点都横截。置
+\[
+ \tau=\log s,\qquad G=sV,\quad C=s^2V_s,\quad H=|G|+|C| .
+\]
+在光滑近似上暂省下标。沿 $\dot X=\sigma G$，$\sigma=\pm1$，设 $b=\sigma G_x,\ P=C-bG$，点表示对 $\tau$ 求导。由研判式 (C5)，或代入原方程消去 $V_{xx}$，得
+\[
+ \dot G=P+(1+2b)G,\qquad
+ \dot P=(2-b)P-2b^2G .                                      \tag{1}
+\]
+故在长度有界的对数时段上，沿同一条带符号特征的 $H$ 处处可比。这里 $|G|+|P|\asymp_K H$。特征由空间 Lipschitz 界连续依赖于速度场，故比较传到极限。
+
+\sect{固定横坐标时}
+以 $(x,s)$ 为起点，在 $0\le h\le\log2$ 上有
+$|G(X(\tau+h),\tau+h)|\lesssim_K H(x,s)$，从而横移也至多为此阶。由空间斜率界，$A\lesssim_K H$。本文在 $G,C$ 的时间变量中按上下文使用 $s$ 或 $\tau$。
+
+反过来，在固定横坐标处 $|G|\le2A$，故沿线横移满足
+$|\dot X|\le2A+K|X-x|$，于是沿线也有 $|G|\lesssim_K A$。积分 (1) 第一式，得到 $|\int P\,\dd\tau|\lesssim_K A$。由连续性，某点 $|P|\lesssim_K A$，传回起点即得
+\[
+                A\asymp_K H,\qquad \operatorname{Lip}_x A\le K.  \tag{2}
+\]
+最后一式直接对各 $s|V(x,l)|$ 取上确界。以上反向估计先用于近似，再在固定盒取极限。相同证明适用于任意固定正对数长度的前段或后段。
+
+\pp{03\quad 定理 A}{在同一截面比较不同路径的编号}
+每个零点 $(x,s)$ 附近，用 $s$ 作时间单位、$H(x,s)$ 作横距单位，并将振幅乘 $s/H(x,s)$。沿带符号特征由 (1) 积分，在对数增量 $h$ 下，归一化的 $G$ 为 $\pm h+O_K(h^2)$，横移为 $O_K(h^2)$。空间斜率界及 Gronwall 估计给出同样的任意允许路径展开。故相邻两零的对数间隔至少为 $c_K>0$。近似解在横截零点也有同一常数。
+
+\sect{编号的定义}
+在每个固定紧矩形内，$H$ 有正下界，近似解亦然。沿 $s$ 增大方向，每碰一次零计一，起点不计，终点计入。从中心出发的两条路径若终点相同，计数相同。确实，在同一终点前极短时间，两路的终段计数相同，且截面上连接两路的横段无零。终点为零时用刚才的展开和二阶横移，否则用连续性。起点后也如此。
+
+中间的计数可在近似解上比较。两端无零横段的编号各自恒定，见\old{wave_1d_weighted_layers}{第 85 稿}第 13 页，反向计数时变号。两条路径用相同控制 $X'=a(s)|V|$、$|a|\le1$ 分别逼近，端部连接横段仍无零。近似路径沿值一致收敛，横截变号与最小零距保证计数稳定。因此可记终点编号为 $\nu(x,s)$。每个 $x\in I_s$ 均可达，因为常控制从 $-1$ 变到 $1$ 时终点连续。
+
+\sect{局部比较}
+若 $|x-y|\le A(x,s)/(2K)$，在实现 $A(x,s)$ 的时刻 $l$，两点间有 $s|V(z,l)|\ge A(x,s)/2$。将两路径沿竖线延至 $l$，上面的无零横段论证给出相同编号。每段增加至多 $1+(\log2)/c_K$。按上述步长向另一端行走，除末步外每步的 $\int\dd x/A$ 至少为 $1/(3K)$。由 (2) 和紧性，有限步即到，故
+\[
+ |\nu(x,s)-\nu(y,s)|\le C_K\left(1+\abs{\int_x^y\frac{\dd z}{A(z,s)}}\right). \tag{3}
+\]
+
+\pp{04\quad 定理 B}{两族特征给出的倒数型密度}
+沿用 (1)，先在光滑解 $H>0$ 的区域计算。对 $b=\sigma G_x$ 置
+\[
+ a=\tfrac{25}4,\quad h=\tfrac65,\quad e=\tfrac1{1000},\qquad
+ R_b=C-(b+h)G,\quad Q_b=aG^2+R_b^2,\quad \rho_b=Q_b^{-1/2}.
+\]
+于是 $\rho_b\asymp_K 1/H$。令 $\rho=\sum_{\sigma=\pm1}\rho_b$，
+$J=\sum_{\sigma=\pm1}\sigma G\rho_b$。我们需要密度随时间衰减，同时使移动边界带入的量有界。后者由 $|G|\rho\le2/\sqrt a$ 保证。
+
+由 (1) 计算 $\dot Q_b/2$，记
+\[
+\begin{aligned}
+ N_b={}&aG(G+C+bG)\\
+ &+R_b\big[(2-b)(C-bG)-2b^2G-h(G+C+bG)\big]-(b+e)Q_b .
+\end{aligned}
+\]
+散度中含速度场的空间导数 $b$，所以
+\[
+ \partial_\tau\rho_b+\partial_x(\sigma G\rho_b)+e\rho_b
+                 =-N_b/Q_b^{3/2}.                               \tag{4}
+\]
+单项未必有利。例如 $G=0,C=1$ 时 $N_b=2-h-2b-e$。两族相加后，第 5 页证明
+\[
+ \frac{N_b}{Q_b^{3/2}}+\frac{N_{-b}}{Q_{-b}^{3/2}}>0
+       \quad\bigl(|b|\le19/10,\ (G,C)\ne(0,0)\bigr).             \tag{5}
+\]
+\lead{由齐次性及 $G^2+C^2=1$ 上的紧性，存在绝对的 $\epsilon>0$，在 $|G_x|\le19/10+\epsilon$ 时仍有
+\[
+               \partial_\tau\rho+\partial_xJ\le-e\rho .         \tag{6}
+\]
+因而在 $\kappa=19/10$ 的端点，也可以直接对足够晚的光滑近似作估计。}
+这里 $G=0$ 处没有除以 $G$。通过极限时只需 $G,C,GG_x$ 收敛。
+
+\pp{05\quad 有限证书}{如何用有理数核验两族之和的符号}
+由于同时改变 $G,C$ 的符号不改变二次型，且交换 $b,-b$ 不改变和，只需在两个单位方形上核验。取 $0\le x,y\le1$，
+\[
+ b=19y/10,\qquad (G,C)=(1,2x-1)\quad\text{或}\quad(2x-1,1).
+\]
+设 $p=N_b,\ m=N_{-b}$，构造多项式
+\[
+                 D=p^2Q_{-b}^3-m^2Q_b^3 .
+\]
+以下三个条件任一成立就够：
+\[
+ (p>0,\ m>0),\qquad(p>0,\ D>0),\qquad(m>0,\ D<0).
+\]
+后两个条件保证正项严格超过另一项的绝对值。
+
+\sect{每个矩形上的证书}
+对双次数为 $(d,l)$ 的多项式 $\sum a_{ij}x^iy^j$，计算
+\[
+ B_{uv}=\sum_{i\le u,\ j\le v}a_{ij}
+ \frac{\binom ui\binom vj}{\binom di\binom lj}
+ \qquad(0\le u\le d,\ 0\le v\le l).
+\]
+由二项式定理，这些数为 Bernstein 系数，基函数非负且和为一。同号严格界即给出整个闭方形的严格界。
+
+若三种判据均未通过，轮流沿 $x,y$ 平分，对每行或每列反复取相邻均值，首尾两列读出两个子区间的系数（de Casteljau 公式）。每个子块只须通过一种判据。随稿程序
+\texttt{verify\_wave\_1d\_synchrony.py} 使用 SymPy 有理数和 Python 分数。结果为
+\[
+ \begin{array}{c|rr}
+   (G,C)&\text{终止矩形数}&\text{最大深度}\\ \hline
+   (1,2x-1)&1&0\\
+   (2x-1,1)&36&9
+ \end{array}
+\]
+以上覆盖两个闭方形，证明 (5)。程序不作浮点抽样，不承担极限与路径论证。
+
+\pp{06\quad 完整过去截面}{从一点出发的区域只有两项边界输入}
+在任意 $(x_0,s_0)$ 出发，边界取 $\dot X_\pm=\pm|G|$，
+$X_\pm(\log s_0)=x_0$。写 $I=[X_-,X_+]$，
+$E(\tau)=\int_I\rho\,\dd x$。由 (6) 和 $|J|\le|G|\rho$，
+\[
+ \begin{aligned}
+ E'+eE&\le (|G|\rho-J)(X_+)+(|G|\rho+J)(X_-)\\
+      &\le 8/\sqrt a .
+ \end{aligned}
+\]
+由于 $E(\log s_0)=0$，得 $E\le 8/(e\sqrt a)$。在任意固定对数时段上，极限边界及其邻域含于紧盒，$H$ 在盒中有正下界。近似解边界一致趋近，且 $G_nG_{n,x}=s^2V_nV_{n,x}$ 局部一致收敛，故密度一致收敛。先在光滑近似上积分再取极限，由 (2) 得
+\[
+                 \int_I\frac{\dd x}{A(x,s)}\le C_* .             \tag{7}
+\]
+常数与起点及经过的时间无关。取 $(0,1)$ 即得定理 B 的长度与计数断言。
+
+\sect{宽度与增长}
+令 $W(s)=|I|$。由 (2)、(7)，截面上 $\operatorname{osc}\log A\le K C_*$，因此 $W\le C\inf_I A$。反向估计取右边界，在 $s\ge2s_0$ 时令 $D=X_+(s)-X_+(s/2)$（此处按 $s$ 记位置）。有
+\[
+ \int_{\log(s/2)}^{\log s}|G(X_+(s),e^t)|\,\dd t
+                       \le(1+K\log2)D .
+\]
+因为沿边界的 $|G|$ 积分是 $D$，固定点到边界的距离不超过 $D$。下页证明左端控制终点的 $H$，所以 $W\asymp A$ 且 $D\ge cW(s)$。于是 $W(s/2)\le(1-c)W(s)$。迭代给出所述翻倍，且存在 $\beta>0$ 使
+\[
+        W(l)\ge c(l/s)^\beta W(s)\qquad(l\ge s\ge2s_0).          \tag{8}
+\]
+
+\pp{07\quad 尺度的传递}{过去锥内的任意两条路径}
+补证上页用到的估计。在长度 $\log2$ 的时段内，记固定点 $x$ 上的 $\int|G(x,t)|\,\dd t$ 为 $B$，这里 $t$ 记对数时间。从末端 $x$ 反推一条带符号特征。由 Gronwall 估计横移至多为 $C_K B$，故沿线的 $\int|G|$ 也至多为 $C_K B$。在首末各四分之一段各有一点 $|G|\le C_K B$。在两点间积分 (1) 第一式，得到一点 $|P|\le C_K B$。由 (1) 传回末端即证。此证明也可先在光滑近似上作出。
+
+\sect{任意路径上的幂次比较}
+从 $(x,s)$ 出发，选任一允许路径 $X$。当 $l\ge2s$ 时，由该锥的 (8) 与截面可比性，
+\[
+ H(X(l),l)\ge c(l/s)^\beta H(x,s).                              \tag{9}
+\]
+这里 $W(2s)\gtrsim H(x,s)$，因为固定 $x$ 可达且 $H(x,2s)\asymp H(x,s)$，后者由第 2 页的带符号特征比较与斜率界获得：沿线横移和振幅均受起点 $H$ 控制，在终点固定横坐标用 (2) 控制 $A$，反向亦同。$s\le l\le2s$ 时沿允许路径横移为 $O(H(x,s))$，正反使用同一论证得 (9)。
+
+在研判定理 B 通向 $s\downarrow0$ 的无限穿零路径上，根满足 $H\ge s^\alpha$。由 (9) 接回 $(0,1)$ 得 $s^\alpha\le C s^\beta$，故 $\alpha\ge\beta$。更重要的是，(9) 比较同一极限内所有可连接的点，无须另选中心。
+
+\sect{一般斜率时的余项}
+若只知 $K<\infty$，由归一化圆上的光滑性，(6) 右侧可改成
+$-e\rho+C_K(|G_x|-19/10)_+\rho$。故 $L(s)$ 至多为常数加上
+\[
+ C_K\int_1^s (l/s)^e\int_{I_l}
+      (l|V_x|-19/10)_+\,\frac{\dd x}{A(x,l)}\,\frac{\dd l}{l}.
+\]
+传极限用 $V\ne0$ 处的导数收敛和零集面积为零。这一余项尚无一般的一致界。
+
+\pp{08\quad 定理 C}{小斜率下的穿零障碍}
+假设 $\kappa\le k=3-2\sqrt2$。从定理 B 所用的归一化中心沿 $\dot X=G$ 向过去走。这里引用的是第 84 稿后研判定理 B，它保证沿线存在第一个严格在后的零，记其对数时刻为 $d>0$。在 $0<\tau<d$ 上 $G>0$。置
+\[
+                 z=P/G,\qquad b=G_x(X,\tau).
+\]
+在该开段的任一紧子段上，$G$ 离零，故 $G_{n,x}$ 沿近似特征一致收敛，由 (1) 的积分形式得到
+\[
+ \dot z=z-z^2-3bz-2b^2,\qquad |b|\le k.                         \tag{10}
+\]
+在两端 $P=C-bG$ 趋于非零的 $C$，符号先正后负。因而 $z$ 从 $+\infty$ 走到 $-\infty$。但在 $z\ge0$ 时
+\[
+ \dot z\ge -z^2+(1-3k)z-2k^2
+             =-(z-z_*)^2,\qquad z_*=(1-3k)/2>0.
+\]
+最后一步用 $k^2-6k+1=0$。从任意 $z(\tau_0)>z_*$ 出发，在首次达到 $z_*$ 前，
+\[
+ z(\tau)-z_*\ge
+ \frac{z(\tau_0)-z_*}{1+(\tau-\tau_0)(z(\tau_0)-z_*)}.
+\]
+这排除了有限时间内的首次达到，矛盾。即使原解只满足临界的上极限，极限斜率界也已足够。
+
+\sect{剩余问题}
+若 $3-2\sqrt2<\kappa\le19/10$，已知整个截面上计数只相差常数，横距尺度一致可比；仍可能所有路径同时按对数时间反复穿零。下一步需要利用两族在同一截面上的相位与导数关系，排除这种共同振荡。较大的 $\kappa$ 还需控制第 7 页余项。本文没有排除一般 I 型奇性，也没有判定一维整体存在性。
+\label{end}
+\end{document}
