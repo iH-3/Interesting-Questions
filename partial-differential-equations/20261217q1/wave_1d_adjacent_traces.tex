@@ -1,0 +1,430 @@
+% !TeX program = xelatex
+% 20261217q1, 第 100 稿. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,tikz,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程：相邻零图对时间驻点斜率的控制},pdfsubject={20261217q1 相邻零图对时间驻点斜率的控制}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 100 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 23 日\qquad 相邻零图对时间驻点斜率的控制}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/3a081fae13f2e1f6c02f9d2aa44e5c8c75b63d00/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dtau}{\,\dd\tau}
+\newcommand{\ret}{\old{wave_1d_return}{第 16 稿}}
+\newcommand{\pre}{\old{wave_1d_section_defect}{第 98 稿}}
+\newcommand{\tr}{\old{wave_1d_trace}{第 10 稿}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ddx}{\,\dd\xi}
+\newcommand{\lastp}{\old{wave_1d_stationary_slope}{第 99 稿}}
+\newcommand{\fr}{\old{wave_1d_turning_meeting}{第 61 稿}}
+\newcommand{\ddp}{\,\dd\alpha}
+\newcommand{\ddq}{\,\dd\beta}
+\newcommand{\asym}{\asymp}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 100}{相邻零图对时间驻点斜率的控制}
+设 $U_{tt}=U^2U_{xx}$，$U(x,0)=f(x)\in C_c^\infty(\R)$，$U_t(x,0)=0$。由\ret 在 $O=\{f\ne0\}$ 的每个分支 $I$ 上取逐层解。记
+\[
+ \gamma=\gamma_j,\quad \eta=\gamma_{j+1},\quad
+ v_i(x)=|U_t(x,\gamma_i(x))|,\quad u=|U|\quad(\gamma<t<\eta).
+\]
+固定 $j\ge1,\ H>0$。设 $P$ 是本层 $t\le H$ 的时间驻点，$K=|u_x(P)|>0$。必要时反射空间使 $u_x(P)>0$。沿速度 $-u,+u$ 从 $P$ 向过去到达下图，横坐标分别记为 $a,a'$。以下 $C,c$ 为绝对正常数。
+
+第 2 页用第 $i$ 张图上的一阶导数积分定义时间 $h_i(x)$，并置
+$b_i(x)=v_i(x)h_i(x)$。在下图简写 $h=h_j,\ b=b_j$。
+
+\lead{定理 A\quad 若有允许路径 $|\dot x|\le u$ 从 $P$ 到上根 $Z=(y,\eta(y))$，$\eta(y)\le H$，则
+\[
+ \boxed{\displaystyle
+ K\le\frac{C}{h(a)}
+       \frac{M_Z}{\sqrt{b(a')b_{j+1}(y)}} ,\quad
+ M_Z^2=\int_{I_Z}v_j(x)\dx .}                                    \tag{1}
+\]
+$I_Z$ 是从 $Z$ 反推到下图时两足点间的区间。可用 $I\cap\{\gamma\le H\}$ 代替 $I_Z$。}
+
+\pre 定理 B 证明中用到的驻点全部满足上述可达条件。第 5 页还给出保留非负积分的形式。第 6 至 10 页的定理 B 去掉可达条件，对\lastp 的全部驻点控制斜率。两者都不再使用层内的负曲率积分。尚缺对同一份初值的跨层增长估计。
+
+\pp{02\quad 两张图用同一种尺度}{一段短时间内的统一比较}
+对 $x\in I$ 和 $i=j,j+1$，取满足下式的最大 $0<d\le H$ 为 $h_i(x)$。记 $v=v_i(x)$，$J=[x-vd^2,x+vd^2]$，要求
+\[
+ 2vd^2\le\operatorname{dist}(x,\partial I),\qquad
+ \frac{d^3}{v}\int_J
+    (|v_i\gamma_i'|^5+|v_i'|^{5/2})\dx\le\eps^5 .               \tag{2}
+\]
+$\eps$ 为充分小的绝对常数。左侧关于 $d$ 连续不减。在每个紧子区间上都有统一可取的正值，故 $h_i,b_i$ 在该紧段上的下确界皆正。即使下文延长观察时限，(2) 中仍使用原来的 $H$。
+
+\sect{从根向本层内部出发}
+从第 $i$ 张图的该点沿任意允许路径进入本层，在历时 $h_i/10$ 以内始终有 $\pm u_t/u>|u_x|$，下根取正，上根取负。到历时 $h_i/10$ 时
+\[
+ \frac{b_i} {40}\le u\le b_i,\qquad
+       \frac{1}{h_i}\le \pm u_t/u\ \pm_{\!x} u_x\le\frac{40}{h_i}.
+                                                                    \tag{3}
+\]
+第二个正负号可任选。证明把时间转向层内，以 $d=h_i$、$vd^2$、$vd$ 为时间、横距和振幅单位。根图、速度写成 $g,e$，则 $g(0)=0,\ e(0)=1$，
+\[
+ \int_{-1}^1(|eg'|^5+|e'|^{5/2})\dd y\le\eps^5 .
+\]
+因此 $|e(y)-e(z)|\le\eps^2|y-z|^{3/5}$，$|g(y)-g(z)|\le2\eps|y-z|^{4/5}$。这正是\lastp 第 5 页式 (9) 所需的两项估计。这里直接在一个区间上检验，允许底弧跨过原点。
+
+\pp{03\quad 局部锥与特征方向}{为何可以从上图向过去使用短时比较}
+在上一页的缩放中，从路径上任一点向出发图取反向锥，底弧必含原点。开始时锥存在，且底弧端点连续，因为到达图时特征速度为零。用缩放时间 $\tau$ 表示向层内的方向。对锥内任一点 $Q$ 及其子锥 $\mathcal T_Q$ 有
+\[
+ u(Q)^2+2\iint_{\mathcal T_Q}u u_y^2\,\dd y\,\dd\tau
+                 =\int_{I_Q} e(y)\,\dd y .                      \tag{4}
+\]
+这是在两侧特征和底弧间积分
+$u_{\tau\tau}-(u^2u_y)_y=-2u u_y^2$ 所得。若底弧长度首次为一，在此以前 $u\le2$，两边的横移之和至多 $4(1/10+2\eps)<1$，矛盾。只要底弧留在此范围，锥就在紧空间段和有界时间内，不能从端点逸出。反推中也不可能穿过另一张图，因为穿图方向固定。
+
+此时\lastp 第 6、7 页式 (11)、(12) 的证明原样适用。具体地，令 $l=\tau-g(y)$，所用输入只有第 2 页的两项连续模、(4) 和 $l\le1/10+2\eps$。先在子锥用 (4) 估计 $u/(el)-1$，再沿两族对 $\log(u/(e(Y)\lambda))$ 分部积分，其中 $Y$ 是相应足点，$\lambda=\tau-g(Y)$。得
+\[
+ |u/(el)-1|\le1/10,\quad l|u_\tau/u\pm u_y-1/l|\le\delta\sqrt l
+\]
+（$\delta$ 可取小于 $1/10$）。该估计也排除路径在规定时间内遇到另一张图。确实，接近另一根时 $l$ 有正下界，因为两张图在紧段上严格分离。由此可延续至 $1/10$，还原得 (3)。
+
+\sect{两个沿线恒等式}
+令 $z=u_t/u,\ w=u_x,\ r=z+w,\ s=w-z,\ D_\pm=\partial_t\pm u\partial_x$。直接微分得
+\[
+  D_-(\sqrt u\,r)=-\sqrt u\,s^2/2,\qquad
+  D_+(\sqrt u\,s)= \sqrt u\,r^2/2 .                               \tag{5}
+\]
+在 $P$ 有 $r=s=K$。沿负族向过去 $r$ 始终为正。
+
+\pp{04\quad 双特征坐标}{两个过去足点和同一个未来点}
+取两参数都向未来增加的交点坐标
+\[
+ x_\alpha=u t_\alpha,\qquad x_\beta=-u t_\beta,\qquad
+ t_\alpha,t_\beta>0.
+\]
+由两式交叉求导及原方程，见\fr 第 3、4 页的相关计算，
+\[
+ t_{\alpha\beta}=-z t_\alpha t_\beta,\qquad
+ (\log u)_{\alpha\beta}=(D_-r-zr)t_\alpha t_\beta
+                     =-2z^2t_\alpha t_\beta .                   \tag{6}
+\]
+若 $B$ 是 $P$ 在层内可达的点，令 $P=(0,0),B=(p,q)$，其中 $p,q\ge0$。在过 $P$ 的负、正族线上各取一个过去点 $A,A'$。将 $B$ 的负、正族线向过去延长，分别与从 $A,A'$ 出发的正、负族线相交于 $C,C'$。
+
+\begin{center}
+\begin{tikzpicture}[scale=.89,>=stealth]
+\fill[teal!11] (0,0) rectangle (4,2.2);
+\fill[blue!6] (0,-1.45) rectangle (4,0);
+\fill[blue!6] (-2.2,0) rectangle (0,2.2);
+\draw[thin,teal] (-2.2,0)--(-2.2,2.2)--(4,2.2)--(4,-1.45)--(0,-1.45)--(0,0)--cycle;
+\draw[->,ink] (0,-1.45)--(0,3) node[right] {$\beta$};
+\draw[->,ink] (-2.2,0)--(5,0) node[right] {$\alpha$};
+\draw[thick,teal,->] (0,0)..controls(1.6,.15) and (1.9,1.85)..(4,2.2);
+\foreach \x/\y/\n/\where in {0/0/P/below left,0/-1.45/A/below,-2.2/0/{A'}/left,4/2.2/B/above right,4/-1.45/C/below, -2.2/2.2/{C'}/left, 4/0/E/right,0/2.2/F/above left}
+ {\fill[ink] (\x,\y) circle (1.7pt) node[\where] {$\n$};}
+\end{tikzpicture}
+
+{\footnotesize\color{muted}图中是特征参数。曲线可以换向。左下空白部分无需有解。}
+\end{center}
+这里所画的三个矩形均存在。事实上，对本层内任意可达的两点，其间的特征菱形都留在本层。可把本层外速度置零，用局部 Lipschitz 流保序。同向线不交，异向线在层内至多相交一次。两点间可达的中间点不能碰上下图，因为在图上速度为零，只能从较早一侧穿到较晚一侧。依次对 $P,B$，$A,E$ 和 $A',F$ 使用这一事实即可。退化矩形取零面积。
+
+\pp{05\quad 定理 A 的证明}{沿换向路径比较振幅}
+在图中三块矩形的并集 $\mathcal R$ 上令
+\[
+ \mathcal D=2\iint_{\mathcal R} z^2 t_\alpha t_\beta\ddp\ddq
+           =\iint_{\mathcal R_{\rm phys}}z^2\,\frac{\dd x\dt}u .
+\]
+第二项在实际时空区域积分。把 (6) 在三块上相加，$E,F$ 两点的对数振幅消去，得到
+\[
+ \boxed{\displaystyle
+        \frac{u(B)}{u(P)}
+        =\frac{u(C)u(C')}{u(A)u(A')}\,e^{-\mathcal D}.}         \tag{7}
+\]
+只沿一族从 $P$ 到 $B$ 时，另一侧比值为一。一般情形不要求实际路径分成有限多段特征。
+
+\sect{应用于可达上根的驻点}
+在第 4 页的两条过去线上，分别从下根 $a,a'$ 出发走 $h(a)/10,h(a')/10$ 到 $A,A'$。从上根 $Z$ 沿给定路径回退 $h_{j+1}(y)/10$ 到 $B$。由 (3) 的严格符号，这三处截断均在到达 $P$ 以前完成。由 (5) 及 (7)，
+\[
+ K^2\le r(A)^2\frac{u(A)}{u(P)}
+   =r(A)^2\frac{u(C)u(C')}{u(A')u(B)}\,e^{-\mathcal D}.
+\]
+$C,C'$ 都在 $Z$ 的过去锥内，各自的下图底弧包含于 $I_Z$。用未缩放的 (4) 和 (3)，得到
+\[
+ K\le \frac{C e^{-\mathcal D/2}}{h(a)}
+ \frac{\left(\int_{I_C}v_j\dx\int_{I_{C'}}v_j\dx\right)^{1/4}}
+      {\sqrt{b(a')b_{j+1}(y)}} .                                \tag{8}
+\]
+这就证明了 (1)。若 $P$ 的正族线直接通到 $Z$，用单个矩形还可得
+\[
+                    K\le C h(a)^{-1}\sqrt{M_Z/b_{j+1}(y)} .
+\]
+
+\pp{06\quad 对全部驻点的估计}{上根可以晚于原来的时限}
+令 $R=|I|$，对每个 $\gamma(a)\le H$ 取
+\[
+ \Lambda_a=C_0\frac{R}{v_j(a)h(a)^2},\qquad
+ D_a=14H\Lambda_a,\qquad C_0=10^5 .
+\]
+由 (2)，$\Lambda_a\ge1$。取
+\[
+ d_a=\inf_{\substack{y\in I\\ \eta(y)\le H+D_a}} b_{j+1}(y),
+ \qquad
+ Q_a=\frac1{h(a)}
+       \max\left\{1,\left(\frac{\Lambda_a^2 b(a)}{d_a}\right)^{2/3}\right\}.
+                                                                    \tag{9}
+\]
+空集下确界取 $+\infty$，相应分式取零。由\ret 的端点条件，非空时 $d_a>0$。
+
+\lead{定理 B\quad 任何 $t\le H$ 的驻点 $P$，只要 $K>0$，都有 $K\le C Q_a$。这里 $a$ 是第 1 页反射后的负族足点。因此
+\[
+ \boxed{\displaystyle
+ K_j(H)\le C\sup_{\gamma_j(a)\le H} Q_a .}                      \tag{10}
+\]
+各点按所在分支取 (9)，空集上确界取零。}
+这是\lastp 的全体驻点上界。右端每个固定层都有限，因为 $\{\gamma_j\le H\}$ 紧含于 $O$，只交有限多个分支，各 $D_a$ 有共同上界。式 (9) 只需要两张零图及其速度。涉及的区间 $J$ 上，图的时刻与中心相差至多 $2\eps H$，故使用的数据仍在显式有限时限内。
+
+\sect{证明中的两个问题}
+从 $A$ 到 $P$ 的负族线上，每一点都可发出一条正族线。先要限制这些正族线上的振幅增益。随后还要估计在 $H+D_a$ 前尚未到达上图的那些线。只靠逐条追到上图，不能得到 (9) 的时限。
+
+\pp{07\quad 一条负族线上的振幅下降}{下降一半所占的横距}
+沿从 $A$ 到 $P$ 的负族线用物理时间 $\beta$ 作参数，记该点为 $Q(\beta)$，$q(\beta)=u(Q(\beta))$。置
+\[
+ U_0=u(A),\quad r_0=r(A),\quad \Lambda=\Lambda_a,\quad D=D_a .
+\]
+由 (3)、(5)，
+\[
+ q'=-s q,\qquad
+ \int_A^P\sqrt q\,s^2\ddq\le2\sqrt{U_0}r_0,\qquad
+ K\le r_0\sqrt{U_0/u(P)} .                                      \tag{11}
+\]
+这里沿线用点名标出积分端点。若从未降到 $U_0/2$，则 (10) 已得。否则记首次降至该值的参数为 $\beta_0$，取
+\[
+ E=\{\beta\le\beta_0:s(Q(\beta))>0\}
+\]
+（只取从 $A$ 出发的部分）。于是
+\[
+ \int_E s\ddq\ge\log2,\quad
+ \int_E s^2\ddq\le2\sqrt2\, r_0,\qquad
+ \int_E q\ddq\ge \frac{U_0(\log2)^2}{4\sqrt2\,r_0}
+                         \ge\frac R\Lambda .                     \tag{12}
+\]
+末步用 $U_0\ge b(a)/40,\ r_0\le40/h(a)$。
+
+\sect{把这段横距传到另一条负族线}
+任取 $\beta_*\ge\beta_0$，从 $Q(\beta_*)$ 沿正族走到仍在本层的 $B$。以原负族为 $\alpha=0$，过 $B$ 的负族为 $\alpha=\alpha_*$。由第 4 页的矩形性质，参数 $\beta$ 从 $A$ 到 $\beta_*$ 的整段均可传到 $\alpha_*$。令
+\[
+ g(\beta)=u(\alpha_*,\beta)/q(\beta).
+\]
+由 (6)，$\log g$ 关于 $\beta$ 不增，故在 $E$ 上 $g(\beta)\ge g(\beta_*)$。
+
+\pp{08\quad 从横距到振幅增益}{不依赖未来时长的上界}
+沿从 $Q(\beta)$ 出发的正族线，初始 $t_\beta=1$。由 (6) 及 $D_+\log u=r$，
+\[
+ \begin{aligned}
+ t_\beta(\alpha_*,\beta)
+  &=\exp\left(-\int z\dt\right)
+    =g(\beta)^{-1/2}\exp\left(\frac12\int s\dt\right),\\
+ |x_\beta(\alpha_*,\beta)|
+  &=q(\beta)\sqrt{g(\beta)}\exp\left(\frac12\int s\dt\right).
+ \end{aligned}
+\]
+两个积分都沿该正族线，止于 $\alpha_*$。当 $\beta\in E$ 时，(5) 使沿线 $s$ 始终为正。在同一条负族线上 $x_\beta<0$，各段横距只计一次。因此
+\[
+ R\ge\int_E |x_\beta(\alpha_*,\beta)|\ddq
+           \ge\sqrt{g(\beta_*)}\,\frac R\Lambda .
+\]
+这给出对所有 $\beta\ge\beta_0$ 及其正族线上所有未来内点的估计
+\[
+ \boxed{\displaystyle u(B)\le\Lambda^2 q(\beta).}                \tag{13}
+\]
+其中 $\Lambda$ 完全由下图决定。特别地，当 $s(Q(\beta))>0$ 时，沿这条线有 $s(B)\ge s(Q(\beta))/\Lambda$。
+
+\sect{最后一条按时到达的线}
+在 $[\beta_0,t(P)]$ 上收集正族线在 $H+D$ 以前或恰在该时到达上图的参数。这是闭集，由有限时限内的紧性、特征连续依赖及横截到达得到。非空就取其最大元 $\beta_1$，否则取 $\beta_1=\beta_0$。
+
+在非空情形，$r(Q(\beta_1))>0$，由 (3) 知它还没有进入上根旁的短段。该段起点处振幅至少 $d_a/40$，故由 (13) 总有
+\[
+ q(\beta_1)\ge m:=\min\{U_0/2,\ d_a/(40\Lambda^2)\}.             \tag{14}
+\]
+
+\pp{09\quad 未到上图的部分}{一个沿特征族的指数积分上界}
+对 $\beta_1<\beta\le t(P)$，令 $X(\tau;\beta)$ 是从 $Q(\beta)$ 出发的正族线。它到 $\tau=H+D$ 时仍在本层。记 $J$ 是以起始时刻固定、对起始位置求导的流导数，沿线有
+\[
+ J'=wJ,\quad J(\beta)=1,\quad
+ \partial_\beta X(\tau;\beta)=-2q(\beta)J(\tau).
+\]
+最后一式有两个相等的贡献，起点沿负族移动及正族起始时刻的推迟。对每个固定 $\tau\in[H,H+D]$，位置关于 $\beta$ 严格递减，故
+\[
+                  \int_{\beta_1}^{t(P)} 2qJ(\tau)\ddq\le R .     \tag{15}
+\]
+
+\sect{逐线的反向估计}
+只看 $s_0=s(Q(\beta))>0$ 的线。沿正族令 $Y=\sqrt u/J$，则
+\[
+ Y'=-sY/2,\qquad
+ s\ge s_0/\Lambda,\qquad sY\ge s_0\sqrt{q}/J .
+\]
+这里分别用了流方程、(13) 和 (5)。在 $\tau_1=H+D/2$ 时有 $Y(\tau_1)\le\sqrt q\,e^{-Ds_0/(4\Lambda)}$。在后半段再积分并用 Cauchy 不等式，
+\[
+ \int_{\tau_1}^{H+D}\frac{\dd\tau}J
+      \le\frac{2}{s_0}e^{-Ds_0/(4\Lambda)},\qquad
+ \int_{\tau_1}^{H+D}J\dtau
+      \ge\frac{D^2s_0}{8}e^{Ds_0/(4\Lambda)} .
+\]
+把第二式代入 (15) 对后半段的积分，记 $S(\beta)=s(Q(\beta))_+$，得
+\[
+ \boxed{\displaystyle
+ \int_{\beta_1}^{t(P)}q S\,e^{DS/(4\Lambda)}\ddq\le\frac{2R}D .} \tag{16}
+\]
+
+\pp{10\quad 定理 B 的证明完结}{用振幅损失本身作积分权}
+在 $[\beta_1,t(P)]$ 上令
+\[
+ L(\beta)=\int_{\beta_1}^{\beta} S(\xi)\ddx,\qquad L_*=L(t(P)).
+\]
+由 (11)、(14) 知 $q(\beta)\ge m e^{-L(\beta)}$。若 $L_*>0$，在概率测度 $S\ddq/L_*$ 下用 Jensen 不等式。因区间长度不超过 $H$，
+\[
+ \frac{\int LS\ddq}{L_*}=\frac{L_*}2,\qquad
+ \frac{\int S^2\ddq}{L_*}\ge\frac{L_*}H .
+\]
+所以 (16) 蕴含
+\[
+ \frac{2R}D\ge
+ mL_*\exp\left(\frac{D L_*}{4\Lambda H}-\frac{L_*}2\right)
+                         =mL_* e^{3L_*}.                          \tag{17}
+\]
+由 (2)、(3) 和 $D=14H\Lambda$，有 $R/D\le C U_0 h(a)/H\le C U_0$。将 $L_*\le1$ 与 $L_*>1$ 合并，得到
+\[
+       e^{L_*}\le C(U_0/m)^{1/3},\qquad
+       K\le r_0\sqrt{U_0e^{L_*}/m}\le C r_0 (U_0/m)^{2/3}.
+\]
+代入 (14) 即得 (9)、(10)。
+
+\sect{对上图的一个直接限制}
+特别地，若 $K h(a)$ 超过一个绝对常数，则存在实际到达的上根 $y$ 满足
+\[
+ \eta(y)\le H+D_a,\qquad
+ b_{j+1}(y)\le C\Lambda_a^2 b(a)\big(K h(a)\big)^{-3/2}.        \tag{18}
+\]
+确实，若第 8 页的闭集为空，则在 (14) 可直接用 $m=U_0/2$，矛盾。非空时可把 (14) 中的 $d_a$ 换成最后一条线到达处的 $b_{j+1}(y)$。这把斜率的放大量同上图的一个具体位置联系起来。
+
+\pp{11\quad 上图内部的比较}{大斜率要求同一张上图的两处数据相容}
+还有一个与 (18) 配对的估计。若 $K h(a)$ 足够大，则在同一分支内有 $y_1,y_2$ 满足 $\eta(y_i)\le H+D_a$，且
+\[
+ \frac{v_{j+1}(y_1)}{h_{j+1}(y_1)}
+       \ge c\,\frac{b(a)}{H^2},\qquad
+ v_{j+1}(y_2) h_{j+1}(y_2)
+       \le C\Lambda_a^2 b(a)\big(K h(a)\big)^{-3/2}.             \tag{19}
+\]
+这里 $y_2$ 取自 (18)。在第 1 页选定的方向上还可要求 $y_1>y_2$。
+
+\sect{第一次降到半高以前}
+在首次 $q=U_0/2$ 以前，从最后一次 $q=U_0$ 走到这个半高点，全段 $U_0/2\le q\le U_0$，且 $\int qS\ddq\ge U_0/2$。其中正族线在 $H+D$ 还未到达上图的部分满足
+\[
+                     \int_{\rm 未到达}qS\ddq\le 2R/D\le U_0/4 .
+\]
+第一步重用第 9 页的证明，删去指数因子。此时只需 $sY\ge s_0\sqrt q/J$ 及 $Y(\tau_1)\le\sqrt q$，不必使用 (13)。即使该参数集有多个分支，(15) 仍成立，因为不同起点的正族线在公共时刻严格保序。最后一步用 $\Lambda=C_0R/(b(a)h(a))$ 和 $U_0\ge b(a)/40$。
+
+故可在 $\beta<\beta_0$ 选一条按时到达上根 $y_1$ 的正族线，在出发时 $q\ge U_0/2,\ s_0\ge1/(8H)$。仍由 $r>0$ 可走到上根旁的截断点。将 (5) 中 $\sqrt u\,s$ 的单调性用到该点，(3) 给出 (19) 第一式。因第二条线在 $\beta_1\ge\beta_0$ 出发，保序给 $y_1>y_2$。相除即得
+\[
+ \boxed{\displaystyle
+ (K h(a))^{3/2}\le C\Lambda_a^2
+ \frac{H^2}{h_{j+1}(y_1)h_{j+1}(y_2)}
+ \frac{v_{j+1}(y_1)}{v_{j+1}(y_2)} .}                          \tag{20}
+\]
+
+\pp{12\quad 上图上的两个有序集合}{第一处速度下界占据的范围}
+若 $Kh(a)$ 充分大，第 11 页的 $y_1$ 可以取自一整个集合。记 $p=3+2\sqrt2$。存在可测集 $\mathcal Y_1,\mathcal Y_2$，均在 $I\cap\{\eta\le H+D_a\}$ 中，$\mathcal Y_1$ 的每一点都在 $\mathcal Y_2$ 的每一点右侧。取 $y_2$ 为 (18) 给出的最后一条线的上根，则 $\min\mathcal Y_2=y_2$。每个 $y_1\in\mathcal Y_1$ 都满足 (19)。而且，对于 $1\le k\le p$，
+\[
+ \boxed{\displaystyle
+             \int_{\mathcal Y_1}\frac{\dd y}{h_{j+1}(y)^k}
+                    \ge c\,\frac{b(a)}{H^{k-1}} .}              \tag{21}
+\]
+由 (2) 可知 $h_i$ 可测，因为对固定 $d\le H$，集合 $\{h_i\ge d\}$ 正是两项条件同时成立的集合。
+
+\sect{在按时到达的线上换元}
+取第 11 页半高以前按时到达且 $s_0\ge1/(8H)$ 的参数集 $G$，删去 $\beta_0$。由 $\int_{\rm 按时到达}qS\ddq\ge U_0/4$ 和段长至多 $H$，有 $\int_G qS\ddq\ge U_0/8$。其上根组成 $\mathcal Y_1$。令 $\mathcal Y_2$ 为 $\beta\ge\beta_0$ 的所有按时到达点在上图的横坐标集。映射 $y(\beta)$ 在有限到达参数附近光滑，且严格递减。若 $J_{\rm end}$ 为到根的流导数，因到达时速度为零，
+\[
+ |y'(\beta)|=2qJ_{\rm end},\qquad
+ \frac{(s^kJ)'}{s^{k-1}J}=\tfrac k2r^2+\tfrac{1-k}2rs+\tfrac12s^2\ge0
+ \quad(s>0).
+\]
+非负性用 $(k-1)^2\le4k$。在上根的截断点 $s\le40/h_{j+1}(y)$，且到上根的剩余短段上 $J$ 只变一个常数倍。这由\lastp 第 7、8 页的 $|u_y|\le C/\sqrt\lambda$ 在缩放后沿射线积分得到，其中 $\lambda$ 是距根的缩放时间。因此 $S^k\le C h_{j+1}(y)^{-k}J_{\rm end}$。由单调换元及 $G$ 上的 $S$ 下界得到 (21)。
+
+\pp{13\quad 第二个集合上的积分}{斜率的放大需要多大的积分}
+在 $\mathcal Y_2$ 上有
+\[
+ \boxed{\displaystyle
+  \int_{\mathcal Y_2}\frac{\dd y}{v_{j+1}(y)h_{j+1}(y)^2}
+            \ge c\log(Kh(a))-C .}                              \tag{22}
+\]
+故可在 $[y_2,y_1]\cap\{\eta\le H+D_a\}$ 上估计这一项。左侧无量纲。与 (9) 相比，它保留了小尺度所占的长度。
+
+\sect{晚到的线不能承担全部下降}
+在 $[\beta_0,t(P)]$ 上按是否在 $H+D$ 前或恰好此时到达上图分成两集 $E_1,E_2$，分别令 $L_i=\int_{E_i}S\ddq$。由 (11)，
+\[
+  L_1+L_2\ge\log\frac{U_0}{2u(P)}
+               \ge 2\log\frac{K}{\sqrt2\,r_0}.
+\]
+在 $E_2$ 上重用 (16)，它的证明只用到保序和 (13)，不要求参数集是区间。在该集上
+\[
+ q(\beta)\ge (U_0/2)\exp\left(-L_1-\int_{E_2\cap[\beta_0,\beta]}S\ddq\right).
+\]
+同第 10 页对 $E_2$ 用 Jensen 不等式，得
+$(U_0/2)L_2 e^{3L_2-L_1}\le2R/D$。所以 $L_2\le L_1/3+C$，从而
+$L_1\ge(3/2)\log(Kh(a))-C$。
+
+\sect{把其余下降量送到上图}
+从 $E_1$ 内 $S>0$ 的点出发，沿正族线有
+\[
+            (sJ/u)'=2z^2J/u\ge0.
+\]
+用 (3) 和第 12 页的末段流导数估计，可得
+$S/q\le C J_{\rm end}/(v_{j+1}(y)h_{j+1}(y)^2)$。再用 $|y'|=2qJ_{\rm end}$ 换元，得到 (22)。
+
+\pp{14\quad 回到原题}{逐层求和时可以保留哪些量}
+以 $\mathcal Q_j(H)$ 记 (10) 右侧去掉常数后的上确界。对任意给定初值，若每个正整数 $H$ 都有
+\[
+          \sum_{j\ge1}\frac1{1+\mathcal Q_j(H)}=\infty ,
+\]
+则由 (10) 和\pre 定理 B 得整体光滑性。反过来若解整体光滑，则固定 $H$ 下充分晚的下图都晚于 $H$，故 $\mathcal Q_j(H)$ 最终为零。若能在调和级数发散的层号集上证 $\mathcal Q_j(H)=O_H(j)$，即可在同一集合得到所求的 $K_j(H)=O_H(j)$。
+
+\sect{排除有限时奇性时可用更短的时限}
+若最大时间 $T$ 有限，取整数 $H>T$。\pre 第 2 至 4 页在同一路径相邻根 $t_j,t_{j+1}$ 之间给出驻点 $P_j$，满足
+\[
+ K(P_j)^{-1}<t_{j+1}-t(P_j).
+\]
+用定理 A，取 $Z_j$ 为该路径在 $t_{j+1}$ 的上根，$y_j$ 为其横坐标。用 (8) 的记号，有
+\[
+ \sum_{j\ge n}
+ \frac{e^{\mathcal D_j/2}h_j(a_j)
+   \sqrt{b_j(a'_j)b_{j+1}(y_j)}}{M_{Z_j}}
+ \le C(T-t_n).                                                  \tag{23}
+\]
+这里只在比较路径实际经过的上根使用短时尺度，三块区域内的积分保留正号。若要完全去掉内部量，可用 $\mathcal D_j\ge0$ 和 (1) 的整段上界。
+
+\lead{两种估计的适用面不同。式 (10) 控制所有驻点，式 (23) 只用可接至上根的驻点。一般初值的跨层增长界尚未证明。特别是 (9) 已含 $1/h(a)$，若只对各因子分别取最坏值，仍会要求对小尺度出现的频率作控制。一维原题尚未解决。}
+随稿程序核验微分恒等式、归一化及积分中的常数和幂次。矩形的存在、换元与无穷层求和的证明见正文。
+\label{end}
+\end{document}

@@ -1586,3 +1586,9 @@ Spatial curve and stationary derivatives PASS
 Characteristic density and cone flux PASS
 Rescaling, removal of the singular term and summation powers PASS
 26 exact symbolic equalities verified
+
+=== verify_wave_1d_adjacent_traces.py.out ===
+Ray equations, Jacobian and three rectangles PASS
+Root scaling, flow and half-height constants PASS
+Trace powers, delayed part and Jensen exponents PASS
+27 exact symbolic equalities and 2 constant comparisons verified

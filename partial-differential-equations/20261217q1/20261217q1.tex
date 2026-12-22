@@ -2896,4 +2896,36 @@ $\dot A=(2X-1)A-X^2,\ \dot B=(3X-2)B-X^3$。若两侧的矩相等而归一速度
   \left(\sum_{j=N}^{2N-1}B_j(H)\right)=O_H(N^{p+4}),
 \]
 则这些层组中各有至少一半层号满足 $K_j(H)=O_H(j)$，第 98 稿定理 B 给出整体光滑性。一般初值下的层组估计尚未证明。
+\newpage
+\paragraph{第 100 稿\quad 相邻零图对时间驻点斜率的控制}
+仍记 $u=|U|$。在第 $i$ 张图的 $x\in I$ 处，$I$ 是 $\{f\ne0\}$ 的一个分支，记 $v=v_i(x)$。取满足
+\[
+ 2vd^2\le\operatorname{dist}(x,\partial I),\qquad
+ \frac{d^3}v\int_{x-vd^2}^{x+vd^2}
+   (|v_i\gamma_i'|^5+|v_i'|^{5/2})\,\mathrm dx\le\varepsilon^5
+\]
+的最大 $0<d\le H$ 为 $h_i(x)$，其中 $\varepsilon>0$ 是充分小的绝对常数，置 $b_i=v_i h_i$。第 100 稿用两张图的数据去掉第 99 稿的层内负曲率积分。
+
+\paragraph{从第 98 稿的比较路径出发}
+取第 $j$ 层的驻点 $P$，反射后 $K=u_x(P)>0$，沿速度 $-u,+u$ 向过去的下根足点分别为 $a,a'$。若 $P$ 可沿允许路径到达时刻不超过 $H$ 的上根 $Z$，横坐标为 $y$，记其过去锥的底边投影为 $I_Z$。定理 A 给出
+\[
+ K\le\frac{C}{h_j(a)}
+           \left(\frac{\int_{I_Z}v_j\,\mathrm dx}
+              {b_j(a')b_{j+1}(y)}\right)^{1/2}.
+\]
+在两参数均向未来的特征坐标中，$(\log u)_{\alpha\beta}=-2(u_t/u)^2t_\alpha t_\beta$。在三个矩形上相加即可处理换向路径。式 (23) 给出若最大时间有限时同一路径必满足的求和限制。
+
+\paragraph{全部时间驻点}
+定理 B 只要求 $t(P)\le H$。令
+\[
+ \Lambda_a=\frac{10^5|I|}{v_j(a)h_j(a)^2},\qquad
+ d_a=\inf_{y\in I,\ \gamma_{j+1}(y)\le H+14H\Lambda_a}b_{j+1}(y).
+\]
+空集下确界取 $+\infty$。用同族特征所占横距估计尚未到达上图部分，得到
+\[
+ \boxed{\displaystyle
+ K\le\frac{C}{h_j(a)}
+ \max\left\{1,\left(\frac{\Lambda_a^2 b_j(a)}{d_a}\right)^{2/3}\right\}.}
+\]
+当 $Kh_j(a)$ 足够大，第 12、13 页式 (21)、(22) 在上图的两个有序集合上给出积分下界。一般初值下仍未控制小尺度跨层出现的频率，未证明一维整体光滑性。
 \end{problemnote}
