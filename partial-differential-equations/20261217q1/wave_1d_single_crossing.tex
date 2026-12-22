@@ -1,0 +1,287 @@
+% !TeX program = xelatex
+% 20261217q1, 第 95 稿. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程：单次穿零的特征比较与显式斜率下界},pdfsubject={20261217q1 单次穿零的特征比较与显式斜率下界}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 95 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 22 日\qquad 单次穿零的特征比较与显式斜率下界}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/978088cc5d53195da9c87b89f73a7f67178fed05/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dtau}{\,\dd\tau}
+\newcommand{\lasts}{\old{wave_1d_switching}{第 90 稿}}
+\newcommand{\ret}{\old{wave_1d_return}{第 16 稿}}
+\newcommand{\lay}{\old{wave_1d_weighted_layers}{第 85 稿}}
+\newcommand{\two}{\old{wave_1d_two_families}{第 87 稿}}
+\newcommand{\W}{\mathcal W}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 95}{单次穿零的特征比较与显式斜率下界}
+设 $U_{tt}=U^2 U_{xx}$，$U(x,0)=f(x)\in C_c^\infty(\R)$，$U_t(x,0)=0$。在任一光滑时段内，取 $f(y)\ne0$ 的竖线上第 $j+1$ 个零点 $P_*=(y,t_*)$，其中 $j\ge1$。
+
+从 $P_*$ 沿任意 $|X'|\le|U|$ 的路径回看，走到前一个零点为止。所有这些路径上两根之间的非零点构成 $\W(P_*)$。路径只要求绝对连续，速度界几乎处处成立。
+\lead{定理\quad 取 $K=1.50201$。每个这样的 $P_*$ 都满足
+\[
+        \sup_{(x,t)\in\W(P_*)}(t_*-t)|U_x(x,t)|\ge K .           \tag{1}
+\]
+因而若最大光滑时间 $T<\infty$，则
+\[
+     \kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty
+                                      \ge 1.50201 .              \tag{2}
+\]}
+
+\sect{证明思路}
+\lasts 用换向比较得到 $\kappa\ge3/2+c$，其中正余量来自紧性，未给出数值。本稿在相邻两根间直接给出显式下界，整个证明只在原解的光滑区域内进行。
+
+若斜率不够大，一族特征上必有很短的一段，另一分量在其上从 $0.8$ 降到 $-1.8$。让这一段的两端沿另一族前进，再用原族横切。在新的横段上截去两端多余的部分，重复同一个比较。第 5 至 9 页证明，在段长仍然很小时，端点值已无法满足斜率界。第 10 页给出所用有限不等式的整数证书。
+
+\pp{02\quad 固定一次回返}{把时间原点放在所取零点旁}
+用到\ret 的逐次穿零构造与\lay 第 13 页的编号规则。在 $O=\{f\ne0\}$ 的上方，每个零点横截，即 $U_t\ne0$。$O$ 外的竖线为静止零线。允许路径不能在光滑的有限闭时段碰到静止线，因为 $|U|$ 对空间 Lipschitz。
+
+记 $N(x,t)$ 为竖线截至该时刻的根数，含当时的根。在 $O$ 上方的非零点附近，$N$ 局部不变。在一张零图旁，沿原时间正向的允许路径每次穿图时编号加一。事实上碰图时路径速度为零，图由隐函数定理给出，故穿过方向和竖线相同。于是从 $P_*$ 向过去出发后，首次遇到的根必为第 $j$ 根。若未遇根就到了初始面，则沿途 $N=j\ge1$，与初始面矛盾。
+
+\sect{反设 (1) 不成立}
+由于所考察的时间段光滑，取 $S=t_*+\epsilon$，$\epsilon>0$ 足够小，使整个 $\W(P_*)$ 上都有
+\[
+               s|U_x|\le K,\qquad s=S-t .
+\]
+这里只用 $[0,t_*]$ 上 $U_x$ 的有界性。无须在 $S$ 处定义解。沿 $\tau=\log(s/S)$ 增大的方向走向过去。置
+\[
+     u(x,s)=|U(x,S-s)|,\quad G=su,\quad
+            a=su_s/u,\quad b=G_x,\quad k=|b|.
+\]
+在这层内 $G>0$。物理特征的速度为 $\dd x/\dd\tau=\pm G$。
+
+\sect{紧性只涉及固定光滑时段}
+从 $P_*$ 到初始面之间的可达点形成紧集。可将路径竖直接长，用有界性和等度连续性取极限，积分形式的速度界保留。该紧集在 $O$ 上方，$|U|+|U_t|$ 有正下界。故其中若 $|a|$ 有界且 $u>0$，则 $u$ 一致远离零，因为 $s\ge\epsilon$。可达集中非零且 $N=j$ 的部分恰为 $\W(P_*)$，因为中途再穿图会使编号更小。
+
+\pp{03\quad 较大分量的下降}{找出一段方向固定的特征}
+记 $D_\pm=\partial_\tau\pm G\partial_x$，
+\[
+ p=a-b,\qquad q=a+b,\qquad F(z,w)=z-\tfrac12(z+w)w .
+\]
+由 $u_{ss}=u^2u_{xx}$，$a_\tau=a-a^2+G b_x$，$b_\tau=(1+a)b+G a_x$，故
+\[
+       D_+p=F(p,q),\qquad D_-q=F(q,p),\qquad |p-q|\le2K .        \tag{3}
+\]
+取 $m=\max(p,q)=a+k,\ n=\min(p,q)=a-k$。由\lasts 第 4、5 页，可以从 $P_*$ 回到上一根，沿途有
+\[
+     m'\ge F(m,n)=m(1-m)+k(3m-2k)\quad\text{几乎处处}.           \tag{4}
+\]
+在较大分量有严格区分的开段上，路径就是传递它的那一族。
+
+简述构造。把 $\tau$ 等分，步首选较大分量所属的特征走完这一步。取网格趋零时的路径极限。在无零紧段，每步末的最大值至少是所传递的值，累加再用一致连续性得 (4) 的积分形式。两分量严格分开的紧段上，网格足够细时选向固定。起点取任意方向，横截性和第 2 页的编号保证极限路径回到前根。
+
+\sect{两道水平线}
+两根之间 $m$ 从 $+\infty$ 走到 $-\infty$，因为 $k$ 有界且两端横截。设 $A=1.00175$。取第一次到达 $m=1$ 的时刻，再取此前最后一次 $m=A$ 的时刻。两者之间 $1\le m\le A$。
+
+在前一个时刻，即 $m=A$ 处，必有 $F(A,n)\le0$，否则由连续性和 (4) 会立刻上升。由于
+\[
+            F(A,A-2K)>0,\qquad F(A,0.8)>0 ,
+\]
+而 $F(A,\cdot)$ 为凹函数，故该处 $n>0.8$。
+
+\pp{04\quad 初始短段}{另一分量必须在短时间内下降}
+在后一个时刻，即首次到达 $m=1$ 处，同样有 $F(1,n)\le0$。此时 $n\le1$，所以 $n\le-2$ 或 $n=1$。若 $n=1$，则 $k=0$，在此前一小段上 $3m-2k\ge0$，因而
+\[
+                     (m-1)'\ge -m(m-1).
+\]
+由积分因子知 $m$ 不可能从上方到达一。故此时 $n\le-2$。
+
+在两个时刻之间，取 $n$ 首次到达 $-1.8$ 之前最后一次取值 $0.8$ 的时刻，保留这两次取值之间的段。其上 $n\le0.8<1\le m$，故方向固定。必要时反射空间，使 $q=m,\ p=n$。这里的反射只是交换两个符号的命名。该段是速度 $-G$ 的一段特征，记它的起止对数时刻为 $\alpha,\beta$。
+
+\sect{段长上界}
+由 (3)，在 $1\le q\le A,\ -1.8\le p\le0.8$ 上有
+\[
+    \frac{\dd q}{\dd\tau}=F(q,p)
+          \ge\min\{F(1,-1.8),F(1,0.8)\}=0.28 .
+\]
+这是因为 $F$ 对第一变量递增，对第二变量凹。积分给出
+\[
+        \beta-\alpha\le (A-1)/0.28=0.00625 .                     \tag{5}
+\]
+\lead{此后只用这样一段负族特征。其上
+\[
+           p(\alpha)=0.8,\quad p(\beta)=-1.8,\quad
+                         -1.8\le p\le0.8 .
+\]
+后续各段不再要求 $q$ 是较大分量，也不要求 $p$ 单调。}
+
+以下各页研究新横段是否仍可能满足 $|p-q|\le2K$。每次只需沿正族移动两个端点一小步，所有新点仍在第 2 页同一层中。
+
+\pp{05\quad 横段的两个要求}{用末端值衡量已经走了多远}
+用 $r$ 表示横段末端的 $-p$。在 $1.8\le r\le8.2$ 上定义两个连续分段多项式 $P(r),L(r)$。所有小数均为精确有理数。
+\[
+ P(r)=
+ \begin{cases}
+  0.8-0.30(r-1.8), &1.8\le r\le2,\\
+  0.74-0.165(r-2)-0.012(r-2)^2,&2\le r\le6.4,\\
+  -0.21832-0.255(r-6.4),&6.4\le r\le8.2 ,
+ \end{cases}
+\]
+\[
+ L(r)=
+ \begin{cases}
+  0.00625[1+0.23(r-1.8)+0.04(r-1.8)^2],&1.8\le r\le5,\\
+  0.01341+0.0036(r-5),&5\le r\le8.2 .
+ \end{cases}
+\]
+$P$ 递减但比 $-r$ 降得慢，$L$ 递增。折点处向右推进只需右导数。
+\lead{称 $r$ 可行，如果 $\W(P_*)$ 内存在一段负族特征，首末对数时刻为 $\alpha<\beta$，满足
+\[
+ \begin{gathered}
+     p(\alpha)=P(r),\quad p(\beta)=-r,\qquad
+           -r\le p\le P(r)\quad(\alpha\le\tau\le\beta),\\
+                         \beta-\alpha\le L(r).
+ \end{gathered}\tag{6}
+\]}
+第 4 页表明 $1.8$ 可行。以下证明若 $r<8.2$ 可行，就有严格更大的可行参数，但 $8.2$ 本身不可行。
+
+\sect{选择这两个函数的依据}
+沿正族推进时，末端的 $p$ 严格下降。$P$ 允许首端有一定的下降，$L$ 允许横段延长。要同时满足这两项要求，只须检查第 8 页的两个微分不等式。第 9 页用到 $L(8.2)=0.02493$，它限制了横段上 $q$ 能发生的变化。
+
+\pp{06\quad 沿横段比较}{从末端的一个值约束全段}
+给定可行段，令 $v=q(\beta)$，以下 $P,L$ 均在 $r$ 处取值。由 (3) 及 (6)，$|v+r|\le2K$。定义
+\[
+ \begin{aligned}
+ V&=\min(v,0),\qquad H=\max(V,P-2K),\\
+ B&=\max\{0,-F(v,-r),-F(v,P)\},\qquad U_0=v+LB .
+ \end{aligned}                                                   \tag{7}
+\]
+\lead{沿整个横段有
+\[
+         V\le q\le U_0,\qquad H\le q(\alpha)\le U_0 .             \tag{8}
+\]}
+先证下界。若 $-8<q<0$，配方得
+\[
+         F(q,p)=q+q^2/8-\tfrac12(p+q/2)^2<0 .
+\]
+若 $q\le-8$，则 $p\le q+2K<0$，同样有 $F(q,p)<0$。因此沿负族向前，只要 $q$ 为负就严格下降。末端值为 $v$，故 $q\ge V$。在首端再用斜率界即可。
+
+\sect{上界用到段内的 $p$ 值范围}
+当 $q\ge v$ 时，因为 $p\le0.8$，有
+\[
+          q'=F(q,p)\ge F(v,p)
+                     \ge \min\{F(v,-r),F(v,P)\}\ge-B .
+\]
+第二个不等号用凹性。从任一 $q>v$ 的点积分到此后第一次回到 $v$ 的点，历时不超过 $L$，故 $q\le U_0$。这也说明为什么每次要截去两端多余的部分，单有端点条件还不能使用这一步。
+
+\pp{07\quad 用另一族移动两个端点}{两端的时间增量并不相等}
+从横段的两端各沿正族走，以新的负族特征连接它们。用新末端时刻 $\tilde\beta$ 作参数，首端时刻记为 $\tilde\alpha$。在原段处有
+\[
+ \frac{\dd\tilde\alpha}{\dd\tilde\beta}
+       =\exp\left(\int_\alpha^\beta(1+(p+q)/2)\dtau\right)=:D .
+                                                                    \tag{9}
+\]
+这是\two 式 (5) 的局部形式。设 $X_+$ 是首端的正族线，从 $X_+(\lambda)$ 发出负族线 $Z(\tau;\lambda)$。对出发时刻求导得
+\[
+     \partial_\lambda Z(\beta;\alpha)=
+     2G(\alpha)\exp\left(-\int_\alpha^\beta b\dtau\right)>0 .
+\]
+首端两速度之差给出因子二，指数来自负族流。故可在末端与另一条正族线的交点用隐函数定理。新的末端速度差为 $2G(\beta)$，因此 $D=2G(\beta)/\partial_\lambda Z(\beta;\alpha)$。沿原负族线有 $D_-\log G=1+p$，且 $p+b=(p+q)/2$，这就证明了 (9)。
+
+\sect{两个端点各自传递 $p$}
+置 $\tilde r=-p(\tilde\beta)$，以点表示对 $\tilde\beta$ 求导，在起始处有
+\[
+ \dot{\tilde r}=-F(-r,v)=:R,\quad
+ \dot p_{\rm first}=D F(P,q(\alpha)),\quad
+ (\tilde\beta-\tilde\alpha)^{\boldsymbol{\cdot}}=1-D .            \tag{10}
+\]
+$R=r+v(v-r)/2>1$。当 $1.8\le r\le4$ 时用 $R\ge r-r^2/8$，当 $r>4$ 时有 $v<0$。由 $D>0$，两端均向过去移动。新段从旧首端经正族再沿负族可达，且局部移动不遇零，故仍在同一层内。
+
+\pp{08\quad 严格比较}{先推进，再截取新的短段}
+以 $z_+=\max(z,0)$ 记正部，设
+\[
+      M=L\big(1+(P+U_0)/2\big)_+,\qquad
+      N=L\big((r-V)/2-1\big)_+ .
+\]
+只在 $1.8\le r\le8.2,\ |v+r|\le2K,\ H\le U_0$ 上作如下比较。第 10 页的整数证书验证
+\[
+ \begin{gathered}
+  M<1,\qquad N<L'(r)R,\\
+  F(P,z)+(-P'(r))R(1-M)>0\qquad(z=H,\ U_0).
+ \end{gathered}                                                   \tag{11}
+\]
+由 (6)、(8)、(9)，$-N\le\log D\le M$，故
+\[
+           1-D\le N,\qquad D\le (1-M)^{-1}.
+\]
+$F(P,\cdot)$ 凹，(11) 对 $z=q(\alpha)$ 成立。若 $F(P,z)\ge0$，直接用 $P'<0$；若为负，用 $D$ 的上界。两种情形都得到
+\[
+             \dot p_{\rm first}>P'(r)R,\qquad
+        (\tilde\beta-\tilde\alpha)^{\boldsymbol{\cdot}}<L'(r)R .
+                                                                    \tag{12}
+\]
+
+\sect{保持整段都在规定的值域内}
+设 $r<8.2$。由 $R>1$ 与 (12)，充分小的正向移动给出 $\tilde r>r$，新首端值严格大于 $P(\tilde r)$，新长度严格小于 $L(\tilde r)$。即使 $r$ 在折点也只用右导数。新末端值恰为 $-\tilde r$。
+
+从新首端起取第一次达到 $-\tilde r$ 的点，再取此前最后一次达到 $P(\tilde r)$ 的点。两点之间必满足 (6) 的全部要求。截短后无需保持末端的原有位置，也不用假设这两个截点连续依赖于 $r$。因此有严格更大的可行参数。
+
+\pp{09\quad 用最大可行参数收口}{为什么横段无法一直存在}
+可行参数集在 $[1.8,8.2]$ 内闭。事实上取一列相应的横段，首末时刻和位置均在第 2 页的固定紧集中。由 (6) 及 $|p-q|\le2K$，整段上 $|a|$ 有统一界，因而 $u$ 一致远离零。取子列使端点收敛，负族线由连续依赖收敛。极限段仍在从 $P_*$ 可达且 $N(x,t)=j$ 的非零区域内，即在 $\W(P_*)$ 内。它不可能碰到初始面，因为那里根数为零。
+
+端点也不能合并，因为 $P(r)+r\ge2.6$，而 $p$ 在相应紧集上一致连续。故极限段仍满足 (6)。可行集非空且紧，由第 8 页，其最大元只能为 $8.2$。
+
+\sect{在末参数处直接矛盾}
+此时 $P=-0.67732,\ L=0.02493$，且 $v\le -8.2+2K=-5.19598$。由 (7)，$U_0$ 是三个关于 $v$ 的仿射函数的最大值，其斜率为
+\[
+        1,\qquad 1-L(1+r/2),\qquad 1-L(1-P/2) .
+\]
+三者均为正。因此用最大的 $v$ 可得
+\[
+               U_0<-3.69,\qquad H\ge P-2K=-3.68134 .
+\]
+这与 (8) 矛盾。定理中的单层估计 (1) 得证。
+
+\sect{有限时奇性的斜率}
+若 $T<\infty$，由\ret 第 23、24 节可取编号任意高的 $P_*$，且第 $j$ 张图的全空间最早时刻趋于 $T$。$\W(P_*)$ 中每一点都已越过第 $j$ 张图，故整层趋近 $T$。由 $T-t\ge t_*-t$ 及 (1) 得 (2)。此步没有要求任何相邻时间比的界。
+
+\pp{10\quad 整数核验}{只核验一个平面区域上的有限不等式}
+随稿程序 \texttt{verify\_wave\_1d\_single\_crossing.py} 只用 Python 3 标准库。它先查第 3、4 页端点符号、初始长度和第 5 页多项式在折点的连续性，再查 (11) 和末参数的不可行性。
+
+\sect{区间如何覆盖}
+在 $r$ 的四段上分别取 $-12\le v\le2$，已覆盖 $|v+r|\le2K$。若整个矩形有 $v+r>2K$、$v+r<-2K$ 或 $U_0-H<0$，即可舍去。其余矩形要求 $R-1,1-M,L'R-N$ 及 (11) 最后一行的两个左端都严格为正。未能判定时对长边平分，两个子矩形均保留公共边。末参数另取 $r=8.2$，只允许用上述舍去条件覆盖。
+
+\sect{计算不依赖浮点取样}
+所有区间端点均以整数除以 $10^{12}$ 表示。输入常数先由分数字符串精确读入。乘法取四个端点积的最小和最大值，缩回分母时分别向下和向上取整。除以正整数同样向外取整。最大、最小逐端点运算。故每次验证的下界对整格成立。程序若不能完成覆盖就报错。实际输出为
+\[
+\begin{array}{c|r|r}
+ r\text{ 范围}&\text{末级矩形数}&\text{最大深度}\\ \hline
+ {[1.8,2]}&23&13\\
+ {[2,5]}&692&16\\
+ {[5,6.4]}&154&14\\
+ {[6.4,8.2]}&64&14\\
+ \{8.2\}&10&9
+\end{array}
+\]
+\lead{已证结论\quad 若 $\kappa<1.50201$，则不存在有限时奇性。证明没有使用第 91 至 94 稿的能量衰减或同步条件。$1.50201\le\kappa\le1.9$ 的情形仍未排除，一维整体光滑性问题仍未解决。}
+\label{end}
+\end{document}

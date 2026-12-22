@@ -1551,3 +1551,12 @@ Horizontal reconstruction (30), flux sum (31) and density in (32) PASS
 Moment laws (8), speed conversion, weights (19) and energy law (29) PASS
 Variance separation (10) and nonzero-branch identity (30) PASS
 Flux deficit (1), transport (24), both balances (26) and width ratio (31) PASS
+
+=== verify_wave_1d_single_crossing.py.out ===
+Entry, initial width and continuity at three knots PASS
+piece 1 leaves 23 depth 13
+piece 2 leaves 692 depth 16
+piece 3 leaves 154 depth 14
+piece 4 leaves 64 depth 14
+final leaves 10 depth 9
+All differential comparisons and endpoint exclusion PASS
