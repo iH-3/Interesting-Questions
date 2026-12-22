@@ -1510,3 +1510,8 @@ AC-B^2 - 1/4 leaves/maxdepth (24, 11)
 Transport and strip identities, both signs PASS
 Modified energy and flux (9) PASS
 Physical cone identity of review 87 PASS
+
+=== verify_wave_1d_limit_rigidity.py.out ===
+Ray, growth and flow identities (2), (4), (6) PASS
+Zero graph coordinates and both fluxes (U3) PASS
+Exchange terms (U7) and trace decomposition PASS

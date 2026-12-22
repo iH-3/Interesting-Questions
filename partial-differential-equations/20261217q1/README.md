@@ -8,6 +8,31 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 89 稿　放大极限的刚性与零截面
+
+[研究稿](wave_1d_limit_rigidity.pdf)（21 页，[TeX](wave_1d_limit_rigidity.tex)，[恒等式核验](verify_wave_1d_limit_rigidity.py)）。从第 88 稿定理 B 出发，排除能向奇时无限穿零的半无限极限中含中心分量上的完整水平零截面。
+
+**原解上的结论。** 设 $T=T_{\max}<\infty$，且在所有足够小的 $r>0$ 有
+
+$$
+ r\sup_{|X'|\le |U|}\int_{T-2r}^{T-r}|U_x(X(t),t)|^2\,\mathrm dt\le K .
+$$
+
+此条件包括 I 型界。取一处充分晚的横截根 $(y,t_0)$，从该点能沿一条允许路径在 $T$ 前继续无限穿零。记 $\delta=T-t_0$，$v=|U_t(y,t_0)|$。定理 D 在**同一张穿零图**上给出一点 $z$ 满足
+
+$$
+ |z-y|\asymp v\delta^2,\qquad
+ |\gamma_j(z)-t_0|\ge c\delta,\qquad |U(z,t_0)|\ge c v\delta .
+$$
+
+两点间整段图的剩余时间与穿零速度分别与 $\delta,v$ 可比。无需假定 $z$ 也能接入无限延续。
+
+**证明路线。** 第 1 至 8 页把半无限极限的一阶量强紧性扩到全空间。若非静止分量内有一条允许路径向过去最终保持定号，则归一化极限只能是 $s-1$。由此得到相邻剩余时间比的双向控制。对只在可接无限穿零的点中取最早时刻的选择，上述二进窗假设等价于 $B_j+(T-b_j)/\Delta_j$ 在晚层有界。
+
+第 9 至 18 页用两族特征的交点坐标，证明横截零图 $\gamma$ 和速度 $v$ 唯一决定图两侧的局部解，并有 $\gamma\in C^{3/4}_{\rm loc}\cap H^{3/4}_{\rm loc}$、$v\in C^{1/4}_{\rm loc}\cap H^{1/4}_{\rm loc}$。完整水平零截面迫使时间奇反射。第 19 至 21 页说明，若一条路径向奇时无限穿零，一次反射就会把无限多个根搬到有限正时间窗内，与零距下界矛盾。
+
+**未决。** 穿零计数同步、尺度可比仍允许非水平图反复振荡。一般全时极限也未排除。下一步应研究相邻非水平图之间速度和图形的传递。
+
 ## 第 87 稿后研判与第 88 稿
 
 [方向研判](20261217q1_review_87.pdf)（7 页，[TeX](20261217q1_review_87.tex)，[多项式证书](verify_wave_1d_review87.py)）按依赖关系回顾前 87 稿。[第 88 稿](wave_1d_path_compactness.pdf)（14 页，[TeX](wave_1d_path_compactness.tex)，[恒等式核验](verify_wave_1d_path_compactness.py)）研究没有逐点斜率界时怎样保留完整过去区域。
@@ -1592,7 +1617,7 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[八十七页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[八十九页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
@@ -1647,6 +1672,7 @@ $$
 | 两族特征能否共同穿零 | [第 87 稿](wave_1d_two_families.pdf)第 2 至 6 页给出斜率障碍，第 7、8 页估计超限区域。 |
 | 原解中哪些路径必有相同的穿零行为 | [第 87 稿后研判](20261217q1_review_87.pdf)第 3 至 7 页给同末端路径的比较。 |
 | 不控制逐点斜率时怎样取极限 | [第 88 稿](wave_1d_path_compactness.pdf)第 4 至 8 页给间隔比较，第 9 至 14 页给时间尺度分类和强紧性。 |
+| 每张穿零图能否趋平 | [第 89 稿](wave_1d_limit_rigidity.pdf)第 9 至 18 页证明横截图上的唯一性，第 20、21 页在有无限延续时给出单张图的起伏下界。 |
 
 七次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。另见[八十七页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
@@ -1740,6 +1766,7 @@ $$
 | 86 | [穿零同步与截面长度](wave_1d_synchrony.pdf)（8 页） | [TeX](wave_1d_synchrony.tex) | [程序](verify_wave_1d_synchrony.py) |
 | 87 | [两族特征的交点与穿零障碍](wave_1d_two_families.pdf)（8 页） | [TeX](wave_1d_two_families.tex) | [程序](verify_wave_1d_two_families.py) |
 | 88 | [路径平方积分与穿零间隔](wave_1d_path_compactness.pdf)（14 页） | [TeX](wave_1d_path_compactness.tex) | [程序](verify_wave_1d_path_compactness.py) |
+| 89 | [放大极限的刚性与零截面](wave_1d_limit_rigidity.pdf)（21 页） | [TeX](wave_1d_limit_rigidity.tex) | [程序](verify_wave_1d_limit_rigidity.py) |
 
 ## 编译与复核
 
@@ -2379,6 +2406,9 @@ python3 verify_wave_1d_review87.py
 xelatex -halt-on-error wave_1d_path_compactness.tex
 xelatex -halt-on-error wave_1d_path_compactness.tex
 python3 verify_wave_1d_path_compactness.py
+xelatex -halt-on-error wave_1d_limit_rigidity.tex
+xelatex -halt-on-error wave_1d_limit_rigidity.tex
+python3 verify_wave_1d_limit_rigidity.py
 ```
 
 程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。
