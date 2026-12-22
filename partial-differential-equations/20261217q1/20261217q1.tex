@@ -2350,4 +2350,46 @@ $J=\sum_{\sigma=\pm1}\sigma G\rho_b$。第 86 稿第 4、5 页用有理数证书
           \frac{\mathrm dx\,\mathrm d\tau}{A(x,e^\tau)}\ge c .
 \]
 若 $\kappa\le1.9$，这迫使每个这样的时间窗内，完整过去区域有固定正比例的归一化测度超过门槛。仍未排除 $0.3<\kappa\le1.9$ 的共同振荡。
+\newpage
+\paragraph{第 87 稿后研判\quad 从原解判断同末端路径}
+设 $T=T_{\max}<\infty$，$\kappa=\limsup_{t\uparrow T}(T-t)\|U_x\|_\infty\le3$。取 $s=T-t$，$\tau=\log s$，$G=sU(x,T-s)$，$Z=G_\tau$，$A=s\max_{s\le l\le2s}|U(x,T-l)|$。对每个 $\epsilon>0$，存在 $C_\epsilon$，在充分晚时有
+\[
+ A(y,\tau)\le C_\epsilon A(x,\tau)+\epsilon|x-y| .
+\]
+若不成立，以 $|x-y|$ 作横距和振幅单位，会出现一处趋于静止、相距一单位处保持非零的情形。移前者至原点，在正半轴取 $\eta=\log x$，$F=G/x$。有
+\[
+ F_{\tau\tau}-3F_\tau+2F=F^2(F_{\eta\eta}+F_\eta).
+\]
+研判第 4、5 页的散度恒等式控制 $F^2+F_\tau^2$。在对数时空方形乘双向衰减指数权积分，边界项趋零，与非零点矛盾。
+\paragraph{完整过去截面}
+从非静止点向过去沿 $|\dot X|\le |G|$ 的允许路径走，记可达截面为 $I$，整个时段均充分晚。置 $B=G_x$，
+\[
+ D=Z^2-3GZ+6.5G^2+G^2B^2,\qquad J=-2G^2B(Z-1.5G).
+\]
+有 $D_\tau+J_x\ge pD$（某个 $p>0$），$|G|D\pm J\ge4.25|G|^3$。两条边界的输入给出 $\int_I D\ge c|I|^3$，故 $\sup_I A\ge c'|I|$。与上式合用得到
+\[
+             |I|\le C\inf_I A,\qquad \int_I\frac{\mathrm dx}{A}\le C .
+\]
+长时段上 $\int_I D$ 与截面上任一点的 $A^3$ 同阶，故沿路径向未来 $A$ 至少按剩余时间的正幂衰减。于是每条路径有末端。将它与在更晚截面出发的竖线比较，再用第 86 稿的编号估计，得同末端路径的穿零编号差一致有界。该结论仍允许同步振荡。
+
+\newpage
+\paragraph{第 88 稿\quad 临界路径平方积分}
+取第 $j$ 张穿零图的最早时刻 $b_j$，也可始终只在能接回无限次穿零路径的点中取最早时刻。记 $I_j=[b_j,b_{j+1}]$，$\Delta_j=|I_j|$，$d_j=T-b_j$，
+\[
+ \mathcal B(I)=|I|\sup_{|X'|\le|U|}\int_I U_x(X(t),t)^2\,\mathrm dt.
+\]
+定理 A 给出 $\mathcal B(I_j)\ge c>0$。若 $\mathcal B(I_j)\le K$，则每个相邻间隔 $I_i$ 满足
+\[
+                       \mathcal B(I_i)\ge c(K)\Delta_i/\Delta_j .
+\]
+核心是排除含有两个横截零的单位时段与一段路径积分趋零的单位时段直接相接。后者的极限为时间仿射函数。穿过该函数的根时归一到 $q=t$，记 $F=V-t$，$V$ 为重标解，使用
+\[
+ E=\frac{F_t^2+V^2F_x^2}{t}+\frac{FF_t}{t^2}+\frac{F^2}{t^3},
+ \qquad J=\frac{2V^2F_tF_x}{t}+\frac{FV^2F_x}{t^2}.
+\]
+有 $E_t-J_x\le C(t^{-1/2}+|V_x|)E$，初端用两次 Hardy 不等式选截面。沿路径的权重控制增长，得到仿射延拓，与两零矛盾。
+\paragraph{按时间尺度分类}
+若充分晚的 $\mathcal B(I_j)$ 一致有界，则相邻长度比双向有界。若 $d_j/\Delta_j$ 无界，选取附近没有更短半倍间隔的一列中心，以 $\Delta_j$ 放大得到全时极限。否则用 $d_j$ 放大得到半无限时间极限。两种极限在完整过去可达区域内满足方程，从中心向过去的每条允许路径都反复穿零。全时情形每条这类路径在任一时间段 $J$ 上有 $\int_J V_x^2\le C(1+|J|)$。第 10 至 13 页用同族窄带与异族短接证明强紧性。
+\paragraph{范围}
+第二种最早时刻在 I 型界下自动满足单层积分条件。一般初值下尚未控制单层路径平方积分，也未排除上述反复穿零的极限。
 \end{problemnote}

@@ -8,22 +8,46 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 87 稿后研判与第 88 稿
+
+[方向研判](20261217q1_review_87.pdf)（7 页，[TeX](20261217q1_review_87.tex)，[多项式证书](verify_wave_1d_review87.py)）按依赖关系回顾前 87 稿。[第 88 稿](wave_1d_path_compactness.pdf)（14 页，[TeX](wave_1d_path_compactness.tex)，[恒等式核验](verify_wave_1d_path_compactness.py)）研究没有逐点斜率界时怎样保留完整过去区域。
+
+**原解的同末端路径。** 假设 $T=T_{\max}<\infty$，$\kappa=\limsup_{t\uparrow T}(T-t)\|U_x(t)\|_\infty\le3$。置 $s=T-t$，$A(x,s)=s\max_{s\le l\le2s}|U(x,T-l)|$。研判第 3 至 7 页在原解末段证明，对每个 $\epsilon>0$，充分晚时
+
+$$
+ A(y,s)\le C_\epsilon A(x,s)+\epsilon|x-y|.
+$$
+
+若从非静止点向过去沿 $|X'|\le|U|$ 所达横段为 $I$，且全程充分晚，则 $|I|\le C\inf_I A$。每条向未来的允许路径均有空间末端。同末端路径的穿零编号差一致有界，因而其中一条无限穿零就推出其余路径也无限穿零。第 86 稿的完整截面估计由此延伸到 $\kappa\le3$。这里的 $3$ 是同步定理的适用范围，已排除的仍是 $\kappa\le0.3$。
+
+**相邻间隔与放大。** 取第 $j$ 张图的最早时刻 $b_j$，也可始终只在能够接回无限穿零路径的点中取最早时刻。记 $I_j=[b_j,b_{j+1}]$，$\Delta_j=|I_j|$，
+
+$$
+ B_j=\Delta_j\sup_{|X'|\le|U|}\int_{I_j}|U_x(X(t),t)|^2\,\mathrm dt.
+$$
+
+第 88 稿定理 A 证明 $B_j\ge c>0$。若 $B_j\le K$，任一相邻间隔均有 $B_i\ge c(K)\Delta_i/\Delta_j$。第 6 至 8 页的关键是让仿射极限穿过退化截面，使用沿路径的权重、修正能量和 Hardy 不等式。
+
+若 $B_j$ 一致有界，第 88 稿定理 B 按 $(T-b_j)/\Delta_j$ 分类。比值无界时有全时放大极限，无需第 85 稿式 (D1) 的长时段正密度；比值有界时按剩余时间放大。两种情形都在完整过去可达区域保留方程和每条路径的反复穿零。全时情形的结论是路径平方积分界，未断言逐点斜率有界。
+
+**后续方向。** 在同步范围内，要排除不同路径共同振荡。对一般初值，关键是判断 $B_j$ 能否无界，以及如何排除上述两类反复穿零的极限。请区分两种最早时刻；只有第二种在 I 型界下已自动满足单层积分条件。
+
 ## 第 87 稿　两族特征的交点与穿零障碍
 
 [研究稿](wave_1d_two_families.pdf)（8 页，[TeX](wave_1d_two_families.tex)，[有理数证书](verify_wave_1d_two_families.py)）。若 $T=T_{\max}<\infty$，则
 
-$
+$$
  \kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty>3/10 .
-$
+$$
 
 **定理 A。** 在第 84 稿后研判定理 B 的极限中取 $\tau=\log s$，$G=sV$。沿速度 $+G$ 的参考线，从时刻 $r$ 发出速度 $-G$ 的特征，与另一条正向线相交于 $t$。沿后者跟踪交点，在正值段有 $\mathrm dr/\mathrm dt=\exp\int_r^t(1+sV_s/V)\,\mathrm d\tau$，积分沿负向线。第 3 至 5 页用 $t-r$ 构造比较函数。沿正向线得到的上界在负向线上与斜率界冲突。第 6 页用有理数核验。
 
 **定理 B。** 若 $\kappa<\infty$，从完整过去区域的任一可达零点 $P=(y,a)$（对数时间）出发，记可达截面为 $I_P(\tau)$，沿用第 86 稿的 $A$。存在与 $P$ 无关的 $D,c>0$，使
 
-$
+$$
  \int_a^{a+D}\int_{I_P(\tau)} (|G_x|-0.3)_+
        \frac{\mathrm dx\,\mathrm d\tau}{A(x,e^\tau)}\ge c .
-$
+$$
 
 若 $\kappa\le1.9$，则同一时间窗内，整个过去区域按上述测度有固定正比例满足 $|G_x|>0.3$。尚未排除 $0.3<\kappa\le1.9$ 的共同振荡。一维原题未决。
 
@@ -31,21 +55,21 @@ $
 
 [研究稿](wave_1d_synchrony.pdf)（8 页，[TeX](wave_1d_synchrony.tex)，[有理数证书](verify_wave_1d_synchrony.py)）。设 $T=T_{\max}<\infty$，$\kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty$。第 8 页用沿特征的 Riccati 方程直接证明
 
-$
+$$
                  \kappa>3-2\sqrt2 .
-$
+$$
 
 若 $\kappa<\infty$，只取第 84 稿后研判定理 B 的极限 $V$。从 $(0,1)$ 沿允许路径走向过去，记可达横段为 $I_s$，路径穿零次数为 $\nu(x,s)$，$A(x,s)=s\max_{s\le l\le 2s}|V(x,l)|$。第 2、3 页证明 $A\asymp s|V|+s^2|V_s|$，且
 
-$
+$$
  |\nu(x,s)-\nu(y,s)|\le C\left(1+\left|\int_x^y\frac{\mathrm dz}{A(z,s)}\right|\right).
-$
+$$
 
 **若 $\kappa\le19/10$**，第 4 至 7 页将两族特征的倒数型密度相加，得到
 
-$
+$$
  \sup_{s\ge1}\int_{I_s}\frac{\mathrm dx}{A(x,s)}<\infty .
-$
+$$
 
 故任意两条路径的穿零次数差一致有界。$s\ge2$ 时整个截面上 $A\asymp |I_s|$，沿任意允许路径向过去有幂次增长下界。第 5 页对密度不等式作精确多项式核验。同步仍可能伴随共同振荡，较大斜率还缺第 7 页的余项界。一维原题未决。
 
@@ -1568,11 +1592,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[八十五页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[八十七页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 87 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 88 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1621,8 +1645,10 @@ $$
 | 一般初值能否直接控制全部穿零图 | [第 85 稿](wave_1d_weighted_layers.pdf)第 1 至 11 页给加权能量尾和及单点尺度，第 12 至 18 页给全时极限，第 19 至 26 页研究最早穿零间隔。 |
 | 同一过去截面上穿零次数相差多少 | [第 86 稿](wave_1d_synchrony.pdf)第 1 至 7 页给次数比较与归一化长度，第 8 页排除小斜率。 |
 | 两族特征能否共同穿零 | [第 87 稿](wave_1d_two_families.pdf)第 2 至 6 页给出斜率障碍，第 7、8 页估计超限区域。 |
+| 原解中哪些路径必有相同的穿零行为 | [第 87 稿后研判](20261217q1_review_87.pdf)第 3 至 7 页给同末端路径的比较。 |
+| 不控制逐点斜率时怎样取极限 | [第 88 稿](wave_1d_path_compactness.pdf)第 4 至 8 页给间隔比较，第 9 至 14 页给时间尺度分类和强紧性。 |
 
-六次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)和[第 84 稿后](20261217q1_review_84.pdf)。另见[八十五页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+七次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。另见[八十七页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1713,6 +1739,7 @@ $$
 | 85 | [穿零图的加权能量与层间隔](wave_1d_weighted_layers.pdf)（26 页） | [TeX](wave_1d_weighted_layers.tex) | [程序](verify_wave_1d_weighted_layers.py) |
 | 86 | [穿零同步与截面长度](wave_1d_synchrony.pdf)（8 页） | [TeX](wave_1d_synchrony.tex) | [程序](verify_wave_1d_synchrony.py) |
 | 87 | [两族特征的交点与穿零障碍](wave_1d_two_families.pdf)（8 页） | [TeX](wave_1d_two_families.tex) | [程序](verify_wave_1d_two_families.py) |
+| 88 | [路径平方积分与穿零间隔](wave_1d_path_compactness.pdf)（14 页） | [TeX](wave_1d_path_compactness.tex) | [程序](verify_wave_1d_path_compactness.py) |
 
 ## 编译与复核
 
@@ -2029,7 +2056,7 @@ python3 verify_wave_1d_shrinking_domain.py
 
 程序先符号检查式 (4)、(8)、(9) 和一轮的积分。随后从保存的 5×8 配点向量恢复候选，在 16、32、48 个空间节点上分别独立演化到右边界第一次下穿零。后半段只核对浮点计算，不能验证解的存在或排除其他解。
 
-第 56 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
+第 56 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
 
 ```sh
 xelatex -halt-on-error wave_1d_phase_correction.tex
@@ -2332,7 +2359,7 @@ python3 verify_wave_1d_folds_rigidity.py
 
 程序核验 44 个符号恒等式、4,096 种相邻层标记和 4,096 组历时取值。内容包括等振幅通量、切线参数映射、沿线速度和流导数、放大极限中的微分恒等式及带权能量。几何、紧性及极限论证见正文。
 
-第 84 稿后研判及第 85、86 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+第 84、87 稿后研判及第 85、86、88 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
 
 ```sh
 xelatex -halt-on-error 20261217q1_review_84.tex
@@ -2346,6 +2373,12 @@ python3 verify_wave_1d_synchrony.py
 xelatex -halt-on-error wave_1d_two_families.tex
 xelatex -halt-on-error wave_1d_two_families.tex
 python3 verify_wave_1d_two_families.py
+xelatex -halt-on-error 20261217q1_review_87.tex
+xelatex -halt-on-error 20261217q1_review_87.tex
+python3 verify_wave_1d_review87.py
+xelatex -halt-on-error wave_1d_path_compactness.tex
+xelatex -halt-on-error wave_1d_path_compactness.tex
+python3 verify_wave_1d_path_compactness.py
 ```
 
 程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。

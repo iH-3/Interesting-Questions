@@ -1500,3 +1500,13 @@ barrier 0 3/5 leaves, depth (136, 14)
 barrier 3/5 4 leaves, depth (392, 16)
 opposite lower bound 1766562337/1000000000 upper bound 54693/38900
 PASS
+
+=== verify_wave_1d_review87.py.out ===
+Radial entropy identity PASS
+A - 1/2 leaves/maxdepth (10, 5)
+AC-B^2 - 1/4 leaves/maxdepth (24, 11)
+
+=== verify_wave_1d_path_compactness.py.out ===
+Transport and strip identities, both signs PASS
+Modified energy and flux (9) PASS
+Physical cone identity of review 87 PASS
