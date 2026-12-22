@@ -8,6 +8,25 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 87 稿　两族特征的交点与穿零障碍
+
+[研究稿](wave_1d_two_families.pdf)（8 页，[TeX](wave_1d_two_families.tex)，[有理数证书](verify_wave_1d_two_families.py)）。若 $T=T_{\max}<\infty$，则
+
+$
+ \kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty>3/10 .
+$
+
+**定理 A。** 在第 84 稿后研判定理 B 的极限中取 $\tau=\log s$，$G=sV$。沿速度 $+G$ 的参考线，从时刻 $r$ 发出速度 $-G$ 的特征，与另一条正向线相交于 $t$。沿后者跟踪交点，在正值段有 $\mathrm dr/\mathrm dt=\exp\int_r^t(1+sV_s/V)\,\mathrm d\tau$，积分沿负向线。第 3 至 5 页用 $t-r$ 构造比较函数。沿正向线得到的上界在负向线上与斜率界冲突。第 6 页用有理数核验。
+
+**定理 B。** 若 $\kappa<\infty$，从完整过去区域的任一可达零点 $P=(y,a)$（对数时间）出发，记可达截面为 $I_P(\tau)$，沿用第 86 稿的 $A$。存在与 $P$ 无关的 $D,c>0$，使
+
+$
+ \int_a^{a+D}\int_{I_P(\tau)} (|G_x|-0.3)_+
+       \frac{\mathrm dx\,\mathrm d\tau}{A(x,e^\tau)}\ge c .
+$
+
+若 $\kappa\le1.9$，则同一时间窗内，整个过去区域按上述测度有固定正比例满足 $|G_x|>0.3$。尚未排除 $0.3<\kappa\le1.9$ 的共同振荡。一维原题未决。
+
 ## 第 86 稿　穿零同步与完整过去截面的长度
 
 [研究稿](wave_1d_synchrony.pdf)（8 页，[TeX](wave_1d_synchrony.tex)，[有理数证书](verify_wave_1d_synchrony.py)）。设 $T=T_{\max}<\infty$，$\kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty$。第 8 页用沿特征的 Riccati 方程直接证明
@@ -1549,11 +1568,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[八十四页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[八十五页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 86 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 87 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1601,8 +1620,9 @@ $$
 | 反复穿零的放大极限有哪些限制 | [第 84 稿后研判](20261217q1_review_84.pdf)第 1 至 5 页比较前 84 稿，第 6 至 12 页给出对数行波，第 13 至 28 页研究从同一初值选出的两个极限。 |
 | 一般初值能否直接控制全部穿零图 | [第 85 稿](wave_1d_weighted_layers.pdf)第 1 至 11 页给加权能量尾和及单点尺度，第 12 至 18 页给全时极限，第 19 至 26 页研究最早穿零间隔。 |
 | 同一过去截面上穿零次数相差多少 | [第 86 稿](wave_1d_synchrony.pdf)第 1 至 7 页给次数比较与归一化长度，第 8 页排除小斜率。 |
+| 两族特征能否共同穿零 | [第 87 稿](wave_1d_two_families.pdf)第 2 至 6 页给出斜率障碍，第 7、8 页估计超限区域。 |
 
-六次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)和[第 84 稿后](20261217q1_review_84.pdf)。另见[八十四页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+六次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)和[第 84 稿后](20261217q1_review_84.pdf)。另见[八十五页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1692,6 +1712,7 @@ $$
 | 84 | [高频计数与放大极限的刚性](wave_1d_folds_rigidity.pdf)（35 页） | [TeX](wave_1d_folds_rigidity.tex) | [程序](verify_wave_1d_folds_rigidity.py) |
 | 85 | [穿零图的加权能量与层间隔](wave_1d_weighted_layers.pdf)（26 页） | [TeX](wave_1d_weighted_layers.tex) | [程序](verify_wave_1d_weighted_layers.py) |
 | 86 | [穿零同步与截面长度](wave_1d_synchrony.pdf)（8 页） | [TeX](wave_1d_synchrony.tex) | [程序](verify_wave_1d_synchrony.py) |
+| 87 | [两族特征的交点与穿零障碍](wave_1d_two_families.pdf)（8 页） | [TeX](wave_1d_two_families.tex) | [程序](verify_wave_1d_two_families.py) |
 
 ## 编译与复核
 
@@ -2008,7 +2029,7 @@ python3 verify_wave_1d_shrinking_domain.py
 
 程序先符号检查式 (4)、(8)、(9) 和一轮的积分。随后从保存的 5×8 配点向量恢复候选，在 16、32、48 个空间节点上分别独立演化到右边界第一次下穿零。后半段只核对浮点计算，不能验证解的存在或排除其他解。
 
-第 56 稿使用 Python 3.9 及以上版本与 SymPy。在本目录运行
+第 56 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
 
 ```sh
 xelatex -halt-on-error wave_1d_phase_correction.tex
@@ -2322,6 +2343,9 @@ python3 verify_wave_1d_weighted_layers.py
 xelatex -halt-on-error wave_1d_synchrony.tex
 xelatex -halt-on-error wave_1d_synchrony.tex
 python3 verify_wave_1d_synchrony.py
+xelatex -halt-on-error wave_1d_two_families.tex
+xelatex -halt-on-error wave_1d_two_families.tex
+python3 verify_wave_1d_two_families.py
 ```
 
 程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。

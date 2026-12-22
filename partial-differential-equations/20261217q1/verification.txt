@@ -1494,3 +1494,9 @@ D15-D18 algebra, exponential bounds, distortion, overlap and contradiction verif
 chart 1 2*x - 1 leaves and maximum depth (1, 0)
 chart 2*x - 1 1 leaves and maximum depth (36, 9)
 K = 19/10, decay = 1/1000 PASS
+
+=== verify_wave_1d_two_families.py.out ===
+barrier 0 3/5 leaves, depth (136, 14)
+barrier 3/5 4 leaves, depth (392, 16)
+opposite lower bound 1766562337/1000000000 upper bound 54693/38900
+PASS
