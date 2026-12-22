@@ -2863,4 +2863,37 @@ $\dot A=(2X-1)A-X^2,\ \dot B=(3X-2)B-X^3$。若两侧的矩相等而归一速度
  (3-2\sqrt2)D^{\rm in}\le D^{\rm out}\le(3+2\sqrt2)D^{\rm in}.
 \]
 因此若在一个全空间开时间带内 $D=0$，则全域 $D=0$。第 17 页另排除在一段开时间内全空间一致、定号且具有非零常加速度的极限。尚未对一般初值证明级数发散，$\kappa\le1.9$ 的目标也未完成。
+\newpage
+\paragraph{第 99 稿\quad 时间驻点的斜率与零图上的导数积分}
+在 $\gamma_j<t<\gamma_{j+1}$ 内取 $u=|U|$，以 $K_j(H)$ 表示 $u_t=0,\ t\le H$ 处的 $|u_x|$ 上确界。写 $p=3+2\sqrt2$，$\omega=1-((t-H)_+/H)^3$。第 99 稿定理 A 给出
+\[
+ \boxed{\displaystyle K_j(H)\le6/H+C(A_j(H)B_j(H))^{1/(p+2)} ,}
+\]
+其中空集上确界取零，且
+\[
+ \begin{aligned}
+ A_j(H)&=\int_{\gamma_j\le2H}
+             (|v_j\gamma_j'|^p+|v_j'|^{p/2})\,\mathrm dx,\\
+ B_j(H)&=\int_O\sup_{\substack{\gamma_j<t<\gamma_{j+1},\ t<2H\\
+                                  (\omega u)_t=0}}
+            \omega^2(-u_{xx})_+^2\,\mathrm dx .
+ \end{aligned}
+\]
+\paragraph{只沿一条曲线测量负曲率}
+从斜率 $K>6/H$ 的驻点向振幅增大的一侧走，反射后取 $u_x>0$。令 $Z=\omega u_t/u+\omega'$，沿空间图取 $|ut'|\le1$，在 $Z\ne0$ 时取 $ut'=\operatorname{sgn}Z$。直到 $\omega u_x-|Z|$ 降为 $K/2$，下降只发生在 $\omega u$ 的严格时间极大点。第 9 页式 (14) 只计下降部分的曲率，并保留因子 $1-u^2t'^2$。
+
+\paragraph{从下根控制这些点占据的长度}
+沿速度 $-u$ 的特征，$J$ 为流对下根横坐标的导数，$r=u_t/u+u_x>0$ 时
+\[
+ \frac{\mathrm d}{\mathrm dt}(r^p J)
+                      =-2p\,r^{p-1}J(u_x-r/\sqrt2)^2 .
+\]
+按下根附近的导数平均选取起算时刻。定理 B 用 $A_j(H)$ 控制空间图上 $u_x>|u_t/u|$ 部分的 $r^p(1+ut')$ 积分。与曲率估计合用即得上界。
+
+若每个正整数 $H$ 都有无穷多个 $N=2^m$ 满足
+\[
+  \left(\sum_{j=N}^{2N-1}A_j(H)\right)
+  \left(\sum_{j=N}^{2N-1}B_j(H)\right)=O_H(N^{p+4}),
+\]
+则这些层组中各有至少一半层号满足 $K_j(H)=O_H(j)$，第 98 稿定理 B 给出整体光滑性。一般初值下的层组估计尚未证明。
 \end{problemnote}
