@@ -8,6 +8,28 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 102 稿　收缩区域外的穿零时刻与速度
+
+[研究稿](wave_1d_outer_return.pdf)（11 页，[TeX](wave_1d_outer_return.tex)，[核验程序](verify_wave_1d_outer_return.py)）。**从第 101 稿的收缩区域向外求到下一张零图。** 设 $f(x)=x+a x^{n+1}+O(x^{n+2})$，$n\ge1$，$a\ne0$，$c=\sqrt{1+1/n}$。在第 16 稿的逐段解中记 $v_i(x)=|U_t(x,\gamma_i(x))|$。
+
+**定理 A** 在 $a>0$ 时取 $j=1$，在 $a<0$ 时取 $j=2$。存在 $L_*\ge L>0$，其中 $L$ 是第 101 稿定理 B 的常数，使得
+
+$$
+ \gamma_j(x)=\frac{\log L_*-\log x}{c}+o(1),\qquad
+ \frac{v_j(x)}x\longrightarrow+\infty\qquad(x\downarrow0).
+$$
+
+第 3 至 6 页确定最后一条一直留在本层的向内特征。第 7 至 10 页证明，由这条线沿另一族走到上根的时间趋于零，并将速度下界推进到上根。结论覆盖全部充分小的正横坐标。
+
+**定理 B** 在 $a<0$ 时给出同一份初值上两次穿零的比较。记 $S_z$ 为第 101 稿极限剖面的零点，有
+
+$$
+ \gamma_2(x)-\gamma_1(x)\longrightarrow\frac{\log L_*-S_z}{c}>0,\qquad
+ \frac{v_2(x)}{v_1(x)}\longrightarrow+\infty .
+$$
+
+速度比无界时，两次穿零仍可保持正间隔。这里两次穿零时刻都趋于无穷。**全空间整体光滑性与有限时反例仍未判定。**
+
 ## 第 101 稿　简单零点附近的全时特征与双指数压缩
 
 [研究稿](wave_1d_simple_zero.pdf)（11 页，[TeX](wave_1d_simple_zero.tex)，[核验程序](verify_wave_1d_simple_zero.py)）。**从同一份初值直接构造一块包含完整反向依赖区的全时光滑解。** 设 $f(x)=x+a x^{n+1}+O(x^{n+2})$，$n\ge1$，$a\ne0$，令 $c=\sqrt{1+1/n}$，$\epsilon=\operatorname{sgn}a$，$E(t)=\exp(ct/2)$。从 $\xi$ 出发令 $X_t=-|U(X,t)|$。
@@ -1910,11 +1932,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[一百零六页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[一百零七页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 101 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 102 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1978,8 +2000,9 @@ $$
 | 时间驻点的斜率怎样由零图和负曲率控制 | [第 99 稿](wave_1d_stationary_slope.pdf)第 2 至 3 页构造单条空间曲线，第 4 至 8 页从零图传递导数积分，第 9 至 10 页给出逐层上界和层组条件。 |
 | 能否去掉驻点处的负曲率积分 | [第 100 稿](wave_1d_adjacent_traces.pdf)第 1 至 5 页处理可达上根的驻点，第 6 至 10 页处理全部驻点，第 11 至 14 页给出上图的积分下界和逐层限制。 |
 | 简单零点附近的向内特征能否定义到任意时刻 | [第 101 稿](wave_1d_simple_zero.pdf)第 2 至 6 页从初值求极限剖面并穿零，第 7 至 11 页证明全时延拓和双指数压缩。 |
+| 简单零点附近离开收缩区域后何时穿零 | [第 102 稿](wave_1d_outer_return.pdf)第 3 至 6 页定位最后一条留在本层的向内线，第 7 至 10 页求外侧穿零时刻和速度。 |
 
-七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[一百零六页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[一百零七页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -2084,6 +2107,7 @@ $$
 | 99 | [时间驻点的斜率与零图上的导数积分](wave_1d_stationary_slope.pdf)（10 页） | [TeX](wave_1d_stationary_slope.tex) | [程序](verify_wave_1d_stationary_slope.py) |
 | 100 | [相邻零图对时间驻点斜率的控制](wave_1d_adjacent_traces.pdf)（14 页） | [TeX](wave_1d_adjacent_traces.tex) | [程序](verify_wave_1d_adjacent_traces.py) |
 | 101 | [简单零点附近的全时特征与双指数压缩](wave_1d_simple_zero.pdf)（11 页） | [TeX](wave_1d_simple_zero.tex) | [程序](verify_wave_1d_simple_zero.py) |
+| 102 | [收缩区域外的穿零时刻与速度](wave_1d_outer_return.pdf)（11 页） | [TeX](wave_1d_outer_return.tex) | [程序](verify_wave_1d_outer_return.py) |
 
 ## 编译与复核
 
@@ -2703,7 +2727,7 @@ python3 verify_wave_1d_folds_rigidity.py
 
 程序核验 44 个符号恒等式、4,096 种相邻层标记和 4,096 组历时取值。内容包括等振幅通量、切线参数映射、沿线速度和流导数、放大极限中的微分恒等式及带权能量。几何、紧性及极限论证见正文。
 
-第 84、87 稿后研判与第 85、86、88 至 94、97 至 101 稿使用 Python 3.9 及以上版本与 SymPy。第 87、95、96 稿只用 Python 3 标准库。在本目录运行
+第 84、87 稿后研判与第 85、86、88 至 94、97 至 102 稿使用 Python 3.9 及以上版本与 SymPy。第 87、95、96 稿只用 Python 3 标准库。在本目录运行
 
 ```sh
 xelatex -halt-on-error 20261217q1_review_84.tex
@@ -2760,6 +2784,9 @@ xelatex -halt-on-error wave_1d_adjacent_traces.tex
 xelatex -halt-on-error wave_1d_adjacent_traces.tex
 python3 verify_wave_1d_adjacent_traces.py
 python3 verify_wave_1d_simple_zero.py
+xelatex -halt-on-error wave_1d_outer_return.tex
+xelatex -halt-on-error wave_1d_outer_return.tex
+python3 verify_wave_1d_outer_return.py
 ```
 
 程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。
@@ -2788,7 +2815,9 @@ python3 verify_wave_1d_simple_zero.py
 
 第 101 稿用 SymPy 核验 28 个等式，涉及对数坐标、增长模和衰减模、逆图方程及对称化、两族特征与伸缩。程序只核对代数，光滑收敛和长时间估计见正文。
 
-[九十六组核验输出](verification.txt)
+第 102 稿用 SymPy 核验 27 个等式，涉及两族特征输运、标签伸缩、归一化振幅、首次接触和差值估计。区域覆盖、极限与比较论证见正文。
+
+[九十七组核验输出](verification.txt)
 
 ## 一维数值试验
 

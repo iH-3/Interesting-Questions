@@ -2950,4 +2950,30 @@ $\dot A=(2X-1)A-X^2,\ \dot B=(3X-2)B-X^3$。若两侧的矩相等而归一速度
 
 \paragraph{同一份紧支初值的两侧}
 在原点附近取 $f(x)=x+x^2-x^3/20$，向外光滑截断。左侧反射变号后 $a=-1$，右侧 $a=1$。向内特征在左侧穿零一次，在右侧不穿零。两侧斜率绝对值都与 $\exp(t/\sqrt2)$ 同阶。这里的双指数压缩发生在无穷时间。区域以外的有限时光滑性仍未解决。
+\newpage
+\paragraph{收缩区域外的穿零时刻与速度}
+第 102 稿从第 101 稿的向内特征出发，向外求至下一张零图。仍设
+$f(x)=x+a x^{n+1}+O(x^{n+2})$，$a\ne0$，$n\ge1$，$c=\sqrt{1+1/n}$。
+当 $a>0$ 时取 $j=1$，当 $a<0$ 时取 $j=2$。记 $v_j(x)=|U_t(x,\gamma_j(x))|$。则存在 $L_*\ge L$，使
+\[
+ \boxed{\displaystyle
+ \gamma_j(x)=\frac{\log L_*-\log x}{c}+o(1),\qquad
+ \frac{v_j(x)}x\longrightarrow+\infty\quad(x\downarrow0).}
+\]
+这里用第 16 稿的逐段解，结论覆盖全部充分小的正横坐标。
+
+\paragraph{从最后一条向内线到上根}
+在 $\gamma_{j-1}<t<\gamma_j$ 内取 $u=|U|$。从晚时截面按起始横坐标 $\xi$ 排列速度 $-u$ 的特征，碰到上根后停止。记 $\beta$ 为最后一条不停止的线的标签。在这条线上 $\exp(ct)X(t,\beta)\to L_*$，$u/X\to c$。由此沿速度 $+u$ 走到上根，所用的时间趋于零。
+
+令 $h=\exp(ct)u/(cL_*)$，$B=h(u_x-u_t/u)$。向外线的平方积分先给出在 $0<h\le1/2$ 时 $B/\sqrt h$ 一致趋于无穷。为估计根上的 $B$，对任意固定 $M>1$ 用
+$M\exp(-(\xi-\beta))(1+h^{1/4})$ 作下界。首次接触要求 $X_\xi/u$ 至少与 $h$ 同阶，同一条向内线在此前所受的压缩却使这个比值为 $o(h)$。故下界一直保持到根。
+
+\paragraph{相邻两次穿零}
+当 $a<0$ 时，令 $S_z$ 为第 101 稿剖面的零点，则
+\[
+ \gamma_2(x)-\gamma_1(x)\longrightarrow
+ \frac{\log L_*-S_z}{c}>0,\qquad
+ \frac{v_2(x)}{v_1(x)}\longrightarrow+\infty .
+\]
+速度比无界与正间隔极限在同一初值上同时出现。这里的两次穿零时刻均趋于无穷，固定非零点的无限次回返仍未处理完。
 \end{problemnote}

@@ -1598,3 +1598,9 @@ Logarithmic coordinates, profile, both initial modes and weight gap PASS
 Inverse equation, constraint and symmetrizer PASS
 Both characteristic families, first derivatives and compression PASS
 28 exact identities verified
+
+=== verify_wave_1d_outer_return.py.out ===
+Transport, flow labels and both square-root identities PASS
+Rescaled amplitude and signed derivatives PASS
+Contact, barrier and deficit identities PASS
+27 exact identities verified
