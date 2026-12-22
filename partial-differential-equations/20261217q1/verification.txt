@@ -1560,3 +1560,9 @@ piece 3 leaves 154 depth 14
 piece 4 leaves 64 depth 14
 final leaves 10 depth 9
 All differential comparisons and endpoint exclusion PASS
+
+=== verify_wave_1d_nested_crossing.py.out ===
+Nested levels 50 verified affine pieces 232852
+Smallest and largest stopping r: 2347/250 1251/100
+Integrated gain >= 2226469471/250000000000 > 867/100000
+Single-return lower bound 15101/10000 PASS

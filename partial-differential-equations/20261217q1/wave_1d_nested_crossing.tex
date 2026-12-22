@@ -1,0 +1,324 @@
+% !TeX program = xelatex
+% 20261217q1, 第 96 稿. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程：单次穿零的分层积分与斜率下界},pdfsubject={20261217q1 单次穿零的分层积分与斜率下界}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 96 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 22 日\qquad 单次穿零的分层积分与斜率下界}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/a2f3980c6cef8e265183340f25e57d14185f0ab0/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dtau}{\,\dd\tau}
+\newcommand{\lasts}{\old{wave_1d_switching}{第 90 稿}}
+\newcommand{\ret}{\old{wave_1d_return}{第 16 稿}}
+\newcommand{\lay}{\old{wave_1d_weighted_layers}{第 85 稿}}
+\newcommand{\two}{\old{wave_1d_two_families}{第 87 稿}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\prev}{\old{wave_1d_single_crossing}{第 95 稿}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 96}{单次穿零的分层积分与斜率下界}
+设一维光滑解满足
+\[
+ U_{tt}=U^2U_{xx},\qquad U(x,0)=f(x)\in C_c^\infty(\R),
+ \qquad U_t(x,0)=0 .
+\]
+取 $f(y)\ne0$ 的竖线上第 $j+1$ 个零点 $P_*=(y,t_*)$，$j\ge1$。从 $P_*$ 沿绝对连续路径 $|X'|\le|U|$ 向过去回到前一个零点，记所有这类路径在两根之间的开段之并为 $\W(P_*)$。问一次这样的回返至少需要多大的归一化斜率。
+
+\lead{定理\quad 任取上述 $P_*$，都有
+\[
+      \sup_{(x,t)\in\W(P_*)}(t_*-t)|U_x(x,t)|\ge 1.5101 .        \tag{1}
+\]
+因而若最大光滑时间 $T$ 有限，则
+\[
+      \kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty
+                            \ge 1.5101 .                          \tag{2}
+\]}
+
+\sect{如何使用同一次回返中的信息}
+\prev 得到的下界为 $1.50201$。当时在一段特征上选定两个高度，用全段最小增长率乘以时长。这里在同一段上同时控制五十个嵌套值域内的停留时间，再按增长率的增量求和。终止比较时，每个中间值都必须满足斜率界，这给出一个可显式积分的时长下界。
+
+第 4 页给出积分矛盾，第 5 至 10 页证明所需的时长估计。第 11 页说明，保留本文的单调比较和终止条件时，即使任意细分高度也达不到 $1.9$。一维原题仍未解决。
+
+\pp{02\quad 单次回返}{把斜率界写成两个分量的差}
+反设 (1) 失效。记
+\[
+ K=1.5101,\qquad C=2K=3.0202,\qquad A=1.00867 .
+\]
+取 $S=t_*+\eps$，$\eps>0$ 足够小，使 $s=S-t$ 满足 $s|U_x|\le K$ 于 $\W(P_*)$。这是因为所用闭时段光滑。置
+\[
+ \tau=\log(s/S),\quad u=|U(x,S-s)|,\quad G=su,\quad
+ p=\frac{su_s}u-G_x,\qquad q=\frac{su_s}u+G_x .
+\]
+随 $\tau$ 增大走向过去，记 $D_\pm=\partial_\tau\pm G\partial_x$。在本层内 $u>0$。由 $u_{ss}=u^2u_{xx}$ 直接微分得
+\[
+ \begin{gathered}
+   D_+p=F(p,q),\quad D_-q=F(q,p),\quad |p-q|\le C,\\
+   F(z,w)=z-(z+w)w/2 .
+ \end{gathered}                                                    \tag{3}
+\]
+
+\sect{可达点与两端的极限}
+沿用\prev 第 2 页的编号论证。初始零点的竖线静止，允许路径在有限光滑时段内不能碰到它们。在 $\{f\ne0\}$ 上方所有根均横截，因为固定 $x$ 后 $U_{tt}=(U U_{xx})U$，双零会迫使整条竖线为零。路径碰图时速度为零，向过去每穿一图，竖线根数减一。
+
+从 $P_*$ 可达的集合紧，见\prev 第 2 页。其非零点中竖线根数为 $j$ 的部分恰为 $\W(P_*)$。从本层内每个点继续向过去必碰到第 $j$ 张图，否则到达初始面仍有根数 $j\ge1$。在层的闭包中，除去 $P_*$ 后的零点只能属于第 $j$ 张图。
+
+在 $P_*$ 附近从本层趋近时 $su_s/u\to+\infty$，在另一端趋近零图时趋于 $-\infty$，这由横截性和 $s\ge\eps$ 得出。于是 $p,q$ 有界的闭条件将点限制在远离两端的紧集内。
+
+\pp{03\quad 在整个可达区域选择起点}{先给以后用到的每一段加上同一上界}
+记 $m=\max(p,q),\ n=\min(p,q)$。取整个 $\W(P_*)$ 内满足 $m\ge A$ 的最大对数时刻 $\tau_0$ 及其上一点。由第 2 页，两端极限保证最大时刻取到。该点 $m=A$，因为还能继续走。在本层的 $\tau\ge\tau_0$ 部分，
+\[
+                         p,q\le A .                                \tag{4}
+\]
+在同一时刻另有 $m>A$ 也会与最大性矛盾。此处取全区域最大时刻，使离开原路径后仍能用 (4)。
+
+\sect{取一条传递较大分量的路径}
+从所选点向过去，按\lasts 第 4、5 页选择路径。沿途几乎处处有 $m'\ge F(m,n)$。具体地，每个网格步首选择传递较大分量的特征，到步末改取最大值只会增加它。在紧无零段累加并用一致连续性取极限即得该微分不等式。两分量严格分离时方向固定。
+
+起点必有 $F(A,n)\le0$，否则 $m$ 会立刻超过 $A$。而
+\[
+           F(A,A-C)>0,\qquad F(A,1)>0 .
+\]
+由凹性及 $n\ge A-C$ 得 $n>1$。第一次 $m=1$ 时也有 $F(1,n)\le0$，故 $n\le-2$ 或 $n=1$。后一种情形不可能。事实上令 $k=(m-n)/2$，在该点前一小段上
+\[
+      m'\ge m(1-m)+k(3m-2k)\ge -m(m-1),
+\]
+故 $m-1$ 不可能从正值降到零。
+
+取 $n$ 第一次到达 $-2$ 之前最后一次为 $1$ 到此次 $-2$ 的闭段 $J$。其上 $m\ge1$，除可能的端点外 $n<m$。反射空间后可设它为负族特征，$q=m,\ p=n$。以后 $p$ 无须单调。
+
+\pp{04\quad 按增长率积分}{同一段上的五十个时长下界}
+在 $J$ 上 $1\le q\le A,\ -2\le p\le1$。由 (3) 有
+\[
+   q'=F(q,p)\ge F(1,p)=:g(p)=1-p(p+1)/2\ge0 .
+\]
+取 $a=i/100,\ i=50,\ldots,99$。记 $E_a=\{\tau\in J:-1-a\le p(\tau)\le a\}$。令 $x=a-0.6,\ x_+=\max(x,0)$。
+\lead{时长引理\quad 在 (3)、(4) 和本层的延续条件下，
+\[
+   |E_a|\ge H(a):=0.00555+0.035x+0.03x_+^2+0.12x_+^3 .            \tag{5}
+\]
+事实上，只取 $p$ 首次到达 $-1-a$ 以前最后一次取值 $a$ 到此次到达之间的一段，其时长就大于 $H(a)$。}
+
+\sect{先由引理推出矛盾}
+在 $[-1-a,a]$ 上有 $g(p)\ge g(a)$。这些区间嵌套，故逐点有
+\[
+ g(p)\ge\sum_{i=50}^{99}\big(g(a)-g(a+0.01)\big)
+                           \mathbf1_{[-1-a,a]}(p),\quad a=i/100 .
+\]
+确实，非零项从第一个包含 $p$ 的区间开始，求和恰得该区间端点的 $g$ 值。即使同一时刻属于全部区间，也只累计增长率的增量。于是
+\[
+ \begin{aligned}
+  A-1&\ge\int_J g(p)\dtau
+   \ge \sum_{i=50}^{99}\frac{2i+101}{20000}H(i/100)\\
+     &=0.008905877884>0.00867=A-1 .                               
+ \end{aligned}\tag{6}
+\]
+下文只需证明 (5)。五十个下界均由同一个比较原理得到。
+
+\pp{05\quad 比较原理}{在选定的时刻之后推进两端}
+固定 $a$。以 $r_0=1+a$ 为起点，取连续分段仿射函数 $P,L$，初值为 $a,H(a)$，且 $-r<P\le1,\ 0<L<1/3$。称 $r$ 可行，若在本层 $\tau\ge\tau_0$ 处有一段负族特征 $[\alpha,\beta]$ 满足
+\[
+ \begin{gathered}
+    p(\alpha)=P(r),\quad p(\beta)=-r,\quad -r\le p\le P(r),\\
+                        h=\beta-\alpha\le L(r).
+ \end{gathered}                                                    \tag{7}
+\]
+若第 4 页指定的段长至多为 $H(a)$，则 $r_0$ 可行。
+
+\sect{两端沿正族移动}
+记 $w=q(\alpha),\ v=q(\beta)$。把两端沿正族稍向过去推进，仍以负族相连。由\prev 第 7 页式 (9)、(10)，对新末端时刻求导，在原段处有
+\[
+ \begin{aligned}
+    D&=\dot\alpha=\exp\int_\alpha^\beta(1+(p+q)/2)\dtau,\\
+    R&=\dot r=-F(-r,v)=r+v(v-r)/2,\\
+    \dot p_{\rm first}&=DF(P,w),\qquad \dot h=1-D .
+ \end{aligned}                                                     \tag{8}
+\]
+这里移动时先以新末端的 $-p$ 定义新参数。$D>0$，且 $v\le C-r$ 给出 $R>0$，详见第 6 页。新段从旧首端经正族再沿负族可达，仍有 (4)。
+
+\lead{若在各可行段上始终有
+\[
+            -P'>-DF(P,w)/R,\qquad L'>(1-D)/R ,                   \tag{9}
+\]
+则每个未到终点的可行参数都有严格更大的可行参数。}
+折点只用右导数。事实上，新首端值严格大于新 $P$，新长度严格小于新 $L$。截到第一次取新末值的位置，再从此前最后一次取新首值的位置开始，即得到 (7)。
+
+\pp{06\quad 首端的变化率}{把另一分量的未知值从估计中消去}
+以下以 $x_+=\max(x,0)$ 记正部。令
+\[
+  b=C-P,\quad t_0=\max(b,r-C),\quad
+  B(r)=\begin{cases}
+       2r-r^2/4,&r\le 2C/3,\\
+       2r+(C-r)(C-2r),&r\ge 2C/3.
+       \end{cases}
+\]
+在 $v\le C-r$ 上最小化 $2R$ 得 $2R\ge B(r)$，因为二次函数的顶点为 $r/2$。$B$ 在 $r\ge1.5$ 上为正且递增。
+
+\sect{当首端 $w$ 非负}
+由 $w\in[0,A]$ 和凹性，$-2F(P,w)\le\max(-2P,A^2+(A-2)P)$。由 (4)、(7)、(8) 及 $e^x\le1/(1-x)$（$0\le x<1$），得到
+\[
+ \frac{-DF(P,w)}R\le
+ M_+:=\frac{\max(0,-2P,A^2+(A-2)P)}
+              {B(r)\,[1-L(2+P+A)_+/2]} .                        \tag{10}
+\]
+这里和下式的分母均为正，因为 $P\le1,\ L<1/3$。
+
+\sect{当首端 $w$ 为负}
+只要 $q<0$ 就有 $F(q,p)<0$。对 $-8<q<0$ 用 $F(q,p)\le q+q^2/8$，对 $q\le-8$ 用 $p\le q+C<0$。于是全段 $q\le w<0$，且 $t=-w\in[0,b]$，$-v\ge\max(t,r-C)$。有
+\[
+ \frac{-DF(P,w)}R\le
+ M_-:=\frac{(b^2-Pb-2P)_+}
+ {(2r+t_0(r+t_0))[1-L(2+P)_+/2]} .                            \tag{11}
+\]
+确实，若 $r-C\le b$，将 $(t^2-Pt-2P)/(2r+t(r+t))$ 对 $t$ 求导，分子为 $(r+P)t(t+4)\ge0$。若 $r-C>b$，用 $-v\ge r-C$，分子在 $[0,b]$ 的最大值取在 $b$，因为 $b>P$。两种情形均用 $q\le0$ 估计 $D$。
+
+\pp{07\quad 时长的变化率}{末端斜率对时间伸缩的限制}
+取 $t=\max(-v,0)$。由负值严格下降知 $q\ge-t$，故 $D\ge\exp(-h j)$，其中 $j=(r+t-2)_+/2$。设
+\[
+ \lambda(r)=
+ \begin{cases}
+    1/(8-r),&r\le (4+C)/2,\\
+    (2r-C-2)/(2r+(r-C)(2r-C)),&r\ge (4+C)/2 .
+ \end{cases}
+\]
+\sect{先证 $j/R\le\lambda(r)$}
+若 $v\le0$，则 $t\ge\max(0,r-C)$。在分子为正的部分考察
+\[
+                    \frac{r+t-2}{2r+t(r+t)} .
+\]
+其导数的分子为 $(r+t)(4-r-t)$，最大值取在 $t=\max(4-r,r-C)$。这给出上式的两段。
+
+若 $v\ge0$，则 $r\le C$，只需对 $2<r\le C$ 验证 $(r-2)(8-r)\le B(r)$。在 $r\le2C/3<2.02$ 时左端小于 $0.12$，右端至少为 $3$。其余情形有
+\[
+ B(r)-(r-2)(8-r)=3r^2-(8+3C)r+16+C^2>0,
+\]
+因为判别式为负。
+
+\sect{保留指数中的二次修正}
+对 $x\ge0$，有 $1-e^{-x}\le x/(1+x/2)$，等价地 $(2+x)e^{-x}\ge2-x$，可用求导验证。当 $r\ge C$ 时 $j\ge(2r-C-2)/2$。使用 $h\le L$ 得到
+\[
+ \frac{1-D}{R}\le \frac{hj}{R(1+hj/2)}
+ \le M_L:=\frac{L\lambda(r)}{1+L e(r)/4},\qquad
+ e(r)=\begin{cases}0,&r<C,\\2r-C-2,&r\ge C.\end{cases}           \tag{12}
+\]
+所以只需 $-P'>\max(M_+,M_-)$ 和 $L'>M_L$。
+
+\pp{08\quad 何时可以停止推进}{让每个中间值都服从斜率界}
+当 $t=r-C>b=C-P$ 时，首端 $q\ge-b$，末端 $q\le-t$。在 $q$ 从 $-b$ 走到 $-t$ 的部分，令 $x=-q$。由 $p\in[q-C,q+C]$ 和凹性，$F(q,p)$ 的最小值取在 $p=q-C$。因此
+\[
+ 0<x'\le x^2+d x+C^2/2,\qquad d=1+3C/2 .
+\]
+这一步随 $q$ 的实际值更新 $p$ 的下界。积分得到必要条件
+\[
+           L\ge h\ge I(b,t):=\int_b^t\frac{\dd x}{x^2+d x+C^2/2}.
+                                                                    \tag{13}
+\]
+\sect{用有理数判定矛盾}
+置 $\Delta=d^2-2C^2>0$，
+\[
+       z=\frac{t-b}{2tb+d(t+b)+C^2},\qquad y=\Delta z^2 .
+\]
+分解分母或求导验证
+\[
+ I(b,t)=\frac{2}{\sqrt{\Delta}}\operatorname{artanh}(\sqrt{\Delta}z)
+       \ge 2z(1+y/3+y^2/5).                                      \tag{14}
+\]
+这里 $0<\sqrt{\Delta}z<1$，因为 $\sqrt{\Delta}<d$。当 (14) 的右端大于 $L$，当前参数即不可行。
+
+\sect{闭性完成反证}
+第 9、10 页构造连续的 $P,L$，从 $r_0$ 到某个符合上述停止条件的 $r_1$，始终满足 (9)。在此闭区间内，可行参数集闭。由 (7) 和 $|p-q|\le C$，所有段远离两端零图。取收敛子列并用特征线的连续依赖，极限段仍在同一层且满足 (7)。两端不能合并，因为 $P+r$ 在该闭区间有正下界。
+
+若 $r_0$ 可行，可行集有最大元，由第 5 页只能为 $r_1$，与 (13) 矛盾。故 (5) 成立。
+
+\pp{09\quad 有限证书}{从左端值生成整段有效的比较函数}
+随稿程序 \texttt{verify\_wave\_1d\_nested\_crossing.py} 只用 Python 3 标准库。所有小数均为精确有理数。程序在生成折线的同时，证明折线的每一段都满足严格不等式。无需假设数值微分方程的误差很小。
+
+\sect{一个步长上的包围}
+设 $\delta=1/500$，当前数据为 $r,P,L$，写
+\[
+      R_1=r+\delta,\quad l=P-\delta,\quad H=L+\delta/40 .
+\]
+在 $[r,R_1]\times[l,P]\times[L,H]$ 内按下列规则取上界。先核验 $l+r>0,\ P\le1,\ H<1/3$。
+
+\begin{itemize}
+\item 式 (10) 的分子在 $l$ 处最大。分母中取 $B(r)$，余下因子取 $1-H(2+P+A)_+/2$。
+\item 式 (11) 的分子也在 $l$ 处最大，因为 $(C-P)^2-P(C-P)-2P$ 在 $P\le1$ 上递减。分母取 $t_0=\max(C-P,r-C)$ 和左端 $r$，另一因子取 $1-H(2+P)_+/2$。
+\item 式 (12) 的上界取 $H\bar\lambda/(1+H e(r)/4)$。若 $2r<4+C$，取 $\bar\lambda=1/(8-R_1)$。即使跨越分界点也成立，因为放宽 $t\ge r-C$ 后的最大值为 $1/(8-r)$。否则取
+\[
+           \bar\lambda=\frac{2R_1-C-2}{2r+(r-C)(2r-C)} .
+\]
+\end{itemize}
+
+将前两项上界的最大值乘 $\delta$ 后严格向上取整为下降量，将第三项上界乘 $\delta$ 后严格向上取整为增长量。检查两者分别小于 $\delta$ 和 $\delta/40$。由此新端点及线性插值确在所用长方体内，(9) 在整段成立。
+
+\pp{10\quad 整数运算}{核验的范围与可复现结果}
+\sect{取整方向}
+程序以 $M=10^{12}$ 为单位分母。$a,H(a),A,C,\delta$ 都可精确表示。对正有理数，严格向上取整指先取下整再加一个单位，即使恰好整除也加一。式 (10)、(11) 先对速率这样取整，再对一步的下降量这样取整。式 (12) 直接对增长量这样取整。所有下整除法均对整数执行。
+
+相反，在 (14) 中先将 $z$ 向下取整到单位分母，再以此值计算 $y$ 并向下取整。因右端对两个非负变量都递增，只会降低停止判据的左端。首次严格超过 $L$ 时停止。下式给出与程序中 \texttt{blocked} 相同的判定，其中 $\hat z,\hat y,\hat L$ 是分母为 $M$ 时的分子。
+\[
+ 2\hat z(15M^2+5M\hat y+3\hat y^2)>15M^2\hat L .
+\]
+
+\sect{复核}
+在题目目录执行
+\begin{center}
+\texttt{python3 verify\_wave\_1d\_nested\_crossing.py}
+\end{center}
+若任一长方体的包含性不成立、未能在规定范围内停止，或最终积分不够，程序均报错。实际核验结果如下。
+\[
+ \begin{array}{lr}
+  \text{高度数}&50\\
+  \text{仿射段总数}&232852\\
+  \text{各条折线停止参数的最小值}&9.388\\
+  \text{各条折线停止参数的最大值}&12.51\\
+  \text{式 (6) 的有限和}&2226469471/250000000000
+ \end{array}
+\]
+程序只负责有限有理不等式。特征线的存在、截取和极限以及 (13) 的积分比较均由正文证明。
+
+\pp{11\quad 回到原问题}{单层结论与这项估计的限度}
+第 4 页式 (6) 的矛盾证明了 (1)。若 $T<\infty$，由\ret 第 23、24 节，可在 $T$ 前取编号任意高的 $P_*$，且第 $j$ 张零图的最早时刻趋于 $T$。$\W(P_*)$ 中每一点都已越过该图，所以整层趋近 $T$。由 $T-t\ge t_*-t$ 得 (2)。特别地，$\kappa\le1.51$ 的有限时奇性已排除。
+
+\sect{为什么只细分高度达不到 1.9}
+现专门考察本文所用的推理格式。仍用第 3 页的 $F(A,A-C)>0$ 选上界，用 $g(p)=F(1,p)$ 对 $[-2,1]$ 上的停留时间分层求和。每个时长下界从 $P\le1$ 出发，推进中 $P$ 不增、$L$ 不减，最终只靠 $L<I(C-P,r-C)$ 停止。允许任意选择层数、步长和这两条比较曲线。
+
+当 $K=1.9$ 时，$C=3.8$。代入 $F(A,A-C)>0$ 得 $A>1.34$。但由此得到的每个初始时长下界至多为
+\[
+ \int_{2.8}^{\infty}\frac{\dd x}{x^2+6.7x+7.22}
+ \le \int_{2.8}^{\infty}\frac{\dd x}{(x+2.6)^2}
+ =\frac5{27} .
+\]
+这里用到停止时 $C-P\ge2.8$。增长率增量的总和至多为 $\max g=9/8$。故这种求和至多给出 $5/24<0.34$，无法超过 $A-1$。这只限制了上述证明方法，并未给出满足该斜率界的解。
+
+\lead{结论\quad $1.5101\le\kappa\le1.9$ 仍未排除。若继续利用同一次回返，需要在 (13) 以外使用新的约束。例如，(13) 在每一处都允许 $p=q-C$，却没有检验这些值经另一族传递后还能否同时成立。}
+\label{end}
+\end{document}
