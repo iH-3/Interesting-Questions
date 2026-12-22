@@ -2928,4 +2928,26 @@ $\dot A=(2X-1)A-X^2,\ \dot B=(3X-2)B-X^3$。若两侧的矩相等而归一速度
  \max\left\{1,\left(\frac{\Lambda_a^2 b_j(a)}{d_a}\right)^{2/3}\right\}.}
 \]
 当 $Kh_j(a)$ 足够大，第 12、13 页式 (21)、(22) 在上图的两个有序集合上给出积分下界。一般初值下仍未控制小尺度跨层出现的频率，未证明一维整体光滑性。
+\newpage
+\paragraph{从简单零点附近的初值直接构造全时特征}
+第 101 稿设 $f(x)=x+a x^{n+1}+O(x^{n+2})$，$a\ne0$，$n\ge1$。写 $c=\sqrt{1+1/n}$，$\epsilon=\operatorname{sgn}a$，$E(t)=\exp(ct/2)$。从 $\xi$ 出发令 $X_t=-|U(X,t)|$。存在 $b>0$，初值在 $[0,b]$ 上唯一决定了所有 $t\ge0$、$0\le x\le X(t,b)$ 上的光滑解。该区域包含每一点的完整反向依赖区。每条 $0<\xi\le b$ 的向内线在 $a>0$ 时不穿零，在 $a<0$ 时恰穿零一次。
+
+存在常数 $L=L(n,a)>0$ 及依赖初值的正连续函数 $B(\xi)$，沿每条线有
+\[
+ \begin{aligned}
+ \mathrm e^{ct}X(t,\xi)&\to L,&
+ \mathrm e^{ct}U(X(t,\xi),t)&\to\epsilon cL,\\
+ U_x(X(t,\xi),t)/E(t)&\to\epsilon B(\xi),&
+ \log X_\xi(t,\xi)/E(t)&\to-2B(\xi)/c .
+ \end{aligned}
+\]
+从而 $\log(2+\sup_{0\le x\le X(t,b)}|U_{xx}(x,t)|)\asymp E(t)$。证明先在 $s=\log x+ct$ 下求出 $U/x$ 的极限剖面 $\Phi$。它满足
+\[
+ \Phi'=\int_1^\Phi\frac{v^2}{c^2-v^2}\,\mathrm dv,\qquad
+ \Phi(s)-1\sim\tfrac a2\exp(ns)\quad(s\to-\infty).
+\]
+当 $\Phi$ 逼近 $\epsilon c$ 时，向内线的间距急剧缩小。用该间距作权估计另一族特征上的积分，即可在剖面端点附近将光滑解延至任意有限时刻。
+
+\paragraph{同一份紧支初值的两侧}
+在原点附近取 $f(x)=x+x^2-x^3/20$，向外光滑截断。左侧反射变号后 $a=-1$，右侧 $a=1$。向内特征在左侧穿零一次，在右侧不穿零。两侧斜率绝对值都与 $\exp(t/\sqrt2)$ 同阶。这里的双指数压缩发生在无穷时间。区域以外的有限时光滑性仍未解决。
 \end{problemnote}

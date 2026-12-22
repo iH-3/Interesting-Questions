@@ -1592,3 +1592,9 @@ Ray equations, Jacobian and three rectangles PASS
 Root scaling, flow and half-height constants PASS
 Trace powers, delayed part and Jensen exponents PASS
 27 exact symbolic equalities and 2 constant comparisons verified
+
+=== verify_wave_1d_simple_zero.py.out ===
+Logarithmic coordinates, profile, both initial modes and weight gap PASS
+Inverse equation, constraint and symmetrizer PASS
+Both characteristic families, first derivatives and compression PASS
+28 exact identities verified

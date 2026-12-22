@@ -1,0 +1,349 @@
+% !TeX program = xelatex
+% 20261217q1, 第 101 稿. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,tikz,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程：简单零点附近的全时特征与双指数压缩},pdfsubject={20261217q1 简单零点附近的全时特征与双指数压缩}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\linespread{1.29}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 101 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 23 日\qquad 简单零点附近的全时特征与双指数压缩}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/1327fa7f70a6caaa9d920f80056d79aa0ed171db/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dtau}{\,\dd\tau}
+\newcommand{\ret}{\old{wave_1d_return}{第 16 稿}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Dt}{\partial_t}
+\newcommand{\Dy}{\partial_y}
+\newcommand{\Ds}{\partial_s}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 101}{简单零点附近的全时特征与双指数压缩}
+设 $f\in C_c^\infty(\R)$。求证或否定下列一维问题总有整体光滑解。
+\[
+ U_{tt}=U^2 U_{xx},\qquad U(x,0)=f(x),\qquad U_t(x,0)=0 .\tag{P}
+\]
+考察简单零点右侧。平移、变号并归一化斜率后，设
+\begin{equation}
+ f(x)=x+a x^{n+1}+O(x^{n+2}),\qquad n\ge1,\quad a\ne0 .
+ \label{data}
+\end{equation}
+这里只要求第一个非线性项阶数有限。设 $c=\sqrt{1+1/n}$，$\epsilon=\sgn a$，$E(t)=\exp(ct/2)$。从 $\xi>0$ 出发的向内特征记为
+\[
+ X_t(t,\xi)=-|U(X(t,\xi),t)|,\qquad X(0,\xi)=\xi .
+\]
+\lead{\textbf{定理 A}\quad 存在 $b>0$，仅从 $[0,b]$ 上的初值就能在
+\[
+ \cD_b=\{(x,t):t\ge0,\ 0\le x\le X(t,b)\}
+\]
+上唯一地求得光滑解。这个区域包含其每一点的完整反向依赖区。所有 $0<\xi\le b$ 的上述特征在有限时刻始终互异。若 $a>0$，沿每条线始终有 $U>0$。若 $a<0$，每条线恰穿零一次，随后 $U<0$。}
+
+\sect{定理 B\quad 同一初值上的精确增长率}
+存在仅依赖于 $n,a$ 的常数 $L>0$，另有依赖于初值的正连续函数 $B(\xi)$。对每个固定的 $0<\xi\le b$，沿该特征有
+\begin{align}
+ \e^{ct} X(t,\xi)&\longrightarrow L,&
+ \e^{ct}U(X(t,\xi),t)&\longrightarrow\epsilon cL,\label{location}\\
+ \frac{U_x(X(t,\xi),t)}{E(t)}&\longrightarrow\epsilon B(\xi),&
+ \frac{\log X_\xi(t,\xi)}{E(t)}&\longrightarrow-\frac{2B(\xi)}c .\label{rate}
+\end{align}
+这些极限关于 $\xi$ 局部一致。记 $M_2(t)=\sup_{0\le x\le X(t,b)}|U_{xx}(x,t)|$，则
+\begin{equation}
+             \log(2+M_2(t))\asymp E(t)\qquad (t\to\infty).
+             \label{curv}
+\end{equation}
+区域宽度趋零。这里的增长发生在无穷时间，区域外的光滑寿命仍未确定。
+
+\pp{02\quad 空间尺度}{由初值的第一个非线性项确定极限剖面}
+若原斜率的绝对值为 $d>0$，令 $\widehat U(x,\tau)=\pm U(x,\tau/d)/d$，选择正斜率的符号，就得到 \eqref{data} 的归一化。以下一直用归一化后的变量。在 $x>0$ 上置
+\[
+ y=\log x,\qquad s=y+ct,\qquad V(y,t)=U(x,t)/x .
+\]
+方程成为 $V_{tt}=V^2(V_{yy}+V_y)$。令
+\begin{equation}
+ F(v)=\int_1^v \frac{\eta^2}{c^2-\eta^2}\,\dd\eta
+ =1-v+\frac c2\log\frac{(c+v)(c-1)}{(c-v)(c+1)} .\label{profile}
+\end{equation}
+在 $-c<v<c$，$F$ 与 $v-1$ 同号，$F'(1)=n$。取
+\[
+ \Phi'=F(\Phi),\qquad
+ \Phi(s)=1+\tfrac a2\e^{ns}+O(\e^{2ns})\quad(s\to-\infty).
+\]
+这唯一确定一个解。在 $1$ 附近从 $1/F(v)$ 中扣去 $1/[n(v-1)]$ 后积分，余项解析，故上述展开也可逐阶微分。由
+\[
+ (c^2-\Phi^2)\Phi''=\Phi^2\Phi'
+\]
+可知 $\Phi(y+ct)$ 是 $V$ 方程的精确解。因 $|F|$ 在两端仅按对数发散，$\Phi$ 在有限的 $S_*$ 处趋于 $\epsilon c$。定理 B 中的常数为 $L=\exp S_*$。
+
+\sect{定理 C\quad 初值选出的剖面与首次穿零}
+写 $\V(s,y)=V(y,(s-y)/c)$。对每个紧区间 $K\subset(-\infty,S_*)$，在 $s\in K$ 上有
+\begin{equation}
+  \V(s,y)\longrightarrow\Phi(s)\quad(y\to-\infty) \label{inner}
+\end{equation}
+且任意阶 $s,y$ 导数同时收敛，右侧视为与 $y$ 无关。若 $a<0$，令 $\Phi(S_z)=0$。第一次穿零时刻和速度满足
+\begin{equation}
+ \gamma_1(x)=\frac{S_z-\log x+o(1)}{c},\quad
+ x\gamma_1'(x)\to-1/c,\quad
+ \frac{U_t(x,\gamma_1(x))}{x}\to cF(0)<0 .\label{first}
+\end{equation}
+前两页三个定理均由初值推出。下文先在 $s$ 很小时用零初速度选出系数 $a/2$，再处理穿零及 $s$ 接近 $S_*$ 时的特征压缩。
+
+\pp{03\quad 初始区}{在增长模之外保留衰减模}
+在 $V>0$ 处置
+\[
+ w=U_x=V+V_y,\quad z=U_t/U,\quad r=w+z,\quad q=w-z,\quad
+ D_\pm=\Dt\pm V\Dy .
+\]
+由 $z_t=Vw_y-z^2$，$w_t=Vz_y+wz$ 得
+\begin{equation}
+ D_-r=qz,\quad D_+q=rz,\qquad
+ V(y,t)=\int_{-\infty}^y\e^{\eta-y}\frac{r+q}{2}(\eta,t)\,\dd\eta .\label{system}
+\end{equation}
+积分公式仅用 $U(0,t)=0$。固定初始零点的这个性质由沿竖线的线性常微分方程直接得到。有限时间内靠近该点的光滑解及其唯一性也见\ret 第 17 页。
+
+令 $H=\tfrac a2 \e^{n(y-ct)}$。在 $s=y+ct\le s_-$，其中 $s_-$ 充分小，用下列函数比较。
+\begin{align*}
+ \bar V&=\Phi(s)+H,\\
+ \bar r&=\Phi+(1+c/\Phi)\Phi'+(n+1-nc)H,\\
+ \bar q&=\Phi+(1-c/\Phi)\Phi'+(n+1+nc)H .
+\end{align*}
+它们精确满足 \eqref{system} 的积分公式。$t=0$ 时 $\bar r,\bar q$ 的首个修正项均为 $(n+1)a\e^{ny}$，与 $r=q=f'$ 一致。两条输运方程以 $\bar V$ 作速度时的残差均为 $O(\e^{2ny})$，任意固定阶 $y$ 导数亦然。事实上 $\Phi$ 对应的三元组是精确解，$H$ 对应的三元组解常值 $(1,1,1)$ 处的线性化，余项至多为
+\[
+             C(\e^{ns}|H|+H^2)\le C'\e^{2ny}.
+\]
+\sect{选择能压过误差增长的权}
+记 $k=n+1$。因 $k^2c^2-(k+1/2)^2-1/4=1/2+1/n>0$，可选
+\[
+ \sqrt{(k+1/2)^2+1/4}<\lambda<kc,\qquad
+ W=\e^{ky+\lambda t}=\e^{ks-(kc-\lambda)t}.
+\]
+下页证明 $r-\bar r,q-\bar q$ 及所需导数都是 $O(W)$。只与增长模比较会在初始线上留下 $n$ 阶误差，无法使用这个权。
+
+\pp{04\quad 初始区}{对两族同时作加权比较}
+记 $R=r-\bar r,\ Q=q-\bar q$。当 $|V-1|+|r-1|+|q-1|$ 足够小时，两条反向特征均留在 $s\le s_-$，因为 $D_\pm s=c\pm V>0$。差方程为
+\begin{align*}
+ D_-R&=(R-Q)/2+G_1,\qquad D_+Q=(R-Q)/2+G_2,\\
+ |G_1|+|G_2|&\le C\e^{2ny}
+   +C(\e^{ns}+|R|+|Q|)(|R|+|Q|+|V-\bar V|).
+\end{align*}
+其中速度差乘以比较函数的 $y$ 导数。由积分公式，若 $|R|\le M W, |Q|\le mM W$，则 $|V-\bar V|\le(1+m)MW/[2(k+1)]$。
+
+\sect{严格比较}
+选 $m>0$ 使
+\[
+  \lambda-k-\tfrac12>m/2,\qquad
+  (\lambda+k+\tfrac12)m>1/2 .
+\]
+上页 $\lambda$ 的下界保证这样的 $m$ 存在。将差方程除以 $W$，因 $D_\pm\log W=\lambda\pm kV$，在 $|R|/W$ 首次达到 $M$ 或 $|Q|/W$ 首次达到 $mM$ 时，相应绝对值沿线的导数严格为负。这里先用 $\e^{2ny}\le W$ 取 $M$ 充分大，覆盖初始误差及固定残差，再减小 $s_-$，使含 $\e^{ns}$、$MW$ 的系数及 $k|V-1|$ 小于余量。
+
+这一比较可直接对上确界作。每个有限时段上，原点处 $U_x=1$，$x^2$ 至 $x^n$ 项为零，$x^{n+1}$ 项为 $a\cosh(nct)$，由方程逐阶求导即得。故除权后在 $y=-\infty$ 有连续极限，沿两族积分所得的严格比较也传到该极限。在有限端 $s=s_-$ 无须边值。由连续性保持 $V>0$，\ret 第 15 至 19 页的初始正段遂覆盖此区。
+
+\sect{高阶与收敛}
+对 $\Dy^j(R,Q)$ 作相同比较。速度微分一次后乘最高阶差的系数为 $O_j(|V_y|)$。其余交换项用 $V_y=w-V$ 和低阶界控制，固定残差仍为 $O_j(W)$，上下界常数可依赖 $j$。每阶可另减小 $s_-$。时间导数由 \eqref{system} 和 $V_t=Vz$ 得到。故在足够靠左的固定 $s$ 截面，所需有限阶导数均收敛。
+
+\pp{05\quad 固定长度的推进}{穿过剖面的零点}
+在 $(s,y)$ 坐标中
+\begin{equation}
+ c^2\V_{ss}=\V^2\big((\Ds+\Dy)^2\V+(\Ds+\Dy)\V\big) .\label{Vs}
+\end{equation}
+在 $0<|\V|<c$ 且与两个界分离时，用 $s$ 作时间是严格双曲的。两族速度为 $\pm\V/(c\pm\V)$。因此第 4 页的收敛沿任意固定长度、极限剖面避开零和 $\pm c$ 的区间保持。具体地，把 $y$ 平移到趋于 $-\infty$ 的点附近，在固定区间两端按共同速度上界向内收缩。对一阶化系统的差用 $H^j$ 能量估计，$j\ge3$，在差的范数充分小时有 $\cE_j'\le C_j\cE_j$，这里 $\cE_j$ 为能量平方根。初始区间可任意加宽，故可覆盖整个固定推进段。
+
+\sect{反解时间的方程}
+当 $a<0$ 时，$\Phi'(S_z)=F(0)<0$。在 $\V=\rho>0$ 的小固定等值线上，第 4 页及上述估计给出任意阶数据收敛。写 $v=\V,\ s=\sigma(y,v)$，设
+\[
+ p=\sigma_v,\qquad h=v(\sigma_y-1).
+\]
+通过 $(\Ds+\Dy)\V=(1-\sigma_y)/p$ 代回 \eqref{Vs}，得
+\begin{equation}
+ p_v=\frac{v}{c^2-h^2}\big(p^2 h_y-2hp p_y+p^2h\big),
+ \qquad h_v=h/v+v p_y .\label{inverse}
+\end{equation}
+极限解是 $\sigma_0=\Phi^{-1}(v)$，$p_0=\sigma_0'$, $h_0=-v$。在 $p$ 与零分离、$|h|<c/2$ 时，主部的对称化矩阵为
+\[
+                 \operatorname{diag}\big((c^2-h^2)/p^2,1\big).
+\]
+从 $\rho$ 向零积分，第二式奇异项的能量贡献非正。矩阵的 $v$ 导数也有界，因其中出现的是 $h h_v$，且
+\[
+      h/v=(h/v)|_{\rho}+\int_\rho^v p_y(y,w)\,\dd w .
+\]
+对差取 $H^j$ 能量时该式用低阶范数控制 $h/v$ 的一致界。故到零为止差的范数至多放大固定倍，$\sigma$ 由积分恢复。
+
+\pp{06\quad 逆图与相容性}{在穿零的另一侧恢复光滑收敛}
+这里详述从零出发的稳定性，以免在 $v=0$ 处直接套用严格双曲估计。第 5 页的积分公式和所有阶估计给出 $\sigma(y,0),p(y,0)$ 的光滑收敛。固定所需的 $j\ge3$，记这两项数据与极限数据之差的 $H^{j+2}$ 范数之和为 $\delta$。空间区间仍可按传播速度收缩。
+
+在 $v<0$ 一侧，令 $l=-v$，从差中扣除以下两项
+\[
+ p-p_0\ \text{中的}\ d(y)=p(y,0)-p_0(0),\qquad
+ h-h_0\ \text{中的}\ v g(y)=v\partial_y(\sigma(y,0)-\sigma_0(0)).
+\]
+写 $D_j(l)$ 为扣除后的差的对称化 $H^j$ 能量平方根。由 \eqref{inverse} 得
+\begin{equation}
+ \frac{\dd}{\dd l}D_j\le(1/l+C_j)D_j+C_j l\delta,\qquad
+ D_j(l)\le C'_j l^2\delta .\label{stability}
+\end{equation}
+事实上，$vg$ 的导数恰抵消它自己的奇异项，$d$ 的导数只在空间主部出现并带因子 $l$。其余系数差乘极限解的项也带因子 $l$。第二分量的能量权为一，故 $1/l$ 的系数恰为一。用 $h/v=\sigma_y(y,0)-1+\int_0^v p_y\,\dd v$ 控制矩阵导数。光滑解在零处满足 $D_j(l)=O(l^2)$，将第一式除以积分因子 $l\e^{C_j l}$ 即得第二式。
+
+\sect{局部构造及唯一性}
+也可从 $l=\eta$ 用 $p=p(y,0)$、$h=v(\sigma_y(y,0)-1)$ 启动。将这两个近似值代入方程残差为 $O_j(l)$。同一估计先给出差 $O_j(l^2)$，固定低阶选取共同小区间，再逐阶估计并取极限。由积分公式和第一式递推全部 $v$ 导数，约束 $h=v(\sigma_y-1)$ 保持。两侧由同一组数据决定全部导数，\eqref{stability} 也给出唯一性。此即\ret 第 16 页的逆图论证在当前坐标中的形式。
+
+在逆图条带，设 $\beta=\dot x/x$，$|\beta|\le|v|$。沿任意允许路径
+$\dot v=(c-\beta h/v)/p<0$，零处取连续值。因此两端等值线都是完整截面。可到达小负等值线并继续推进至任意固定 $S<S_*$。在这些区域内 $|\V|<c$，沿 $|\dot x|\le |U|$ 有 $\dot s\ge c-|\V|>0$。所有固定长度比较只需更早的截面作数据。结合第 4 页，零点在 $s=S_z+o(1)$，其 $y$ 导数趋零，得 \eqref{inner}、\eqref{first}。
+
+\pp{07\quad 靠近极限剖面的端点}{从一条固定截面发出向内特征}
+取 $S<S_*$ 充分接近 $S_*$。在 $Y(t)=\e^{S-ct}$ 上，当 $t$ 足够大时令 $u=\epsilon U>0$。在此及其外侧同号区域重新记
+\[
+ w=u_x,\quad z=u_t/u,\quad r=w+z,\quad q=w-z,\quad
+ D_\pm=\Dt\pm u\partial_x .
+\]
+仍有 $D_-r=qz,\ D_+q=rz$。置 $A=\epsilon\Phi(S)$，$A'=\epsilon\Phi'(S)$。由定理 C，沿 $Y$ 有
+\[
+ \frac{u}Y\to A,\quad r\to M:=A+(1+c/A)A',\quad
+ q\to A+(1-c/A)A'.
+\]
+当 $S\uparrow S_*$，$A\uparrow c$，$A'$ 按 $|\log(c-A)|$ 增长。因此
+\begin{equation}
+ M\to\infty,\quad q\text{ 的上述极限趋于 }c,\qquad
+ \delta M^2\to0,\qquad \delta=(c-A)/A .\label{small}
+\end{equation}
+
+\sect{用经过截面的时刻作标签}
+由 $(Y(h),h)$ 出发求 $P_t=-u(P,t)$，$P(h,h)=Y(h)$，取 $t\ge h\ge h_0$。令
+\[
+ J=-P_h,\qquad \mu=J/u,\qquad
+ J(h,h)=cY(h)-u(Y(h),h)>0 .
+\]
+在向内线上，以下各式中的导数均固定 $h$。
+\begin{equation}
+ J_t=-wJ,\quad (\log u)_t=-q,\quad
+ (\log\mu)_t=-z,\quad r_t=q(r-q)/2 .\label{late}
+\end{equation}
+固定 $S$ 后，取 $h_0$ 足够大，入口满足
+\[
+ M/2\le r\le2M,\qquad 3c/4\le q\le5c/4,\qquad
+ 0<\mu\le2\delta,\qquad c/2\le u/Y<c .
+\]
+在另一族 $D_+$ 线上 $P_t+P_h\,\dd h/\dd t=u$。于是
+\begin{equation}
+       \frac{\dd t}{\dd h}=-\frac\mu2,\qquad
+       \frac{\dd q}{\dd h}=-\frac{\mu rz}2 .\label{trans}
+\end{equation}
+向过去走时 $h$ 增大，到达 $h=t$。下面要控制这一段的积分，常数与 $S$ 靠近端点的程度无关。
+
+\pp{08\quad 两族的相互作用}{双指数压缩使另一族的增量可积}
+暂设在 $h_0\le h\le t$ 上 $c/2\le q\le2c$ 且 $r\ge M/3$。取 $M>24c$，则 $r/4\le z\le r/2$，记 $d=t-h$，由 \eqref{late} 有
+\begin{equation}
+ (M/2)\e^{cd/8}\le r\le 2M\e^{cd},\qquad
+ \mu\le 2\delta\exp\{-M(\e^{cd/8}-1)/c\} .\label{tail}
+\end{equation}
+由 $\e^{cd/8}-1\ge cd/8$，对 $i=0,1,2$ 及 $M\ge48c$ 有
+\[
+ \mu r^i\e^{cd}\le C\delta M^i \e^{-Md/16}.
+\]
+沿 \eqref{trans} 向过去，$d=t-h$ 对 $h$ 的导数为 $-1-\mu/2$，故
+\begin{equation}
+       0\le q-q_{\rm in}\le C\int_0^\infty
+       \delta M^2\e^{-Md/16}\,\dd d\le C'\delta M .\label{cross}
+\end{equation}
+这里 $q_{\rm in}$ 为这条向外线在 $Y$ 上的入口值。由 \eqref{small}，增量小于 $c/4$。这就严格改进了所设全部界。
+
+\sect{一直延拓到任意有限时刻}
+在 $Y$ 上有 $u<cY$，故两族都向未来进入外侧。右界 $P(t,h_0)$ 是向内特征，反推时无外来边值。先取有限时间内的一小段作连续性论证。在每个有限时限内，由 \eqref{late}、\eqref{tail}，$u$、$J$ 保持正下界，$r,q$ 有上界。对输运方程求一次空间导数得到
+\begin{align}
+ D_- r_x&=(w+q/2)r_x+(r/2-q)q_x,\nonumber\\
+ D_+ q_x&=(r-q/2)r_x-(w+r/2)q_x .\label{deriv}
+\end{align}
+系数有界，逐阶求导后最高阶仍为有界系数线性系统。故所有阶可延拓。也可从\ret 的同号段作此连续性论证，$u$ 的正下界保证不会到达下一零图。
+
+于是从一条固定的 $Y$ 所发出的全部向内特征都存在到无穷，内部不会相交。压缩的估计同时控制穿过它们的另一族，整个区域的数据均已确定。
+
+\pp{09\quad 拼接与定位}{向内线的起点与极限位置}
+将 $P(h_0,h_0)$ 向过去沿 $- |U|$ 推到初始直线，记足点为 $b$。第 4 至 6 页的区域确实容纳这个操作。对 $s_-\le s\le S$，先在此固定区间取正数 $\alpha<\min(c-|\Phi|)$，在 $y$ 足够负时有 $\dot s\ge\alpha$。反推到 $s_-$ 所需时间至多为 $(S-s_-)/\alpha$，期间 $|\dot y|\le c$。故只须再增大 $h_0$，其后在 $s\le s_-$ 一直反推到零时刻。右界内的各点也在这些区域内。当 $a<0$，每条线经过 $S_z$ 附近时，$\dd\V/\dd t=(c-|\V|)\V_s-|\V|\V_y<0$，且两端异号。其余部分符号由剖面和第 8 页确定。
+
+\sect{整个区域的唯一性}
+右界自始至终速度为 $-|U|$，左界为静止零线，对 $|\dot x|\le|U|$ 的路径按标量常微分方程比较即得反向包含。严格双曲处用反向特征唯一性，零图处用第 5、6 页的逆图唯一性，静止零点用\ret 第 17 页。每个有限闭段均可有限覆盖。因此该解与原初值的逐段解相合，完全不需要外侧的未来数据。
+
+$h\mapsto \xi(h)$ 为入口沿向内线反推的足点。它严格递减且导数非零，由 $J(h,h)>0$ 及有限时间的特征变分公式即得。穿零时两侧速度均为零，按交点时间微分的两项抵消。对任意 $0<\xi<b$，由反向包含及特征保序，从 $\xi$ 出发的向内线在右界以内，且迟早达到 $s=S$。事实上在 $s\le s_-$ 有 $\dot s\ge(c-1)/2$，在其余固定区间内晚时有 $\dot s\ge\alpha$。到达时刻必大于 $h_0$。故这些足点覆盖 $(0,b]$，$\xi(h)\to0$。定理 A 得证。
+
+\sect{固定截面的外侧厚度}
+由 $u(P(t,h),t)\le c\e^{S-ch}$，对 $h$ 积分 \eqref{tail} 的推论得
+\begin{align}
+ 0\le \e^{ct}(P(t,h)-Y(t))
+    &=\e^{ct}\int_h^t\mu u\,\dd l\le C\e^S\delta/M,\nonumber\\
+ 0\le \e^{ct}\big(u(P(t,h),t)-u(Y(t),t)\big)
+    &=\e^{ct}\int_h^t w\mu u\,\dd l\le C\e^S\delta .\label{squeeze}
+\end{align}
+积分内各量取在 $P(t,l)$，$C$ 与充分靠近 $S_*$ 的 $S$ 无关。
+
+\pp{10\quad 精确渐近}{从双指数压缩求斜率和二阶导数}
+可把 \eqref{squeeze} 中的 $S$ 任意提高到 $S'<S_*$。第 4 至 6 页可独立构造到 $S'$ 的内区。取足够晚的点，两套构造都有完整过去，故在重叠处由唯一性相合。每条已选向内线上的 $r$ 趋于无穷，而在 $S\le s\le S'$ 上，定理 C 给出晚时一致界。所以该线最终在新截面外侧。为使新截面的通过时刻也足够晚，可先固定一个大时刻 $T_0$，从那时起使用 $S'$ 的估计。若该线在 $T_0$ 已处于新截面外，便不能直接把它当作新发出的线。
+
+\sect{比较两条不同截面发出的线}
+选一条在 $T_0$ 以后才从 $S$ 出发的内线，它必在更晚时达到 $S'$，可直接用新截面的 \eqref{squeeze}。原线与这条内线之间只隔一个固定紧标签区间。由旧截面的 \eqref{tail}，在该区间上
+\[
+ \e^{ct}\int \mu u(1+w)\,\dd h\longrightarrow0 .
+\]
+两条线的归一化位置及振幅差均趋零。让 $S'\uparrow S_*$ 即得 \eqref{location}，并在原紧标签区间上一致成立。
+
+在固定 $h$ 上，由 \eqref{late} 得
+\[
+       \frac{\dd}{\dd t}\log(r\sqrt u)=-\frac{q^2}{2r}.
+\]
+右端由 \eqref{tail} 在 $[h,\infty)$ 可积。因此 $r\sqrt u$ 有严格正的连续极限 $D(h)$，且 $D(h)\le C M\e^{-ch/2}$。由 $w=(r+q)/2$ 及 $q$ 有界，$w/E\to B(\xi(h))=D(h)/(2\sqrt{cL})$。沿线积分 $J_t/J=-w$，并将标签从 $h$ 换回 $\xi$，即得 \eqref{rate}。
+
+\sect{曲率的双侧估计}
+因 $h\to\infty$ 时 $B(\xi(h))\to0$，可固定两条极限系数不同的线。它们在时刻 $t$ 的斜率差至少为常数乘 $E(t)$，横距由 \eqref{rate} 至多为 $C\exp(-C_1 E(t))$，中值定理给出 \eqref{curv} 下界。外侧有 $u\ge u(Y,t)\gtrsim\e^{-ct}$，$r\sqrt u$ 一致有界，故 \eqref{deriv} 的系数为 $O(E(t))$。入口一阶空间导数 $r_x,q_x$ 是 $O(\e^{ct})$，由特征积分和 Gronwall 不等式得外侧 $|u_{xx}|\le C\exp(C E(t))$。内侧固定 $s$ 段由定理 C 有 $|U_{xx}|\le C\e^{ct}$，而 $s\le s_-$ 用第 4 页 $w_y=O(\e^{ns})$ 及 $U_{xx}=w_y/x$ 得同一上界。定理 B 得证。
+
+\pp{11\quad 固定初值的应用}{同一个简单零点两侧的不同运动}
+取任一 $\chi\in C_c^\infty(\R)$，在原点邻域恒等于一，给定一次初值
+\[
+                 f(x)=\chi(x)\left(x+x^2-\frac{x^3}{20}\right).
+\]
+在右侧直接取 $n=a=1$。在左侧研究 $\widetilde U(x,t)=-U(-x,t)$，初值为 $x-x^2-x^3/20$，故 $n=1,a=-1$。两侧解在静止零线附近由局部唯一性相合。因而有一段含原点的初始区间，两端按物理特征向内收缩，在此区域内得到所有时间的同一个光滑解。
+
+\sect{左侧穿零，右侧始终为正}
+此时 $c=\sqrt2$。右侧各向内线的解值为正，左侧各向内线由负转正。对 $x\uparrow0$，有
+\[
+ \gamma_1(x)=\frac{-\log |x|+S_z+o(1)}{\sqrt2},\qquad
+ U_t(x,\gamma_1(x))\sim
+ \sqrt2\left(\frac1{\sqrt2}\log\frac{\sqrt2+1}{\sqrt2-1}-1\right)|x|.
+\]
+两个端点到原点的距离都与 $\exp(-\sqrt2\,t)$ 同阶，两个端点处的斜率绝对值都与 $\exp(t/\sqrt2)$ 同阶，符号相反。在这块有完整过去的区域内，
+\[
+ \log\big(2+\sup |U_{xx}(\cdot,t)|\big)\asymp\exp(t/\sqrt2).
+\]
+这里的上确界只取两端点之间。上述每条极限都沿同一份初值的演化取得，没有随观察时限更换截断。
+
+\sect{解的范围}
+给定任意有限时刻，解在上述区域内的所有阶导数均有限。其宽度趋于零，所以任意固定的非零横坐标最终都会离开该区域。即使右侧向内特征永不穿零，也不能由此断言固定右侧竖线永不穿零。
+
+这给出了初值在简单零点处有有限阶非线性项时的全时特征，以及从初值到强压缩的增长律。区域以外是否能在一个固定非零点发生有限时间内的无限次穿零，本文仍未判定。
+\label{end}
+\end{document}
