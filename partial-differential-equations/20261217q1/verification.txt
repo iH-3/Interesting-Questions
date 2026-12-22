@@ -1515,3 +1515,9 @@ Physical cone identity of review 87 PASS
 Ray, growth and flow identities (2), (4), (6) PASS
 Zero graph coordinates and both fluxes (U3) PASS
 Exchange terms (U7) and trace decomposition PASS
+
+=== verify_wave_1d_switching.py.out ===
+Two directions and selection (1)-(2) PASS
+Critical interval estimate (6) PASS
+Two branches and time integrals (14)-(15) PASS
+K = 19/10, ratio < 2/25 (17) PASS

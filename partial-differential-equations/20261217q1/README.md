@@ -8,6 +8,32 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 90 稿　两族特征的换向与穿零代价
+
+[研究稿](wave_1d_switching.pdf)（14 页，[TeX](wave_1d_switching.tex)，[精确核验](verify_wave_1d_switching.py)）。第 2、3 页按依赖回顾前 89 稿。第 4 至 9 页直接在一份原解上构造连续多层的比较路径。
+
+**有限时间奇性的必要条件。** 若 $T=T_{\max}<\infty$，则存在与初值无关的常数 $c_*>0$ 使
+
+$$
+ \limsup_{r\downarrow0}r\sup_{|X'|\le|U|}
+ \int_{T-2r}^{T-r}\left(|U_x(X(t),t)|-\frac{3}{2(T-t)}\right)_+^2
+ \,\mathrm dt\ge c_* .
+$$
+
+因而 $\kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty\ge 3/2+\sqrt{2c_*}$。这把第 87 稿的必要下界从 $3/10$ 提高到严格超过 $3/2$。正余量来自紧性，尚无显式数值。
+
+**换向。** 令 $s=T-t$，$\tau=\log(s/T)$，$u=|U(x,T-s)|$。在两根之间，置 $k=s|u_x|$，$m=su_s/u+k$。沿 $\tau$ 增大的方向，分步选取传递较大比值的一族，取极限得到
+
+$$
+ m'\ge m(1-m)+k(3m-2k).
+$$
+
+每次回返都要从 $m=+\infty$ 走到 $m=-\infty$。定理 B 在同一条无限穿零路径上给出每层经过 $1-\eta<m<1$ 时的斜率超额下界。二进窗的路径平方积分一致有界时，定理 C 还把超限点扩展为一次回返内部的一整个矩形。
+
+**相邻层。** 只在能继续无限穿零的 $E_j$ 内取最早时刻 $b_j$，记 $d_j=T-b_j$。定理 D 给出 $d_{j+1}/d_j$ 的显式上界及严格余量。若 $\kappa\le 19/10$，则充分晚时有 $d_{j+1}/d_j<2/25$。不能把这个逐层比例套到任意路径上。
+
+**下一步。** 检验连续多层中，超限区域向另一族传出的数据能否与上述时间比例同时维持。尚未完全排除 $\kappa\le19/10$ 的共同振荡，一维原题仍未决。
+
 ## 第 89 稿　放大极限的刚性与零截面
 
 [研究稿](wave_1d_limit_rigidity.pdf)（21 页，[TeX](wave_1d_limit_rigidity.tex)，[恒等式核验](verify_wave_1d_limit_rigidity.py)）。从第 88 稿定理 B 出发，排除能向奇时无限穿零的半无限极限中含中心分量上的完整水平零截面。
@@ -43,7 +69,7 @@ $$
  A(y,s)\le C_\epsilon A(x,s)+\epsilon|x-y|.
 $$
 
-若从非静止点向过去沿 $|X'|\le|U|$ 所达横段为 $I$，且全程充分晚，则 $|I|\le C\inf_I A$。每条向未来的允许路径均有空间末端。同末端路径的穿零编号差一致有界，因而其中一条无限穿零就推出其余路径也无限穿零。第 86 稿的完整截面估计由此延伸到 $\kappa\le3$。这里的 $3$ 是同步定理的适用范围，已排除的仍是 $\kappa\le0.3$。
+若从非静止点向过去沿 $|X'|\le|U|$ 所达横段为 $I$，且全程充分晚，则 $|I|\le C\inf_I A$。每条向未来的允许路径均有空间末端。同末端路径的穿零编号差一致有界，因而其中一条无限穿零就推出其余路径也无限穿零。第 86 稿的完整截面估计由此延伸到 $\kappa\le3$。这里的 $3$ 是同步定理的适用范围，当时已排除的是 $\kappa\le0.3$（第 90 稿已推进到 $3/2$）。
 
 **相邻间隔与放大。** 取第 $j$ 张图的最早时刻 $b_j$，也可始终只在能够接回无限穿零路径的点中取最早时刻。记 $I_j=[b_j,b_{j+1}]$，$\Delta_j=|I_j|$，
 
@@ -1617,11 +1643,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[八十九页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[九十一页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 88 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 90 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1673,8 +1699,9 @@ $$
 | 原解中哪些路径必有相同的穿零行为 | [第 87 稿后研判](20261217q1_review_87.pdf)第 3 至 7 页给同末端路径的比较。 |
 | 不控制逐点斜率时怎样取极限 | [第 88 稿](wave_1d_path_compactness.pdf)第 4 至 8 页给间隔比较，第 9 至 14 页给时间尺度分类和强紧性。 |
 | 每张穿零图能否趋平 | [第 89 稿](wave_1d_limit_rigidity.pdf)第 9 至 18 页证明横截图上的唯一性，第 20、21 页在有无限延续时给出单张图的起伏下界。 |
+| 如何在同一条路径上提高临界斜率下界 | [第 90 稿](wave_1d_switching.pdf)第 4 至 9 页给出换向不等式和路径超额，第 10 至 14 页定位超限区域并限制最早时刻的比例。 |
 
-七次研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。另见[八十七页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[九十一页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1767,6 +1794,7 @@ $$
 | 87 | [两族特征的交点与穿零障碍](wave_1d_two_families.pdf)（8 页） | [TeX](wave_1d_two_families.tex) | [程序](verify_wave_1d_two_families.py) |
 | 88 | [路径平方积分与穿零间隔](wave_1d_path_compactness.pdf)（14 页） | [TeX](wave_1d_path_compactness.tex) | [程序](verify_wave_1d_path_compactness.py) |
 | 89 | [放大极限的刚性与零截面](wave_1d_limit_rigidity.pdf)（21 页） | [TeX](wave_1d_limit_rigidity.tex) | [程序](verify_wave_1d_limit_rigidity.py) |
+| 90 | [两族特征的换向与穿零代价](wave_1d_switching.pdf)（14 页） | [TeX](wave_1d_switching.tex) | [程序](verify_wave_1d_switching.py) |
 
 ## 编译与复核
 
@@ -2386,7 +2414,7 @@ python3 verify_wave_1d_folds_rigidity.py
 
 程序核验 44 个符号恒等式、4,096 种相邻层标记和 4,096 组历时取值。内容包括等振幅通量、切线参数映射、沿线速度和流导数、放大极限中的微分恒等式及带权能量。几何、紧性及极限论证见正文。
 
-第 84、87 稿后研判及第 85、86、88 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
+第 84、87 稿后研判及第 85、86、88 至 90 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
 
 ```sh
 xelatex -halt-on-error 20261217q1_review_84.tex
@@ -2409,11 +2437,16 @@ python3 verify_wave_1d_path_compactness.py
 xelatex -halt-on-error wave_1d_limit_rigidity.tex
 xelatex -halt-on-error wave_1d_limit_rigidity.tex
 python3 verify_wave_1d_limit_rigidity.py
+xelatex -halt-on-error wave_1d_switching.tex
+xelatex -halt-on-error wave_1d_switching.tex
+python3 verify_wave_1d_switching.py
 ```
 
 程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。
 
-[七十九组核验输出](verification.txt)
+第 90 稿另核验两族传递式、临界区间的代数、时间积分及 $2/25$ 的有理数比较。
+
+[八十五组核验输出](verification.txt)
 
 ## 一维数值试验
 

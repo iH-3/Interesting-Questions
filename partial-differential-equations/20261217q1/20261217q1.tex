@@ -2439,4 +2439,60 @@ $v\in C^{1/4}_{\rm loc}\cap H^{1/4}_{\rm loc}$。比较给出相同 $(\gamma,v)$
  |\gamma_j(z)-t_0|\ge c\delta,\qquad |U(z,t_0)|\ge c v\delta .
 \]
 两点间整段根图的剩余时间和穿零速度分别与 $\delta,v$ 可比。一般非水平图的共同振荡仍未排除。一维原题未决。
+
+\newpage
+\paragraph{第 90 稿\quad 两族换向与临界斜率}
+设一维原解的最大光滑时间 $T$ 有限，$s=T-t$，$\tau=\log(s/T)$。定理 A 证明存在与初值无关的 $c_*>0$ 使
+\[
+ \limsup_{r\downarrow0}r\sup_{|X'|\le|U|}
+ \int_{T-2r}^{T-r}\left(|U_x(X(t),t)|-\frac{3}{2(T-t)}\right)_+^2
+                  \,\mathrm dt\ge c_* .
+\]
+因而 $\kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty
+\ge 3/2+\sqrt{2c_*}$。其中正余量来自紧性，未给数值。
+\paragraph{沿一条路径保留两族的限制}
+在相邻两根之间，置 $u=|U(x,T-s)|$，$G=su$，$a=su_s/u$，$b=G_x$，$z=a-b$，$w=a+b$，$m=\max(z,w)$，$k=|b|$。沿 $\tau$ 增大的方向，
+\[
+ (\partial_\tau+G\partial_x)z=z-w(z+w)/2,\qquad
+ (\partial_\tau-G\partial_x)w=w-z(z+w)/2 .
+\]
+在每个时间网格点选传递较大分量的一族。步末取最大值只会增大结果。对紧无零段先求和再取极限，得到一条路径满足
+\[
+                   m'\ge m(1-m)+k(3m-2k).
+\]
+从固定无限穿零竖线的第 $n$ 根向过去作此选择，利用第 88 稿的 $E_j$ 紧性取对角极限，得到同一条无限穿零路径。每次回返，$m$ 从正无穷走到负无穷。
+
+设该层对数时长为 $L$，则定理 B 对 $0<\eta\le1/2$ 给出
+\[
+ \int_{\{1-\eta<m<1\}}(k-3/2)_+^2\,\mathrm d\tau
+          \ge\frac{\eta^2}{16}\exp(-(7+2\eta)L).
+\]
+积分只取本层。证明在 $m=1$ 到 $1-\eta$ 的一段上，对 $1-m$ 用积分因子。若定理 A 左端小于一，原斜率的二进窗路径平方积分有统一界，第 89 稿给出晚层 $L$ 的统一上界。于是每层都必须有固定正代价，覆盖该层的有限个二进窗中至少有一窗取得绝对下界。
+
+\newpage
+\paragraph{第 90 稿续\quad 一次回返的内部}
+记 $E_j$ 为第 $j$ 张零图上能继续无限穿零的点集。设二进窗上的 $r\sup_X\int_{T-2r}^{T-r}|U_x|^2\,\mathrm dt$ 一致有界。从任一充分晚的 $E_{j+1}$ 点出发，记 $\delta$ 为剩余时间、$v$ 为穿零速度的模。定理 C 在向过去到前一根以前的可达区域中给出一个横距至少 $cv\delta^2$、时长至少 $c\delta$ 的矩形，满足
+\[
+ 1-\eta<m<1,\qquad k\ge 3/2+c,\qquad |U|\ge c v\delta .
+\]
+这里 $c$ 可依赖路径积分界和 $\eta$。第 89 稿的一阶紧性将比较路径上的严格超限传到邻域。用两条物理边线的连续依赖，把矩形取在实际可达区域内部。
+\paragraph{从一次回返到最早时间的比例}
+设 $\kappa\le K$，$K>3/2$。记 $p_*=2K/3$，$\lambda_\pm=(1+3K\pm\sqrt{K^2+6K+1})/2$。由于关于 $k$ 的右端为凹二次式，最短对数时间由两支积分给出
+\[
+ \begin{aligned}
+ \Theta(K)
+ &=\int_{p_*}^\infty\frac{\mathrm dp}{p^2-p}
+  +\int_{-\infty}^{p_*}\frac{\mathrm dp}{p^2-(1+3K)p+2K^2}\\
+ &=\log\frac{p_*}{p_*-1}
+    +\frac1{\lambda_+-\lambda_-}
+       \log\frac{\lambda_+-p_*}{\lambda_--p_*}.
+ \end{aligned}
+\]
+取等需要在 $m=p_*$ 时将 $k$ 从零跳到 $K$。取强极限可排除接近取等的序列。令 $b_j$ 为 $E_j$ 中的最早时刻，$d_j=T-b_j$。定理 D 证明有 $\epsilon_K>0$ 使充分晚时
+\[
+ d_{j+1}/d_j\le\exp(-\Theta(K)-\epsilon_K).
+\]
+在 $K=19/10$ 时上界小于 $2/25$。这条逐层结论使用能无限延续的最早点。对任意单条无限穿零路径，目前可由此限制截至给定时刻的编号，不能直接套用每一层的比例上界。
+
+剩下的关键是检验连续多层能否同时满足这么长的对数时长和超限区域的传递要求。尚未完全排除 $\kappa\le19/10$ 的情形，一维原题未决。
 \end{problemnote}
