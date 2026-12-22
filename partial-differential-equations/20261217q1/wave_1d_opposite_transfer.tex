@@ -1,0 +1,410 @@
+% !TeX program = xelatex
+% 20261217q1, 第 91 稿. Run XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132E49}\definecolor{teal}{HTML}{00645F}
+\definecolor{muted}{HTML}{53697B}\definecolor{paper}{HTML}{EDF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={一维退化波方程的异族特征与连续穿零的能量衰减},pdfsubject={20261217q1 异族特征与连续穿零的能量衰减}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\linespread{1.38}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}偏微分方程\quad / \quad 一维退化波方程}
+\fancyhead[R]{\sffamily\small\color{muted}20261217q1\quad 第 91 稿}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}2026 年 12 月 22 日\qquad 异族特征与连续穿零的能量衰减}
+\fancyfoot[R]{\sffamily\color{teal}\thepage\quad / \quad \pageref*{end}}
+\newcommand{\titlep}[2]{\phantomsection\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{teal}#1\par}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\pp}[2]{\newpage\titlep{#1}{#2}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Interesting-Questions/blob/2e93057c64562bd11b919cc98d7d404c8a9f1565/partial-differential-equations/20261217q1/#1.tex}{#2}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dtau}{\,\dd\tau}
+\newcommand{\lasts}{\old{wave_1d_switching}{第 90 稿}}
+\newcommand{\review}{\old{20261217q1_review_87}{第 87 稿后研判}}
+\newcommand{\vlast}{\old{wave_1d_limit_rigidity}{第 89 稿}}
+\newcommand{\lay}{\old{wave_1d_weighted_layers}{第 85 稿}}
+\newcommand{\eR}{\mathcal R}
+\newcommand{\eH}{\mathcal H}
+\begin{document}
+\titlep{01\quad 20261217q1\quad 研究稿 91}{异族特征与连续穿零的能量衰减}
+设 $U_{tt}=U^2U_{xx}$，$U(x,0)=f(x)\in C_c^\infty(\R)$，$U_t(x,0)=0$。是否总有整体光滑解？设最大光滑时间为 $T<\infty$，本稿考察
+\[
+             \kappa=\limsup_{t\uparrow T}(T-t)\|U_x(\cdot,t)\|_\infty
+                           \le19/10 .
+\]
+在横截根 $P=(y,t)$ 处记 $\delta=T-t,\ v=|U_t(P)|$，定义
+\[
+         r=\delta^2v,\qquad W=\delta^{33/50}v,\qquad
+         H=\delta^2v^3=r v^2=\delta^{1/50}W^3 .                    \tag{1}
+\]
+$r$ 是穿零的横距尺度。第 12 页将 $H$ 与实际截面能量比较。
+\lead{定理 A\quad 从任一充分晚的第 $j+1$ 根 $P$，可以沿一条允许路径向过去走到第 $j$ 根 $Q$，使
+\[
+                           W(Q)\ge1.01\,W(P).                     \tag{2}
+\]
+若 $P$ 能接入无限次穿零，$Q$ 也能。特别地，晚层上 $W$ 的上确界沿原时间至少按因子 $1/1.01$ 逐层衰减。}
+本文的允许路径为绝对连续且 $|X'|\le|U|$ 的路径。这里充分晚按图号理解。取上确界时，只取 $T$ 以前的实际根，可选全部根或只选可接无限穿零的根。
+
+\sect{怎样使用另一族}
+\lasts 定理 D 在一条路径上把回返的对数时间拉长。本稿在回返中途改沿另一族，将它传走的负分量直接送到上一根。两条路径的落点可能不同。第 9 至 12 页比较落点，将 (2) 与 $2/25$ 的整串指数界推广到任意允许路径。第 7、8 页另从 (2) 得到原解的一阶界和终值。第 13 至 15 页分别估计两侧通量和两种符号的源项。尚未排除上述全部奇性。
+
+\pp{02\quad 记号和方向}{在两分量异号时换族}
+固定 $s=T-t,\ \tau=\log(s/T)$，增大 $\tau$ 指向原解的过去。在两次穿零之间取 $u(x,s)=|U(x,T-s)|>0$。令
+\[
+ K=1.901,\quad \beta=0.66,\quad \lambda=2-\beta=1.34,\quad
+ \theta=0.845,\quad c=2\theta-1=0.69 .
+\]
+小数均取精确有理值。选 $0<S<T$ 充分小，使 $0<s\le S$ 上 $s|u_x|\le K$。按\lasts 第 4 页，置
+\[
+ G=su,\quad a=su_s/u,\quad b=G_x,\quad k=|b|,\qquad
+ m=a+k,\quad n=a-k .
+\]
+对 $\sigma=\pm1$，沿 $\dot X=\sigma G$ 置 $p=a-\sigma b$，$B=\sigma b$，点表示对 $\tau$ 求导。相应的分量为 $pG=s^2(u_s-\sigma u u_x)$，且
+\[
+       (\log G)^{\boldsymbol{\cdot}}=1+p+2B,\qquad
+       \dot p=p-p^2-3Bp-2B^2 .                                   \tag{3}
+\]
+从零点出发，向过去的初段上 $m,n\to+\infty$（取起点处右极限），$s^{-\lambda}Gm\to W(P)$。到达下一根前两者趋向负无穷。
+
+\sect{两段路径}
+先取第 90 稿第 5 页通过网格选择较大分量得到的路径。沿此路
+\[
+ \dot m\ge m(1-m)+k(3m-2k),\qquad
+                 (\log G)^{\boldsymbol{\cdot}}=1+m-2k .          \tag{4}
+\]
+第二式在 $b\ne0$ 处来自局部选择 $B=-k$，在 $b=0$ 处速度不影响沿值导数。两式均在任意紧无零子段几乎处处成立。
+
+从起点走到首次 $k=\theta m$，此时 $n=-cm$。接下来沿当时传递 $n$ 的一族保持方向，直达上一根或 $s=S$。以下证明必能这样接，并定量比较接点前后的量。
+
+\pp{03\quad 第一段}{在较大分量上保留足够的增长}
+在 $m>1,\ k\le\theta m$ 时考察
+\[
+                 L=s^{-\lambda}Gm(1-1/m)^\beta .
+\]
+因 $m(1-1/m)^\beta$ 严格递增，可以用 (4) 的下界。由 $2-\lambda=\beta$，整理得
+\[
+ \frac{\dd}{\dd\tau}\log L\ \ge\
+ k\left(1-\frac{2k}{m}+
+       \frac{\beta(3-2k/m)}{m-1}\right).                          \tag{5}
+\]
+右端非负。确实，设 $z=k/m$，只需考虑 $1/2<z\le\theta$。此时
+\[
+ \begin{aligned}
+ (2z-1)(m-1)&\le (2z-1)(K/z-1)\\
+             &\le (2\theta-1)(K/\theta-1)<\beta(3-2\theta).
+ \end{aligned}
+\]
+第二行用到 $K/z^2-2>0$，末步余量为 $1947/845000$。
+
+\sect{首次换族必在开段内}
+由 $L\to W(P)>0$ 得 $L\ge W(P)$，故在换族前 $m$ 不能到达一。若在 $s=S$ 之前遇到前一根，则 $m$ 必须先经过一。因此只要不被固定截面截断，就会在开段内达到 $k=\theta m$。该点 $k>0$，两方向有严格区分。若一直走到 $S$ 而未换族，则
+\[
+                  W(P)\le S^\beta (|U_t|+|UU_x|)(X(S),T-S).
+                                                                    \tag{6}
+\]
+这里及以下也用 $X(s)$ 表示以剩余时间为参数的横坐标。
+
+\sect{接点上的两个量}
+在接点记 $h=-n=cm$。由 $1<m\le K/\theta$，
+\[
+ \frac{s^{-\lambda}G h}{L}
+      =\frac{c}{(1-1/m)^\beta}
+      \ge \frac{c}{(1-\theta/K)^\beta}>\frac{101}{100}.           \tag{7}
+\]
+最后一步等价于 $(100c/101)^{50}>(1-\theta/K)^{33}$。还须确保异族把这个增量送到根处。
+
+\pp{04\quad 第二段}{沿另一族将负分量传到上一根}
+重新选定 $\sigma$，使接点处 $p=a-\sigma b=n$。以下不再换向，令 $h=-p$，$q=1/h$。置
+\[
+ N=s^{-\lambda}G h,\qquad
+ D(q,B)=1+(1-3B)q+2B^2 q^2 .
+\]
+由 (3) 得
+\[
+ \begin{aligned}
+ \dot h&=h+h^2-3Bh+2B^2,\qquad \dot q=-D(q,B),\\
+ (\log N)^{\boldsymbol{\cdot}}&=\beta-B+2B^2q .
+ \end{aligned}                                                   \tag{8}
+\]
+$B=\sigma b$ 仍为带符号的量，沿途可以变号。对 $q\ge0$，$|B|\le K$ 有 $D>0$。若 $B\le1/3$ 显然，否则判别式 $B^2-6B+1<0$。所以 $h$ 始终为正并增加，$q$ 严格下降。
+
+\sect{完整段与截断段}
+若到达根，$q$ 降至零，$N\to W(Q)$。若到达较早截面则在当时的 $q$ 截断。记接点和终点的倒数为 $q_0,q_1$，换元得
+\[
+ \log\frac{N_{\rm end}}{N_{\rm start}}
+   =\int_{q_1}^{q_0}
+       \frac{\beta-B(q)+2B(q)^2 q}{D(q,B(q))}\,\dd q .            \tag{9}
+\]
+当 $q\ge16/25$ 时，分子至少为 $\beta-1/(8q)>0$。在 $[0,16/25]$ 上，被积函数有统一下界。因此即使从任一负分量起步，只走一段，也有 $N_{\rm start}\le C N_{\rm end}$。
+
+从 (7) 的接点起步还有
+\[
+              q_0=1/(cm)\ge\theta/(Kc)>16/25 .
+\]
+完整走到根时，若能证明 (9) 在 $[0,16/25]$ 上的积分非负，就能保留 (7) 的全部倍率。靠近零的部分允许负贡献，不能逐点舍去。
+
+\pp{05\quad 有理数证书}{让异族沿途任意改变斜率}
+将 $[0,16/25]$ 等分成 64 个长度为 $1/100$ 的小段。在每段 $[l,r]$ 上找一个整数 $p_i$，使 $t=p_i/1000$ 满足
+\[
+       \beta-B+2B^2q-tD(q,B)\ge0
+          \qquad(l\le q\le r,\ |B|\le K).                         \tag{10}
+\]
+以下步骤给出可逐项复核的充分条件。关于 $q$ 的二次多项式在该段的 Bernstein 基底为 $(1-y)^2,2y(1-y),y^2$，其中 $y=(q-l)/(r-l)$。它们非负且和为一。三个系数分别为
+\[
+  2(z-tw)B^2+(3tz-1)B+\beta-t(1+z),
+ \quad (z,w)=(l,l^2),\ ((l+r)/2,lr),\ (r,r^2).
+\]
+要求这三个多项式各自在 $[-K,K]$ 上非负。对 $aB^2+bB+c_0$，检查两端中的较小值 $aK^2-|b|K+c_0$；若 $a>0,\ |b|<2aK$，再检查 $4ac_0-b^2\ge0$。
+
+\sect{只需通过的下界，不需要最优值}
+每段以 $-2000,1000$ 为左右整数端点，验证左端通过。取中点下整，通过即替换左端，否则替换右端。直到两端相邻取左端，并再次验证。随稿程序所得
+\[
+              \sum_{i=0}^{63}p_i=133,\qquad
+       \int_0^{16/25}\frac{\beta-B+2B^2q}{D(q,B)}\,\dd q
+                         \ge\frac{133}{100000}>0.                 \tag{11}
+\]
+求和前各段相互独立。这里 $B$ 可以是任意取值于 $[-K,K]$ 的可测函数。
+
+\lead{从 (5)、(7)、(9)、(11) 得每一次完整回返都满足 $W(Q)\ge (101/100)W(P)$。程序还核验两段的微分式和常数；核验只用符号与有理数计算。}
+
+\pp{06\quad 逐次接回}{完整回返的次数与截面误差}
+记 $\rho=101/100$。由\old{wave_1d_return}{第 16 稿}第 23、24 节，第 $i$ 张零图的全空间最早时刻随 $i$ 趋于 $T$。第 $i$ 张图只指 $T$ 以前的实际部分。按\lay 第 13 页，在 $O=\{f\ne0\}$ 的上方，允许路径沿原时间正向穿图时，编号恰加一。不能提前离开 $O$，因 $O$ 外的竖线是静止线，每个 $T$ 前的闭时段都有空间 Lipschitz 界。
+
+因此，从第 $j+1$ 根向过去走，在图号充分大时，无论如何选路，都会在 $s=S$ 前遇到第 $j$ 根。若起点属于可接无限穿零的点集 $E_{j+1}$，则将所走路径反向接回这条无限延续，所得前根就属于 $E_j$。第 5 页因而证明了定理 A。
+
+\sect{只在整串的末端损失常数}
+从任一根 $P$（剩余时间 $\delta$）用第 2 至 5 页的路径连续反推至 $s=l$，其中 $\delta<l\le S$。每次到根即重新开始。记完整回返次数为 $M$，截面落点横坐标为 $z$，则
+\[
+        \rho^M W(P)\le C l^\beta
+           (|U_t|+|UU_x|)(z,T-l).                                \tag{12}
+\]
+确实，完整段用 (2)，最后一段只走第一部分用 (6)，已换向用 (7) 及 (9) 的截断界。恰好停在根处时可直接用 (2)。有限时间内只涉有限多张图，故这些操作都合法。
+
+取 $l=S$ 得所有晚根上 $W\le C$，因早截面的一阶量有界。此前截面上遇到的图号有统一上界，故第 $j$ 根还满足
+\[
+                         W\le C\rho^{-j}.                         \tag{13}
+\]
+常数可依赖原解及固定截面，以下沿用这一约定。此处不必在未完成的回返上假设还有一个更晚的根。
+
+\pp{07\quad 从根到全空间}{不含穿零点的路径段也受控制}
+\lead{定理 B\quad 在第 1 页的假设下，充分晚时有
+\[
+          \|U_t(\cdot,T-s)\|_\infty+
+                \|UU_x(\cdot,T-s)\|_\infty\le C s^{-33/50}.      \tag{14}
+\]}
+对 $u>0$ 定义 $P_\sigma=s^\beta(u_s-\sigma u u_x)$。先看任意一个 $P_\sigma<0$ 的点。从该点起沿本族向过去，使用第 4 页的 $N=-P_\sigma$ 及 (9)。若先碰到前根，$N$ 的末值就是该根的 $W$。若先到达固定截面 $S$，也有一致上界。因此所有负分量的模均有界，记上界为 $C_0$，增大它以包含各根的 $W$ 和固定截面的两分量。
+
+\sect{正分量的上界}
+沿相应的特征，(3) 给
+\[
+             D_\sigma P_\sigma=\beta P_\sigma-BP_{-\sigma},
+       \qquad D_\sigma=\partial_\tau+\sigma G\partial_x .         \tag{15}
+\]
+在两分量中 $P_\sigma$ 较大或相等时 $B\le0$。沿原时间前进即 $\tau$ 减小，故在这样的点有
+\[
+             -D_\sigma P_\sigma\le -\beta P_\sigma+KC_0 .
+\]
+取常数 $A>\max\{C_0,KC_0/\beta\}$。若有分量达到 $A$，取从固定截面开始沿原时间首次达到的点。该点不在零处，因为两分量的模都由连续量 $s^\beta(|U_t|+|UU_x|)$ 控制，该量在根处至多 $C_0$，在静止线为零。原解支集包含于固定紧集，故首次接触可取到。
+
+此时另一分量至多为 $A$，所以 $-D_\sigma P_\sigma<0$。但沿该特征在原时间稍早处值小于 $A$，矛盾。由两分量取和差即得 (14)。对 $u=|U|$ 的计算全在定号区内进行。
+
+\pp{08\quad 终值与局部能量}{穿零速度可以增长，位移却有一致极限}
+由 (14) 沿竖线积分，存在连续紧支终值 $U_T$，且
+\[
+         \|U(\cdot,T-s)-U_T\|_\infty\le C s^{17/50}.
+\]
+任一允许路径上也有 $|\dd U/\dd t|\le C s^{-\beta}$，因而沿值有极限。由位移有界，路径有空间末端 $y$，其沿值极限为 $U_T(y)$。若路径无限穿零，则
+\[
+ |U(X(T-s),T-s)|\le C s^{17/50},\qquad
+ |X(T-s)-y|\le C s^{67/50}.                                     \tag{16}
+\]
+
+\sect{空间正则性}
+横距为 $d$ 时，令 $l=d^{1/(2-\beta)}$。在 $s\ge l$ 用斜率界，位移差至多 $Cd/l$。在 $s<l$ 先比较到 $s=l$，另付 $Cl^{1-\beta}$。由此得到
+\[
+               \sup_{0\le t\le T}[U(\cdot,t)]_{C^{17/67}}<\infty .
+\]
+只需处理小 $d$，其余用有界性。这里 $17/67>1/4$，但还不能由这个空间模推出光滑延拓。
+
+\sect{为什么要把 $\beta$ 压到三分之二以下}
+设 $U_T(y)=0$，固定 $R>0$。在 $|x-y|\le R s^\lambda$ 内有 $|U|\le C_R s^{1-\beta}$。记 $e=U_t^2+U^2U_x^2,\ j=2U^2U_tU_x$。则
+\[
+ \int_{|x-y|\le R s^\lambda}e(x,T-s)\dx
+             \le C_R s^{2-3\beta}=C_R s^{1/50}.                  \tag{17}
+\]
+又 $e_t-j_x=-2UU_t U_x^2$，源项的模至多 $Cs^{-1-2\beta}$。在上述区域 $0<s<s_0$ 上积分也至多 $C_Rs_0^{1/50}$。沿其中任一允许路径，$|j|+|X'|e\le2|U|e$ 的时间积分亦有同阶上界。因此这类区域内没有残余的正能量集中。
+
+\pp{09\quad 比较不同路径}{截面落点的变化只付一次代价}
+\lead{定理 C\quad 设同一条允许路径在第 $i$ 和第 $j$ 张图上分别经过 $P_i,P_j$，$j>i$。只要求 $i$ 充分大。在根处的量加上下标，记 $n=j-i$，则
+\[
+                 W_j\le C\rho^{-n}W_i .                           \tag{18}
+\]
+$C$ 与路径、$i,j$ 均无关。路径本身不必按第 2 页的规则选取。}
+从 $P_j$ 按本稿的方法反推至 $s=\delta_i$，落点记为 $z$。原路径在此截面上的位置为 $y_i$。两点都在从 $P_j$ 可达的完整横段 $I$ 上。我们比较的是整串结束时的两个位置。
+
+\sect{需要的截面估计}
+写 $A(x,s)=s\max_{s\le l\le2s}|U(x,T-l)|$。由\review 第 3、6 页，晚期有
+\[
+ \begin{gathered}
+ A\asymp s|U|+s^2|U_t|,\quad \operatorname{Lip}_x A\le4,\\
+              |I|\le C\inf_I A,\qquad \int_I\frac{\dx}{A}\le C . \tag{19}
+ \end{gathered}
+\]
+该结论适用于 $\kappa\le3$，不限制回看的对数时长。由 $A(y_i,\delta_i)\asymp r_i$ 和 Lipschitz 界，整个 $I$ 上有
+\[
+      A\asymp r_i,\qquad |U_t|+|UU_x|\le C v_i .                  \tag{20}
+\]
+末项还用到 $\delta_i|U_x|\le K$。即使落点没有落在任何零图上，(20) 仍适用。
+
+\pp{10\quad 数清完整的回返}{截面上的编号误差与总层数无关}
+固定 $s=\delta_i$，以 $N(x,s)$ 表示竖线至 $T-s$ 的穿零数，计入当时的根。由\review 第 7 页的分割论证，
+\[
+                    \sup_I N-\inf_I N\le C .                    \tag{21}
+\]
+简述如下。由左至右从每个起点 $x$ 走 $A(x,s)/8$，末段不足时截短。在实现该 $A$ 的时刻，斜率界保证整小段无零，故那时两端编号相同。由\old{wave_1d_synchrony}{第 86 稿}第 3 页，竖线在 $[s,2s]$ 中穿零次数一致有界。故每一小段的两端在所比截面的编号差一致有界。每个完整小段由 Lipschitz 界消耗至少 $1/12$ 的 $\int\dx/A$，可用 (19)。
+
+\sect{在同一条原路径上比较两端}
+在 (12) 中用 $l=\delta_i$。由反推路径的编号规则，其完整回返数至少为 $j-N(z,s)-1$，其中减一容许截面恰在根上或位于两个根之间。又 $N(y_i,s)=i$，所以 $M\ge n-C$。由 (12)、(20) 得
+\[
+            \rho^{n-C}W_j\le C\delta_i^\beta v_i=C W_i .
+\]
+这证明了定理 C。仅有每一步换族后的落点比较，可能造成损失 $C^n$；这里能将 (2) 的倍率保留下来。
+
+\sect{横距和能量}
+由 $r=\delta^\lambda W,\ H=\delta^{1/50}W^3$，在定理 C 的同一条路径上有
+\[
+ \frac{r_j}{r_i}\le C\rho^{-n}
+        \left(\frac{\delta_j}{\delta_i}\right)^{67/50},\qquad
+ \frac{H_j}{H_i}\le C\rho^{-3n}
+        \left(\frac{\delta_j}{\delta_i}\right)^{1/50}.            \tag{22}
+\]
+
+\pp{11\quad 接入第 90 稿定理 D}{由一条比较路径推广到任意允许路径}
+\lead{定理 C 的时间结论\quad 对第 9 页的任意两个根 $P_i,P_j$，令 $n=j-i$，则
+\[
+ \begin{aligned}
+ \delta_j/\delta_i&\le C(2/25)^n,\\
+ r_j/r_i&\le C q_r^{\,n}, & q_r&=\rho^{-1}(2/25)^{67/50}<0.034,\\
+ H_j/H_i&\le C q_H^{\,n}, & q_H&=\rho^{-3}(2/25)^{1/50}<0.923 .
+ \end{aligned}                                                    \tag{23}
+\]}
+从 $P_j$ 再走一次，到 $s=\delta_i$ 为止。这次完全按\lasts 第 5 页选择较大分量。由 (21)，完整回返数 $M'$ 也至少为 $n-C$。第一条路径在负分量出现后换族，给出 (18)。第二条路径给出时长。
+
+\sect{为何不必假设无限延续}
+对能接入无限穿零的路径，每次反推到的根均可接回原延续，故每个完整段直接用\lasts 定理 D。对一般路径，取 $K'\in(1.9,K]$ 充分接近 $1.9$。由该稿式 (15) 的连续性和第 14 页的严格比较，
+\[
+                   \Theta(K')>\log(25/2).
+\]
+缩小 $S$，使 $s|U_x|\le K'$。该稿第 12 页的一维积分比较只用本段从正无穷到负无穷和 (4)，每个完整段的对数时长都至少为 $\Theta(K')$。因此
+\[
+             \log(\delta_i/\delta_j)\ge M'\log(25/2).
+\]
+再代入 (22) 即得 (23)，小数界取五十次方验证。每个常数只付一次。没有对任意路径声称单步比小于 $2/25$。
+
+\sect{逐图上界}
+也可从第 $j+1$ 张图的任一根出发用第二条路径，到第 $j$ 张图即停。故在全部实际根上取 $d_j^*=\sup\delta$，有 $d_{j+1}^*\le e^{-\Theta(K')}d_j^*$。与 (13) 合用得
+\[
+            \sup_{\gamma_j}r\le C q_r^j,\qquad
+            \sup_{\gamma_j}H\le C q_H^j .                         \tag{24}
+\]
+
+\pp{12\quad 真实的截面能量}{穿零速度给出双侧比较}
+固定任一无限穿零路径。令 $I_i$ 为从该路径上 $P_i$ 以后的各点回到 $s=\delta_i$ 的可达横段的并，取闭包。因能沿原路回走，这些横段按出发点趋近 $T$ 的次序递增。每个横段包含 $y_i$。
+\lead{定理 D\quad 对充分大的 $i$，有
+\[
+      \mathcal H_i:=\int_{I_i} e(x,T-\delta_i)\dx\asymp H_i .     \tag{25}
+\]
+从而 (22)、(23) 关于 $H$ 的结论也适用于任一这样的路径上的 $\mathcal H$。}
+由 (19)、(20) 传到闭包得 $|I_i|\le C r_i$ 及 $e\le C v_i^2$，给出上界。下界须验证有足够宽的区间保留了根处的速度。置
+\[
+ V(x,l)=\frac{\pm U(y_i+r_ix,T-\delta_i l)}{v_i\delta_i},
+                       \qquad V_l(0,1)=1 .
+\]
+在 $(0,1)$ 的一个固定小邻域有 $1/2\le V_l\le2$。否则沿晚根取反例序列，由\vlast 定理 A，$V_l$ 局部一致收敛到连续函数，与其在中心取值一矛盾。又 $|V_x|\le 2K$。
+
+\sect{从稍晚处回看}
+固定充分小的 $h>0$。原路从 $l=1$ 走到 $1-h$，再从该点沿两条边界线 $\dd x/\dd l=\pm|V|$ 回到一。因 $|V|\le2|l-1|+2K|x|$，这三段全在 $|x|\le C h^2$ 内，可用积分不等式至首次离开小邻域来验证。在 $1-h\le l\le1-h/2$，两边上均有
+\[
+                 |V|\ge h/4-2KC h^2\ge h/8 .
+\]
+故回到一时两端相距至少 $h^2/8$，中间全段有 $V_l^2\ge1/4$。恢复尺度即得下界。
+
+\pp{13\quad 连续多层的能量收支}{源项和边界通量均绝对可积}
+在原路径上对每个剩余时间 $s$ 仿照第 12 页构造 $I(s)$，记左右端点为 $X_\pm$（以下用原时刻作参数）。它们是满足 $X_-'=|U|,\ X_+'=-|U|$ 的两条边界线。事实上从一列趋于 $T$ 的点回看，在每个紧时段上两端单调收敛，极限仍满足边界线的积分方程。
+
+在 $\delta_{i+1}\le s\le\delta_i$ 上，由第 90 稿第 8 页，对数时长有统一上界。沿原路径用\review 第 3 页的固定时段比较，再对各截面使用 (19)，得
+\[
+ |I(s)|\le C r_i,\quad |U|\le C\delta_i v_i,\quad
+ |U_t|+|UU_x|\le C v_i,\quad |U_x|\le C/\delta_i .
+\]
+将 $e_t-j_x=-2UU_tU_x^2$ 在此层积分。源项的绝对值至多 $C v_i^2/\delta_i$，边界上 $|j|+|X_\pm'|e\le 2|U|e\le C\delta_i v_i^3$。于是每层的绝对积分之和至多 $C H_i$。由 (22)，从第 $i$ 层直至 $T$ 的总和也至多 $C H_i$，相对于该层截面能量一致有界。
+
+\sect{四项收支}
+记 $t_i=T-\delta_i$，$\Omega_i=\{(x,t):t_i<t<T,\ x\in I(T-t)\}$。置
+\[
+ S_e=-2UU_tU_x^2,\quad B_i^\pm=\iint_{\Omega_i}(\pm S_e)_+\dx\dt ,
+\quad F_i^\pm=\int_{t_i}^T |U|\left(\frac{\dd U(X_\pm(t),t)}{\dd t}\right)^2\dt .
+\]
+此处 $F_i^\pm$ 中的 $|U|$ 也在相应边界上取值。右边流出量为 $|U|e-j$，左边为 $|U|e+j$，展开平方即得所写形式。由 (25) 及 (23)，末端截面能量趋零，故
+\[
+         \mathcal H_i+B_i^+= F_i^-+F_i^++B_i^- .                 \tag{26}
+\]
+
+\pp{14\quad 源项的两个符号}{正负两部分都必须与截面能量同阶}
+\lead{定理 E\quad 对任一无限穿零路径，充分晚时
+\[
+            B_i^+\asymp B_i^-\asymp F_i^+\asymp F_i^-
+                        \asymp\mathcal H_i\asymp H_i .            \tag{27}
+\]
+而且存在固定整数 $N$，使四项只积分到 $t_{i+N}$ 仍各自满足同样估计。}
+第 13 页已经证明上界。先从任一晚根 $P_j$ 向过去回看，使用第 12 页的归一化，把下标 $i$ 换成 $j$。在 $u>0$ 处有
+\[
+                S_e=2ak^2u^2/s^3 .
+\]
+由\lasts 定理 C，从 $P_j$ 可达区域中有一个边长一致有正下界的重标方块，位于固定的 $1<l<C,\ |x|\le C$ 内，且 $a<-1/2,\ k>3/2,\ |V|\ge c$。本页的 $P_j$ 都在所给无限路径上。
+
+\sect{正部来自换族点}
+在第 2 页的首次换族点，$k=\theta m>\theta,\ a=(1-\theta)m>0.155$，且 $m\le K/\theta$。换族前可按第 90 稿比较路径一直走到前根来估计时长，所以该点也在固定的重标时间窗内。沿路径 $A\asymp r_j$，由 (19) 和 $a$ 有界得 $|V|\ge c$。由第 88 稿式 (7)，点的横坐标也有界。
+
+这里同样有一个可达方块满足 $a,k,|V|\ge c$。否则取反例序列，用\vlast 定理 A 取一阶极限。极限点非零，故附近 $a,k$ 一致收敛，且 $l>1$。从中心发出的两侧边界线已严格分开并局部一致收敛。即使极限点在边上，也能在其邻域内选一个紧含于可达区域内部的小方块，随后传回原序列，矛盾。
+
+两块上相应符号的源项至少为 $c v_j^2/\delta_j$，实际面积至少为 $c r_j\delta_j$。取 $j=i+L$，由 (23) 选固定 $L$ 使 $C\delta_j<\delta_i$，两块便都在 $\Omega_i$ 内。由第 90 稿第 8 页，固定层数的对数时长有界，故 $r_j\asymp r_i,\ H_j\asymp H_i$。这给出 $B_i^\pm$ 的下界。
+
+\pp{15\quad 边界与连续层}{两条边界都必须传走能量}
+在每个 $I(s)$ 上，(19)、(21) 对取闭包前的嵌套横段一致成立。(19) 的宽度和可比性传到闭包，按第 10 页重新分割即可把 (21) 用于端点。端点仍在 $O$ 内，因为 $A$ 有正下界。
+
+故两条边界线在 $t_i$ 的编号与 $i$ 相差至多某个固定 $C_1$，在 $t_{i+L}$ 与 $i+L$ 之差也至多 $C_1$。取固定 $L>2C_1+1$，每侧在此间至少经过一根。设其中一根的剩余时间与速度为 $\delta,v$。由固定时段及截面比较，有
+\[
+                     \delta\asymp\delta_i,\qquad v\asymp v_i .
+\]
+
+\sect{在边界自身的根处放大}
+在这根处按第 12 页归一化。沿该边界 $1-h\le l\le1-h/2$ 的一小段，取固定充分小 $h$。由同页的估计，$|V|\ge h/8,\ |V|\le C h$，且 $V_l\ge1/2,\ |V_x|\le 2K$。因而
+\[
+            \left|\frac{\dd V}{\dd l}\right|
+               \ge |V_l|-|VV_x|\ge1/4 .
+\]
+代入第 13 页的边界积分，每一侧都得到下界 $c\delta^2v^3\ge c' H_i$。最后由 (23)，取固定充分大的 $N$，第 $i+N$ 层以后的四项各自至多为上述相应下界的一半。这证明 (27) 的有限层结论。
+
+\sect{尚缺的比较}
+(26) 和 (27) 要求 $B_i^+/(F_i^-+F_i^++B_i^-)$ 同时远离零和一。且在固定层数内，净流失为 $\mathcal H_i-\mathcal H_{i+N}$，增大 $N$ 可使它至少为 $\mathcal H_i/2$。单靠绝对积分估计仍容许这种流失。下一步应在同一个区域比较两族边界的传出量与内部正部，检验净流失能否逐层持续。尚未排除 $\kappa\le19/10$ 的全部 I 型奇性，一维原题仍未解决。
+\label{end}
+\end{document}

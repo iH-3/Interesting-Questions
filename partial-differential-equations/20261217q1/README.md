@@ -8,6 +8,37 @@ $$
 
 当 $n\ge 2$ 时，存在非负反例。**一维原问题尚未解决。** 零初值给出零解。对任意非零初值，第 16 稿给出逐次穿零构造，证明若解整体光滑，则每个 $f(x)\ne0$ 的固定点都必须无限次穿零，时刻趋于正无穷。
 
+## 第 91 稿　异族特征与连续穿零的能量衰减
+
+[研究稿](wave_1d_opposite_transfer.pdf)（15 页，[TeX](wave_1d_opposite_transfer.tex)，[精确核验](verify_wave_1d_opposite_transfer.py)）。以下假设一维最大光滑时间 $T<\infty$，且 $\kappa=\limsup_{t\uparrow T}(T-t)\|U_x\|_\infty\le19/10$。
+
+**另一族传出的数据。** 记 $s=T-t$。在根处记 $\delta=s,\ v=|U_t|,\ W=\delta^{33/50}v$。从任一充分晚的第 $j+1$ 根 $P$ 向过去，先按第 90 稿选较大分量，在 $k=0.845m$ 时改沿传递负分量的一族。定理 A 给出前根 $Q$ 满足
+
+$$
+ W(Q)\ge 1.01W(P).
+$$
+
+这给出每张实际零图上 $\sup W$ 的几何衰减。利用截断段，定理 B 证明全空间 $\|U_t\|_\infty+\|UU_x\|_\infty\le C s^{-33/50}$，位移有一致终值，空间 Hölder 指数至少为 $17/67$。
+
+**任意路径上的多层估计。** 在一条允许路径上取第 $i,j$ 根，$i$ 充分大，$n=j-i>0$。令 $r=\delta^2v,\ H=\delta^2v^3$。定理 C 证明
+
+$$
+ \frac{\delta_j}{\delta_i}\le C(2/25)^n,\qquad
+ \frac{W_j}{W_i}\le C(1.01)^{-n},\qquad
+ \frac{r_j}{r_i}\le C(0.034)^n,\qquad
+ \frac{H_j}{H_i}\le C(0.923)^n .
+$$
+
+两次反推所选的路径可以不同。由完整可达截面上的编号差和尺度比较，常数只在整串末端出现一次。任意路径的单步比未必由此得到。在每张图的全部实际根中取最大剩余时间，充分晚时则有相邻比小于 $2/25$。
+
+**真实能量。** 对任一无限穿零路径，从所有更晚路径点回到 $s=\delta_i$ 的可达横段并起来取闭包 $I_i$。定理 D、E 给出
+
+$$
+ \mathcal H_i=\int_{I_i}(U_t^2+U^2U_x^2)\,\mathrm dx\asymp H_i .
+$$
+
+左右边界各自的流出通量，以及内部源项 $-2UU_tU_x^2$ 的正负部积分，四项在固定层数内都与 $\mathcal H_i$ 同阶。尚须比较它们相减后的净流失能否持续，未排除 $\kappa\le19/10$ 的全部 I 型奇性。
+
 ## 第 90 稿　两族特征的换向与穿零代价
 
 [研究稿](wave_1d_switching.pdf)（14 页，[TeX](wave_1d_switching.tex)，[精确核验](verify_wave_1d_switching.py)）。第 2、3 页按依赖回顾前 89 稿。第 4 至 9 页直接在一份原解上构造连续多层的比较路径。
@@ -1643,11 +1674,11 @@ $$
 - 第 29 至 32 节证明若有一维反例，就有最大时间和累积点相同、支集为单个闭区间且内部严格为正的非负反例。
 - 第 33 至 34 节给出等价判据。对固定的光滑截断函数 $\rho$，寻找 $g_N=\rho P_N$，其中 $P_N$ 是在 $[-1,1]$ 上严格为正的有理系数多项式。要求中心第 $N$ 次穿零早于时刻一，且 $g_N$ 每一固定阶的导数都关于 $N$ 一致有界。第 15 稿尚未同时实现这两项要求。
 
-先读[九十一页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
+先读[九十三页总览](wave.pdf)。[合编篇稿](20261217q1.tex) 使用单个 problemnote 环境，[独立编译入口](wave.tex) 载入该篇稿。各专题保留自己的公式编号。
 
 ## 阅读顺序
 
-初读可按下表选择一条路线。下方保留 90 稿的完整清单，含源文件与精确核验程序。
+初读可按下表选择一条路线。下方保留 91 稿的完整清单，含源文件与精确核验程序。
 
 | 想了解的问题 | 建议阅读 |
 | --- | --- |
@@ -1700,8 +1731,9 @@ $$
 | 不控制逐点斜率时怎样取极限 | [第 88 稿](wave_1d_path_compactness.pdf)第 4 至 8 页给间隔比较，第 9 至 14 页给时间尺度分类和强紧性。 |
 | 每张穿零图能否趋平 | [第 89 稿](wave_1d_limit_rigidity.pdf)第 9 至 18 页证明横截图上的唯一性，第 20、21 页在有无限延续时给出单张图的起伏下界。 |
 | 如何在同一条路径上提高临界斜率下界 | [第 90 稿](wave_1d_switching.pdf)第 4 至 9 页给出换向不等式和路径超额，第 10 至 14 页定位超限区域并限制最早时刻的比例。 |
+| 换到另一族后怎样控制连续多层 | [第 91 稿](wave_1d_opposite_transfer.pdf)第 2 至 8 页传递负分量并估计原解，第 9 至 15 页比较路径和实际能量。 |
 
-七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[九十一页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
+七份独立研判分别写在[第 27 稿后](20261217q1_review.pdf)、[第 31 稿后](20261217q1_review_31.pdf)、[第 52 稿后](20261217q1_review_52.pdf)、[第 70 稿后](20261217q1_review_70.pdf)、[第 77 稿后](20261217q1_review_77.pdf)、[第 84 稿后](20261217q1_review_84.pdf)和[第 87 稿后](20261217q1_review_87.pdf)。第 89 稿后的研判见[第 90 稿](wave_1d_switching.pdf)第 2、3 页。另见[九十三页总览](wave.pdf)和[一维数值试验](#一维数值试验)。
 
 | 序号 | 专题与 PDF | 源文件 | 精确核验 |
 | --- | --- | --- | --- |
@@ -1795,6 +1827,7 @@ $$
 | 88 | [路径平方积分与穿零间隔](wave_1d_path_compactness.pdf)（14 页） | [TeX](wave_1d_path_compactness.tex) | [程序](verify_wave_1d_path_compactness.py) |
 | 89 | [放大极限的刚性与零截面](wave_1d_limit_rigidity.pdf)（21 页） | [TeX](wave_1d_limit_rigidity.tex) | [程序](verify_wave_1d_limit_rigidity.py) |
 | 90 | [两族特征的换向与穿零代价](wave_1d_switching.pdf)（14 页） | [TeX](wave_1d_switching.tex) | [程序](verify_wave_1d_switching.py) |
+| 91 | [异族特征与连续穿零的能量衰减](wave_1d_opposite_transfer.pdf)（15 页） | [TeX](wave_1d_opposite_transfer.tex) | [程序](verify_wave_1d_opposite_transfer.py) |
 
 ## 编译与复核
 
@@ -2414,7 +2447,7 @@ python3 verify_wave_1d_folds_rigidity.py
 
 程序核验 44 个符号恒等式、4,096 种相邻层标记和 4,096 组历时取值。内容包括等振幅通量、切线参数映射、沿线速度和流导数、放大极限中的微分恒等式及带权能量。几何、紧性及极限论证见正文。
 
-第 84、87 稿后研判及第 85、86、88 至 90 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
+第 84、87 稿后研判及第 85、86、88 至 91 稿使用 Python 3.9 及以上版本与 SymPy。第 87 稿只用 Python 3 标准库。在本目录运行
 
 ```sh
 xelatex -halt-on-error 20261217q1_review_84.tex
@@ -2440,13 +2473,18 @@ python3 verify_wave_1d_limit_rigidity.py
 xelatex -halt-on-error wave_1d_switching.tex
 xelatex -halt-on-error wave_1d_switching.tex
 python3 verify_wave_1d_switching.py
+xelatex -halt-on-error wave_1d_opposite_transfer.tex
+xelatex -halt-on-error wave_1d_opposite_transfer.tex
+python3 verify_wave_1d_opposite_transfer.py
 ```
 
 程序核验 46 项符号恒等式，另检查零耗散状态、125,301 组整数选点情形、显式余量的代数式与有理数界。常微分方程的延续、极值点选取、紧性、图间积分及流像重叠由正文证明。
 
 第 90 稿另核验两族传递式、临界区间的代数、时间积分及 $2/25$ 的有理数比较。
 
-[八十五组核验输出](verification.txt)
+第 91 稿核验换族前后微分式、64 段有理数积分下界、能量恒等式及两侧通量，并以整数幂比较多层的指数上界。
+
+[八十六组核验输出](verification.txt)
 
 ## 一维数值试验
 

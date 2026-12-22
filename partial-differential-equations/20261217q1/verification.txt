@@ -1521,3 +1521,14 @@ Two directions and selection (1)-(2) PASS
 Critical interval estimate (6) PASS
 Two branches and time integrals (14)-(15) PASS
 K = 19/10, ratio < 2/25 (17) PASS
+
+=== verify_wave_1d_opposite_transfer.py.out ===
+Characteristic equations (3), (15), source and both fluxes (26) PASS
+First leg (5), switch (7), second leg (8)-(9) PASS
+64 rational lower bounds (10)-(11), sum = 133
+-1241 -1226 -1207 -1184 -1156 -1124 -1086 -1041 -990 -930 -861 -783 -693 -591 -475 -347
+-235 -142 -63 3 60 108 150 185 216 243 266 286 304 319 333 344
+354 363 371 377 383 388 392 396 399 401 403 405 406 407 408 408
+408 408 408 407 406 406 405 403 402 401 400 398 397 395 394 392
+Integral >= 133/100000 PASS
+Trace, energy exponents and both rates (23) PASS
