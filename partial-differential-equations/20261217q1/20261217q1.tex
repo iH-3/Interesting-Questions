@@ -2549,4 +2549,64 @@ $q$ 从大于 $16/25$ 降至零。以 $q$ 为变量，对 $|B|\le1.901$ 的任�
  B_i^+\asymp B_i^-\asymp F_i^+\asymp F_i^-\asymp H_i .
 \]
 四项的双侧比较只积分固定层数也成立。负部下界来自第 90 稿的超限区域，正部下界来自本稿的换族点邻域。两侧流出量的下界来自两条边界线各自的穿零。尚须检验这些量相减后的净流失能否持续，未排除 $\kappa\le19/10$ 的全部奇性，一维原题仍未决。
+\newpage
+\paragraph{第 92 稿\quad 两族特征的能量分解与末端映射}
+仍设 $T<\infty,\ \kappa\le19/10$。在第 91 稿的完整可达区域内，记第 $i$ 张零图的截弧为 $\Gamma_i$，它与下一弧之间的区域为 $\mathcal D_i$。两侧各与每张晚图恰交一次。固定层数内各尺度一致可比，故
+\[
+ \mathcal E_i=\int_{\Gamma_i}|U_t|^2\,\mathrm dx
+             \asymp H_i=\delta_i^2v_i^3 .
+\]
+\paragraph{在相邻零图间分别记账}
+沿原时间记 $u=|U|,\ P_\sigma=u_t-\sigma u u_x$。取 $\nu=\pm1$，置
+\[
+ e_\nu=\tfrac12\sum_{\sigma=\pm1}(\nu P_\sigma)_+^2,\qquad
+ j_\nu=\tfrac12\sum_{\sigma=\pm1}\sigma u(\nu P_\sigma)_+^2 .
+\]
+将源项 $S_e=-2u u_t u_x^2$ 也按正负拆分，得
+\[
+ \begin{aligned}
+ (e_+)_t+(j_+)_x&=-(-S_e)_+-M,\qquad
+ (e_-)_t+(j_-)_x=(S_e)_++M,\\
+ M&=\tfrac12|u_x|(u|u_x|-|u_t|)_+(3u|u_x|+|u_t|).
+ \end{aligned}
+\]
+$M$ 恰在 $P_+P_-<0$ 时为正，在通常能量等式中完全抵消。沿两侧写 $Y=u(X(t),t)$，令 $F_i^\pm$ 为本层两侧的 $\int Y(\pm Y')_+^2\,\mathrm dt$ 之和，$B_i^\pm$、$M_i$ 为本层 $(\pm S_e)_+$、$M$ 的面积积分。由图上的时间通量，定理 A 得
+\[
+ \mathcal E_i=F_i^++B_i^-+M_i,\qquad
+ \mathcal E_{i+1}+F_i^-=B_i^++M_i .
+\]
+五项各自与 $H_i$ 同阶。$M_i$ 的下界来自第 91 稿换族点的邻域。这是逐层比较。
+
+\paragraph{怎样把连续多层联系起来}
+固定一族，从较晚的截面向过去推。在 $s=T-t,\ \tau=\log(s/T)$ 的变量中，设 $\mathrm dX/\mathrm d\tau=\sigma G,\ G=su,\ B=\sigma s u_x,\ p=su_s/u-B$。位置导数 $J$ 满足 $\mathrm d\log J/\mathrm d\tau=B$。沿用第 91 稿的 $A$，以 $R$ 表示推回后与推回前的 $A$ 之比的对数，$n$ 为完整回返数。第 92 稿第 6 至 8 页证明
+\[
+ R\ge\tfrac74\log J-2.538n-C,\qquad R\ge3.3934n-C .
+\]
+
+\newpage
+\paragraph{第 92 稿续\quad 同族特征不可能汇到同一末端}
+第一个下界用 $\log G+f(p)$ 的微分不等式。令 $F=p-p^2-3Bp-2B^2$，构造
+\[
+ p+1+B/4+f'(p)F\ge0,\qquad
+ f(p)-\log|p|\longrightarrow C_\pm\quad(p\to\pm\infty).
+\]
+两半轴共 16,384 格的整数证书给 $C_+-C_->-2.538$。第二个下界同时使用第 91 稿的 $2/25$ 和 $1.01$。合并得定理 B
+\[
+ J\le C\left(\frac{A_{\rm early}}{A_{\rm late}}\right)^{999/1000}.
+\]
+对于两个距离至多 $d$ 的末端，回到一条线的 $A=d$ 时，两线间距至多为 $Cd$，整段上 $A\ge cd$。再积分上式，回到固定时刻的间距至多为 $C d^{1/1000}$。若 $A$ 在固定时刻已不超过 $d$，直接用位移估计。定理 C 因而证明每一物理族的末端映射是实线同胚。
+
+\paragraph{哪些特征可以留在收缩区域中}
+将 $I(\delta_j)$ 沿一族回推至 $t_i$，所得起点区间记为 $L_{ij}$。取 $\theta=(0.034)^{1/1000}$。定理 D、E 给出
+\[
+ \frac{|L_{ij}|}{|I(\delta_i)|}
+ +\frac{\int_{L_{ij}}(U_t^2+U^2U_x^2)\,\mathrm dx}{H_i}
+ \le C\theta^{j-i},\qquad
+ \operatorname{TV}_{L_{ij}}\int_{t_i}^{t_j}Y(\pm Y')_+^2\,\mathrm dt
+                  \le C H_i\theta^{j-i}.
+\]
+第二式测量沿各特征的通量对起点的总变差。须另计各条零图上的能量跳跃，交点的位置导数仍为 $J$。定理 F 还证明，将定义域和值域各自归一到单位区间后，回推映射有统一的双向 Lipschitz 界和 $C^{1,1/16}$ 界。
+
+\paragraph{把锥顶截在奇时以前}
+第 15、16 页从 $I(\delta_j)$ 内任一光滑点回看。起始能量、两侧分向通量、源项两部分、异号区积分及内部各零图的能量总和，与以 $T$ 为顶的区域相比，相对误差均至多 $C\theta^{j-i}$。这说明光滑截断的收支主项与净流失相容。仍须研究两族之间的有符号误差，尚未排除 $\kappa\le19/10$ 的全部情形，一维原题未决。
 \end{problemnote}

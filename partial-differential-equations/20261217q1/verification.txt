@@ -1532,3 +1532,12 @@ First leg (5), switch (7), second leg (8)-(9) PASS
 408 408 408 407 406 406 405 403 402 401 400 398 397 395 394 392
 Integral >= 133/100000 PASS
 Trace, energy exponents and both rates (23) PASS
+
+=== verify_wave_1d_signed_flux.py.out ===
+Signed balances (4), both moving fluxes and graph-layer signs PASS
+Projective change of variables (7)-(8) PASS
+Cell count and denominator 8192 100000
+Positive and negative sums -1114490850 -964014146
+Integral numerator and denominator -2078504996 819200000
+C_plus - C_minus > -2.538 PASS
+Logarithms, Jacobian exponent 999/1000 and flux convolution PASS
