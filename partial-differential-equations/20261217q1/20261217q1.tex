@@ -86,7 +86,7 @@ $\operatorname{diag}(1,V^{-2},I_n)$ 一致正定，空间导数的系数矩阵�
 常数与 $\varepsilon$、$S$ 无关。在 $\varepsilon=0$ 时，两式对已有的光滑解同样有效。
 关键在于让各频段的能量权重随 $U$ 和局部平均速度共同变化，直接跨过 $U=0$ 的位置。
 
-\textbf{未解决的是低阶量 $\qWh$ 的增长。}第~\pageref{q20261217q1:balance} 页给出两个积分，第~\pageref{q20261217q1:next} 页说明如何利用两族特征的相反源项。
+\textbf{未解决的是低阶量 $\qWh$ 的增长。}第~\pageref{q20261217q1:balance} 页给出两个积分，第~\pageref{q20261217q1:cross} 页估计两族特征在穿零附近的共同贡献。
 
 \qWaveSection{02}{由零初速度估计相邻点的速度差}
 以下记 $M=M(S)$。符号 $\lesssim$ 隐含的常数与解、频率、$S$ 和 $\varepsilon$ 无关。
@@ -438,7 +438,7 @@ $\mu_j\le C_{f,T}e^{C_T M}$，再由 $U_x=p$、$v_x=p_t$、频段有限重叠和
 在 \eqref{q20261217q1:high} 中取 $k=3$，再取 $N=\lceil C_{f,T}M\rceil$ 使整个时间段上的尾项至多一。取时间上确界可得
 $M\le2+C_{f,T}\sqrt{M\sup_{t\le S}\qWh(t)}$，故 \eqref{q20261217q1:low} 成立。
 
-\qWaveSection{09}{下一步要估计的两个积分}\label{q20261217q1:balance}
+\qWaveSection{09}{斜率半阶能量的变化公式}\label{q20261217q1:balance}
 \paragraph{两族特征的相互作用}
 记 $\Lambda=|D_x|$，$g=p_x$，$q=p_t$，沿用第~\pageref{q20261217q1:osc} 页的 $b=b(U)$。
 置 $Z_\pm=q\pm b g$，$d(x,y)=(b(U(x))-b(U(y)))/(x-y)$，暂略时间变量。直接求导得
@@ -533,23 +533,253 @@ $C_\pm=J_\pm g(X_\pm,s)$。由 \eqref{q20261217q1:opposite}，
 两条流在每个时刻都是微分同胚，$\mathrm dx\,\mathrm dy=J_+J_-\,\mathrm d\alpha\,\mathrm d\beta$。
 这样不必除以两条特征的相对速度，在波速为零处也成立。
 
-\paragraph{下一步要处理的项}
-$\int_{\mathbb R}\kappa_r(z)\,\mathrm dz=0$，但它对间距的抵消不会自动转移到起点变量上。
-先把 \eqref{q20261217q1:traces} 代入 \eqref{q20261217q1:pair}，记
-$N_\pm(s,\xi)=\int_0^s J_\pm(\tau,\xi)F(X_\pm(\tau,\xi),\tau)\,\mathrm d\tau$。
-首先要对相邻两个尺度合并估计
-\[
- -\kappa_r(\ell)\,N_+(s,\alpha)N_-(s,\beta)
- +\tfrac12\chi_r(\ell)\,d(x,y)^2 C_+(s,\alpha)C_-(s,\beta).
-\]
-第一项的负号来自 \eqref{q20261217q1:opposite}，但 $\kappa_r$ 自身变号，两条线上的 $F$ 也未必同号。
-所以要在时间积分中比较 $r\le|\ell|<2r$ 与 $2r\le|\ell|<4r$ 的贡献。
-还须控制含初值因子的三项。若只得到 $\exp(CMT)$ 量级的界，
-就无法用 \eqref{q20261217q1:low} 控制 $M$。
 
-\paragraph{怎样回到原题}
-目标是用 $f,T$ 一致控制 \eqref{q20261217q1:scalesum} 中级数的上界。若能做到，\eqref{q20261217q1:low}、\eqref{q20261217q1:high} 给出各阶一致界。
-固定 $\varepsilon>0$ 时由严格双曲局部理论延拓至 $T$。用 \eqref{q20261217q1:reg}
-递推时间导数，在紧集上用 Arzelà--Ascoli 定理和对角选列，令 $\varepsilon\downarrow0$ 即可得到保持初值的整体光滑解。
-\textbf{该统一上界仍缺失，一维原题尚未解决。}
+\paragraph{保留完整乘积}
+若在 \eqref{q20261217q1:pair} 中展开 \eqref{q20261217q1:traces}，两次源项积分相乘虽带负号，
+$\kappa_r$ 却会变号。以下保留完整的两族乘积。令
+$\delta_h u(z)=u(z+h/2)-u(z-h/2)$，$B=b(U)$，固定 $s$，定义
+\begin{equation}
+ \begin{aligned}
+ \mathcal I_r[\theta](s)
+  =\int_r^{2r}\!\frac{\mathrm dh}{h^2}\int_{\mathbb R}\theta(z,s)
+   \big[&\delta_h Z_+(z)\,\delta_{3h} Z_-(z)\\
+   &+(\delta_h B(z))^2 g(z-h/2)g(z+h/2)\big]\,\mathrm dz .
+ \end{aligned}\label{q20261217q1:center}
+\end{equation}
+则 $D_r(t)=\int_0^t(t-s)\mathcal I_r[1](s)\,\mathrm ds$。事实上，先在
+\eqref{q20261217q1:pair} 中换回 $x,y$。展开 \eqref{q20261217q1:center} 的第一个乘积，
+正的两项对应间距 $h,-h$，负的两项对应 $2h,-2h$。平移 $z$ 即得第一项的积分。
+第二项利用对称性合并了正负间距。
+
+这里把相邻尺度的四项按同一中心 $z$ 组合后才分区。这样既能在低频得到两个差分，
+又能在高频对四个相距至少 $h$ 的取值点分别处理。下一页给出穿零附近的估计。
+
+\qWaveSection{11}{穿零附近各尺度的合计贡献}\label{q20261217q1:cross}
+\paragraph{取样范围}
+固定光滑存在区间 $[0,S]$，沿用 $M=M(S)$、$L=AM$。取 $\rho=0$ 或 $\varepsilon$，
+对每个二进尺度 $r$ 定义
+\[
+ B_{r,\rho}(s)=\{x:a^2\le r|v|+r^2+\rho^2\}.
+\]
+取 $\theta_{r,\rho}(z,s)$ 在 $z$ 到该集合的距离不超过 $3r$ 时为一，距离达到 $4r$ 时为零，
+中间线性插值。空集时取零。式 \eqref{q20261217q1:center} 中任一取值点落入该集合，整个乘积便保留。
+当 $\rho=\varepsilon$，集合由 $U^2\le r|v|+r^2$ 给出，包含所有零点。
+当 $\rho=0$，对正则化方程只取实际波速 $a$ 足够小的部分。两种取法对原方程相同。
+截断对 $z$ 的 Lipschitz 常数至多为 $1/r$，下文不对它求时间导数。
+
+\paragraph{估计}
+以下用 $\lambda$ 遍历 $2^{\mathbb Z}$，将频段下标由 $j$ 改记为 $\lambda=2^j$。
+记 $\mathfrak e_\lambda=W_\lambda e_\lambda$ 为 \eqref{q20261217q1:band} 的能量密度，
+其中 $y=p_\lambda=\Delta_jp$。存在绝对常数 $C,K$，记
+\[
+ \Omega_\lambda(s)=\{x:\lambda a^2\le |v|,\quad \lambda |v|\ge K L^2\},\qquad
+ \Sigma_\lambda(s)=\{x:\lambda\rho^2>|v|+La\}.
+\]
+因为 $\rho\le a$，所以 $\Sigma_\lambda\subset\Omega_\lambda^c$。
+对每个 $0\le t\le S$ 都有
+\begin{equation}
+ \int_0^t\sum_r|\mathcal I_r[\theta_{r,\rho}](s)|\,\mathrm ds
+ \le C\int_0^t\sum_\lambda\int_{\Omega_\lambda(s)^c}
+       (L+\rho\lambda\mathbf1_{\Sigma_\lambda(s)}(x))\mathfrak e_\lambda(x,s)\,\mathrm dx\,\mathrm ds .
+ \label{q20261217q1:crossbound}
+\end{equation}
+在两边的时间积分中同乘 $t-s$ 也成立，只需将无权不等式对上限再积分一次。
+取绝对值在空间和间距积分之后、时间积分和尺度求和之前。常数与穿零的次数和位置无关。若 $\varepsilon=0$，
+每个 $U=0,\ v\ne0$ 的点在充分高的频段都属于 $\Omega_\lambda$，
+这些点的相应能量不出现在右端。证明中不需要对 $v/a$ 作估计。
+
+\paragraph{两种尺度的区别}
+对于 $r=1/\lambda$，$\Omega_\lambda$ 位于 $B_{r,0}$ 中。该处 $|v|$ 相对波速及空间尺度足够大，
+使第 7 页的能量收支中有一项可以控制 \eqref{q20261217q1:center} 的差分。
+相反，取 $\rho=\varepsilon>0$ 时，若实际波速主要受正则化影响，估计可能多出
+$\varepsilon\lambda$。这笔代价只出现在 $\Sigma_\lambda$，此时 $\lambda>L/\varepsilon$，故
+\[
+ \sum_\lambda\varepsilon\lambda\int_{\Sigma_\lambda}\mathfrak e_\lambda\,\mathrm dx
+ \le\frac{\varepsilon^2}{L}\sum_\lambda\lambda^2 E_\lambda .
+\]
+右端的高阶能量还没有仅依赖初值与时限的界，不能直接令它趋于零。
+
+式 \eqref{q20261217q1:crossbound} 不要求把时间轴分成穿零前后的区间。
+它控制的是 \eqref{q20261217q1:center} 取 $\theta_{r,\rho}$ 的部分，
+右端的 $L$ 与 $\Omega_\lambda^c$ 上的能量仍依赖解。下面先在固定时刻估计各尺度，再处理时间积分。
+
+\qWaveSection{12}{取值点上的频段估计}
+\paragraph{权重}
+用 $\mathfrak d_\lambda=R_\lambda\eta_\lambda/\mu_\lambda^2$ 表示第 5 页的 $D$，
+以区别于 \eqref{q20261217q1:scalesum} 中的 $D_r(t)$。令 $q_\lambda=\partial_t p_\lambda$，
+$g_\lambda=\partial_x p_\lambda$，并记
+\[
+ H_\lambda=\mathfrak d_\lambda(1+\lambda\rho^2/R_\lambda),\qquad
+ N_\lambda^2=\int\frac{H_\lambda}{\mu_\lambda}
+ \big(q_\lambda^2+\mu_\lambda^2\lambda^2p_\lambda^2\big)\,\mathrm dx .
+\]
+在此范数中，可将 $q_\lambda,p_\lambda$ 分别换成 $(\lambda^{-1}\partial_x)^j q_\lambda$、$(\lambda^{-1}\partial_x)^j p_\lambda$，
+$j\in\{-1,0,1,2\}$，所得范数仍至多为 $C N_\lambda$。
+事实上，$R_\lambda\asymp |v|+La+L^2/\lambda$，故由 \eqref{q20261217q1:osc}，
+$R_\lambda(x)/R_\lambda(y)\lesssim1+\lambda|x-y|$。
+$\mu_\lambda,\eta_\lambda$ 的比值也有此界。两个平方权重在 $x,y$ 处的比值均至多为
+$C(1+\lambda|x-y|)^C$。给乘子加一个避开零频的光滑频段截断，即可用快速衰减卷积核和 Young 不等式。
+负一次幂只在此频段内使用。
+
+\paragraph{中心附近}
+以下 $\|\cdot\|_2$ 暂时只在到 $B_{r,\rho}(s)$ 距离至多 $7r$ 的集合上计算。它包含截断支集上所需的取值点及其间的线段。
+在该集合上，$a^2\lesssim r R_\lambda+\rho^2$。确实，由 $a$ 的空间 Lipschitz 界及
+\eqref{q20261217q1:osc}，先有 $a^2\lesssim r(|v|+La+L^2r)+\rho^2$；
+当 $a\le Lr$ 直接用 $a^2\le Lar$，否则 $L^2r<La$。
+置 $u=\lambda r$，因 $\mu_\lambda^2=a^2+R_\lambda/\lambda$，有
+\[
+ \frac{H_\lambda}{\mu_\lambda}\gtrsim\lambda(1+u)^{-3/2},
+ \qquad H_\lambda\mu_\lambda\gtrsim L^2/\lambda .
+\]
+取充分小的固定常数 $c>0$。若 $\rho\ge c\mu_\lambda$，
+则 $H_\lambda/\mu_\lambda\ge\lambda\rho^2\eta_\lambda/\mu_\lambda^3\ge c^3\lambda$。否则
+将 $\rho^2$ 项吸收，得到 $\mu_\lambda^2\lesssim(1+u)R_\lambda/\lambda$，
+再用 $\eta_\lambda\ge\sqrt{R_\lambda/\lambda}$。
+第二式由 $H_\lambda\mu_\lambda\ge R_\lambda\eta_\lambda/\mu_\lambda\gtrsim L\sqrt{R_\lambda/\lambda}$ 和
+$R_\lambda\ge L^2/\lambda$ 得到。故
+\begin{equation}
+ \|q_\lambda\|_2+\|a g_\lambda\|_2\lesssim
+ \lambda^{-1/2}(1+u)^{3/4}N_\lambda,\qquad
+ \|Lr g_\lambda\|_2\lesssim\sqrt{ru}\,N_\lambda .
+ \label{q20261217q1:sample}
+\end{equation}
+两式也适用于对 $q_\lambda,g_\lambda$ 施加 $\lambda^{-1}\partial_x$ 或其逆之后的函数，外面的 $a$ 保持不动。
+
+\paragraph{同能量密度的比较}
+令 $P_\lambda=\int\mathfrak d_\lambda\mathfrak e_\lambda\,\mathrm dx$，以下积分恢复到全空间。
+由 \eqref{q20261217q1:WD} 可以控制 $N_\lambda^2$ 中来自 $\mathfrak d_\lambda$ 的部分。
+余下的权重 $G=H_\lambda-\mathfrak d_\lambda$ 满足
+$G\mu_\lambda=\lambda\rho^2\eta_\lambda/\mu_\lambda\le\lambda\mu_\lambda^2$。
+由第 5 页的导数界，$|\partial_x(G\mu_\lambda)|\lesssim L\lambda\mu_\lambda$。
+令 $n=\mu_\lambda\sqrt{\lambda/R_\lambda}$。用第 6 页的截断 $\chi_2$，
+$G\mu_\lambda\chi_2$ 也有同样的导数界。
+在 $n\le4$ 时 $X\lesssim e$，在 $\chi_2$ 的支集上 $Y\lesssim e$。
+故由 \eqref{q20261217q1:bern}、\eqref{q20261217q1:XY} 得
+\[
+ \int G X\lesssim\int G e+\int G\chi_2 Y+L\int Y
+ \lesssim \int G e+L E_\lambda .
+\]
+又 $q_\lambda^2/\mu_\lambda\lesssim e$。
+在 $\Sigma_\lambda^c$ 上 $G\lesssim\mathfrak d_\lambda$，
+在 $\Sigma_\lambda$ 上 $G\le\rho\lambda$。由 $W$ 上下有界，得到
+\[
+ N_\lambda^2\lesssim P_\lambda+L E_\lambda+
+ \rho\lambda\int_{\Sigma_\lambda}\mathfrak e_\lambda\,\mathrm dx .
+\]
+
+\qWaveSection{13}{相邻尺度的求和与截断边界}
+\paragraph{两个输入频率}
+把 \eqref{q20261217q1:center} 按 $q=\sum q_\lambda,\ g=\sum g_\lambda$ 展开，
+$B$ 不作分解。对任一频率对 $\lambda,\nu$，令 $u=\lambda r,\ w=\nu r$。本页证明这一对的贡献至多为
+\[
+ C b_0(u)b_0(w)N_\lambda N_\nu,\qquad
+ b_0(u)=\min\{u^{1/2},u^{-1/8}\}.
+\]
+对频段 $\lambda$ 上的量 $F$，下文用 $\|F\|_2/(\sqrt r N_\lambda)$ 表示其归一化大小。
+$N_\lambda=0$ 时此频段没有贡献。两端分别恢复因子 $\sqrt r N_\lambda,\sqrt r N_\nu$ 后，
+$r\int_r^{2r} h^{-2}\,\mathrm dh=1/2$。所有乘积都用 Cauchy--Schwarz 估计。
+
+\paragraph{低频}
+若 $u\le1$，$\delta_h(q_\lambda\pm B g_\lambda)$ 及跨度 $3h$ 的差分的归一化大小均为 $O(\sqrt u)$。由 \eqref{q20261217q1:sample}，对 $q_\lambda,g_\lambda$ 取差产生因子 $u$，
+而 $|\partial_x B|\le M$，故系数的差用 $Lr g_\lambda$ 控制。对差分再求一次中心导数，
+只需把两个端点的导数分别估计，归一化大小至多为 $C\sqrt u/r$。
+具体地，$|h'|\le3h$ 时，记 $F=q_\lambda\pm B g_\lambda$，则
+\[
+ \|\delta_{h'}F\|_2+r\|\partial_z\delta_{h'}F\|_2
+ \lesssim r\big(\|\partial_x q_\lambda\|_2+\|a\partial_x g_\lambda\|_2+L\|g_\lambda\|_2\big)
+ \lesssim\sqrt{ru}\,N_\lambda .
+\]
+左端在截断的支集上取范数，右端在上页的扩大集合上取范数。
+波速差平方项给每个 $g_\lambda$ 分配一个 $Lr$，同样有上述两个界。
+这就处理了两个输入均为低频的情形。
+
+\paragraph{恰有一个高频}
+设 $u>1\ge w$。对高频差分逐项展开，按 $z$ 分部积分一次，用 $q_\lambda,g_\lambda$ 的原函数，
+得到 $\lambda^{-1}$。导数落在截断或低频差分上至多损失 $C/r$。
+高频端的 $q_\lambda,Bg_\lambda$ 的归一化大小均至多为 $C u^{1/4}$；
+若导数落在 $B$ 上，按 $Lr g_\lambda$ 计，归一化大小至多为 $C\sqrt u$，另有因子 $1/r$。
+波速差平方及其导数分别至多为 $C(Lr)^2,C(Lr)^2/r$。
+故总系数至多为 $C u^{-1}\sqrt u\sqrt w$。
+
+\paragraph{两端都是高频}
+设 $u\ge w>1$。展开后两端为 $x=z+c h,\ y=z+c'h$，$1\le|c-c'|\le2$。
+固定 $y$，对频率 $\lambda$ 所在的 $x$ 分部积分。
+此时 $h=(y-x)/(c'-c)$，$z=x-ch$，导数不作用在频率 $\nu$ 的函数上。
+例如将 $g_\lambda(x)$ 换成 $p_\lambda(x)$，原积分中作用在它上面的其余系数记为 $K(x,y)$，则
+\[
+ \int_{I(y)} K g_\lambda\,\mathrm dx
+ = [K p_\lambda]_{\partial I(y)}-\int_{I(y)}(\partial_x K)p_\lambda\,\mathrm dx,
+ \qquad I(y)=\{x:r\le h\le2r\}.
+\]
+这里 $|c|,|c^\prime|$ 均至多为 $3/2$。导数落在 $h^{-2}$ 或截断上至多损失 $C/r$。
+在 $h=r,2r$ 的边界，用 $y=x+(c'-c)h$ 平移后作同一二范数估计，
+边界权重 $O(r^{-2})$ 相比积分也只损失 $C/r$。与原函数的 $1/\lambda$ 合起来得到 $1/u$。
+至多一端需按 $Lr g$ 计，因为 $|\delta_h B|^2\le Lr(a(x)+a(y))$，
+对它求导的界为 $2L(a(x)+a(y))$。因此系数至多为
+\[
+ C\frac{u^{1/2}w^{1/4}+u^{1/4}w^{1/2}}u
+ \lesssim (uw)^{-1/8}.
+\]
+若 $w>u$，固定另一端并交换两个频率即可。
+
+\qWaveSection{14}{用穿零处的能量项控制时间积分}
+\paragraph{保留带符号的能量项}
+沿用 $P_\lambda$，记
+$E_\lambda=\int\mathfrak e_\lambda\,\mathrm dx$。因 $b_0$ 在二进尺度上可求和，
+由上页的估计和序列 Young 不等式得
+\begin{equation}
+ \sum_r|\mathcal I_r[\theta_{r,\rho}]|
+ \lesssim\sum_r\Big(\sum_\lambda b_0(\lambda r)N_\lambda\Big)^2
+ \lesssim\sum_\lambda N_\lambda^2 .
+ \label{q20261217q1:sump}
+\end{equation}
+可先对有限频段证明估计，再由光滑性及第 9 页的低频界取极限。
+第 7 页取 $\alpha=C_1+1$ 后，保留右端的 $-P_\lambda$，得
+\[
+ E_\lambda'+P_\lambda\lesssim L E_\lambda+
+ \sqrt{E_\lambda}\|F_\lambda/\sqrt{\mu_\lambda}\|_2 .
+\]
+\paragraph{消去初值项}
+取光滑函数 $0\le\zeta\le1$，在 $[-1,1]$ 为一，在 $[-2,2]$ 外为零。
+令 $b_\lambda=w_\lambda/(L\mu_\lambda)$，$w_\lambda$ 为 \eqref{q20261217q1:average} 的平均速度。
+在 $|b_\lambda|\le2$ 上，$R_\lambda\lesssim L\mu_\lambda$，
+$\mathfrak d_\lambda\lesssim L$。由 \eqref{q20261217q1:w} 和第 5 页的导数估计，
+$|\partial_s\zeta(b_\lambda)|+\mu_\lambda|\partial_x\zeta(b_\lambda)|\lesssim L$。
+于是
+\[
+ \left|\frac{\mathrm d}{\mathrm ds}\int\zeta(b_\lambda)\mathfrak e_\lambda\,\mathrm dx\right|
+ \lesssim L E_\lambda+\sqrt{E_\lambda}\|F_\lambda/\sqrt{\mu_\lambda}\|_2 .
+\]
+确实，在 \eqref{q20261217q1:error} 中乘以 $\zeta W$ 再分部积分，利用
+\eqref{q20261217q1:XY}、$|J|\lesssim\mu e$，且此处 $|W_t|+\mu|W_x|\lesssim L$ 即得。
+
+从 $E_\lambda$ 中扣除 $\int\zeta(b_\lambda)\mathfrak e_\lambda\,\mathrm dx$。剩余能量 $\int(1-\zeta)\mathfrak e_\lambda$ 非负，
+在初始时刻因 $v=0$ 而为零。由 \eqref{q20261217q1:comm} 及 Cauchy--Schwarz 不等式，
+\[
+ \sum_\lambda\sqrt{E_\lambda}\|F_\lambda/\sqrt{\mu_\lambda}\|_2
+ \lesssim M\sum_{j\ge-6}2^{-j/2}\sum_\lambda
+        \sqrt{E_\lambda E_{2^j\lambda}}
+ \lesssim L\sum_\lambda E_\lambda .
+\]
+积分求和并舍去终点的非负项，得
+\[
+ \int_0^t\sum_\lambda P_\lambda\,\mathrm ds
+ \le C_*L\int_0^t\sum_\lambda E_\lambda\,\mathrm ds .
+\]
+在 $\Omega_\lambda$ 上，$R_\lambda\asymp |v|$，$\mu_\lambda\asymp\eta_\lambda\asymp\sqrt{|v|/\lambda}$，
+故 $\mathfrak d_\lambda\gtrsim\sqrt{\lambda|v|}\ge\sqrt K L$。
+取 $K$ 足够大即可将右端该区的积分吸收到左端。
+具体地，
+\[
+ \int_0^t\sum_\lambda P_\lambda\,\mathrm ds
+ \le 2C_*L\int_0^t\sum_\lambda\int_{\Omega_\lambda^c}\mathfrak e_\lambda\,\mathrm dx\,\mathrm ds .
+\]
+在第 13 页的比较式中，$L E_\lambda$ 在 $\Omega_\lambda$ 上的部分也由 $P_\lambda$ 控制。
+用 $\Sigma_\lambda\subset\Omega_\lambda^c$，代入 \eqref{q20261217q1:sump} 即得 \eqref{q20261217q1:crossbound}。
+
+\paragraph{原题仍未解决}
+未能从初值控制 \eqref{q20261217q1:crossbound} 右端与余下的 $\mathcal I_r[1-\theta_{r,\rho}]$ 的合计贡献。若能直接用 $f,T$ 控制 \eqref{q20261217q1:scalesum} 中的级数，
+由 \eqref{q20261217q1:low}、\eqref{q20261217q1:high} 可得各阶一致界。
+固定 $\varepsilon>0$ 时由严格双曲局部理论延拓，利用 \eqref{q20261217q1:reg} 递推时间导数，
+再在紧集上用 Arzelà--Ascoli 定理和对角选列令 $\varepsilon\downarrow0$。
 \end{problemnote}
