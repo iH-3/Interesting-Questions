@@ -86,7 +86,7 @@ $\operatorname{diag}(1,V^{-2},I_n)$ 一致正定，空间导数的系数矩阵�
 常数与 $\varepsilon$、$S$ 无关。在 $\varepsilon=0$ 时，两式对已有的光滑解同样有效。
 关键在于让各频段的能量权重随 $U$ 和局部平均速度共同变化，直接跨过 $U=0$ 的位置。
 
-\textbf{未解决的是低阶量 $\qWh$ 的增长。}第~\pageref{q20261217q1:balance} 页给出两个积分，第~\pageref{q20261217q1:cross} 页估计两族特征在穿零附近的共同贡献。
+\textbf{未解决的是低阶量 $\qWh$ 的增长。}第~\pageref{q20261217q1:balance} 页给出两个积分，第~\pageref{q20261217q1:cross} 页估计两族特征在穿零附近的共同贡献。第~\pageref{q20261217q1:gain} 页直接估计未分频能量的增长。
 
 \qWaveSection{02}{由零初速度估计相邻点的速度差}
 以下记 $M=M(S)$。符号 $\lesssim$ 隐含的常数与解、频率、$S$ 和 $\varepsilon$ 无关。
@@ -777,9 +777,709 @@ $|\partial_s\zeta(b_\lambda)|+\mu_\lambda|\partial_x\zeta(b_\lambda)|\lesssim L$
 在第 13 页的比较式中，$L E_\lambda$ 在 $\Omega_\lambda$ 上的部分也由 $P_\lambda$ 控制。
 用 $\Sigma_\lambda\subset\Omega_\lambda^c$，代入 \eqref{q20261217q1:sump} 即得 \eqref{q20261217q1:crossbound}。
 
-\paragraph{原题仍未解决}
+\paragraph{分频估计的缺口}
 未能从初值控制 \eqref{q20261217q1:crossbound} 右端与余下的 $\mathcal I_r[1-\theta_{r,\rho}]$ 的合计贡献。若能直接用 $f,T$ 控制 \eqref{q20261217q1:scalesum} 中的级数，
 由 \eqref{q20261217q1:low}、\eqref{q20261217q1:high} 可得各阶一致界。
 固定 $\varepsilon>0$ 时由严格双曲局部理论延拓，利用 \eqref{q20261217q1:reg} 递推时间导数，
 再在紧集上用 Arzelà--Ascoli 定理和对角选列令 $\varepsilon\downarrow0$。
+
+\qWaveSection{15}{未分频能量的增减总量}\label{q20261217q1:gain}
+\paragraph{精确收支}
+记 $e_0=q^2+a^2g^2$，$F(t)=\int_{\mathbb R} e_0(x,t)\,\mathrm dx$。
+这里 $F(t)$ 仅表示能量，本节起不再使用 \eqref{q20261217q1:opposite} 的源项记号。
+由 $g_t=q_x$、$q_t=(a^2g)_x$，
+\begin{equation}
+ \partial_t e_0-2\partial_x(a^2qg)=2Uv g^2,\qquad
+ F(0)=\int(f^2+\varepsilon^2)(f'')^2\,\mathrm dx .
+ \label{q20261217q1:raw}
+\end{equation}
+在式 \eqref{q20261217q1:reg} 的任意光滑存在区间 $[0,S]$ 上，记
+$H=\sup_{0\le t\le S}F(t)$。对时空可测集 $E$ 记
+\[
+ G_\pm(E)=\iint_E 2(\pm Uv)_+g^2\,\mathrm dx\,\mathrm dt,\qquad
+ G(E)=\iint_E 2a|v|g^2\,\mathrm dx\,\mathrm dt ,
+\]
+其中 $s_+=\max\{s,0\}$。省略 $E$ 表示在整个 $\mathbb R\times[0,S]$ 上积分。
+当 $\varepsilon=0$ 时 $G=G_++G_-$，且 $Uv>0$ 只可能出现在 $f(x)\ne0$ 处。
+
+\paragraph{增能估计}
+存在绝对常数 $C,\theta_0>0$，对上述任一解及 $0<\theta\le\theta_0$，有
+\begin{equation}
+ G\big(\{a\sqrt H\le\theta |v|^{3/2}\}\big)\le C\theta\,G_-,
+ \qquad \sup_{\mathbb R\times[0,S]}|v|p^2\le C H .
+ \label{q20261217q1:charge}
+\end{equation}
+进一步，对整个时空区域有
+\begin{equation}
+ \boxed{\displaystyle
+ G\le C\left(\iint |ag|^{5/2}\right)^{4/5}
+       \left(\iint e_0^{5/4}\right)^{1/5}
+ \le C\iint e_0^{5/4}.}
+ \label{q20261217q1:bulk}
+\end{equation}
+特别地，$H\le F(0)+G_+\le F(0)+C\iint e_0^{5/4}$。
+这两个估计都不含最大斜率 $L$，也没有波速的负次幂。
+证明的关键是用穿零前实际损失的能量控制穿零附近的积分。
+为得到 \eqref{q20261217q1:bulk}，还要按能量密度的局部平均选择比较区域。
+常数与穿零次数、位置、速度以及 $\varepsilon$ 无关。
+
+\paragraph{估计的范围}
+$F(0)$ 有初值界。$F(t)$ 只给出 $e_0$ 的空间 $L^1$ 范数，不能直接控制
+\eqref{q20261217q1:bulk} 中的 $5/4$ 次方积分。
+尚未从一般初值与时限得到这个积分的一致上界。
+第~\pageref{q20261217q1:bandsraw} 页还将估计所有频段的实际源项，特别包括 $\lambda a<L$ 的部分。
+
+\paragraph{空间估计}
+固定时刻，分部积分得到 $\int p^4=-3\int Up^2 g$，故
+$\int p^4\le9F(t)$。再对 $ap^3$ 求空间导数，利用 $|a_x|\le |p|$ 得
+\begin{equation}
+ \sup_x a|p|^3\le\int(p^4+3a|p|^2|g|)\,\mathrm dx\le18 F(t).
+ \label{q20261217q1:cube}
+\end{equation}
+绝对值在零点处用弱导数即可。若 $H=0$，则 $p=q=ag=0$，结论平凡。
+
+\qWaveSection{16}{用全局能量与局部平均选择尺度}
+\paragraph{局部平均}
+设 $H>0$。在时段外将 $E_0=e_0+p^4$ 补零。记 $\mathcal M h$ 为在包含该点的所有
+平行于坐标轴的时空矩形上取 $|h|$ 的平均值的上确界。取 $\gamma=9/8$，令
+\[
+ K_1=(\mathcal M(E_0^\gamma))^{1/(4\gamma)},\qquad
+ K=\min\{K_1,\sqrt{H/|v|}\},\qquad
+ \mathcal Z_\theta=\{v\ne0,\ aK\le\theta |v|\}.
+\]
+$v=0$ 时取 $K=K_1$。$K$ 有限且严格为正。
+将证明 $G(\mathcal Z_\theta)\le C\theta G_-$。由于 $K\le\sqrt{H/|v|}$，
+这一估计包含 \eqref{q20261217q1:charge} 的第一式。另一项 $K_1$ 将用于对所有点积分。
+
+\paragraph{缩放}
+固定 $(x_*,t_*)\in\mathcal Z_\theta$，记 $V_*=|v(x_*,t_*)|$，$K_*=K(x_*,t_*)$，
+$\sigma=\operatorname{sgn}v(x_*,t_*)$。先固定充分小的绝对常数 $c_0>0$，
+再取 $\delta=\theta/c_0\le1/8$。令
+\[
+ d=\frac{c_0}{K_*},\quad b_*=dV_*,\quad r=d b_*,\qquad
+ u(\xi,\tau)=\frac{\sigma}{b_*}U(x_*+r\xi,t_*+d\tau).
+\]
+以下用 $\eta=\varepsilon/b_*$，$A=\sqrt{u^2+\eta^2}$，$w=u_\tau$，
+$p_0=u_\xi$，$q_0=w_\xi$，$g_0=u_{\xi\xi}$ 表示局部量。
+有 $w(0,0)=1$，$A(0,0)\le\delta$，$w_\tau=A^2g_0$，且在对应的点上
+\begin{equation}
+ q_0^2+A^2g_0^2+p_0^4=d^4 E_0,\qquad
+ \int(q_0^2+A^2g_0^2)\,\mathrm d\xi=\frac{d^2}{V_*}F(t_*+d\tau).
+ \label{q20261217q1:normal}
+\end{equation}
+用 $2A|w|g_0^2$ 和 $2(-uw)_+g_0^2$ 在对应区域上积分，
+分别得到原来的 $G$ 和 $G_-$ 乘以同一因子 $d^2/V_*$。
+
+\paragraph{矩形上的控制}
+考虑 $|\xi|\le100,\ -3\le\tau\le1$ 与已有时间区间的交集 $\mathcal R_0$。
+下面分两种情形证明，取 $c_0$ 足够小，在此交集上有
+\[
+ |u-\tau|\le\delta+C\sqrt{c_0},\qquad
+ |w-1|\le Cc_0,\qquad A|p_0|\le C c_0^{2/3},\qquad
+ \iint_{\mathcal R_0}(q_0^2+A^2g_0^2)\le Cc_0^2 .
+\]
+取 $c_0$ 时可使前三式右端含 $c_0$ 的项均小于 $1/100$。
+若 $t_*\le3d$，则初始线上的 $w=0$ 与第二式矛盾。因此 $t_*>3d$。
+
+\paragraph{用全局能量选尺度时}
+若 $K_*=\sqrt{H/V_*}$，由 \eqref{q20261217q1:normal}，
+每一时刻的归一化能量至多为 $c_0^2$。由上页的空间估计，
+$\|p_0\|_4\lesssim\sqrt{c_0}$，$A|p_0|^3\le18c_0^2$。
+先假设 $|u|\le5$。$w$ 在空间区间上的振幅至多 $C c_0$，
+而 $w_\tau=A^2g_0$ 的空间二范数至多 $6c_0$。
+对空间平均值积分即得第二式。由 $\|p_0\|_4$ 控制 $\tau=0$ 的空间振幅，
+再对 $w$ 积分，便得第一式并由连续性去掉假设。第三式由 $A\le6$ 得到。
+
+\qWaveSection{17}{矩形内的控制与入射截面的选取}
+\paragraph{用局部平均选尺度时}
+若 $K_*=K_1(x_*,t_*)$，则由 \eqref{q20261217q1:normal}，
+对含原点且在已有时段内的任一轴平行矩形 $R$，
+\[
+ \left(\frac1{|R|}\iint_R(q_0^2+A^2 g_0^2+p_0^4)^\gamma\right)^{1/\gamma}
+ \le d^4K_*^4=c_0^4 .
+\]
+先取 $R=[-100h,100h]\times[-3h,0]$，从 $h=0$ 连续增至 $1$ 或碰到初始线。
+在 $|u|\le5$ 的假设下，对 $w$ 用二维 Morrey 不等式，
+\[
+ \operatorname{osc}_R w\lesssim h^{1-1/\gamma}\|\nabla w\|_{L^{2\gamma}(R)}
+ \lesssim h c_0^2 ,
+\]
+因为 $2\gamma>2$，且 $|w_\tau|\le6|Ag_0|$。对 $u-\tau$ 同理，振幅至多为 $C h c_0$。
+故假设可改进，也不可能碰到初始线。到 $h=1$ 后再向未来延长至 $\mathcal R_0$，
+长宽比仍有统一控制，以上论证继续成立。
+最后 $|\nabla(Ap_0)|\le |Ag_0|+6|q_0|+p_0^2+2|p_0|$，
+且 $Ap_0$ 的平均绝对值至多为 $C c_0$。再用一次 Morrey 不等式即得第三式。
+
+\paragraph{去掉混合导数中的常数}
+取两个固定矩形
+\[
+ Q=(-80,80)\times(-5/2,-3/4),\qquad
+ Q'=(-60,60)\times(-9/4,-1).
+\]
+在 $Q$ 上 $u<0,w>0$，$-uw\asymp1$。记
+$I=\iint_Q g_0^2\,\mathrm d\xi\,\mathrm d\tau$。存在常数 $c$，使
+\begin{equation}
+ \iint_{Q'} (q_0-c)^2\,\mathrm d\xi\,\mathrm d\tau\le C I .
+ \label{q20261217q1:obs}
+\end{equation}
+减去常数很重要。对含有 $\xi\tau$ 项的双仿射函数，$g_0=0$ 而 $q_0$ 可以是非零常数。
+
+取支于 $Q$ 时间区间内、积分为一的光滑函数 $\chi$，
+令 $\bar q(\xi)=\int\chi q_0\,\mathrm d\tau$，$c$ 为 $\bar q$ 在 $(-80,80)$ 的均值。
+由于 $\partial_\xi q_0=\partial_\tau g_0$，有 $\bar q'=-\int\chi' g_0\,\mathrm d\tau$，
+故 $\|\bar q-c\|_2\lesssim\sqrt I$。又由 $\partial_\tau q_0=\partial_\xi(A^2g_0)$，
+\[
+ q_0-\bar q=\partial_\xi\!\left(\int\chi(s)\int_s^\tau
+                  A^2g_0(\xi,z)\,\mathrm dz\,\mathrm ds\right).
+\]
+括号内的函数在 $Q$ 上二范数至多为 $C\sqrt I$。因此，对任意固定的
+$\phi\in C_c^\infty(Q)$，$\phi(q_0-c)$ 在全平面上的 $H^{-1}$ 范数至多为 $C_\phi\sqrt I$。
+它的两个一阶导数也有同一界，导数落在 $\phi$ 上时沿用前述论证，
+落在 $q_0$ 上时用两条散度公式。取 $\phi$ 在 $Q'$ 上为一，
+由 Fourier 公式 $\|h\|_2^2=\|h\|_{H^{-1}}^2+\|\nabla h\|_{H^{-1}}^2$ 即得 \eqref{q20261217q1:obs}。
+
+\paragraph{选择入射截面}
+对 $5/4\le l\le2$，在 $|\xi|\le 50$ 上，曲线 $u=-l$ 是 $Q'$ 内的图像。
+由 $w\asymp1$，可对 $l$ 平均，选出一个 $l$ 满足
+\[
+ \int_{-50}^{50}\big[(q_0-c)^2+g_0^2\big]\big|_{u=-l}\,\mathrm d\xi\le C I .
+\]
+由矩形上的积分估计，$|c|\lesssim c_0,\ I\lesssim c_0^2$。
+由 $A\ge1$，这条曲线上 $|p_0|\lesssim c_0^{2/3}$。
+
+\qWaveSection{18}{用解的取值作时间坐标}
+\paragraph{两组同时演化的函数}
+令 $z=u(\xi,\tau)$，在新坐标 $(\xi,z)$ 下记 $V=w$、$P=p_0$，此时
+$A=A(z)=\sqrt{z^2+\eta^2}$，$D=V^2-A^2P^2$。同时考虑
+\[
+ \widetilde V=w-c\xi-d_1,\qquad \widetilde P=p_0-c\tau-d_2 ,
+\]
+其中 $d_1,d_2$ 使两者在上页的入射截面上关于 $\xi$ 的均值为零。
+把任一对记作 $(Y,Z)$。在原坐标中有 $Y_\tau=A^2 Z_\xi,\ Z_\tau=Y_\xi$。
+原坐标的两个导数分别为 $V\partial_z$ 和 $\partial_\xi+P\partial_z$，故
+\begin{equation}
+ \partial_z\binom{Y}{Z}
+ =\frac1D
+ \begin{pmatrix} A^2P&A^2V\\ V&A^2P\end{pmatrix}
+ \partial_\xi\binom{Y}{Z} .
+ \label{q20261217q1:level}
+\end{equation}
+这里及下文的矩阵系数均由第一组 $(V,P)$ 决定。
+在 $z=-l$ 上，第二组的两个空间导数是
+$q_0-c-A^2Pg_0/V$ 和 $g_0-P(q_0-c)/V$。
+由入射截面估计和 Poincaré 不等式，第二组的 $H^1$ 范数至多为 $C\sqrt I$。
+第一组取 $V-1,P$，相应范数至多为 $C c_0^{2/3}$。
+
+\paragraph{消去两族速度之差中的空间系数}
+在 $z=-l$ 将两组初值中的 $V-1,P,\widetilde V,\widetilde P$ 乘以固定光滑截断，
+在 $[-40,40]$ 上不变，在 $[-50,50]$ 外延为零。两组延拓后只要求满足同一方程，
+系数始终取自第一组。
+先估计全线上的辅助解，稍后核对它与原解相符的范围。
+定义 $y(0,z)=0$，$y_\xi=D/V$。将 \eqref{q20261217q1:level} 用于第一组，直接求导得
+\[
+ \partial_z(D/V)=\partial_\xi(A^2 P/V)-2zP^2/V.
+\]
+令 $B=A^2P/V-y_z$，其中 $y_z$ 在固定 $\xi$ 时求导。
+于是，在 $(y,z)$ 坐标下，两组都有相同的输运项，
+\begin{equation}
+ Y_z=A^2 Z_y+B Y_y,\qquad Z_z=Y_y+B Z_y,\qquad
+ B_y=\frac{2zP^2}{D}.
+ \label{q20261217q1:drift}
+\end{equation}
+只要 $|V-1|+A|P|\le1/4$，就有 $y_\xi\asymp1$。入射截面的两个 $H^1$ 界因此仍成立。
+
+\paragraph{时间权重}
+在 \eqref{q20261217q1:drift} 中对第一组改用 $Y=V-1,Z=P$。采用非齐次光滑二进分解
+$\Delta_k$，$k=1,2,4,\ldots$，第一段含零频，其余支于 $k/2\le|\xi'|\le 2k$，
+$\xi'$ 为 $y$ 的对偶变量。取固定 $K_0=8$，定义
+\[
+ m_k=\sqrt{\eta^2+\max\{z^2,K_0^2/k\}},\qquad
+ N_j(Y,Z)^2=\sum_k k^{2+2j}
+ \left(m_k^{-1}\|Y_k\|_2^2+m_k\|Z_k\|_2^2\right),\quad j\ge0 .
+\]
+这里 $m_k\asymp A+k^{-1/2}$，$Y_k=\Delta_k Y$，$Z_k=\Delta_k Z$。以下常数在 $-l\le z\le1$、$0\le\eta\le1$ 上一致。
+将 $B\partial_y$ 与 $\Delta_k$ 的交换项记为
+$R_k(X)=[\Delta_k,B]\partial_y X$，置
+$J_k=m_k^{-1/2}\|R_k(Y)\|_2+m_k^{1/2}\|R_k(Z)\|_2$。
+
+\qWaveSection{19}{跨过零点的频段能量}
+\paragraph{中心区间}
+沿用上页的频段记号。设 $e_k^0=m_k^{-1}\|Y_k\|_2^2+m_k\|Z_k\|_2^2$。
+在 $|z|\le K_0/\sqrt k$ 内权重为常数。由 \eqref{q20261217q1:drift}，
+主部在 $(e_k^0)'$ 中只留下
+$2(A^2-m_k^2)\langle Y_k,\partial_y Z_k\rangle/m_k$。
+其绝对值至多为 $C\sqrt k\, e_k^0$，而区间长度至多为 $2K_0/\sqrt k$。
+
+\paragraph{两侧区间}
+在 $|z|>K_0/\sqrt k$ 时 $m_k=A$，且不涉及第一段。取
+\[
+ e_k=e_k^0+\frac{A'}{A^2}\langle Y_k,\partial_y^{-1}Z_k\rangle .
+\]
+这里 $\partial_y^{-1}$ 的乘子为 $1/(\mathrm i\xi')$。由
+$\|\partial_y^{-1}Z_k\|_2\le(2/k)\|Z_k\|_2$ 和 $|A'|/A^2\le k/K_0^2$，
+修正项的绝对值至多为 $e_k^0/K_0^2$。
+交叉内积由主部产生的导数是 $\|Y_k\|_2^2-A^2\|Z_k\|_2^2$，
+恰好消去 $(e_k^0)'$ 中权重求导的项。
+$|(A'/A^2)'|\le C|z|^{-3}$，因此余下系数为 $C/(k|z|^3)$，在两侧的积分有统一上界。
+
+输运项分部积分只需 $C\|B_y\|_\infty e_k^0$。
+对交叉内积，设 $X=Y_k,H_1=Z_k$，这源于
+\[
+ \langle B X_y,\partial_y^{-1}H_1\rangle
+ -\langle\partial_y^{-1}X,B(H_1)_y\rangle
+ =\int B_y\big((\partial_y^{-1}X)H_1-X\partial_y^{-1}H_1\big)\,\mathrm dy .
+\]
+这里先用反对称性把第二个原函数移到 $X$ 上，再拆出输运项和交换项，
+从而不对 $B(H_1)_y$ 单独取原函数。交换项由 $C J_k\sqrt{e_k^0}$ 控制。
+令中心区间上 $e_k=e_k^0$。合并各项，除分界点外有
+\[
+ e_k'\le C(\|B_y\|_\infty+\omega_k)e_k+C J_k\sqrt{e_k},\quad
+ \omega_k(z)=
+ \begin{cases}
+  \sqrt k,& |z|\le K_0/\sqrt k,\\
+  1/(k|z|^3),& |z|>K_0/\sqrt k .
+ \end{cases}
+\]
+这里 $\int_{-l}^1\omega_k\,\mathrm dz$ 一致有界。
+
+\paragraph{先对每个频段积分}
+在两个分界点更换能量只带来固定倍数的比较。对各段的能量平方根应用积分不等式（在零点处先加正数再开方，最后取极限），
+再取序列二范数，得到
+\begin{equation}
+ N_j(z)\le C\exp\!\left(C\int_{-l}^z\|B_y\|_\infty\,\mathrm ds\right)
+ \left(N_j(-l)+\int_{-l}^z\Big(\sum_k k^{2+2j}J_k^2\Big)^{1/2}\mathrm ds\right).
+ \label{q20261217q1:levelen}
+\end{equation}
+先积分十分重要。中心区间的 $\sqrt k$ 不能直接对所有频率取上确界。
+
+\qWaveSection{20}{共同输运项与两组解的一致估计}
+\paragraph{交换子}
+对非负整数 $j$ 有
+\[
+ \Big(\sum_k k^{2+2j}J_k^2\Big)^{1/2}
+ \lesssim_j \|B_y\|_{H^1}N_j+\|B_y\|_{H^{j+1}}N_0 .
+\]
+分别取 $M_k=k m_k^{\pm1/2}$，对实数 $s\ge1$ 以同一公式定义 $M_s$。
+当 $k\ge s$ 时 $M_k/M_s\lesssim(k/s)^{5/4}$，且 $M_s$ 随 $s$ 递增。
+设乘子为 $\psi_k$，输入频率为 $\xi'$，$B$ 的频率为 $\zeta$。换用 $B_y$ 后，乘子为
+\[
+ (\psi_k(\xi'+\zeta)-\psi_k(\xi'))\,\xi'/\zeta .
+\]
+在零点取连续延拓。令 $s=\langle\xi'\rangle=(1+|\xi'|^2)^{1/2}$。
+当 $|\zeta|\le s/2$，只有 $k\asymp s$ 的有界个频段参与，用均值定理。
+否则只有 $k\asymp s$ 或 $k\asymp\langle\xi'+\zeta\rangle$ 参与，
+直接用 $|\xi'/\zeta|\le s/|\zeta|$。故上述乘子乘以 $k^j M_k$ 后，
+关于 $k$ 的二范数至多为
+\[
+ C_j M_s\langle\zeta\rangle^{1/4}
+ \big(s^j+\langle\zeta\rangle^j\big).
+\]
+对此上界在输出频率上取二范数，用 Plancherel 公式、卷积不等式和
+$\|\langle\zeta\rangle^{1/4}\widehat h\|_1\lesssim\|h\|_{H^1}$ 即得。
+$B$ 可在无穷远为不同常数。频率差消去了常数项，上式也可直接从
+$B(y')-B(y)=\int_y^{y'}B_y\,\mathrm dy$ 得到。
+
+\paragraph{系数}
+令 $X_j=N_j(V-1,P)$。由权重，$\|V-1\|_{H^{j+1}}+\sqrt A\|P\|_{H^{j+1}}\lesssim X_j$，
+且 $\|P\|_{H^{j+3/4}}\lesssim X_j$。
+在 $X_0$ 充分小时，$D$ 有正下界，由 \eqref{q20261217q1:drift} 得
+$\|B_y\|_{H^{j+1}}\lesssim_j X_0 X_j$。
+
+这里用到了
+\[
+ B_y=2\frac zA\frac{(\sqrt A P)^2}{V^2-A(\sqrt A P)^2}\qquad(A>0).
+\]
+在固定 $z$ 上对 $V-1,\sqrt A P$ 用 Sobolev 乘积和光滑复合估计即可。
+当 $A=0$ 时 $B_y=0$。
+
+\paragraph{两组解的一致估计}
+由 \eqref{q20261217q1:levelen} 和交换子估计，
+在 $X_0$ 不超过固定小常数的区间上，
+\[
+ X_0(z)\le C\left(X_0(-l)+\int_{-l}^z X_0(s)^3\,\mathrm ds\right).
+\]
+因区间长至多为三，$X_0(-l)\lesssim c_0^{2/3}$，再缩小 $c_0$ 可由连续性得到
+\begin{equation}
+ \sup_{[-l,1]} X_0\lesssim c_0^{2/3},\qquad
+ \sup_{[-l,1]} N_0(\widetilde V,\widetilde P)\lesssim\sqrt I .
+ \label{q20261217q1:both}
+\end{equation}
+第二式用同一个 $B_y$，对第二组应用线性积分不等式。
+对高阶 $X_j$，积分中的项至多为 $C_j X_0^2 X_j$。先估计第一组再估计第二组，
+可得依赖于两组截断初值的各阶界。低阶界 \eqref{q20261217q1:both} 不依赖这些高阶范数。
+
+\qWaveSection{21}{辅助解的延拓与依赖区域}
+\paragraph{延拓到整个区间}
+固定 $\eta>0$ 时，\eqref{q20261217q1:level} 以 $\operatorname{diag}(1,A^2)$ 对称化。
+由对称双曲系统的局部存在定理出发，先限制在 $|V-1|+A|P|\le1/4$ 的区间。
+在 $z=-l$，$m_k$ 上下有正的绝对界，故第 19 页的 $H^1$ 估计给出所需的 $N_0(-l)$ 界。
+用 \eqref{q20261217q1:both} 及 $H^{3/4}\subset L^\infty$ 即可改进为 $|V-1|+A|P|<1/4$。
+由 $\partial_\xi=(D/V)\partial_y$，各阶空间界也在 $\xi$ 坐标下成立，故可延拓至 $z=1$。
+若 $\eta=0$，固定同一组截断初值，令 $\eta$ 从正侧趋于零。
+传播速度有统一上界，扰动的支集一致有界。由 \eqref{q20261217q1:level} 递推时间导数，
+可在 $(\xi,z)$ 坐标中取光滑收敛的子列。
+相应的 $y$ 坐标在紧集上也光滑收敛，逆映射的导数有界。逐段取极限再用 Fatou 引理，
+所得辅助解仍满足 \eqref{q20261217q1:both}。
+
+\paragraph{核对依赖区域}
+对原解已有的 $|\xi|\le1,|\tau|\le1/4$ 内任一点，$|z|<1/2$。
+沿原解的两族特征向 $z=-l$ 回溯，有
+\[
+ \frac{\mathrm d\xi}{\mathrm dz}=\frac{\mp A}{V\mp AP},\qquad
+ \frac{\mathrm d\tau}{\mathrm dz}=\frac1{V\mp AP}>0 .
+\]
+第一式右端绝对值小于四。取两种速度的任意凸组合时，第二式右端也取相应的凸组合，
+仍为正。故向过去走的整段路径都不越过原解的终止时刻，且
+$|\xi|\le1+4(l+1/2)<40$，$\tau\ge-l-\delta-1/100>-3$。
+由连续改变凸组合系数可到达两条极端特征之间的每一点。
+所以整个依赖区域都有原解，且在底边两组的值都与辅助解相同。
+
+\paragraph{退化处的唯一性}
+在上述依赖区域中将两个解相减。取原解的矩阵为主部，
+余项是矩阵之差乘以辅助解的一阶导数，故为差的有界线性组合。
+两组求和，以 $\mathcal D(z)$ 表示各截面上
+$|\delta Y|^2+A^2|\delta Z|^2$ 的积分之和，$\delta Y,\delta Z$ 表示两解之差。
+记 \eqref{q20261217q1:level} 的矩阵为 $M_0$，对称化矩阵为 $S_0$。
+对移动截面分部积分，右端点的边界矩阵为 $S_0(M_0+\xi'_{\rm right}\,\mathrm{Id})$，
+左端点取相反的符号。右端点沿较小的特征速度，左端点沿较大的特征速度，
+故边界项均非正。
+当 $A>0$ 时，由能量唯一性两解从底边起相同，直至可能的退化截面。
+
+若 $\eta=0$ 且顶点在 $z>0$，则两解之差在 $z=0$ 截面上各阶导数都为零。
+在 $z>0$，有 $\mathcal D'\le (C/z)\mathcal D$。事实上，
+对称化矩阵求导产生 $2z|\delta Z|^2$，空间通量矩阵的各元素及其空间导数均为
+$O(z^2)$，零阶项至多损失一个 $1/z$。此处 $C$ 可依赖这两个光滑解。
+截面随 $z$ 增大而缩小，故 $\mathcal D(h)=O_N(h^N)$ 对每个 $N$ 都成立。
+将 $\mathcal D(z)\le (z/h)^C\mathcal D(h)$ 中的 $h$ 送到零，即知两解相同。
+顶点在 $z=0$ 时只需连续性。
+
+\qWaveSection{22}{穿零前后的曲率积分与时空求和}\label{q20261217q1:summing}
+\paragraph{回到曲率}
+记 $\mathcal C=\{|\xi|\le1,\ |\tau|\le1/4\}$，只取已有时间。
+在其中使用辅助解的 $y$ 坐标。由入射截面上所用的空间导数公式，逐点有
+\[
+ g_0=P\partial_y\widetilde V+V\partial_y\widetilde P,\qquad
+ \mathrm d\xi\,\mathrm d\tau=D^{-1}\mathrm dy\,\mathrm dz .
+\]
+这里 $q_0$ 中所减去的 $c$ 恰好抵消。由 \eqref{q20261217q1:both}，
+$\|P\|_\infty\lesssim c_0^{2/3}$，且每个 $z$ 上
+\[
+ \|\partial_y\widetilde V\|_2^2+A\|\partial_y\widetilde P\|_2^2\lesssim I .
+\]
+当 $A\le 2\delta$ 时，$|z|\le2\delta$。于是
+\[
+ \iint_{\mathcal C\cap\{A\le2\delta\}}2A|w|g_0^2\,\mathrm d\xi\,\mathrm d\tau
+ \lesssim I\int_{-2\delta}^{2\delta}(A+1)\,\mathrm dz
+ \lesssim \delta I .
+\]
+这里 $\eta\le\delta$。在 $Q$ 上 $-uw\asymp1$。把 $\mathcal C,Q$ 还原为 $\mathcal C_*,Q_*$，
+两边的缩放因子相同。固定 $c_0$ 后得到
+\begin{equation}
+ G(\mathcal C_*\cap\{a\le2\delta b_*\})\le C\theta\,G_-(Q_*) .
+ \label{q20261217q1:rect}
+\end{equation}
+
+\paragraph{同时按速度与时间尺度分组}
+对 $j,k\in\mathbb Z$，考虑 $\mathcal Z_\theta$ 中 $2^j\le |v|<2^{j+1}$、
+$2^k\le K<2^{k+1}$ 的点。将每个 $K$ 组再分成两个比值为 $\sqrt2$ 的小组。记 $d_k=c_0/2^{k+1}$，$r_{jk}=2^j d_k^2$。
+用空间边长 $r_{jk}$、时间边长 $d_k/8$ 的半开网格，对每个小组，在每个含有该组点的格子内选一个该组点为中心。
+因为 $d_k<d\le2d_k$、$r_{jk}<r\le8r_{jk}$，该格内的这些点都在 $\mathcal C_*$ 中。
+
+这里还要保证 $a\le2\delta b_*$。由 $\mathcal C_*$ 上 $|v|\le1.01V_*$，同一小组在格内的点满足
+\[
+ a\le\theta |v|/K\le1.01\sqrt2\,\theta V_*/K_*<2\delta b_* .
+\]
+固定 $j,k$，使 $Q_*$ 包含同一点的中心都在边长至多 $C r_{jk},C d_k$ 的矩形中，
+故个数有绝对上界。又在 $Q_*$ 上 $|v|\asymp V_*$、$a\asymp b_*=c_0V_*/K_*$，
+故同一点只涉及有界个 $(j,k)$。将 \eqref{q20261217q1:rect} 相加即得
+$G(\mathcal Z_\theta)\le C\theta\,G_-$。所有 $Q_*$ 都早于相应的 $\mathcal C_*$。
+
+\paragraph{斜率界}
+固定 $\theta_0=c_0/8$。在 $\mathcal Z_{\theta_0}$ 的每一点，以它为中心，
+由 \eqref{q20261217q1:both} 得 $|p|=|P|/d\lesssim K_*\le\sqrt{H/V_*}$。
+在其余 $v\ne0$ 的点，$a\sqrt H>\theta_0|v|^{3/2}$，
+用 \eqref{q20261217q1:cube} 仍得 $|v|p^2\lesssim H$。这证明了 \eqref{q20261217q1:charge}。
+
+\qWaveSection{23}{未分频估计的完成与各频段的收支}\label{q20261217q1:bandsraw}
+\paragraph{吸收与积分}
+取固定的 $\theta\le\theta_0$ 使 $C\theta\le1/2$。由 $G_-\le G$，以及其余区域
+$|v|\le aK/\theta$，有
+\[
+ G\le\tfrac12 G+C\iint K(ag)^2,\qquad
+ G\lesssim\|K_1\|_5\|ag\|_{5/2}^2 .
+\]
+$\mathcal M$ 由空间与时间两个一维极大算子的复合控制，在 $L^{5/(4\gamma)}$ 上有界，
+因为 $5/(4\gamma)>1$。因此 $\iint K_1^5\lesssim\iint E_0^{5/4}$。
+分部积分给出 $\int |p|^5=-4\int U|p|^3g$，故
+$\int |p|^5\lesssim\int |ag|^{5/2}$，代入即得 \eqref{q20261217q1:bulk}。
+
+\paragraph{对源项取绝对值再求和}
+回到第 7 页的齐次分解，$\lambda\in2^{\mathbb Z}$，$q_\lambda=\Delta_\lambda q$，
+$g_\lambda=\Delta_\lambda g$。用 $B_\lambda$ 记原始能量密度，
+$F_\lambda$ 仍为第 7 页的交换项，
+\[
+ B_\lambda=q_\lambda^2+a^2g_\lambda^2,\qquad
+ F_\lambda=\partial_x[\Delta_\lambda,U^2]g .
+\]
+由 $(q_\lambda)_t=\partial_x(a^2g_\lambda)+F_\lambda$，
+\begin{equation}
+ \partial_t B_\lambda-2\partial_x(a^2q_\lambda g_\lambda)
+   =2Uv g_\lambda^2+2q_\lambda F_\lambda .
+ \label{q20261217q1:bandraw}
+\end{equation}
+下面证明，在与 \eqref{q20261217q1:bulk} 相同的假设下，
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_\lambda\iint \big(a|v|g_\lambda^2+|q_\lambda F_\lambda|\big)
+ \le C\iint e_0^{5/4}.}
+ \label{q20261217q1:bandabs}
+\end{equation}
+常数只依赖固定的频率截断。特别地，逐个频段只取 $\lambda a<L$ 且 $Uv>0$
+的部分，右端也不含 $L$。这里只限制源项的积分区域，并未对随时间变化的区域求导。
+
+\paragraph{整条空间直线上的能量}
+对 \eqref{q20261217q1:bandraw} 先作空间积分，再作时间积分，得到
+\[
+ \sum_\lambda\sup_{0\le t\le S}\int B_\lambda(x,t)\,\mathrm dx
+ \le C F(0)+ C\iint e_0^{5/4}.
+\]
+其中初始能量的求和见第 26 页。右端还没有仅依赖 $f,T$ 的界。
+$B_\lambda$ 与 \eqref{q20261217q1:crossbound} 中的 $\mathfrak e_\lambda$ 不同，
+后者含有 $1/\mu_\lambda$ 等权重，不能直接套用这个估计。
+
+\paragraph{证明中的两个问题}
+一是交换项中有空间导数，需要在求和前利用 $U^2$ 的两个因子。
+二是投影后的 $g_\lambda$ 用到了不同波速处的曲率。
+靠近零点时，即使已知 $\iint a|v|g^2$ 的界，
+也不能直接把权重移过投影。为此将用到 \eqref{q20261217q1:both} 中第二组的分数阶估计。
+
+\qWaveSection{24}{一次与二次空间差的估计}
+\paragraph{频段算子}
+记 $\Delta_\lambda$ 的核为 $K_\lambda(h)=\lambda k(\lambda h)$，其中 $k$ 是固定的 Schwartz 函数。
+令 $\delta U=U(y)-U(x)$，定义
+\[
+ T_{m,\lambda} b(x)=\int K_\lambda^{(m)}(x-y)(\delta U)^m b(y)\,\mathrm dy,
+ \qquad m=1,2 .
+\]
+这里上标是求导次数。固定时刻，若 $1/r=m/s+1/t$，$1<r,s,t<\infty$，则
+\begin{equation}
+ \left\|\left(\sum_\lambda |T_{m,\lambda}b|^2\right)^{1/2}\right\|_r
+ \lesssim_{r,s,t}\|p\|_s^m\|b\|_t .
+ \label{q20261217q1:twocomm}
+\end{equation}
+
+记 $\mathcal M_x$ 为空间极大算子。下文用到核
+$J_\lambda(h)=\lambda(1+\lambda |h|)^{-3}$ 的逐项卷积在
+$L^r_x(\ell^2)$ 上有界。$r>2$ 时，先用
+$|J_\lambda*b_\lambda|^2\lesssim J_\lambda*|b_\lambda|^2$，
+再与 $L^{(r/2)'}$ 中的函数配对，把核移给该函数，用 $\mathcal M_x$ 控制。
+$r=2$ 直接积分，$r<2$ 用对偶性。
+
+\paragraph{低频与高频系数}
+写 $U=U_l+U_h$，其中 $U_l$ 只取 $\nu<\lambda/64$。
+有 $|\delta U|+|\delta U_l|\lesssim |x-y|\mathcal M_x p(x)$。
+事实上，低频截断核对 $|p|$ 的卷积再沿线段取平均，其核由以 $x$ 为中心、
+半径 $\lambda^{-1}+|x-y|$ 的快速衰减核控制。
+把 $(\delta U)^m$ 换成 $(\delta U_l)^m$ 后，由频率支集，只需保留
+$b$ 中 $\lambda/4\le\nu\le4\lambda$ 的频段之和 $b_{\sim\lambda}$。
+故此项由 $C(\mathcal M_x p)^m\,(J_\lambda*|b_{\sim\lambda}|)$ 控制。
+用上述卷积界、Hölder 及 Littlewood--Paley 不等式即得所需估计。
+
+余项中至少有一个因子 $\delta U_h$，用 $|U_h(x)|+|U_h(y)|$ 控制它。
+其余 $m-1$ 个差各抵消核上的一次求导。故余项的绝对值至多为
+\[
+ C(\mathcal M_x p)^{m-1}\big(D_\lambda\,\mathcal M_x b+
+            J_\lambda*(D_\lambda |b|)\big),\qquad D_\lambda=\lambda|U_h| .
+\]
+由 $D_\lambda\le\sum_{\nu\ge\lambda/64}(\lambda/\nu)|\nu\Delta_\nu U|$，
+序列卷积和平方函数估计给出 $\|(D_\lambda)\|_{L^s_x(\ell^2)}\lesssim\|p\|_s$。
+再次用逐项卷积和 Hölder 即得 \eqref{q20261217q1:twocomm}。
+
+\paragraph{将导数移到核上}
+分部积分给出
+\[
+ \begin{aligned}
+ \relax[\Delta_\lambda,U]g
+   &=T_{1,\lambda}p-\Delta_\lambda(p^2),\\
+ \relax[\Delta_\lambda,U^2]g
+   &=2[\Delta_\lambda,U](Ug+p^2)
+     -\int K_\lambda'(x-y)(\delta U)^2 p(y)\,\mathrm dy .
+ \end{aligned}
+\]
+第二式用到 $U(y)^2-U(x)^2=2U(y)\delta U-(\delta U)^2$。
+于是记 $b=Ug+p^2$，有
+\[
+ F_\lambda=2T_{1,\lambda}b-2p\Delta_\lambda b
+       -T_{2,\lambda}p+2p T_{1,\lambda}p .
+\]
+
+\qWaveSection{25}{交换项的求和与穿零矩形内的曲率}
+\paragraph{交换项的求和}
+写 $\mathcal S(h_\lambda)=(\sum_\lambda |h_\lambda|^2)^{1/2}$。
+由 \eqref{q20261217q1:twocomm}、平方函数估计及 $\|p\|_5^2\lesssim\|ag\|_{5/2}$，
+\[
+ \|\mathcal S(F_\lambda)\|_{5/3}
+ \lesssim \|p\|_5\big(\|Ug\|_{5/2}+\|p\|_5^2\big).
+\]
+这些范数也可以取时空范数，只需再对时间用 Hölder 不等式。
+由于 $\|\mathcal S(q_\lambda)\|_{5/2}\lesssim\|q\|_{5/2}$，
+对频段用 Cauchy--Schwarz 不等式就得到
+$\sum_\lambda\iint |q_\lambda F_\lambda|\lesssim\iint e_0^{5/4}$。
+
+\paragraph{带波速权重的曲率}
+由上页的 $[\Delta_\lambda,U]g$ 公式以及
+$a^2g_\lambda^2=(Ug_\lambda)^2+(\varepsilon g_\lambda)^2$，
+对 $s=2,5/2$ 在每个时刻有
+\[
+ \|\mathcal S(a g_\lambda)\|_s
+ \lesssim \|ag\|_s+\|p\|_{2s}^2\lesssim\|ag\|_s.
+\]
+最后一步在 $s=2$ 时用第 16 页的分部积分，在 $s=5/2$ 时用第 24 页的估计。
+取 $s=2$、$t=0$ 得到初始能量的求和界。
+取 $s=5/2$，沿用第 24 页吸收时选定的 $\theta$，
+由 $\mathcal Z_\theta$ 外 $|v|\le aK/\theta$ 得
+\[
+ \sum_\lambda\iint_{\mathcal Z_\theta^c} a|v|g_\lambda^2
+ \lesssim \|K_1\|_5\|\mathcal S(ag_\lambda)\|_{5/2}^2
+ \lesssim\iint e_0^{5/4}.
+\]
+还需在 $\mathcal Z_\theta$ 内估计仅带一个 $a$ 的平方和。
+
+\paragraph{穿零矩形内的曲率}
+沿用第 23 页的 $\mathcal C$，时间投影记为 $J$，长度在 $1/4$ 与 $1/2$ 之间。
+取光滑函数 $\chi(\xi)$，在 $[-1/2,1/2]$ 为一，支于 $(-1,1)$。
+下面估计局部曲率，证明
+\begin{equation}
+ \int_J \|\chi g_0(\cdot,\tau)\|_{H^{-1/4}(\mathbb R)}^2\,\mathrm d\tau
+   +\iint_{\mathcal C} A g_0^2\,\mathrm d\xi\,\mathrm d\tau\lesssim I .
+ \label{q20261217q1:negquarter}
+\end{equation}
+第二项沿用第 23 页的换元，把 $z$ 积分扩到 $[-1/2,1/2]$ 即可。
+
+在 $(\xi,z)$ 坐标中，令 $R(\xi,z)$ 为第二组辅助解的 $\widetilde P$。
+对 $|z|\le1/2$，有
+\[
+ \|R(\cdot,z)\|_{H^{3/4}_\xi}+
+ \|\partial_z R(\cdot,z)\|_{L^2_\xi}\lesssim\sqrt I .
+\]
+第一项由 \eqref{q20261217q1:both} 和 $y_\xi\asymp1$ 得到，分数阶范数用差商即可。
+第二项在固定 $\xi$ 处求导，由 \eqref{q20261217q1:level}，
+\[
+ R_z=\partial_y\widetilde V+(A^2P/V)\partial_y\widetilde P .
+\]
+用 $A^2|P|\lesssim\sqrt A$ 和第 23 页的导数界即得。
+
+\qWaveSection{26}{时间截面上的分数阶估计与投影}
+\paragraph{变换时间坐标对空间差的影响}
+在 $\mathcal C$ 上有 $p_0-c\tau-d_2=R(\xi,u(\xi,\tau))$。
+对 $\xi,\xi'\in[-1,1]$，记 $h=|\xi-\xi'|$，$z=u(\xi,\tau)$，$z'=u(\xi',\tau)$。
+先在同一 $z$ 比较两个空间点，再固定 $\xi'$ 改变 $z$。
+因 $|p_0|$ 有界，$|z-z'|\le Ch$。于是
+\[
+ \int_J |R(\xi',z)-R(\xi',z')|^2\,\mathrm d\tau
+ \le C h^2 \int_{-1/2}^{1/2}|R_z(\xi',s)|^2\,\mathrm ds .
+\]
+事实上，先用 Cauchy--Schwarz 得一个 $Ch$，再交换积分，
+固定 $s$ 时 $|s-z|\le Ch$ 对应的时间长度至多为 $Ch$，因为 $w\asymp1$。
+将此式除以 $h^{5/2}$ 对两点积分，$h^{-1/2}$ 可积。
+同一 $z$ 上的空间差以 $\mathrm d\tau=\mathrm dz/w$ 换元，得到
+\[
+ \int_J\int_{[-1,1]^2}
+ \frac{|R(\xi,z)-R(\xi',z)|^2}{|\xi-\xi'|^{5/2}}\,\mathrm d\xi\,\mathrm d\xi'\,\mathrm d\tau
+ \lesssim\int_{-1/2}^{1/2}\|R(\cdot,s)\|_{H^{3/4}_\xi}^2\,\mathrm ds
+ \lesssim I .
+\]
+零阶项同理。故 $p_0-c\tau-d_2$ 在 $L^2(J;H^{3/4}(-1,1))$ 中的范数至多为 $C\sqrt I$。
+这里取 $\xi$ 导数会消去 $c\tau+d_2$。具体地，记 $P_1=p_0-c\tau-d_2$，则
+$\chi g_0=\partial_\xi(\chi P_1)-\chi'P_1$。
+两个截断的乘积均可向外补零，故得到 \eqref{q20261217q1:negquarter}。
+
+\paragraph{半阶连续的系数}
+令 $\kappa=\lambda r$，在 $\xi$ 坐标下仍以 $\Delta_\kappa$ 表示相同核的缩放。
+对有界的 $1/2$ 阶 Hölder 连续函数 $b$，有
+\[
+ \sum_{\kappa\ge1}\|[\Delta_\kappa,b]h\|_2^2
+ \lesssim \|b\|_{C^{0,1/2}}^2\|h\|_{H^{-1/4}}^2 .
+\]
+这里 $\kappa$ 遍历 $r\,2^{\mathbb Z}$，常数与 $r$ 无关。
+设系数范数至多为一，将 $h$ 作非齐次分解 $h=\sum_{\nu\ge1}h_\nu$。
+当 $\nu\le16\kappa$，由核的半阶矩得到
+$\|[\Delta_\kappa,b]h_\nu\|_2\lesssim\kappa^{-1/2}\|h_\nu\|_2$。
+当 $\nu>16\kappa$ 时，$\Delta_\kappa h_\nu=0$，
+且 $\Delta_\kappa(bh_\nu)$ 中只需 $b$ 的频率大于等于 $\nu/8$ 的部分。
+由高频核积分为零，这部分的上确界至多为 $C\nu^{-1/2}$。
+故对每个 $\kappa$，
+\[
+ \|[\Delta_\kappa,b]h\|_2\lesssim
+ \sum_{\nu\ge1}\max\{\nu,\kappa\}^{-1/2}\|h_\nu\|_2
+ \lesssim\kappa^{-1/4}\|h\|_{H^{-1/4}},
+\]
+最后一步用 Cauchy--Schwarz 及
+$\sum_{\nu\ge1}\nu^{1/2}/\max\{\nu,\kappa\}\lesssim\kappa^{-1/2}$。
+再对 $\kappa$ 作平方求和即可。
+
+\qWaveSection{27}{穿零区域内的频段求和}
+\paragraph{局部输入}
+在每个 $\tau\in J$ 上，$A$ 在 $[-1,1]$ 内有一致的 Lipschitz 界，
+因为 $|p_0|$ 有界。把 $\sqrt A$ 从两端分别作常值延拓，
+得到上页所需的 $b$。取 $h=\chi g_0$，则
+\[
+ \begin{aligned}
+ \sum_{\kappa\ge1}\iint_{\mathcal C}A|\Delta_\kappa(\chi g_0)|^2
+ &\lesssim\sum_{\kappa\ge1}\int_J\Big(
+   \|\Delta_\kappa(bh)\|_2^2+\|[\Delta_\kappa,b]h\|_2^2\Big)\,\mathrm d\tau\\
+ &\lesssim\int_J\big(\|bh\|_2^2+\|h\|_{H^{-1/4}}^2\big)\,\mathrm d\tau
+ \lesssim I .
+ \end{aligned}
+\]
+最后一步用了 \eqref{q20261217q1:negquarter}。
+由于 $|w|\lesssim1$，乘以 $|w|$ 后仍有同一界。恢复尺度后，
+以 $\chi_*(x)=\chi((x-x_*)/r)$ 记物理坐标中的截断，得到
+\begin{equation}
+ \sum_{\lambda r\ge1}\iint_{\mathcal C_*}a|v|
+       |\Delta_\lambda(\chi_*g)|^2\lesssim G_-(Q_*) .
+ \label{q20261217q1:localbands}
+\end{equation}
+
+\paragraph{按中心所在的网格求和}
+采用第 23 页的分组，只将空间网格边长改为 $r_{jk}/4$。
+每个小组中，网格内待估计的点都满足 $|x-x_*|\le r/4$，
+因而与 $\chi_*$ 不恒为一的区域相距至少 $r/4$。
+固定 $j,k$ 时入射矩形的重叠次数仍有绝对上界。
+由 \eqref{q20261217q1:localbands}，只在本格本组的点上计入左端，求和后得到
+$C G_-$ 的上界。由 \eqref{q20261217q1:bulk}，这部分已得到控制。
+
+\paragraph{其余输入的逐点估计}
+在上述每个点，当 $\lambda r<1$ 时，直接把导数移到卷积核上，
+\[
+ |g_\lambda(x,t)|\lesssim\lambda\mathcal M_x p(x,t).
+\]
+当 $\lambda r\ge1$，只剩下 $(1-\chi_*)g$。分部积分得
+\[
+ \begin{aligned}
+ \Delta_\lambda((1-\chi_*)g)
+ &=K_\lambda'*((1-\chi_*)p)+K_\lambda*(\chi_*'p),\\
+ |\Delta_\lambda((1-\chi_*)g)(x,t)|
+ &\lesssim r^{-1}(\lambda r)^{-1}\mathcal M_x p(x,t).
+ \end{aligned}
+\]
+第二行由 $|x-y|\ge r/4$、$|\chi_*'|\lesssim r^{-1}$ 及核的快速衰减得到。
+例如在 $|x-y|\asymp 2^m r$ 上，第一项至多为
+$C\lambda^2(1+2^m\lambda r)^{-4}2^m r\,\mathcal M_x p(x,t)$，从 $m=-2$ 求和即可。
+
+两部分分别对频率作平方求和再乘 $a|v|$。由 $a\lesssim b_*$、
+$|v|\asymp V_*$ 和 $K\asymp K_*$，其和至多为
+\[
+ C\frac{b_* V_*}{r^2}(\mathcal M_x p)^2
+ = C d^{-3}(\mathcal M_x p)^2
+ \lesssim K_1^3(\mathcal M_x p)^2 .
+\]
+每个点只分到一个网格和小组。用 Hölder 不等式和极大算子估计，
+右端的积分至多为 $C\|K_1\|_5^3\|p\|_5^2\lesssim\iint e_0^{5/4}$。
+结合第 26 页即得 \eqref{q20261217q1:bandabs}。
+
+\paragraph{尚未解决的部分}
+式 \eqref{q20261217q1:bulk}、\eqref{q20261217q1:bandabs} 直接估计了能量增长，
+但尚未从 $f,T$ 控制 $\int_0^S\int_{\mathbb R}(q^2+a^2g^2)^{5/4}\,\mathrm dx\,\mathrm dt$。
+也未得到式 \eqref{q20261217q1:scalesum} 的统一上界。一维整体光滑性仍未判定。
 \end{problemnote}
