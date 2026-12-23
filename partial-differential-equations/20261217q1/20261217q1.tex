@@ -11,7 +11,7 @@
 \paragraph{一维情形}
 当 $n=1$ 时，本文尚未判定整体光滑解是否总存在。对局部解的构造无需假设 $f$ 有固定符号，也无需限制其零点的阶数。对非零初值，第~\pageref{q20261217q1:life} 页的式 \eqref{q20261217q1:uniformlife}
 给出了只用初始斜率的存在时间下界 $21/(20\|f'\|_\infty)$。
-第~\pageref{q20261217q1:late} 至 \pageref{q20261217q1:repeat} 页估计任意有限时限内各点首次及随后固定次数穿零前的导数。一维分析从第~\pageref{q20261217q1:plan} 页开始。
+第~\pageref{q20261217q1:late} 至 \pageref{q20261217q1:repeat} 页估计任意有限时限内各点首次及随后固定次数穿零前的导数。第~\pageref{q20261217q1:sumtime} 至 \pageref{q20261217q1:sumend} 页估计反复穿零时各频段的累计增能，上界仍含斜率的时间积分。
 
 \paragraph{任意维数的局部光滑解}
 令 $U=fV$，引入标量 $P$ 和向量 $Q$，求解
@@ -216,7 +216,7 @@ $|\Phi|\le\pi/2$，$\mu|\Phi_x|\lesssim L$，并且
 \end{equation}
 事实上，反正切项的时间导数为 $(\eta v-U\eta_t)/\mu^2$。用 $w$ 替换 $v$ 的误差为 $O(M)$，
 而 $|\eta_t|\lesssim L\eta$。
-最后 $(1-w^2/R^2)D=L^2\eta/R\lesssim L$。空间导数同理由
+最后 $(1-w^2/R^2)D\le L^2\eta/R\lesssim L$。空间导数同理由
 $\mu|\eta_x|\lesssim L\eta$ 得到。于是即使 $U$ 反复变号，权重 $W=e^{-\alpha\Phi}$ 也始终在
 $e^{-\alpha\pi/2}$ 和 $e^{\alpha\pi/2}$ 之间，其中 $\alpha>0$ 待定。
 
@@ -2941,4 +2941,399 @@ $|v|$ 有上界，下一零点离图像的时间有统一正下界 $\gamma$。
 
 这里没有对 $m$ 一致的常数或穿零间隔。任意有限时段上整个 $Y_{5/2}$
 的统一估计和一维整体光滑性仍未解决。
+
+\qWaveSection{56}{跨过全部零点的累计增能估计}\label{q20261217q1:sumtime}
+\paragraph{按斜率积分分段}
+式 \eqref{q20261217q1:anyfixed} 每过一段就要重选入射曲线。
+现在直接在整个光滑时段 $[0,S]$ 上累加各个频段的正增量。
+取 $0<S\le T$，$0\le\varepsilon\le1$，记
+\[
+ P(t)=\|U_x(t)\|_\infty,\qquad B(S)=\int_0^S P(t)\,\mathrm dt .
+\]
+固定充分小的绝对常数 $\delta_0$。从左向右，每积到 $\delta_0/2$ 就分一段，
+最后不足的余段并入前一段。若总量不足，就只取一段。
+各段记为 $I_i$，长度为 $h_i$，置
+\[
+ N=\#\{I_i\},\qquad
+ \mathcal A(S)=N+\sum_{i=2}^N\log^+(h_i/h_{i-1}) .
+\]
+这里 $\log^+r=\max(0,\log r)$，$N\asymp1+B(S)$。每段内部的估计与时长无关。
+两段相接时，后一段更短的情形没有时长比损失。分段不涉及零点的位置或次数。
+
+\paragraph{对原方程的估计}
+回到第 16 页的 $F(t)=\int e_0$，$e_0=q^2+a^2g^2$，定义
+\[
+ \mathcal G(S)=\int_0^S\!\int_{\mathbb R}
+       (2a|v|g^2+e_0^{5/4})\,\mathrm dx\,\mathrm dt .
+\]
+对每个整数 $k\ge0$，下文证明
+\begin{equation}
+ \begin{aligned}
+ X_k(S)&=\log\!\left(2+\mathcal G(S)+
+ \sup_{0\le t\le S}\big(\|U(t)\|_{H^k}+\|v(t)\|_{H^k}\big)\right),\\
+ X_k(S)&\le C_{k,f,T}\mathcal A(S),\\
+ \mathcal A(S)&\le C_{f,T}\min\left\{
+  e^{C_{f,T}B(S)},\
+  N\log\!\left(2+\frac S{N^2}\int_0^S P^2\right),\
+  N\log\!\left(2+\frac SN\int_0^S \qWh\right)\right\}.
+ \end{aligned}
+ \label{q20261217q1:timegain}
+\end{equation}
+这里 $\qWh=\||D_x|^{1/2}p\|_2^2$。由 \eqref{q20261217q1:raw}，$\mathcal G$ 控制整个 $Y_{5/2}$ 和
+$\int_0^S |F'|$，也保留同一时刻不同地点的增能。结合 \eqref{q20261217q1:bandcurv}，同一上界也控制原始分频能量的源项绝对值之和的对数。
+右端仍有依赖解的时间积分。
+
+\paragraph{证明的顺序}
+第 58 页从两个时刻的空间比较估计速度振荡。第 59 至 61 页用两个有界权重
+分别处理小波速和短时斜率峰值。第~\pageref{q20261217q1:sumplus} 页对每个修正频段能量的导数取正部再求和，
+从而计入不同频段同时增能、耗能时会相互抵消的部分。
+第~\pageref{q20261217q1:sumtransfer} 页估计每次更换权重造成的跳跃。
+
+\qWaveSection{57}{从两次空间比较估计速度振荡}
+\paragraph{短区间估计}
+取任意时间区间 $I\subset[0,S]$，长度 $h>0$，令
+$\delta=\int_I P\le\delta_0$，$\delta_0$ 为足够小的绝对常数。
+对任意 $t\in I,\ x,y\in\mathbb R$，有
+\begin{equation}
+ \begin{aligned}
+ &|U(y,t)-U(x,t)|+h|v(y,t)-v(x,t)|+ha(y,t)|p(y,t)|\\
+ &\hspace{18mm}\le C\delta\big(a(x,t)+h|v(x,t)|+|x-y|/h\big).
+ \end{aligned}
+ \label{q20261217q1:timeosc}
+\end{equation}
+证明中不要求 $P(t)\le C\delta/h$。取 $b=U$ 当 $\varepsilon=0$，
+否则取 $b=a$。记 $r_\pm=v\pm bp$，沿速度 $\mp b$ 令 $D_\pm=\partial_t\mp b\partial_x$，有
+\[
+ D_\pm r_\pm=\pm b'(U)p r_\mp,\qquad D_\pm U=r_\mp .
+\]
+以下仅在本页用这一符号约定。选取 $b$ 保证 $|b|=a,\ |b'|\le1$，
+并避免在 $\varepsilon=0$ 时对绝对值求导。
+
+\paragraph{给所有特征相同的空间权重}
+固定 $x$，取 $\nu>0$，置
+\[
+ A=\nu+h^{-1}\int_I a(x,s)\,\mathrm ds,\qquad
+ W(y)=A+|x-y|/h,\quad
+ N_*=\sup_{y,\,s\in I}\frac{a(y,s)+h\max_\pm|r_\pm(y,s)|}{W(y)} .
+\]
+$N_*$ 对当前光滑解有限。由 $a(z,s)\le a(x,s)+P(s)|z-x|$，
+从 $(y,t)$ 出发的任一特征 $X$ 满足
+$\sup_I|X(s)-x|\le (|y-x|+hA)e^\delta$，故 $W(X(s))\le C W(y)$。
+沿这一族 $r_\pm$ 的变化至多 $C\delta N_*W(y)/h$。
+为估计 $U$，沿同一条曲线用
+\[
+ \int_I|r_+-r_-|(X(s),s)\,\mathrm ds
+ \le 2\int_I a(X(s),s)P(s)\,\mathrm ds\le C\delta N_*W(y).
+\]
+由 $D_\pm U=r_\mp$ 得
+\[
+ |U(X(s),s)-U(y,t)-(s-t)r_\pm(y,t)|\le C\delta N_* W(y) .
+\]
+
+在 $I$ 的首、尾四分之一区间各取一个 $s_i$ 使 $P(s_i)\le4\delta/h$。
+将上式在这两个时刻的空间位置移回 $x$，误差至多 $C\delta W(y)$。
+记 $l$ 为通过 $(s_i,U(x,s_i))$ 的仿射函数。
+因为 $|s_1-s_2|\ge h/2$，对两族都有
+\[
+ |U(y,t)-l(t)|+h|r_\pm(y,t)-l'|\le C\delta(1+N_*)W(y).
+\]
+取 $y=x$ 后在 $I$ 上平均，用仿射函数的范数等价，
+$\sup_I|l|+h|l'|\le C(1+\delta N_*)A$。
+由 $a(y,t)\le\varepsilon+|U(y,t)|$、$\varepsilon\le A$ 及 $A\le W(y)$，
+故 $N_*\le C(1+\delta N_*)$，吸收后 $N_*\le C$。
+再在 $x$ 处用上式得 $A\le\nu+a(x,t)+h|v(x,t)|+C\delta A$。
+吸收并令 $\nu\downarrow0$，比较 $x,y$ 两处即得 \eqref{q20261217q1:timeosc}。
+
+\qWaveSection{58}{在短时间尺度上平均速度}
+\paragraph{固定一段和一个频率}
+取 $I=I_i,\ h=h_i,\ L=4/h$，令 $\lambda>0$。
+用 \eqref{q20261217q1:scales}、\eqref{q20261217q1:average} 定义 $R,\mu,w$，
+将空间平均半径写作 $H=\mu^2/R$，置
+\[
+ \tau=\mu/R=1/m,\qquad H=\tau\mu=\lambda^{-1}+a^2/R .
+\]
+本节用 $m$ 表示第 5 页的频率参数，与式 \eqref{q20261217q1:anyfixed} 中的穿零次数无关。
+固定小常数 $0<\kappa<1/8$，再取充分小的 $\delta_0$。
+下标 $0$ 表示先用 $w=v(x,t)$ 计算。因 $\tau_0\le\sqrt2/L$，
+可以在 $I$ 中取长 $\kappa\tau_0$ 且包含 $t$ 的区间使用 \eqref{q20261217q1:timeosc}。
+记 $\omega_0=\int_{I\cap\{|s-t|\le\kappa\tau_0\}}P(s)\,\mathrm ds$。
+由 $a+\tau_0|v|\le2\mu_0$，在同一时刻有
+\begin{equation}
+ \begin{aligned}
+ |U(y)-U(x)|&\le C_\kappa \omega_0\mu_0(1+|x-y|/H_0),\\
+ |v(y)-v(x)|+a(y)|p(y)|&\le C_\kappa \omega_0R_0(1+|x-y|/H_0).
+ \end{aligned}
+ \label{q20261217q1:adaptosc}
+\end{equation}
+在 $|w-v|\le R_0/2$ 上有 $R\asymp R_0,\ H\le2H_0$。
+由 $|H_w|\le H/R$ 和第二式，平均映射的导数绝对值至多为 $C_\kappa\delta_0$，
+映射的值与 $v$ 相差至多 $C_\kappa\delta_0 R_0$。
+故第 4 页的压缩论证适用，取到光滑的不动点，且 $\tau_0/2\le\tau\le2\tau_0$。
+
+\paragraph{保留局部积分}
+在当前点置
+\[
+ \omega=\int_{I\cap\{|s-t|\le 2\kappa\tau\}} P(s)\,\mathrm ds,\qquad
+ \omega_0\le\omega\le\delta_0 .
+\]
+和第 4 页一样对平均求导，得到
+\[
+ |w-v|+H|w_x|\le C_\kappa\omega R,\qquad
+ |w_t|\le C P(t)R+C_\kappa\omega m R .
+\]
+事实上，固定 $w$ 时 $|H_x|\le C_\kappa\omega,\ |H_t|\lesssim\mu$。
+核的空间与半径导数都给出 $O_\kappa(\omega R/H)$，
+故半径变化引起的时间导数项为 $O_\kappa(\omega mR)$。
+隐式求导的分母至少为 $1/2$。
+
+固定半径时用 $K_H*v_t=K_H'*(a^2p)-2K_H*(Up^2)$。
+在核内 $a\lesssim\mu$，第一项至多为 $CP(t)R$。
+对第二项，用 \eqref{q20261217q1:adaptosc} 中的 $a|p|\le C_\kappa\omega R$，
+再用 $C_\kappa\delta_0\le1$，只剩一个 $P(t)$。这保证了 $P(t)R$ 的系数为绝对常数。
+
+\qWaveSection{59}{吸收短时斜率峰值}
+\paragraph{随空间位置改变的时间长度}
+仍用第 5 页的 $\beta,\eta,D,\Phi$。由 $RR_t=ww_t+L^2Uv$、
+$RR_x=ww_x+L^2Up$ 和 $|Up|\le C_\kappa\omega R$，
+\[
+ |R_t|/R\le C(L+P)+C_\kappa\omega m,\qquad
+ \mu |R_x|/R+|\mu_x|+\mu|\partial_x\log D|\le C_\kappa\omega m .
+\]
+由 $\mu_t/\mu=Uv/\mu^2+R_t/(2\lambda\mu^2)$，$|v|\lesssim R$，$\tau=\mu/R$，
+\[
+ |\tau_t|\le C(1+\tau P),\qquad \mu|\tau_x|\le C_\kappa\delta_0\le 1 .
+\]
+第一式已用 $C_\kappa\delta_0\le1$，其中 $C$ 不依赖 $\kappa$。
+按第 5 页对其余各项求导，置 $Q=L+P(t)+m\omega$，得
+\[
+ \begin{aligned}
+ |\mu_t/\mu-2\beta|+\mu|\Phi_x|+\mu|\beta_x|/m
+      +|\Phi_t-D|&\le C_\kappa Q,\\
+ |\beta_t|+|(m^2)_t|/m&\le C m^2+C_\kappa Qm .
+ \end{aligned}
+\]
+这里 $\Phi_x$ 中直接对 $U$ 求导的项用 $\eta|p|/\mu\le P$。
+在 $\Phi_t$ 中有 $(1-w^2/R^2)D\le L^2\eta/R\lesssim L$。
+用 $w$ 替换 $v$ 引入的误差至多为 $|v-w|/\mu\le C_\kappa m\omega$。
+
+\paragraph{把 $m\omega$ 放入权重}
+若把 $m\omega$ 先对空间和频率取上确界，就会用到时间极大函数。
+改取光滑函数 $G$，使 $0\le G'\le1$，在 $[-2\kappa,2\kappa]$ 上 $G'=1$，
+在 $[-4\kappa,4\kappa]$ 外 $G'=0$，$G(-\infty)=0$。定义
+\[
+ \Psi(x,t)=\int_I G\big((t-s)/\tau(x,t)\big)P(s)\,\mathrm ds,
+ \qquad 0\le\Psi\le 8\kappa\delta_0 .
+\]
+取绝对常数 $C_J$ 使第 5 页的通量满足 $|J|\le C_J\mu e$。
+记 $z=(t-s)/\tau$，则
+\begin{equation}
+ \begin{aligned}
+ \Psi_t-C_J\mu|\Psi_x|
+ &\ge m\int_I G'(z)\big(1-|z|(|\tau_t|+C_J\mu|\tau_x|)\big)P(s)\,\mathrm ds\\
+ &\ge \tfrac12 m\omega-C P(t).
+ \end{aligned}
+ \label{q20261217q1:timephase}
+\end{equation}
+确实，先固定 $\kappa$ 使 $4\kappa(C+C_J)\le1/2$，剩下的负项至多为
+$C m\tau P(t)\int_I P\le C P(t)$。以后取
+$W=\exp(-\alpha\Phi-\gamma\Psi)$，两参数均为正。在吸收之前还要保证带权频段比较的主项常数与它们无关。
+
+\qWaveSection{60}{一个波长内的权重比较}
+\paragraph{用差值代替空间导数的上界}
+对 $r=1+\lambda|x-y|$，以 $\Delta$ 表示同一时刻 $y,x$ 两处之差。
+由 \eqref{q20261217q1:adaptosc}、$H_0\ge1/\lambda$ 和 $L\mu\lesssim R$ 有
+\[
+ |\Delta U|\le C_\kappa\delta_0 r\mu(x),\qquad
+ |\Delta v|+|\Delta R|+|\Delta w|\le C_\kappa\delta_0 rR(x).
+\]
+确实，先由 $|\Delta R_0|\le|\Delta v|+L|\Delta U|$ 比较两处的 $R_0$，
+再用 $|w-v|\le C_\kappa\delta_0 R_0$。
+由 $|\Delta\sqrt R|\le|\Delta R|/\sqrt{R(x)}$，
+$\mu,\eta$ 的相对变化也至多为 $C_\kappa\delta_0 r$。
+互换两点就能控制反比。对 $\arctan(U/\eta)$，若
+$|\Delta U|+|\Delta\eta|\le\mu(x)/2$，沿线段的梯度至多为 $2/\mu(x)$，
+否则用角度差至多为 $\pi$。因此 $|\Delta\Phi|\le C_\kappa\delta_0 r$。
+又 $|\Delta\Psi|\le 8\kappa\delta_0$。
+
+\paragraph{带权频段比较}
+取 $A=1$ 或 $A=WD$，令 $b=A\mu$。对第 6 页的 $n$ 及截断 $\chi_2$，
+上面的估计给出
+\[
+ |\Delta b|+|\Delta(b\chi_2)|\le C_{\kappa,\alpha,\gamma}\delta_0 r^{12} b(x).
+\]
+当 $C_\kappa\delta_0 r$ 足够小时，用 $D=R\eta/\mu^2$ 和
+$n=\mu\sqrt{\lambda/R}$ 的相对变化及 $|n\chi_2'(n)|\lesssim1$。
+否则 $b(y)/b(x)\lesssim_{\kappa,\alpha,\gamma} r^3$，因为
+$WD\mu=WR\eta/\mu$，故上式也成立。
+
+在第 6 页的卷积证明中令 $g=b$ 或 $b\chi_2$，用上式得到
+\[
+ \int g|Z|^2\le C\int g|Z'|^2+
+ C_{\kappa,\alpha,\gamma}\delta_0\int b|Z'|^2 .
+\]
+主项只用卷积核的 $L^1$ 范数，误差项用其十二阶绝对矩。
+取 $g=b$，令 $C_{\kappa,\alpha,\gamma}\delta_0\le1$，得 $\int AY\le C\int AX$。
+再取 $g=b\chi_2$，在 $\chi_2\ne0$ 处 $Y\lesssim e$，在 $\chi_2\ne1$ 处 $X\lesssim e$，得
+\[
+ \int AX\le C\int A e+C_{\kappa,\alpha,\gamma}\delta_0\int AY .
+\]
+固定 $\alpha,\gamma$ 后缩小 $\delta_0$，从而
+\begin{equation}
+ \int A(X+Y)\le C_0\int A e,\qquad A=1,\ WD ,
+ \label{q20261217q1:weightedadapt}
+\end{equation}
+其中 $C_0$ 为绝对常数。这里无需在误差项中保留时间极大函数。
+
+\qWaveSection{61}{分别累加各频段的正增量}\label{q20261217q1:sumplus}
+\paragraph{同一段内}
+在 \eqref{q20261217q1:flux} 中，若 $a<\mu/2$，则 $D\gtrsim m$，
+故 $|U(v-w)|\lesssim\mu R\lesssim D\mu^2$。
+否则该项至多为 $C_\kappa m\omega a^2$。
+对含 $Qm$ 的项用 $m|yy_t|+m^2y^2\lesssim\mu e$。
+按第 7 页逐项估计，得到
+\[
+ |e_t-J_x|\le C D(X+Y+e)+C_\kappa Qe+C\mu^{-1/2}|F|\sqrt e .
+\]
+此处 $F$ 是源项。对 $E=\int W e$，分部积分产生 $\int(W_t e-W_xJ)$。利用 \eqref{q20261217q1:timephase}、\eqref{q20261217q1:weightedadapt} 以及
+$\Phi_t-C_J\mu|\Phi_x|\ge D-C_\kappa Q$，得
+\[
+ \begin{aligned}
+ E'&\le(C_1-\alpha)\int WD e+
+     (C_{2,\kappa}(1+\alpha)-\gamma/2)\int W m\omega e\\
+   &\quad +C_{\kappa,\alpha,\gamma}\big((L+P)E+\sqrt E\|F/\sqrt\mu\|_2\big).
+ \end{aligned}
+\]
+先取 $\alpha=C_1+1$，再取 $\gamma=2(C_{2,\kappa}(1+\alpha)+1)$，
+最后选定 $\delta_0$。以后常数均可依赖这些绝对常数。
+
+\paragraph{分频求和}
+令 $y=\Delta_jp$，沿用第 7 至 9 页的下标。
+由上页的 $\mu_j(y)/\mu_j(x)\lesssim1+\lambda_j|x-y|$，
+第 8 页的带权卷积估计不变。低频截断有 $|U_<|\lesssim\mu_j$，
+$|\partial_xp_<|\lesssim\lambda_jP(t)$。高频输入用
+$|U(y)^2-U(x)^2|\le P(t)|x-y|(\mu_j(y)+\mu_j(x))$。
+因此 \eqref{q20261217q1:comm} 右端的 $M$ 可换为 $P(t)$。
+对非负整数 $\ell$ 置
+\[
+ B_j=\int W_j(D_j+m_j\omega_j)e_j,\qquad
+ \qWe_\ell=\sum_j\lambda_j^{2\ell}E_j,\qquad
+ Z_\ell=\sum_j\lambda_j^{2\ell}(E'_j+B_j)_+ .
+\]
+如第 9 页，用 Cauchy--Schwarz 不等式配对
+$\lambda_j^\ell\sqrt{E_j}$ 和平移 $k-j$ 位的同一序列，
+再对 $2^{-(k-j)(\ell+1/2)}$ 求和，得到
+\begin{equation}
+ Z_\ell(t)\le C_\ell (L+P(t))\qWe_\ell(t),\qquad
+ \int_I\frac{\sum_j\lambda_j^{2\ell}(E'_j)_+}{\qWe_\ell(t)}\,\mathrm dt\le C_\ell .
+ \label{q20261217q1:allbands}
+\end{equation}
+零分母处商取零。这里 $\int_I(L+P)\le4+\delta_0$，与峰值的高度无关。
+设 $u$ 为本段左端。由 $\qWe_\ell(t)\le\qWe_\ell(u)+\int_u^t Z_\ell$
+和 Grönwall 不等式，$\int_I Z_\ell\le C_\ell\qWe_\ell(u)$。
+用 $|E'_j|+B_j\le 3(E'_j+B_j)_+-2E'_j$，即得
+\[
+ \sup_I \qWe_\ell+\sum_j\lambda_j^{2\ell}\int_I(|E'_j|+B_j)
+ \le C_\ell\qWe_\ell(u) .
+\]
+可先对有限个频段积分，再对非负项取单调极限。第 9 页的高低频估计保证每个光滑解的级数有界。
+
+\qWaveSection{62}{相邻时段上的能量传递}\label{q20261217q1:sumtransfer}
+\paragraph{在交界时刻比较}
+令 $L_i=4/h_i$，在 $I_i$ 上把 $E_j$ 除以 $L_i$，记作 $A_j$，
+$\mathcal B_\ell=\sum_j\lambda_j^{2\ell}A_j$。交界处各有左右两个值，取右连续约定，末端取左极限。
+由 \eqref{q20261217q1:weightedadapt} 对 $A=1$ 的估计和 $W\asymp1$，
+记 $b_j=a+\sqrt{|v|/\lambda_j}$，则
+\[
+ A_j\asymp\int\left(
+ \frac{|\Delta_j v_x|^2}{L_i b_j+L_i^2/\lambda_j}
+ +\lambda_j^2\left(\frac{b_j}{L_i}+\frac1{\lambda_j}\right)|\Delta_j p|^2\right)\mathrm dx .
+\]
+这是因为 $\mu_j\asymp b_j+L_i/\lambda_j$，且 $\int Y\lesssim\int X$。
+在交界时刻 $s_i=\inf I_i$，两侧的 $b_j$ 完全相同。若 $r_i=h_i/h_{i-1}$，则
+\[
+ A_j(s_i+)\le C\max(1,r_i^2)A_j(s_i-) .
+\]
+空间项的系数比至多为 $\max(1,r_i)$，时间项的系数比至多为 $\max(1,r_i^2)$。
+因此当时段缩短时，上界与时长比无关。
+
+\paragraph{计入全部跳跃和总变差}
+记 $\operatorname{Var} A_j$ 为 $[0,S]$ 上的总变差，包含交界处跳跃。
+逐段用上页最后一式，每次乘 $C_\ell\max(1,r_i^2)$，
+跳跃的绝对值至多为两侧之和。于是
+\begin{equation}
+ \boxed{\displaystyle
+ \sup_{[0,S]}\mathcal B_\ell+
+ \sum_j\lambda_j^{2\ell}\left(\operatorname{Var} A_j+
+   \sum_i\frac1{L_i}\int_{I_i} B_j\,\mathrm dt\right)
+ \le C_\ell^{N}\prod_{i=2}^N\max(1,r_i^2)\,\mathcal B_\ell(0).}
+ \label{q20261217q1:bandvariation}
+\end{equation}
+这里各段相加产生的 $N$ 可吸收到 $C_\ell^{N}$。
+初始时 $v=v_x=0$，且 $L_1^{-1}\le T/4$，故
+$\mathcal B_\ell(0)\le C_{\ell,f,T}$，不需要第一段时长的下界。
+
+\paragraph{回到原来的导数}
+上面的比较给出 $\sum_j\lambda_j^{2\ell+1}\|\Delta_jp\|_2^2\lesssim\mathcal B_\ell$。
+由第 9 页的支集界和 $\|p\|_2^2\lesssim_{f,T}\qWh$，
+对每个整数 $k\ge0$ 有
+\[
+ \sup_{[0,S]}\|U\|_{H^{k+2}}\le C_{k,f,T}\exp(C_k\mathcal A(S)).
+\]
+实际上用 $\ell=0,k+1$ 即可，$U$ 本身用支集上的 Poincaré 不等式。
+将 $v_t=(U^2+\varepsilon^2)U_{xx}$ 从零积分，按乘积法则也得到 $\|v\|_{H^k}$ 的同类界。
+取足够高阶，由一维 Sobolev 嵌入直接积分 $2a|v|g^2$ 及 $e_0^{5/4}$，
+即得 \eqref{q20261217q1:timegain} 的第二行。
+
+\qWaveSection{63}{用斜率积分估计累计增长}\label{q20261217q1:sumend}
+\paragraph{消去时长比}
+令 $\mathcal A_i=i+\sum_{l=2}^i\log^+r_l$。
+第 63 页的证明在前 $i$ 段上直接给出
+\[
+ \log(2+\sup_{I_i} P)\le C_{f,T}\mathcal A_i .
+\]
+这里使用原来的分段和权重，无需重新划分。若 $N\ge2$，每段的斜率积分至少为
+$\delta_0/2$，所以当 $i<N$ 时
+\[
+ \log^+\frac{h_{i+1}}{h_i}\le
+ \log\!\left(1+\frac{2T}{\delta_0}\sup_{I_i}P\right)\le C_{f,T}\mathcal A_i .
+\]
+因此 $\mathcal A_{i+1}\le C_{f,T}\mathcal A_i$。由 $\mathcal A_1=1$ 和
+$N\le1+2B(S)/\delta_0$ 得到 $\mathcal A(S)\le C_{f,T}\exp(C_{f,T} B(S))$。
+
+\paragraph{对所有区间一起求和}
+为减小上式的指数损失，还可保留斜率的平方积分。
+当 $N\ge2$ 时，由 Cauchy--Schwarz 不等式，
+\[
+ \frac1{h_i}\le\frac4{\delta_0^2}\int_{I_i}P^2,
+ \qquad
+ \sum_{i=2}^N\sqrt{r_i}\le
+ \left(\sum_{i=2}^N h_i\right)^{1/2}
+ \left(\sum_{i=1}^{N-1}h_i^{-1}\right)^{1/2}
+ \le\frac2{\delta_0}\left(S\int_0^S P^2\right)^{1/2}.
+\]
+因 $\log^+ r_i\le 2\log(1+\sqrt{r_i})$，用对数的凹性得到
+$\mathcal A(S)\le C N\log(2+S\int_0^S P^2/N^2)$。当 $N=1$ 时也成立。
+
+按第 9 页分割 $p(t)$，高频尾部用上页的 $H^3$ 界，
+把分界频率取为 $2^{\lceil C_{f,T}\mathcal A(S)\rceil}$ 即得
+\[
+ P(t)^2\le C_{f,T}(1+\mathcal A(S)\qWh(t)).
+\]
+置 $z=\mathcal A(S)/N\ge1$，$b=S\int_0^S\qWh/N$。
+代回对数界得到 $z\le C_{f,T}\log(2+zb)$。
+用 $\log(2+zb)\le\log z+\log(2+b)$ 吸收 $\log z$，即得
+\eqref{q20261217q1:timegain} 的最后一项。
+
+\paragraph{估计范围}
+式 \eqref{q20261217q1:bandvariation} 计入了每个时段内的全部穿零以及段间跳跃。
+若各段依次缩短，上界中的乘积就是一。一般情形下，式 \eqref{q20261217q1:timegain}
+的常数仍与 $\varepsilon$ 和穿零次数无关。
+
+用式 \eqref{q20261217q1:anyfixed} 的第一步，在 $0\le\varepsilon\le\varepsilon_1(f,T)$ 时，
+令 $P_{\rm late}(t)=\sup\{|p(x,t)|:(x,t)\notin\Omega_1'\}$，空截面取零。
+因 $P\le C_{f,T}+P_{\rm late}$，还有
+\[
+ X_k(S)\le C_{k,f,T}\exp\!\left(C_{f,T}\int_0^S P_{\rm late}(t)\,\mathrm dt\right).
+\]
+尚未从 $f,T$ 控制首次穿零延长段以后的这项积分或整个 $Y_{5/2}$，一维整体光滑性仍未解决。
 \end{problemnote}
