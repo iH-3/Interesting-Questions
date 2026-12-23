@@ -11,7 +11,7 @@
 \paragraph{一维情形}
 当 $n=1$ 时，本文尚未判定整体光滑解是否总存在。对局部解的构造无需假设 $f$ 有固定符号，也无需限制其零点的阶数。对非零初值，第~\pageref{q20261217q1:life} 页的式 \eqref{q20261217q1:uniformlife}
 给出了只用初始斜率的存在时间下界 $21/(20\|f'\|_\infty)$。
-第~\pageref{q20261217q1:late} 至 \pageref{q20261217q1:repeat} 页估计任意有限时限内各点首次及随后固定次数穿零前的导数。第~\pageref{q20261217q1:sumtime} 至 \pageref{q20261217q1:sumend} 页估计反复穿零时各频段的累计增能，上界仍含斜率的时间积分。
+第~\pageref{q20261217q1:late} 至 \pageref{q20261217q1:repeat} 页估计任意有限时限内各点首次及随后固定次数穿零前的导数。第~\pageref{q20261217q1:sumtime} 至 \pageref{q20261217q1:sumend} 页估计反复穿零时各频段的累计增能，上界仍含斜率的时间积分。第~\pageref{q20261217q1:pairnew} 至 \pageref{q20261217q1:pairend} 页比较穿零前后的斜率，估计增能一侧的增长。第~\pageref{q20261217q1:incone} 至 \pageref{q20261217q1:inend} 页估计减能一侧的斜率和曲率。
 
 \paragraph{任意维数的局部光滑解}
 令 $U=fV$，引入标量 $P$ 和向量 $Q$，求解
@@ -3336,4 +3336,701 @@ $\mathcal A(S)\le C N\log(2+S\int_0^S P^2/N^2)$。当 $N=1$ 时也成立。
  X_k(S)\le C_{k,f,T}\exp\!\left(C_{f,T}\int_0^S P_{\rm late}(t)\,\mathrm dt\right).
 \]
 尚未从 $f,T$ 控制首次穿零延长段以后的这项积分或整个 $Y_{5/2}$，一维整体光滑性仍未解决。
+
+\qWaveSection{64}{从减能一侧估计增能一侧的斜率}\label{q20261217q1:pairnew}
+\paragraph{还缺哪些估计}
+式 \eqref{q20261217q1:raw} 的能量源项是 $2Uv g^2$。
+在快速穿零区，能用入射时的损失控制增能。对区外，式 \eqref{q20261217q1:purecurv}
+用 $Y_{5/2}$ 控制总变差，但将同一估计用于更高次能量会引入 $Y_3$。
+即使只看斜率，第 41 页的缩放也说明仅用空间插值不够。
+
+对每个固定的穿零次数，\eqref{q20261217q1:anyfixed} 已从初值估计了导数。
+逐次使用它，穿零速度的下界和过零后的时间长度都可能变小。
+式 \eqref{q20261217q1:bandvariation} 改按斜率积分分段，仍需估计整个时段内各段的合计增长。
+以下直接处理 $Uv>0$ 一侧，包括零点刚出现时的增能。
+
+\paragraph{两侧的定量比较}
+在 \eqref{q20261217q1:reg} 的任一光滑时段 $[0,S]$ 上，取 $0<S\le T$，$0\le\varepsilon\le1$。记
+\[
+ M_-=1+\sup\{|p(x,t)|:0\le t\le S,\ U(x,t)v(x,t)\le0\} .
+\]
+包含零点和时间驻点。以下简记 $M=M_-$，与第 2 页的全时段最大值区分。
+存在绝对常数 $c>0$ 和 $K>1$。对任一零点 $(x_*,t_*)$，若
+$V_*=|v(x_*,t_*)|> K\varepsilon M$，则对
+$0\le d\le c/M$ 且 $t_*+d\le S$，有
+\begin{equation}
+ \boxed{\begin{aligned}
+ |p(x_*,t_*+d)|&\le M\big(3+C M^2d(d+\varepsilon/V_*)\big)\le4M,\\
+ |v(x_*,t_*+d)-v(x_*,t_*)|&\le C M(d+\varepsilon/V_*)V_*\le V_*/2 .
+ \end{aligned}}
+ \label{q20261217q1:pairthrough}
+\end{equation}
+原方程在 $f\ne0$ 处的每次穿零都适用。延长时间只用减能一侧的斜率，
+不需要入射二阶导数界或 $V_*$ 的统一正下界。
+第~\pageref{q20261217q1:pairmean} 页给出原方程保留符号的平均公式。
+
+对整个时空带，包括 $V_*\le K\varepsilon M$ 的零点及其后续演化，有
+\begin{equation}
+ \sup_{\mathbb R\times[0,S]} (a+|v|+|p|)\le C_{f,T}M\exp(CMT).
+ \label{q20261217q1:pairfull}
+\end{equation}
+常数不依赖穿零次数。右端的 $M$ 尚无只依赖初值和时限的上界。
+
+\qWaveSection{65}{只用入射斜率确定零点曲线}
+\paragraph{在一个零点附近缩放}
+对 \eqref{q20261217q1:pairthrough} 中的零点，令 $e=\operatorname{sgn}v(x_*,t_*)$，置
+\[
+ x=x_*+V_* M^{-2}y,\quad t=t_*+M^{-1}s,\qquad
+ u(y,s)=e M U(x,t)/V_*,\quad \eta=\varepsilon M/V_* .
+\]
+于是 $u_{ss}=(u^2+\eta^2)u_{yy}$，$u(0,0)=0$，$u_s(0,0)=1$，
+在 $u u_s\le0$ 处 $|u_y|\le1$。令 $h=Md>0$。以下 $h,\eta$ 都小于充分小的绝对常数。
+在 $s=0$ 以前至少还有一个单位的时间。事实上第 49 页在 $t\le T_1$ 时有
+$|v|\le C\|f'\|_\infty a$。取 $K>C$，所选零点必有 $t_*>T_1$，故 $Mt_*>1$。
+
+令 $D=100h(h+\eta)$。从原点延伸零点图像 $s=\tau(y)$，记
+$V(y)=u_s(y,\tau(y))$。先限于 $|y|\le D,\ 1/2\le V\le2$。
+因为 $\tau'=-u_y/V$，有 $|\tau'|\le2$，$|\tau|\le2D<h/10$。
+下证图像可延至整个 $[-D,D]$，且
+\begin{equation}
+ |V(y)-1|\le C(h+\eta).
+ \label{q20261217q1:pairtrace}
+\end{equation}
+
+\paragraph{从图像向过去走}
+将时间反向并把解变号，即取 $w(y,s)=-u(y,-s)$，其初始图像为 $s=-\tau(y)$。
+记 $b=\sqrt{w^2+\eta^2}$，$P=w_y$，$R_\pm=w_s\pm bP$。
+沿速度 $\mp b$ 的特征，在 $w>0$ 时
+\[
+ \dot w=R_\mp,\qquad \dot R_\pm=\pm(w/b)P R_\mp .
+\]
+从任一图像点出发，$R_\pm=V+O(\eta)$，故先有 $w>0,w_s>0$，从而 $|P|\le1$。
+沿本族用 $|R_\mp-R_\pm|\le2b$、$b\le\eta+w$ 积分。
+以 $r$ 记走过的时间，得到 $w\le Cr$、$|R_\pm-V|+|w_s-V|\le C(r+\eta)$。
+故直到 $r=1000h$ 都有 $1/4\le\dot w\le3$，$w_s>0$。
+这里 $h$ 足够小，且这些曲线都位于已有时段内。
+
+从图像上任意两点相向发出的两条线必在这段时间内相交。
+两线出发时间之差至多为水平间距的两倍，先出发的线在此期间走过不到间距的一半。
+两线都出发后，速率各至少为已走时间的四分之一和 $\eta$ 二者的较大值，
+足以走完 $2D$。在交点比较两条线上的 $w_s$，取一点为原点便得
+\eqref{q20261217q1:pairtrace}。因而 $V$ 不会触及 $1/2,2$。
+图像时间又严格在已有时段内，隐函数定理给出所需延伸。
+
+\qWaveSection{66}{用同一对零点标记两侧的相遇}
+\paragraph{向前的区域}
+在缩放后的坐标中取
+\[
+ \mathcal D=\{(y,s):\tau(y)\le s\le h,\quad
+             |y|\le D-10(h+\eta)(s-s_0)\},\qquad s_0=\min_{[-D,D]}\tau .
+\]
+其中包含 $(0,h)$。先在此区域内暂设 $|u_y|\le5,\ |u_s-1|\le1/2$。
+在图像上已有严格余量。竖直积分得图像上方 $0<u\le2h$，
+所以特征速率小于 $10(h+\eta)$。从任一点向过去走，两族都留在侧边之内，
+且 $s-\tau(y(s))$ 对 $s$ 的导数至少为 $1/2$。因而恰好各遇图像一次。
+
+\paragraph{两侧取相同的标号}
+令 $w^+(y,s)=u(y,s),\ w^-(y,s)=-u(y,-s)$。下文上标表示图像两侧，
+下标 $\pm$ 标记特征族。两组都从值为零、时间导数为 $V$ 的图像出发。
+在图像上取递增标号
+\[
+ \xi(y)=\int_0^y V(z)\big(1-\eta^2\tau'(z)^2\big)\,\mathrm dz .
+\]
+这两个因子的乘积在两侧相同，且上下有绝对正界。
+设 $l<r$，从 $l$ 向右、从 $r$ 向左发出的特征交于 $(X(l,r),T(l,r))$，
+两侧分别计算，暂略上标。
+正侧取 $\mathcal D$ 中任一点所给的标号对，负侧的相遇已由上页保证。
+其子区间 $[l',r']\subset[l,r]$ 对应的交点也都存在。
+这是因为同族特征有序，图像与两族横截，内侧两线最迟在外侧两线相遇时已相交。
+正侧的这些交点均在所选交点的过去区域内。
+
+\paragraph{标号的导数}
+记 $w=w^\pm$，$b,P,R_\pm$ 按上页定义，$A=X_l,\ B=X_r$。
+因为固定 $l$ 沿右行线，固定 $r$ 沿左行线，
+\[
+ T_l=-A/b,\qquad T_r=B/b,\qquad A\asymp1,\quad B\asymp1 .
+\]
+事实上，右行流在固定时刻对 $l$ 求导，初值为
+$(1-b(\pm\tau'))/\xi'$，这里 $\pm$ 取图像的符号。
+演化因子为 $\exp(\int b_y\,\mathrm ds)$，而 $|b_y|\le5$。
+在交点处该导数为 $X_l-bT_l=2A$。左行线同理。
+当 $\eta=0$ 时在各自正值一侧用 $b=w$ 将流延至图像，交点的求导只在 $l<r$ 处进行。
+
+\qWaveSection{67}{两侧特征间距的二次误差}\label{q20261217q1:pairarea}
+\paragraph{混合导数中的抵消}
+在两侧的交点上分别计算
+\[
+ H(l,r)=2\int_0^{w(X,T)}\sqrt{z^2+\eta^2}\,\mathrm dz,\quad
+ C_b=w/b,\qquad s_1=r-l .
+\]
+原方程对应 $H=w^2$。由 $T_l=-A/b$ 和 $T_r=B/b$ 得
+\[
+ H_l=-2A R_-,\qquad H_r=2B R_+ .
+\]
+在对角线上两者的极限是 $-1,1$。例如图像为 $s=\sigma\tau(y)$ 时，
+$2A=(1-\sigma\eta\tau')/\xi'$，$R_-=V(1+\sigma\eta\tau')$，
+两者的乘积正好为一。这解释了标号中 $1-\eta^2\tau'^2$ 的选择。
+
+沿右行线对 $2A$ 使用流导数的方程，得 $A_r=C_b PAB/b$。
+又 $(R_-)_r=-C_b P R_+ B/b$。代入 $H_l$ 的导数，
+含 $w_s$ 的两项抵消，得到
+\begin{equation}
+ H_{lr}=4C_b P^2 A B,\qquad
+ H(l,r)=s_1-\int_l^r\!\int_i^r 4C_b P^2 A B(i,j)\,\mathrm dj\,\mathrm di .
+ \label{q20261217q1:pairmixed}
+\end{equation}
+右式中整个被积函数在 $(i,j)$ 取值。
+第一式在对角线外成立，右端有界，故可积分到对角线。特别地，两侧均有
+\[
+ 0\le s_1-H\le C s_1^2,\qquad
+ |H_l+1|+|H_r-1|\le C s_1 .
+\]
+这里 $s_1\le C D$。即使 $V'$ 很大，误差中也没有它的上界。
+
+\paragraph{把两个系数同时换为标号差的函数}
+对 $H>0$ 记 $b(H)=\sqrt{w^2+\eta^2}$，其中 $w$ 由定义 $H$ 的积分反解。令
+\[
+ k(H)=\tfrac12(\log b(H))'=\frac{w}{4b^3},\qquad b_1=b(s_1).
+\]
+由 $H\le2wb\le2b^2$ 及 $\mathrm dw/\mathrm dH=1/(2b)$ 得
+$0\le k(H)\lesssim H^{-1}$，$|k'(H)|\lesssim H^{-2}$。
+对 $\partial_+=-\partial_l,\ \partial_-=\partial_r$，上面的误差界给出
+\begin{equation}
+ |b(H)/b_1-1|\le C s_1,\qquad
+ |k(H)\partial_\pm H-k(s_1)|\le C .
+ \label{q20261217q1:paircoefficient}
+\end{equation}
+这两个界对 $\eta\downarrow0$ 一致。第二式的误差有界，虽然被相减的两项在
+$\eta=0$ 时都具有 $1/(4s_1)$ 的主项。
+
+\qWaveSection{68}{两族斜率的共同估计}
+\paragraph{先配对再取上确界}
+在两侧分别沿速度 $\mp b$ 使用第 66 页的方程和 $H$ 的一阶导数，得到
+\[
+ \partial_\pm R_\pm=k(H)(\partial_\pm H)(R_\pm-R_\mp).
+\]
+例如 $-\partial_l R_+=C_b P R_- A/b$，且 $-H_l=2A R_-$。
+因 $|R_+-R_-|=2b|P|\le10b$，由 \eqref{q20261217q1:paircoefficient}，
+将系数换成 $k(s_1)$ 引入的误差至多为 $Cb_1$。
+令
+\[
+ D_+=\frac{R_+^+-R_+^-}{2b_1},\qquad
+ D_-=-\frac{R_-^+-R_-^-}{2b_1}.
+\]
+注意 $\partial_\pm s_1=1$ 且 $b_1'/b_1=2k(s_1)$。两式相减得到
+\begin{equation}
+ \partial_\pm D_\pm=k(s_1)(D_\mp-D_\pm)+E_\pm,\qquad |E_\pm|\le C .
+ \label{q20261217q1:paircoop}
+\end{equation}
+这里的系数非负，所以在绝对值最大的那一族上，这一项只会阻止增长。
+
+\paragraph{对角线的值}
+记 $p_0(\xi(y))=u_y(y,\tau(y))$。当 $\eta>0$ 时直接代入，
+$D_+(l,l)=D_-(l,l)=p_0(l)$。当 $\eta=0$ 时，
+$b_1=\sqrt{s_1}$，由 $A,B\asymp1$ 及 $T_r=B/b$，交点离标号 $l$ 的出发点
+在空间上为 $O(s_1)$，在时间上为 $O(\sqrt{s_1})$。
+因 $w_{ss}=0$ 在图像上成立，两侧的 $w_s$ 均为 $V(\xi^{-1}(l))+O(s_1)$。
+这里只对当前光滑解取极限。由 $b(H)/b_1\to1$ 和两侧图像上的空间导数
+分别为 $p_0,-p_0$，仍得到同一对角值。
+
+\paragraph{完成延伸}
+在每个标号三角形中，从 $s_1=\nu>0$ 用斜率为 $C$ 的线性函数同时比较
+$\pm D_+,\pm D_-$，再令 $\nu\downarrow0$，得 $|D_\pm|\le1+C s_1$。
+记 $P^\pm=w_y^\pm(X^\pm,T^\pm)$，则
+\[
+ D_++D_-=(b(H^+)P^+-b(H^-)P^-)/b_1 .
+\]
+负侧 $|P^-|\le1$，故 $|P^+|\le3+C s_1$。
+正侧沿特征积分第 66 页的方程，用暂设的 $|P^+|\le5$ 及
+\eqref{q20261217q1:pairtrace} 得 $|u_s-1|\le C(h+\eta)$。
+两项均严格改进第 67 页的暂设，故由连续性覆盖整个 $\mathcal D$。
+代入 $s_1\le Ch(h+\eta)$，恢复原尺度即得 \eqref{q20261217q1:pairthrough}。
+
+\qWaveSection{69}{原方程过零前后斜率的平均公式}\label{q20261217q1:pairmean}
+\paragraph{保留零点曲线上斜率的符号}
+现在 $\eta=0$，继续使用第 66 至 69 页的缩放。取同一标号对 $l<r$，
+置 $z=(l+r)/2,\ s_1=r-l$。两交点在原来的 $(y,s)$ 坐标中分别为
+$(X^+,T^+)$ 和 $(X^-,-T^-)$。定义概率测度
+\[
+ \mathrm d\mu(b)=c_0(1-b^2)^{-3/4}\,\mathrm db,\qquad
+ c_0^{-1}=\int_{-1}^1(1-b^2)^{-3/4}\,\mathrm db .
+\]
+则有
+\begin{equation}
+ \left|\frac{u_y(X^+,T^+)+u_y(X^-,-T^-)}{2}
+  -\int_{-1}^1 p_0(z+s_1 b/2)\,\mathrm d\mu(b)\right|\le C s_1 .
+ \label{q20261217q1:pairaverage}
+\end{equation}
+注意这里两侧都是原来的 $u_y$。负侧时间和解都变了号，所以 $P^-=-u_y(X^-,-T^-)$。
+取均值的区间正是 $[l,r]$，无须估计曲线斜率的空间导数。
+
+\paragraph{求出平均核}
+有 $k(s_1)=1/(4s_1)$，$\partial_\pm=\partial_{s_1}\mp\tfrac12\partial_z$。
+对 \eqref{q20261217q1:paircoop} 去掉 $E_\pm$，用相同的对角值。
+其解可写成 $D_\pm^0=J\pm L$，其中
+\[
+ J=\int_{-1}^1 p_0(z+s_1 b/2)\,\mathrm d\mu(b),\qquad
+ L=\int_{-1}^1 b\,p_0(z+s_1 b/2)\,\mathrm d\mu(b).
+\]
+确实，$J_{s_1}=L_z/2$。又
+\[
+ L_{s_1}-J_z/2=-\frac{c_0}{s_1}
+  \int_{-1}^1(1-b^2)^{1/4}\partial_b\big(p_0(z+s_1 b/2)\big)\,\mathrm db
+ =-\frac{L}{2s_1}.
+\]
+分部积分时端点项为零。且 $J(z,0)=p_0(z),\ L(z,0)=0$。
+对 $D_\pm-D_\pm^0$ 作上页的比较得 $|D_\pm-D_\pm^0|\le C s_1$。
+由 \eqref{q20261217q1:paircoefficient} 及 $|P^\pm|\le5$ 得 \eqref{q20261217q1:pairaverage}。
+
+\paragraph{在原坐标中的误差}
+若正侧交点取 $(0,h)$，恢复尺度后，上式给出两个物理斜率的平均值与
+零点曲线上物理斜率的加权平均之差至多为 $CM^3 d^2$。
+该界不含零点速度的倒数。特别地，曲线上正负斜率在这个平均中可以抵消。
+
+\qWaveSection{70}{增能区域内的速度与振幅}\label{q20261217q1:pairgrowth}
+\paragraph{暂时保留最大波速}
+回到原坐标。记 $A(t)=\sup_{y,0\le s\le t}a(y,s)$。
+以下在 $U\ne0$ 的区域按符号 $\sigma=\operatorname{sgn}U$ 置
+\[
+ u=\sigma U,\quad r_\pm=\sigma(v\pm ap),\qquad
+ (\partial_t\mp a\partial_x)r_\pm=\pm (u/a)u_xr_\mp .
+\]
+称 $V_*>K\varepsilon M$ 的零点为高速零点。
+由第 66 页向过去走的估计，在每个这样的零点之前沿特征走 $c/M$，
+有 $|U|\ge c V_*/(4M)$。因此
+\[
+ V_*\le C M A(t_*) .
+\]
+把每个高速零点后同一竖直线上长 $c/M$ 的时段称为延长段，末端截在 $S$。
+由 \eqref{q20261217q1:pairthrough}，延长段内 $|p|\le4M$，$V_*/2\le |v|\le2V_*$，
+速度方向不变。因而同一竖直线上不同的延长段不重叠。未被截短的末端有
+$a\ge cV_*/(2M)$。
+
+\paragraph{离开延长段以后}
+在 $Uv>0$ 且不在延长段内部的点，以下证明
+\begin{equation}
+ \frac{|v|}{a}+|p|\le C M\sqrt{A(t)/a(x,t)} .
+ \label{q20261217q1:pairpositive}
+\end{equation}
+这里若延长段在 $S$ 被截短，截点仍按段内处理。由于
+\[
+ (\partial_t\mp a\partial_x)\frac{r_\pm}{\sqrt a}
+     =-\frac{u\,r_\mp^2}{2a^{5/2}}\le0 ,
+\]
+只需沿各族回到这个区域的边界，验证 $r_\pm/\sqrt a\le C M\sqrt{A(t)}$。
+在 $v=0$ 处用 $|p|\le M$，在低速零点处用 $|v|\le K\varepsilon M$ 和 $a=\varepsilon$。
+完整延长段的末端已有 $a\ge cV_*/(2M)$ 和 $|p|\le4M$。
+
+为核对其他边界，延长段内部由 $V_*>K\varepsilon M$ 和
+$0<t-t_*<c/M$ 确定，在时空中为开集。取趋向其边界的段内点并取起始时刻的收敛子列。
+若极限零点仍为高速零点，隐函数定理表明极限只能落在起点或末端。
+高速起点附近 $Uv>0$ 的一侧已全在段内。若极限速度等于 $K\varepsilon M$，
+则 $|v|\le2K\varepsilon M$ 且 $|p|\le4M$，也满足所需的界。
+当 $\varepsilon=0$ 时，$f=0$ 处是静止特征，其他特征在光滑时段内不能碰到它。
+故可在 $f\ne0$ 的分支内回溯，此时每个零点都是高速零点。
+最后用 $\max(r_+,r_-)=|v|+a|p|$ 得到 \eqref{q20261217q1:pairpositive}。
+
+\qWaveSection{71}{跨越零点的下界}
+\paragraph{振幅的上界}
+由 \eqref{q20261217q1:pairpositive} 和延长段内的速度界，在 $Uv>0$ 处
+$|v|\le C M A(t)$。在 $Uv\le0$ 处波速几乎处处不增加。沿竖直线积分再取上确界，
+\begin{equation}
+ A(t)\le A(0)+C M\int_0^t A(s)\,\mathrm ds\le A(0)e^{CMt}.
+ \label{q20261217q1:pairamp}
+\end{equation}
+在 $Uv<0$ 处也有 $|v|\le C M A(t)$。
+固定终点，若 $|v|>C_0 M A(t)$，沿速度 $-a$ 回溯，保持 $Uv<0$ 时有
+$|r_+-\sigma v|\le M A(t)$，$|\dot r_+|\le M(|r_+|+2MA(t))$。
+当 $C_0$ 足够大，在长度为 $8/(C_0M)$ 的回溯中，
+$r_-$ 始终小于 $-C_0 M A(t)/4$。这是因为 $r_+$ 的变化至多为
+$(e^{8/C_0}-1)(|r_+(x,t)|+2MA(t))$，且 $|r_+-r_-|\le2MA(t)$。
+因 $\dot u=r_-$，向过去 $u$ 增大，故不能先离开减能区，也不能碰到零初速度的初始线。
+走完这段时间后 $u>A(t)$，矛盾。零点的速度已由上页控制。
+
+\paragraph{用速度保护小波速处的下界}
+取第 43 页足够小的 $\rho$，当 $\varepsilon\le\rho$ 时，
+$|f|\le2\rho$ 处可用 \eqref{q20261217q1:collar}，在 $|f|=2\rho$ 上 $a\ge\rho$。
+对 $|f|\ge2\rho$ 需要的是延长段以外的下界。
+在这个闭区域内定义正函数 $J$。先放入两项 $a,K\varepsilon$，再按下表加入一项，
+取所列各项的最大值。
+\[
+ \begin{array}{c|c}
+ \text{所在位置}&\text{加入的项}\\ \hline
+ Uv<0& -r_+/(2M)\\
+ U=0& \operatorname{sgn}(v)(v+ap)/(2M)\\
+ \text{高速零点之后的延长段}& (V_*/M)\exp(-L M(t-t_*))\\
+ \text{其他位置}&0
+ \end{array}
+\]
+零点本身按第二行。取绝对常数 $L$ 使 $e^{-Lc}<c/4$。
+在完整延长段的末端，第三行已经小于 $a$。
+在高速零点处，第二行等于减能一侧附加项的极限，且不大于 $V_*/M$。
+在低速零点处，第二行被 $K\varepsilon$ 控制。
+在 $\varepsilon=0$ 时，当前区域中 $U=v=0$ 不可能发生。
+
+\qWaveSection{72}{在整个时段控制增能一侧}\label{q20261217q1:pairend}
+\paragraph{下界的传播}
+上页的 $J$ 下半连续。事实上，在 $v=0,\ U\ne0$ 处 $|p|\le M$，
+第一行在附近被 $a$ 控制。高速零点处只允许向未来跳高。
+延长段的侧边若来自速度阈值 $V_*=K\varepsilon M$，则第三行的极限不超过
+$K\varepsilon$。这已包括第 71 页所列的所有边界情形。
+
+取充分大的绝对常数 $C$。在 $t>0,\ |f|>2\rho$ 的每一点都能向过去走一小段，
+使 $e^{CMt}J$ 严格变小。
+在 $Uv<0$ 处沿速度 $-a$ 走。因 $|p|\le M$，
+$|r_+|+|r_-|\le C_1 M J$。于是
+\[
+ |(\partial_t-a\partial_x)a|\le C_1M J,\qquad
+ |(\partial_t-a\partial_x)(r_+/(2M))|\le C_1 M J .
+\]
+故沿线 $|\dot J|\le C_1 M J$ 几乎处处成立。
+在高速零点处也可这样向过去走，因为 $|v|>K\varepsilon M$ 且 $|p|\le M$，
+沿线 $v-ap$ 与 $v$ 同号，过去一侧为减能区。
+
+在 $Uv>0$ 处竖直向过去走即可，$a$ 向过去不增加，第三行的增长率至多为 $LM$。
+在 $v=0,\ U\ne0$ 处竖直回溯，$a_t=0$ 给出同一严格比较。
+在低速零点处 $J=K\varepsilon$，此时 $\varepsilon>0$。
+附近的第一行被 $K\varepsilon$ 控制，竖直线紧靠零点的过去也不会处在延长段内，
+因为段内 $v$ 同号且 $|U|$ 递增。因此竖直回溯仍成立。
+
+在紧集上取最小值，它只能落在初始线或 $|f|=2\rho$ 的边界上。因此
+\[
+ J(x,t)\ge\rho e^{-CMt}.
+\]
+在 $Uv>0$ 且延长段以外，$J=\max(a,K\varepsilon)\le K a$，这就给出了
+\eqref{q20261217q1:pairpositive} 所需的下界。当 $\varepsilon>\rho$ 时直接用 $a\ge\rho$。
+
+\paragraph{合并估计}
+对 $|f|\le2\rho,\ \varepsilon\le\rho$ 用 \eqref{q20261217q1:collar}，在其余区域合并
+\eqref{q20261217q1:pairthrough}、\eqref{q20261217q1:pairpositive} 和 \eqref{q20261217q1:pairamp}，
+得到 \eqref{q20261217q1:pairfull}。于是由第 2 页的高阶估计和第 57 页 $\mathcal G$ 的定义，
+\begin{equation}
+ X_k(S)\le C_{k,f,T} M_-\exp(C M_-T).
+ \label{q20261217q1:paircost}
+\end{equation}
+第 64 页保留晚期斜率的时间积分。这里保留的是减能一侧及其边界上的最大斜率，
+已直接估计另一侧的增长。尚未从一般初值控制前者中的时间积分或这里的 $M_-$。
+
+\qWaveSection{73}{减能期间的斜率和曲率}\label{q20261217q1:incone}
+\paragraph{入射数据}
+再直接估计 $Uv<0$ 一侧。取解中的任一过去特征三角形，两侧为特征，
+底边为 $|U|=B$ 的类空图像，即图像 $t=\tau(x)$ 满足 $a|\tau'|<1$。
+取 $B\ge\varepsilon,\ B>0$。设底边至顶点以前 $U$ 严格同号，允许顶点为零。
+按该符号置 $u=\pm U/B>0$，用 $B^2/V$ 和 $B/V$ 作空间、时间单位，其中 $V>0$。
+从本页起另取记号，仍用 $x,t$ 表示新坐标，记
+\[
+ \eta=\varepsilon/B,\quad b=\sqrt{u^2+\eta^2},\quad
+ P=u_x,\quad q=u_{xt},\quad g=u_{xx},\quad
+ R_\pm=-(u_t\pm bP),\quad Z_\pm=q\pm bg .
+\]
+假设在底边 $u=1$ 上 $1\le R_\pm\le K$，$K$ 是任意给定的有限常数。
+也就是说，两族对 $|U|$ 的下降速率都在 $[V,KV]$ 内。
+令 $\Delta$ 为底边上两族 $R_\pm$ 合在一起的极差，$Q$ 为底边上 $|Z_\pm|$ 的最大值。
+原方程每个横截零点的过去都含有这样的三角形。
+取 $V$ 为该点穿零速度的一半，再由连续性在两条侧特征上回到充分小的 $B>0$，
+就可取 $K=3$。这里没有给出所有零点共用的 $B$。
+
+\paragraph{直到波速为零的估计}
+在整个三角形内有
+\begin{equation}
+ b|P|\le C_K\Delta\sqrt{u+\eta},\qquad
+ b|g|\le C_K Q\sqrt{u+\eta},\qquad |q|\le Q .
+ \label{q20261217q1:indecay}
+\end{equation}
+从而沿三角形中任意满足 $|\dot x|\le b$ 的绝对连续路径 $\gamma$，
+\begin{equation}
+ \int_\gamma |P|\,\mathrm dt\le C_K\Delta,\qquad
+ \int_\gamma |g|\,\mathrm dt\le C_K Q .
+ \label{q20261217q1:inpath}
+\end{equation}
+第二式的被积函数没有波速因子。更进一步，
+\begin{equation}
+ \boxed{\displaystyle\sup |P|\le C_K\big(\Delta+\Delta^{3/4}Q^{1/4}\big).}
+ \label{q20261217q1:inpeak}
+\end{equation}
+若仅由 $b|P|\le\Delta/2$ 与 $|q|\le Q$ 在竖直线上插值，会得到平方根项
+$C_K\sqrt{\Delta Q}$。要降至四次根，需同时估计 $P$ 及其时间导数的振荡。
+
+\qWaveSection{74}{沿取值截面向过去积分}
+\paragraph{两个具有相同传播方向的方程}
+令 $D_\pm=\partial_t\mp b\partial_x$。由原方程与 \eqref{q20261217q1:signedgrowth}，
+\[
+ D_\pm u=-R_\mp,\quad
+ D_\pm R_\pm=\frac{uR_\mp}{2b^2}(R_\mp-R_\pm),\quad
+ D_\pm Z_\pm=\frac{uR_\pm}{2b^2}(Z_\mp-Z_\pm).
+\]
+在 $R_\pm>0$ 时，第一对输运方程的系数非负，因此底边的上下界保持。
+具体地，先在正值区域内用略向外扩张的常数区间作首次接触比较，
+再由 $R_\pm\ge1$ 延伸。对第二对同样得到 $|Z_\pm|\le Q$。
+这些比较可先停在顶点以前，再取极限。
+因为 $-u_t-b|P|=\min R_\pm\ge1$，在任一允许的路径上，
+$u$ 对时间的下降速率在 $1$ 与 $K$ 之间。
+
+取三角形内任一点作新顶点，坐标为 $(x_*,t_*)$，$z_*=u(x_*,t_*)$。
+把过去区域仍截在 $u=1$ 上。用 $z=u$ 作参数，
+在 $z\in[z_*,1]$ 上的水平坐标组成区间 $J_z$。
+确实，两个侧边回溯时 $u$ 递增，截面横截两族，
+每条内部的竖直线向过去也能一直走到底边。
+沿 $\pm$ 族向过去的水平速度为
+\[
+ \frac{\mathrm dx}{\mathrm dz}=\frac{\pm b(z)}{R_\mp},\qquad
+ b(z)=\sqrt{z^2+\eta^2}.
+\]
+
+\paragraph{正权平均}
+令 $Y$ 表示 $R$ 或 $Z$，沿上式的两条曲线有
+\begin{equation}
+ \frac{\mathrm d}{\mathrm dz}Y_\pm=\lambda_\pm(Y_\pm-Y_\mp),\qquad
+ \lambda_\pm=\frac{z}{2b(z)^2}
+ \begin{cases}
+ 1& (Y=R),\\
+ R_\pm/R_\mp& (Y=Z).
+ \end{cases}
+ \label{q20261217q1:inswitch}
+\end{equation}
+从 $z_0>0$ 回到 $z_1>z_0$，用积分因子，起点值等于同族终值乘
+$\exp(-\int_{z_0}^{z_1}\lambda_\pm)$，加上另一族在中途各点的值乘
+$\lambda_\pm(z)\exp(-\int_{z_0}^z\lambda_\pm)\,\mathrm dz$ 后的积分。
+权重和为一。对中途值再用同一公式，就能逐次保留指定换族次数的项。
+故 $J_z$ 上两族合在一起的极差 $D_Y(z)$ 随 $z$ 不减。
+要得到幂次衰减，还需给所有起点找到同一部分权重。
+
+\qWaveSection{75}{两次换族得到共同的入射区间}
+\paragraph{先得到一个正的衰减指数}
+固定 $\theta=1/(64K)$。若 $z_*,\eta\le\theta d$ 且 $d\le1$，则
+\begin{equation}
+ D_Y(\theta d)\le(1-\nu) D_Y(d)
+ \label{q20261217q1:incommon}
+\end{equation}
+对 $Y=R,Z$ 都成立，其中 $\nu>0$ 只依赖 $K$。
+对任一 $y\in J_{\theta d}$ 有
+$|y-x_*|\le\int_0^{\theta d}(z+\eta)\,\mathrm dz<d^2/(100K)$。
+从 $(y,\theta d)$ 用上页公式回溯到 $d$，置
+$\lambda=1/(4\sqrt K),\ \mu=1-1/(16K)$。
+若起始为负族，只在 $r\in[\lambda d,\mu d]$ 处换为正族。
+若起始为正族，先在 $s\in[\lambda d/2,3\lambda d/4]$ 处换为负族，
+再在相同范围的 $r$ 处换回正族。正负族按 $\mathrm dx/\mathrm dz$ 的符号命名。
+
+在 $[\theta d,d]$ 上 $\lambda_\pm\asymp_K1/z$，各段指数因子的乘积至少为 $\theta^{C_K}$。
+因此保留上述两类项，权重分别至少为 $c_K\,\mathrm dr/d$ 和 $c_K\,\mathrm ds\,\mathrm dr/d^2$。
+在 $[\theta d,\lambda d]$ 上位移的绝对值不超过
+$\int_0^{\lambda d}(z+\eta)\,\mathrm dz<d^2/(20K)$。
+在 $[\mu d,d]$ 上相应上界为 $d^2/(10K)$。
+而在 $[\lambda d,\mu d]$ 上不换族时位移至少为
+$(\mu^2-\lambda^2)d^2/(2K)>2d^2/(5K)$。
+故 $r=\lambda d$ 与 $r=\mu d$ 的两个终点分处
+$I_d=[x_*-d^2/(5K),x_*+d^2/(5K)]$ 的右方和左方。
+
+\paragraph{换元的代价}
+固定 $s$（若有），终点关于 $r$ 的导数等于换族前后的速度差乘最后一段的流导数。
+这是对从截面 $r$ 到 $d$ 的流映射沿负族求导得到的。
+速度差为负，绝对值至多为 $C d$。该流对空间的导数是固定时间的伸缩因子
+$\exp(\pm\int b_x\,\mathrm dt)$ 乘两端 $1\pm b\,\mathrm dt/\mathrm dx$ 的比值。
+因 $b|P|\le K$，截面上 $b|\mathrm dt/\mathrm dx|\le(K-1)/(K+1)$，
+沿线 $\int |b_x|\,\mathrm dt\le K\int_{\lambda d}^d\mathrm dz/z$。
+故此导数为正且有只依赖 $K$ 的上界。
+
+终点严格向左移动。换元后两类平均在 $I_d$ 上均含有
+$c_K\,\mathrm dx/d^2$ 的正族终值权重。第二类还用到 $s$ 的区间长 $\lambda d/4$。
+扣除这份共同权重，其余权重总量至多为 $1-\nu$，即得 \eqref{q20261217q1:incommon}。
+取 $d=1,\theta,\theta^2,\ldots$ 迭代，有
+\[
+ D_Y(z_*)\le C_K(z_*+\eta)^\alpha D_Y(1),\qquad
+ 0<\alpha<\min(1,\log(1-\nu)/\log\theta).
+\]
+
+\qWaveSection{76}{在两条侧特征上用取值作标号}
+\paragraph{标号和取值的比较}
+仍取任一点为顶点，先设 $z_*>0$。令
+\[
+ H=2\int_0^{u}\sqrt{z^2+\eta^2}\,\mathrm dz,\qquad H_*=H(z_*),\qquad
+ s_0=H_*+\eta^2 .
+\]
+在顶点沿正族向过去取标号 $l=H-H_*$，沿负族取 $r=H-H_*$。
+从两边换到另一族相交，得到内部坐标 $(l,r)$。
+增加 $l$ 时沿正族向过去，增加 $r$ 时沿负族向过去。
+记交点为 $(X,T)$，$A=X_l>0,\ B_1=-X_r>0$，则
+\[
+ T_l=-A/b,\qquad T_r=-B_1/b,\qquad H_l=2A R_-,\quad H_r=2B_1 R_+ .
+\]
+沿负族有 $A_r=-(u/b)PAB_1/b$，这是对固定时刻的流导数 $2A$ 求导。
+再用 $(R_-)_r=(u/b)P R_+ B_1/b$ 得
+\begin{equation}
+ H_{lr}=-4(u/b)P^2 A B_1,\quad
+ H_l(l,0)=H_r(0,r)=1,\quad
+ H_*+\max(l,r)\le H\le H_*+l+r .
+ \label{q20261217q1:inlabels}
+\end{equation}
+下界用两个偏导数均为正。与 \eqref{q20261217q1:pairmixed} 相比，这里两条坐标线都向过去。
+只需考虑 $s_0<1$。取 $s=s_0+l+r\le1$。
+此三角形全部在坐标域内。事实上，从两轴连续延伸交点时，同族有序，异族横截，
+且 $H\le1-\eta^2\le H(1)$，故不会提前遇到底边。等号处由连续性补足。
+
+\paragraph{可积的系数误差}
+现在 $b^2\asymp s$，且 $A,B_1\le1/2$。
+上页对每一点的粗估计给出 $b|P|\le C_K s^{\alpha/2}$。
+由 \eqref{q20261217q1:inlabels} 有 $|H_{lr}|\le C_K s^{\alpha-1}$，
+积分得 $|H_l-1|+|H_r-1|\le C_K s^\alpha$ 及 $|H+\eta^2-s|\le C_K s^{1+\alpha}$。
+因此在 $\partial_+=\partial_l,\ \partial_-=\partial_r$ 下，
+\begin{equation}
+ \partial_\pm Y_\pm=\left(\frac1{4s}+e_\pm\right)(Y_\pm-Y_\mp),\qquad
+ |e_\pm|\le \frac{C_K}s\left(s^{\alpha/2}+\frac{\eta}{\sqrt s}\right).
+ \label{q20261217q1:inerror}
+\end{equation}
+确实，由 \eqref{q20261217q1:inswitch}，系数是 $u(\partial_\pm H)/(4b^3)$，
+对 $Z$ 再乘 $R_\pm/R_\mp=1+O_K(s^{\alpha/2})$。
+用 $0\le H-u^2\le2\eta u$ 和 $0\le b-u\le\eta$ 即得。
+括号内两项对 $\mathrm ds/s$ 的积分一致有界，因为 $s_0\ge\eta^2$。
+
+\qWaveSection{77}{沿直线传播时的振荡衰减}
+\paragraph{去掉误差项}
+取 $y=l-r$，则 $\partial_\pm=\partial_s\pm\partial_y$。
+暂取 \eqref{q20261217q1:inerror} 中 $e_\pm=0$。
+给定 $s_0\le s<d\le1$，用截面 $d$ 的两族值计算截面 $s$ 的两族值。
+记这一线性算子为 $T_{s,d}$。以 $\operatorname{osc}$ 表示两族在整个截面上的共同极差。将证明
+\begin{equation}
+ \operatorname{osc}(T_{s,d}F)\le C(s/d)^{1/4}\operatorname{osc}F .
+ \label{q20261217q1:inmodel}
+\end{equation}
+为便于看清幂次，记 $a_0=1/4$。第 75 页的积分因子公式表示沿斜率 $+1$ 或 $-1$
+的直线走，按强度 $a_0\,\mathrm dr/r$ 的 Poisson 过程换族，最后取 $F$ 的平均。
+具体地，不换族的权重为 $(s/d)^{a_0}$。恰在
+$s<r_1<\cdots<r_n<d$ 换族的权重密度是
+$(s/d)^{a_0}\prod_i a_0/r_i$，积分后对 $n\ge0$ 求和为一。
+所有路径保持在 $|y|\le r-s_0$ 内。
+
+\paragraph{同族两个起点}
+将 $F$ 减去常数后在截面外补零，使 $|F|\le\operatorname{osc} F$。
+起点相距 $h\le2s$，所有终点也平移 $h$。
+不换族的部分直接满足所需的界。对至少换一次的项，
+固定末次换族以前的历史，记倒数第二次的时刻为 $b$，若只有一次则取 $b=s$。
+从 $b$ 至 $d$ 恰换一次的权重为 $(b/d)^{a_0}a_0\,\mathrm dr/r$。
+终点对 $r$ 是斜率为 $\pm2$ 的仿射函数。
+因此推到终点的密度在直线上补零后的总变差至多为 $C(b/d)^{a_0}/b$，
+平移 $h$ 的 $L^1$ 差至多为它乘 $h$。
+
+若 $b>s$，把 $b$ 以前的所有历史加起来，在 $b$ 换族的权重就是
+$a_0\,\mathrm db/b$，因为先前各项之和为一。
+所以平移误差除去极差因子后至多为
+\[
+ C h\left(\frac{(s/d)^{a_0}}s+
+       \int_s^d (b/d)^{a_0}\frac{\mathrm db}{b^2}\right)
+ \le C (s/d)^{a_0}.
+\]
+
+\qWaveSection{78}{恢复变系数并估计混合导数的振荡}
+\paragraph{从不同族出发}
+两个起点分属不同族时，各自独立地走到其中一条路径第一次换族。
+到 $r$ 仍未换族的联合权重为 $(s/r)^{2a_0}$。
+第一次换族发生后，两条路径属于同一族，位置相距至多 $2r$。
+对余下部分应用上页的平移界，所得极差因子至多为
+\[
+ (s/d)^{2a_0}
+ +C\int_s^d (s/r)^{2a_0}(r/d)^{a_0}\frac{2a_0\,\mathrm dr}{r}
+ \le C'(s/d)^{a_0}.
+\]
+若两条路径都未换族，只用 $F$ 的极差。这就证明了 \eqref{q20261217q1:inmodel}。
+
+\paragraph{保留四分之一次幂}
+记 $D(s)$ 为标号截面 $s$ 上两族 $Y$ 的极差，区别于第 75 页按 $u$ 截取的极差。
+取 $E_\pm=e_\pm(Y_\pm-Y_\mp)$。沿两条直线积分或对中间截面求导得
+\[
+ Y(s)=T_{s,1}Y(1)-\int_s^1 T_{s,r}E(r)\,\mathrm dr .
+\]
+由 \eqref{q20261217q1:inmodel} 和 \eqref{q20261217q1:inerror}，
+\[
+ \frac{D(s)}{s^{1/4}}\le C D(1)+C_K\int_s^1
+ \left(r^{\alpha/2}+\frac\eta{\sqrt r}\right)
+ \frac{D(r)}{r^{1/4}}\,\frac{\mathrm dr}r .
+\]
+积分系数的一致界和反向 Grönwall 不等式给出 $D(s)\le C_K s^{1/4}D(1)$。
+由原来方程的正权平均，$D(1)$ 不超过底边两族的极差，
+截面 $s$ 以内的所有值也都在该截面两族的最大、最小值之间。
+故当 $s_0\le s\le1$ 时，
+\begin{equation}
+ \underset{s_0\le s'\le s}{\operatorname{osc}}\{R_+,R_-\}
+    \le C_K s^{1/4}\Delta,\qquad
+ \underset{s_0\le s'\le s}{\operatorname{osc}}\{Z_+,Z_-\}
+    \le C_K s^{1/4}Q .
+ \label{q20261217q1:inboth}
+\end{equation}
+取 $s=s_0$，由 $s_0\asymp(z_*+\eta)^2$ 得 \eqref{q20261217q1:indecay}。
+若 $s_0\ge1$，直接用底边界。若 $z_*=0$，取内部极限。
+估计 $q$ 的振荡时要用整个小三角形上的界，单用顶点处两族的差只控制 $bg$。
+
+\qWaveSection{79}{沿路径积分与斜率峰值}\label{q20261217q1:infinish}
+\paragraph{未乘波速的曲率}
+由 $b\ge(u+\eta)/\sqrt2$，式 \eqref{q20261217q1:indecay} 右端除以 $b$ 后只出现
+$(u+\eta)^{-1/2}$。由第 75 页，沿允许的路径，$u$ 的下降速率至少为一。
+故用 $\int_0^1(z+\eta)^{-1/2}\,\mathrm dz\le2$ 即得 \eqref{q20261217q1:inpath}。
+回到原坐标，若底边上 $\sup(|U_{xt}|+a|U_{xx}|)=Q_0$，则 $Q=B^2 Q_0/V^2$，因而
+\[
+ \int_\gamma |U_x|\,\mathrm dt\le C_K\Delta,\qquad
+ \int_\gamma |U_{xx}|\,\mathrm dt\le C_K Q_0/V .
+\]
+
+\paragraph{用两次取值控制时间导数的常数部分}
+给定 $0<r\le1/8$。当 $z_*\ge r$ 或 $\eta\ge r$ 时，
+\eqref{q20261217q1:indecay} 已给出 $|P|\le C_K\Delta/\sqrt r$。
+否则，沿顶点的竖直线回到 $u=r,2r$，记相应时刻为 $t_1,t_2$。
+这段竖直线从 $t_2$ 到顶点都在 $s\le18r^2$ 的标号三角形中，
+因为 $s\le2(H+\eta^2)$ 且 $H\le u^2+2\eta u$。
+也可从顶点沿竖直线连续延伸，以上界保证不会先到达 $s=1$。
+
+由 $r/K\le t_1-t_2\le r$ 和这两个时刻的 $P$ 界，
+\[
+ \left|\frac1{t_1-t_2}\int_{t_2}^{t_1}q(x_*,t)\,\mathrm dt\right|
+ \le C_K\Delta r^{-3/2}.
+\]
+由 \eqref{q20261217q1:inboth}，在 $[t_2,t_*]$ 上 $q=(Z_++Z_-)/2$ 的振荡至多为
+$C_K Q\sqrt r$。用上述均值补回常数部分，再从 $t_1$ 积分到顶点，得到
+\[
+ |P(x_*,t_*)|\le C_K\big(\Delta r^{-1/2}+Q r^{3/2}\big).
+\]
+当 $\Delta Q>0$ 时取 $r=\min(1/8,\sqrt{\Delta/Q})$，即得 \eqref{q20261217q1:inpeak}。
+当 $Q=0$ 时取 $r=1/8$，当 $\Delta=0$ 时两族 $R_\pm$ 恒等，结论也成立。
+零值顶点均由内部点取极限。
+
+\qWaveSection{80}{逐时最大斜率与锥顶附近的曲率}\label{q20261217q1:inend}
+\paragraph{从一条路径到整个截面}
+令 $\mathcal C$ 为第 74 页的三角形，$(x_*,t_*)$ 为其顶点，
+$\mathcal C_t$ 为时刻 $t$ 的空间截面。每一点都可沿一条允许的路径走到顶点，
+例如沿一族走到侧边，再沿侧边走。直至顶点 $u$ 的下降速率都在 $[1,K]$ 内。
+因此 $u(x,t)\ge u(x_*,t_*)+t_*-t$，且三角形的时间跨度至多为一。
+由 \eqref{q20261217q1:indecay} 得
+\begin{equation}
+ \int\sup_{\mathcal C_t}|P|\,\mathrm dt\le C_K\Delta,\qquad
+ \int\sup_{\mathcal C_t}|g|\,\mathrm dt\le C_K Q .
+ \label{q20261217q1:inslice}
+\end{equation}
+这里空截面的上确界取零。具体地，两式的被积函数分别由
+$C_K\Delta/\sqrt{t_*-t}$ 和 $C_K Q/\sqrt{t_*-t}$ 控制。
+第一式不含二阶导数。回到原坐标，左边成为
+$\int\sup_{\mathcal C_t}|U_x|\,\mathrm dt$，上界不变。
+
+\paragraph{直接对曲率积分}
+置 $\mathcal C(r)=\mathcal C\cap\{u+\eta\le r\}$，其中 $0<r\le2$。
+上述路径从 $\mathcal C(r)$ 中一点到顶点的用时至多为 $r$，速率不超过 $r$。
+所以 $|\mathcal C(r)|\le 2r^3$。由 \eqref{q20261217q1:indecay}，
+\begin{equation}
+ \begin{aligned}
+ \iint_{\mathcal C(r)} |P|^5
+    &\le C_K\Delta^5 r^{1/2},\\
+ \iint_{\mathcal C(r)} |bg|^{5/2}
+    &\le C_K Q^{5/2} r^{17/4},\qquad
+ \iint_{\mathcal C(r)} 2b|u_t|g^2\le C_K Q^2r^3 .
+ \end{aligned}
+ \label{q20261217q1:inbulk}
+\end{equation}
+第一式在 $d/2<u+\eta\le d$ 上用 $|P|^5\le C_K\Delta^5d^{-5/2}$，
+对 $d=r, r/2,\ldots$ 相加。后两式用
+$|bg|\le C_K Q\sqrt r$ 及 $b g^2\le C_K Q^2$。
+这控制了三角形中全部加权曲率和能量损失，包含快速穿零区。
+
+\paragraph{仍未控制的部分}
+式 \eqref{q20261217q1:inslice} 在一个三角形上先取最大值再积分。
+不同三角形的顶点时刻可以不同，尚未从初值控制它们合在一起的逐时最大值积分。
+式 \eqref{q20261217q1:inpeak} 和 \eqref{q20261217q1:inbulk} 还要用入射的 $Q$，
+常数依赖两族下降速率的比值。其中一族尚未朝零值演化的部分也未由这个估计覆盖。
+任意有限时段上只依赖 $f,T$ 的统一上界和一维整体光滑性仍未解决。
 \end{problemnote}
