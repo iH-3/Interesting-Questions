@@ -9,7 +9,9 @@
 是否对每个这样的 $f$，都存在定义在 $\mathbb R^n\times[0,\infty)$ 上的光滑解？
 
 \paragraph{一维情形}
-当 $n=1$ 时，本文尚未判定整体光滑解是否总存在。对局部解的构造无需假设 $f$ 有固定符号，也无需限制其零点的阶数。一维分析从第~\pageref{q20261217q1:plan} 页开始。
+当 $n=1$ 时，本文尚未判定整体光滑解是否总存在。对局部解的构造无需假设 $f$ 有固定符号，也无需限制其零点的阶数。对非零初值，第~\pageref{q20261217q1:life} 页的式 \eqref{q20261217q1:uniformlife}
+给出了只用初始斜率的存在时间下界 $21/(20\|f'\|_\infty)$。
+一维分析从第~\pageref{q20261217q1:plan} 页开始。
 
 \paragraph{任意维数的局部光滑解}
 令 $U=fV$，引入标量 $P$ 和向量 $Q$，求解
@@ -2144,9 +2146,466 @@ $F(t)+G_-^t=F(0)+G_+^t$。
 \end{equation}
 逐段只计 $\lambda a<L$ 且 $Uv>0$ 的部分也有此界，不需要估计移动边界的通量。
 
-\paragraph{尚未解决的部分}
+\paragraph{直接估计曲率}
 式 \eqref{q20261217q1:positivegrowth}、\eqref{q20261217q1:bandcurv} 右端的被积函数没有混合导数、最大斜率或波速的负次幂。
-区外的加权空间曲率积分 $Y_{5/2}$ 仍依赖解，尚未从一般初值和时限得到一致界。
-式 \eqref{q20261217q1:crossbound} 中带权的分频能量与 \eqref{q20261217q1:bandraw} 不同，
-式 \eqref{q20261217q1:scalesum} 仍待估计。一维整体光滑性尚未判定。
+但 $Y_{5/2}$ 仍依赖解。下文从初值直接估计其中一部分，区分初始零点与演化中新出现的零点。
+
+\qWaveSection{40}{从初值估计首次穿零前后的空间曲率}\label{q20261217q1:initialgain}
+\paragraph{直接估计的区域}
+式 \eqref{q20261217q1:purecurv} 取 $m=2$ 时，右端为 $Y_{5/2}$。
+若再用同一式估计 $\mathcal F_{5/2}$ 的增长，右端就升到 $Y_3$。
+下面直接估计 $|ag|$，不再提高积分指数。
+
+固定 $0<S\le T$，仍在光滑存在区间 $[0,S]$ 上工作。设
+\[
+ P_*=\|f'\|_\infty>0,\quad b(x)=\sqrt{f(x)^2+\varepsilon^2},\quad
+ S_0=\min\{S,8/P_*\}.
+\]
+$P_*=0$ 时解为零。对 $f(x)\ne0$ 记 $\tau(x)$ 为 $U(x,\cdot)$ 在 $[0,S]$
+上的首个零点时刻，未出现则记为 $+\infty$。存在只依赖 $f,T$ 的正数
+$\rho,\varepsilon_0,d_0,C$，使得当 $0\le\varepsilon\le\varepsilon_0$ 时，
+在下列三部分的并集 $\mathcal B$ 上有一致估计，
+\[
+ \begin{array}{ll}
+ |f(x)|\le 2\rho, &0\le t\le S,\\
+ |f(x)|> 2\rho, &0\le t\le\min\{S_0,\tau(x)\},\\
+ |f(x)|>2\rho,\quad \tau(x)\le S_0,
+        &\tau(x)\le t\le\min\{S,\tau(x)+d_0\}.
+ \end{array}
+\]
+具体地，
+\begin{equation}
+ \boxed{\displaystyle
+ \sup_{\mathcal B}(|p|+|q|+|g|)\le C,\qquad
+ \iint_{\mathcal B\cap\mathcal T_\theta^c}|ag|^{5/2}\le C .}
+ \label{q20261217q1:knownpart}
+\end{equation}
+积分也可取遍 $\mathcal B$。第一部分包含初始零集的整个邻域。
+第二部分不要求其他空间点也都还没有穿零。第三部分允许第一条零点曲线随空间弯曲。
+第~\pageref{q20261217q1:futurecone} 页另给出不限制 $P_*t$ 的估计。第~\pageref{q20261217q1:life} 页给出全空间的统一时间下界。
+
+\paragraph{从时空积分到斜率还差什么}
+仅用空间插值不能由这个积分控制斜率。取固定的非零 $\psi\in C_c^\infty(\mathbb R)$，
+在单位时段上考察与时间无关的函数 $W_\ell=\ell^{4/5}\psi(x/\ell)$。有
+\[
+ \int |W_\ell W_\ell''|^{5/2}=\int|\psi\psi''|^{5/2},\qquad
+ \|W_\ell'\|_\infty=\ell^{-1/5}\|\psi'\|_\infty .
+\]
+这里只检验范数之间的估计。这些函数不满足演化方程，要控制斜率还需要利用演化。
+
+\paragraph{保留系数的符号}
+置 $D_\pm=\partial_t\mp a\partial_x$，$Z_\pm=q\pm ag$。
+在 $a>0$ 处，
+\begin{equation}
+ D_\pm Z_\pm=\tfrac12 B_\pm(Z_\pm-Z_\mp),\qquad
+ B_\pm=\frac{U}{a}\left(\frac va\pm p\right).
+ \label{q20261217q1:signedgrowth}
+\end{equation}
+在 $|Z_\pm|\ge|Z_\mp|$ 的点，右端对 $|Z_\pm|$ 增长的贡献至多为
+$(B_\pm)_+|Z_\pm|$。若加上源项 $H_\pm$，只需再加 $|H_\pm|$。
+因而在由过去特征围成的区域内，可用标量上界 $M$ 同时控制两族。
+只需在初始边和入射边上有 $|Z_\pm|\le M$，在内部有
+$M'\ge\max_\pm(B_\pm)_+ M+\max_\pm|H_\pm|$。
+给初值和右端各加一个小正数，沿首先接触的那一族回溯就得到矛盾，再令小正数趋零。
+
+\qWaveSection{41}{初始零集附近的全时段估计}
+\paragraph{保持初始斜率}
+先证明存在 $b_0>0$，在 $b(x)\le b_0$、$0\le t\le S$ 上有
+\begin{equation}
+ |q|+|ag|\le C b,\qquad
+ |p-f'|\le Ctb,\quad |v|\le Ctb^2,\quad |U-f|\le Ct^2b^2 .
+ \label{q20261217q1:collar}
+\end{equation}
+本页常数只依赖 $f,T$。设 $k=2(P_*+1)$，先在
+$b(x)e^{kt}\le\delta$ 中考虑 $b>0$ 的点，$\delta$ 待选。暂设
+\[
+ |U-f|\le b/2,\qquad |p-f'|\le1,\qquad |v|\le a .
+\]
+于是 $b/2\le a\le 3b/2$，$|b'|\le P_*$，沿两族都有
+$D_\pm(be^{kt})\ge0$，回溯时留在所取区域。
+同时 $|D_\pm\log b|\le 2P_*$，不会在回溯中遇到 $b=0$。
+
+对 $Z_\pm/b$ 使用上页的比较，右端只多出系数 $-D_\pm\log b$。
+因为 $|B_\pm|\le P_*+2$，初始时 $|Z_\pm|/b=|f''|$，得到
+\[
+ \max_\pm |Z_\pm|/b\le \|f''\|_\infty\exp((3P_*+2)T).
+\]
+再沿竖直线依次积分 $p_t=q$、$v_t=a^2g$、$U_t=v$，
+即得 \eqref{q20261217q1:collar}。取 $\delta$ 充分小，三个暂设均严格改进，
+再取 $b_0=\delta e^{-kT}$。
+
+当 $\varepsilon=0$，上述连续性论证也可在 $f=0$ 处闭合。
+由第一页 $U=fV$，$V=1$、$V_t=0$ 在 $f=0$ 上成立，
+故 $|U-f|/b$、$|v|/a$ 在这些点附近可连续补零，且 $p=f'$。
+每个 $b>0$ 的点只需在其紧的过去特征区域内使用比较。
+在 $b=0$ 处另有 $q=0$，从而 \eqref{q20261217q1:collar} 处处成立。
+
+\paragraph{高阶导数}
+这里还可一致控制任意固定阶的导数。下文在其他区域也要用这一步。
+设 $y=\partial_x^j p$，$j\ge1$，则
+\[
+ y_{tt}-\partial_x(a^2 y_x)
+ =j(a^2)_x y_x+
+ \sum_{i=2}^{j+1}\binom{j+1}{i}\partial_x^i(a^2)\,\partial_x^{j+2-i}p .
+\]
+在 $U,p,q,ag$ 有界且低阶已估计时，右端至多为 $C_j(1+|ay_x|+|y|)$。
+首项用 $(a^2)_x=2Up$，$i=2$ 用 $(a^2)_{xx}=2p^2+2Ug$，
+最高阶系数中的 $2Uy$ 乘以 $g$ 也有此界。
+对 $y_t\pm ay_x$ 应用 \eqref{q20261217q1:signedgrowth} 的带源项比较，
+同时积分 $y_t$ 以控制 $y$。由 Grönwall 不等式和归纳得到所需界，
+时间导数由原方程递推。在 $b=0$ 处对邻点取极限或用零集内部的恒零解。
+
+\qWaveSection{42}{同号过去区域中的波速与曲率}\label{q20261217q1:futurecone}
+\paragraph{截取过去区域}
+取 $0<\rho<b_0/4$，以后还可缩小，先令 $\varepsilon\le\rho$。
+取 $\{|f|>\rho\}$ 的任一连通分支 $I$。在其两端 $U$ 保持 $f$ 的符号，
+$a\ge \rho/2$，各阶界已知。对 $x\in I$，令 $K(x,t)$ 为从 $(x,t)$
+回溯两族特征所围的闭区域，只保留 $\overline I$ 内的部分。
+截面左右端点在回溯中分别向左、向右移动，碰到端点就停下。
+若在整个 $K(x,t)$ 上 $U$ 严格同号，则
+\begin{equation}
+ \sup_{K(x,t)} (|q|+a|g|)
+     \le C\exp\!\big(C/\sqrt{a(x,t)}\big).
+ \label{q20261217q1:coneupper}
+\end{equation}
+这里 $t\le S$，没有 $P_*t$ 的限制，常数只依赖 $f,T,\rho$，与分支无关。
+因此对于每个固定的 $\eta>0$，全时段内所有这样的顶点中 $a(x,t)\ge\eta$
+的部分对 $Y_{5/2}$ 的贡献至多为 $C_{f,T,\rho,\eta}$。
+
+\paragraph{沿任意路径的正变差}
+由变号对称性设 $U>0$。记 $r_\pm=v\pm ap$，$R_\pm=r_\pm/a$，$c=U/a$。
+沿特征有 $D_\pm r_\pm=\pm c p\,r_\mp$，从而
+\[
+ D_\pm(\sqrt a R_\pm)=-\tfrac12 c\sqrt a\,R_\mp^2,\qquad
+ \partial_t(r_\pm/a^2)\mp\partial_x(r_\pm/a)=-2c\,v^2/a^3.
+\]
+因此 $\sqrt a R_\pm\le C$，而 $H_\pm=(r_\pm)_+/a^2$ 满足
+$\partial_t H_\pm\mp\partial_x(a H_\pm)\le0$。后式也可沿特征乘以流映射的正导数后取正部。
+
+任取区域内一条绝对连续路径 $\gamma$，满足 $|\dot\gamma|\le a(\gamma,t)$。
+将第一族的不等式在路径右侧积分，第二族在左侧积分。
+例如右端点为 $y(s)$ 时，
+\[
+ \frac{\mathrm d}{\mathrm ds}\int_{\gamma(s)}^{y(s)}H_+\,\mathrm dx
+ \le (a+\dot y)H_+\big|_{y(s)}-(a+\dot\gamma)H_+\big|_{\gamma(s)} .
+\]
+在移动的外边界上相应通量为零，在固定端点上入射通量由上页控制。
+初始时 $H_\pm\le P_*/\rho$。若路径只定义在一段时间上，
+先在整个截面上用同一收支控制起点时刻的积分。于是沿路径有
+\[
+ \int\!\big[(a+\dot\gamma)H_++(a-\dot\gamma)H_-\big]\,\mathrm dt\le C .
+\]
+因为 $\mathrm d(\log a)/\mathrm dt=c(v+\dot\gamma p)/a$，
+其正部至多为上式被积函数的一半。区域内每点皆可沿这样的路径到达顶点，
+故在全区域 $a\ge e^{-C}a(x,t)$。
+结合 $\sqrt a R_\pm\le C$ 和 $B_\pm=cR_\pm$，
+用 \eqref{q20261217q1:signedgrowth} 即得 \eqref{q20261217q1:coneupper}。
+
+\paragraph{此式的局限}
+速度接近零时，\eqref{q20261217q1:coneupper} 仍有损失。下一页改用沿同一族的微分不等式，
+在给定的初始时段内把这个损失消去。
+
+\qWaveSection{43}{消去锥顶波速的下界}
+\paragraph{同号区域上的一致估计}
+仍取上页的区域，设 $t\le S_0$，把 $U$ 的符号取为正。
+由 $D_\pm a=c r_\mp$，
+\begin{equation}
+ D_\pm R_\pm=-\tfrac c2 R_\mp(R_\pm+R_\mp)
+  =c\left[\frac{R_\pm^2}{8}
+       -\frac12\left(R_\mp+\frac{R_\pm}{2}\right)^2\right]
+  \le \frac{R_\pm^2}{8}.
+ \label{q20261217q1:ricone}
+\end{equation}
+初始时 $R_\pm\le P_*$。在 $\overline I$ 的两个端点上，由 \eqref{q20261217q1:collar}，
+$R_\pm\le P_*+C\rho s$，其中 $s$ 表示时间，$C$ 与 $\rho$ 无关。
+
+为包括 $t=8/P_*$，先用零初速度取得一小段严格的改进。
+在 $0\le s\le h$，只要 $h>0$ 充分小，由 \eqref{q20261217q1:ricone} 与
+$R_\pm\le P_*+C b_0T$ 的入射界得 $R_\pm\le C_1$，$C_1$ 与 $\rho$ 无关。
+于是 $|q|+a|g|\le C_2$，这是 \eqref{q20261217q1:signedgrowth} 的比较和
+\eqref{q20261217q1:collar} 的直接结果。沿区域中的竖直线，
+\[
+ |p|\le P_*+C_2 s,\qquad
+ \partial_s(v/a)=ag-c(v/a)^2,\qquad (v/a)(0)=0 .
+\]
+再减小 $h$ 得 $|v/a|\le 2(C_2+1)s$。
+回到 \eqref{q20261217q1:ricone} 第一式，$|D_\pm R_\pm|\le C_3s$。
+故这段时间内 $R_\pm\le P_*+C_4(\rho h+h^2)$。
+
+先取 $h>0$ 足够小，再固定 $\rho$ 足够小，使
+$C_4(\rho h+h^2)+C\rho T\le P_*^2h/32$。
+从 $h$ 时刻起，在截面和以后两侧的入射边都可取上界
+$P_1=P_*+P_*^2 h/32$。因此
+\[
+ R_\pm(s)\le\frac{P_1}{1-P_1(s-h)/8}\quad(h\le s\le t),
+ \qquad h+8/P_1\ge8/P_*+3h/4 .
+\]
+若 $t<h$ 只用第一段。这样 $B_\pm$ 的正部在全区域有一致上界。
+
+\paragraph{导数与穿零速度}
+用第 41 页的比较可得 $|q|+|ag|\le C$，由 $p_t=q$ 得 $|p|\le C$。
+在每条竖直线上 $|v_t|\le Ca$、$|a_t|\le |v|$，
+故有只依赖 $f,T$ 的常数 $c_1,C_5,C_6>0$ 使
+\begin{equation}
+ c_1\le e^{-C_5s} b(y)\le \sqrt{a(y,s)^2+v(y,s)^2}
+   \le e^{C_5s} b(y)\le C_6
+ \label{q20261217q1:transverse}
+\end{equation}
+在区域内成立，这里用了 $b\ge\rho$，最后取 $C_6=e^{C_5T}(1+\|f\|_\infty)$。
+第 42 页的高阶估计只用到 $B_\pm$ 正部的上界和已知的入射数据，故在这里也成立。
+若过去区域除顶点外严格同号，可先截到较早时刻再取极限。
+当 $\varepsilon\le c_1/2$ 时，在这样的零点有 $|v|\ge c_1/2$。
+
+\qWaveSection{44}{竖直线的首次零点与入射曲线}
+\paragraph{排除从侧面先进入的零点}
+固定 $x\in I$，从零起增加顶点时间，直到 $S_0$。
+若 $K(x,t)$ 先于竖直线遇到零点，令 $t$ 为第一次相遇的时刻。
+各截面端点关于顶点时间连续，过去区域随时间增大而扩张，故第一次相遇确实取到。
+在其中所有零点中取时间最早的一个 $(y,s)$。因为固定侧边和初始线上都没有零点，
+若它不是顶点，就有 $0<s<t$，且它必在一条未被截断的侧特征上。
+否则稍微降低顶点，该点仍在区域内。
+
+$K(y,s)\subset K(x,t)$，且除顶点外没有零点。由上页估计，
+$|v(y,s)|\ge c_1/2$、$|p(y,s)|\le C$。再缩小 $\varepsilon_0$ 使
+$\varepsilon_0 C<c_1/4$，则在通过该点的侧特征上，
+\[
+ |D_\pm U(y,s)|\ge |v(y,s)|-\varepsilon|p(y,s)|\ge c_1/4 .
+\]
+在这条特征上零点两侧可取两个严格异号的点。稍微降低顶点，
+对应的特征在这两个时刻仍取异号值，因而仍有零点，矛盾。
+此处 $\varepsilon=0$ 时特征速度也是局部 Lipschitz 的，连续依赖仍成立。
+所以到 $S_0$ 为止，第一次相遇就在顶点。由此上页的估计成立于
+$0\le t\le\min\{\tau(x),S_0\}$。
+
+原方程在 $I$ 中每个零点都有 $v\ne0$，故上述排除侧面相遇的证明对
+$\varepsilon=0$ 不需要时间限制。这样 \eqref{q20261217q1:coneupper} 在 $I$ 中
+每点首次穿零以前都适用。
+
+\paragraph{统一取入射截面}
+令 $h(x)=\min\{\tau(x),S_0\}$。在 $I$ 上 $h$ 有一致的 Lipschitz 界。
+事实上在出现首次零点处由隐函数定理有 $\tau'=-p/v$，而且由紧的较早时段上
+$U$ 离零有正距离，附近没有更早的零点。零点恰在 $S_0$ 时可把隐函数截于 $S_0$。
+若整个时段无零点，$h$ 在附近为常数。由 \eqref{q20261217q1:collar}，
+$|f|\le2\rho$ 且 $x\in I$ 时没有零点。
+
+取任一 $t_*=\tau(x_*)\le S_0$。由初始振幅及 $v$ 的界，
+$t_*$ 有正的统一下界。记 $V_*=|v(x_*,t_*)|$。采用第 17 页的缩放，
+但时间尺度 $d$ 统一取为充分小的常数，
+\[
+ x=x_*+d^2V_*\xi,\quad t=t_*+d\tau,\qquad
+ u=\frac{\operatorname{sgn}v(x_*,t_*)}{dV_*}U,\qquad
+ A^2=u^2+\eta^2,\quad \eta=\frac{\varepsilon}{dV_*}.
+\]
+取 $d$ 后再限制 $\varepsilon_0$，使 $\eta\le1/10$。
+取 $2d<t_*$、$60d^2 V_*P_*<\rho$、$60d^2V_*\operatorname{Lip}(h)<d/2$，
+由 $|f(x_*)|>2\rho$ 得
+$|\xi|\le60,\ -2\le\tau\le-1/2$ 全在首次穿零以前。
+在此矩形上 $u=\tau+O(d)$，$w=u_\tau=1+O(d)$，$p_0=u_\xi=O(d)$。
+这是由中心竖直线的估计，再用同一时刻的 $p,q$ 界得到的。
+由各阶导数的界，这些误差的任意固定阶导数也是 $O(d)$。
+故可在 $|\xi|\le50$ 上取入射曲线 $u=-1$。
+
+\qWaveSection{45}{穿过第一条零点曲线}
+\paragraph{只用入射数据构造辅助解}
+在 $u=-1$ 上写 $\tau=\tau_i(\xi)$，取 $V=w$、$P=p_0$，仍记 $z=u$。
+按第 19 页截断 $V-1,P$，在 $|\xi|\le40$ 不动。截断后各固定阶
+$H^j$ 范数均为 $O_j(d)$。以 $l=1$ 应用第 19 至 22 页第一组方程的构造。
+该构造只用入射 $H^1$ 范数充分小，且 $A(-1)$ 上下有正的绝对界。
+在 $-1\le z\le1$ 上由 \eqref{q20261217q1:levelen} 及第 21 页高阶估计，
+辅助解满足 $V=1+O(d),P=O(d)$，各固定阶导数一致有界。
+这里 $A=\sqrt{z^2+\eta^2}$。
+
+在 $|\xi|\le40$ 上令
+\[
+ \widehat\tau(\xi,z)=\tau_i(\xi)+\int_{-1}^z V(\xi,s)^{-1}\,\mathrm ds .
+\]
+由 \eqref{q20261217q1:level} 有 $V_\xi=VP_z-PV_z$，
+故 $\widehat\tau_\xi=-P/V$ 在入射时成立并保持。
+又 $\widehat\tau=z+O(d)$。令 $z=\widehat u(\xi,\tau)$ 为逆变换，则
+$\widehat u_\tau=V$、$\widehat u_\xi=P$，代回得
+$\widehat u_{\tau\tau}=(\widehat u^2+\eta^2)\widehat u_{\xi\xi}$。
+
+\paragraph{比较时无需穿零后的斜率界}
+取 $\xi=0$、$0\le\tau\le1/4$ 且对应原解已存在的点。
+沿辅助解的特征回到入射曲线，由第 22 页的速度公式，整个过去区域都在 $|\xi|<40$，
+且向过去走时 $\tau$ 递减。差 $H=u-\widehat u$ 满足
+\[
+ H_{\tau\tau}-(\widehat u^2+\eta^2)H_{\xi\xi}
+       =(u+\widehat u)u_{\xi\xi}H ,
+\]
+入射值及一阶导数均为零。右端系数只需对当前光滑解有界。
+在 $(\xi,z)$ 坐标中，$H_\tau,H_\xi$ 满足 \eqref{q20261217q1:level} 的主部，
+另有 $H$ 乘有界系数的项，且 $H_z=H_\tau/V$。
+用 $|H|^2+|H_\tau|^2+A^2|H_\xi|^2$ 的截面积分作能量。
+第 22 页的边界项仍非正，增加的 $|H|^2$ 项也因截面缩小而有非正边界项。
+若 $\eta=0$ 且顶点在正侧，差在 $z=0$ 平坦，正侧仍有 $\mathcal D'\le(C/z)\mathcal D$。
+从 $h>0$ 积至 $z$ 得 $\mathcal D(z)\le(z/h)^C\mathcal D(h)$，
+而 $\mathcal D(h)=O_N(h^N)$ 对每个 $N$ 成立。故两解相同。
+顶点恰在退化截面时用连续性即可。
+
+因 $d$ 固定且 $V_*$ 上下有界，恢复原尺度后各固定阶导数均有一致界。
+取 $d_0=d/4$ 得 \eqref{q20261217q1:knownpart} 的点态估计，结合第 9 页的支集界即可积分。
+
+\paragraph{从分区估计到全空间估计}
+式 \eqref{q20261217q1:knownpart} 没有指定首次穿零发生在何时。
+下面直接比较两族各自从初始线带来的量，给出一个对整个空间有效的时间下界。
+
+\qWaveSection{46}{全空间上的统一时间下界}\label{q20261217q1:life}
+\paragraph{两族特征必须同时考虑}
+上一节按每个空间点首次穿零的时间估计。现在给出一个不含任何未知时刻的区间，
+时间长度只用初始斜率。设 $P_*=\|f'\|_\infty>0$，则
+\begin{equation}
+ \boxed{\displaystyle
+ T_1=\frac{21}{20P_*},\qquad
+ \int_0^{T_1}\!\!\int_{\mathbb R} e_0^{5/4}\,\mathrm dx\,\mathrm dt
+ \le \frac{C}{P_*}\int_{\mathbb R}(f^2+\varepsilon^2)^{5/4}|f''|^{5/2}\,\mathrm dx .}
+ \label{q20261217q1:uniformlife}
+\end{equation}
+对每个 $0<\varepsilon\le1$，正则化解存在到 $T_1$ 并满足上式；
+原方程也有该时段上的光滑解。所得原方程解在 $f(x)\ne0$ 的位置于此时段内没有穿零。
+常数 $C$ 是绝对常数。左端控制整个 $Y_{5/2}$。
+每个固定阶 $j$ 还有 $\sup_{t\le T_1}(\|U(t)\|_{H^j}+\|v(t)\|_{H^j})\le C_{j,f}$。
+
+令 $\tilde U(x,s)=U(x,s/P_*)/P_*$，$\tilde\varepsilon=\varepsilon/P_*$，得到同一方程。
+故证明时间下界时可令 $P_*=1$。先取 $\varepsilon>0$，仍只在已有的光滑时段上估计。
+无需对 $U$ 作符号假设。置
+\[
+ w=v/a,\qquad R_\pm=w\pm p,\qquad
+ D_\pm R_\pm=-\frac Ua w R_\mp,\qquad R_\pm(x,0)=\pm f'(x).
+\]
+若只用 $|w|\le\max_\pm |R_\pm|$，上界满足 $m'=m^2,\ m(0)=1$，到一就发散。
+下面沿到达同一顶点的两条特征利用初值中相反的符号。
+
+\paragraph{比较函数}
+从 $m(0)=1$、$\omega(0)=0$ 出发，解
+\begin{equation}
+ \omega'=1/m,\qquad \delta=\frac{\omega}{2(1+\omega)},\qquad
+ B=m-\delta,\qquad m'=Bm .
+ \label{q20261217q1:compareode}
+\end{equation}
+先在 $m$ 有限、$t\le21/20$ 时证明 $|w|<B$。有 $m\ge1$、
+$0\le\omega\le t<2$，$\delta$ 严格递增。
+初始时 $w=0$。若有首次接触，到此时为止 $|w|\le B$，沿两族积分并取上确界，
+由 Grönwall 不等式得 $|R_\pm|\le\exp(\int_0^t B)=m(t)$。
+
+记 $D=m-|w|$，则 $D\ge\delta$。在任一族上，从足点 $\xi_\pm$ 至时刻 $t$，
+\[
+ |R_\pm(x,t)-R_\pm(\xi_\pm,0)|
+ \le m(t)-1-\int_0^t m(s)(D-\delta)\,\mathrm ds ,
+\]
+其中积分沿该特征计算。
+设到达 $(x,t)$ 的左右足点是 $l,r$，令 $d=|f'(r)-f'(l)|/2$。
+将两式相加并用 $2w=R_++R_-$，得到
+\begin{equation}
+ D(x,t)\ge 1-d+\tfrac12\sum_\pm
+       \int_0^t m(s)(D-\delta)\,\mathrm ds .
+ \label{q20261217q1:pairgap}
+\end{equation}
+
+\qWaveSection{47}{用同一个初始点配对两次相遇}
+\paragraph{特征标号的变化}
+仍在首次接触以前及接触时刻。以 $X_\pm(s,\xi)$ 记速度为 $\mp a$、
+初值为 $\xi$ 的特征，令 $J_\pm=\partial_\xi X_\pm$。
+由 $J_\pm'=\mp a_x J_\pm$ 和 $D_\pm a=(U/a)(v\mp ap)$，
+\[
+ \frac{\mathrm d}{\mathrm ds}\log\frac{J_\pm}{a}
+       =-\frac Ua w,\qquad
+ \frac1{m(s)}\le b(\xi)\frac{J_\pm(s,\xi)}{a(X_\pm(s,\xi),s)}\le m(s).
+\]
+这里用了 $|w|\le B$ 和 \eqref{q20261217q1:compareode}。
+
+沿从 $r$ 出发的左行特征，另一族的足点 $\xi$ 从 $r$ 减至 $l$；
+沿从 $l$ 出发的右行特征，另一族的足点从 $l$ 增至 $r$。
+例如由 $X_-(s,\xi)=X_+(s,r)$ 得 $J_-\,\mathrm d\xi/\mathrm ds=-2a$。
+以 $\mathrm d\mu(\xi)=\mathrm d\xi/b(\xi)$ 记初始度量，两条线上都有
+\[
+ m(s)\,\mathrm ds\ge\tfrac12|\mathrm d\mu|,\qquad
+ |\mathrm d\mu|\ge 2\,\mathrm ds/m(s),\qquad
+ \ell=\int_l^r\mathrm d\mu\ge2\omega(t).
+\]
+
+\paragraph{两次相遇的初值不能同时取到极端差}
+现在取首次接触点为顶点。每个 $\xi\in(l,r)$ 在上面两条线上各标出一点。
+第一点的足点对为 $(\xi,r)$，第二点的足点对为 $(l,\xi)$。
+在这两点分别使用 \eqref{q20261217q1:pairgap}，暂时只保留 $1-d$ 项。
+写 $A=f'(r),H=f'(\xi),C=f'(l)$。
+三数都在 $[-1,1]$ 内，故
+\[
+ |A-H|+|H-C|+|C-A|\le4 .
+\]
+这里左边等于三数极差的两倍。分别记两处的 $D$ 为 $D_1,D_2$，故
+\[
+ D_1+D_2
+ \ge 2-\tfrac12(|A-H|+|H-C|)\ge|C-A|/2=d .
+\]
+由于两次相遇的时间都小于 $t$，两点上的 $D-\delta$ 之和非负且严格大于
+$d-2\delta(t)$。沿每条线用 $m(s)\,\mathrm ds\ge|\mathrm d\mu|/2$，
+再按同一标号 $\xi$ 合并两个非负积分，由
+\eqref{q20261217q1:pairgap} 得
+\[
+ D(x,t)\ge 1-d+\frac{\ell}{4}(d-2\delta(t))_+
+ \ge 1-d+\frac{\omega(t)}2(d-2\delta(t))_+ .
+\]
+在 $d>2\delta(t)$ 时第一个不等式严格。
+最后的表达式在 $0\le d\le1$ 上严格递减，因为 $\omega(t)<2$。
+它在 $d=1$ 时等于 $\omega(t)(1-2\delta(t))/2=\delta(t)$。
+即使 $d=1$，也因严格不等式得到 $D(x,t)>\delta(t)$，
+这与首次接触矛盾。所用常数没有依赖 $b$ 的正下界。
+
+\qWaveSection{48}{比较函数的时间余量与光滑延拓}
+\paragraph{验证时间下界}
+在 \eqref{q20261217q1:compareode} 中令
+$H(z)=(z-\log(1+z))/2$。因为 $(1/m)'=-1+\delta/m$，所以
+\[
+ 1/m(t)=1-t+H(\omega(t)),\qquad
+ \omega(t)\ge t-t^2/2\quad(0\le t\le1).
+\]
+第一式先保证解存在到一以前。对 $0\le z\le1/2$，
+$H'(z)=z/(2+2z)\ge z/3$，故 $H(z)\ge z^2/6$。于是
+\[
+ \omega(1)\ge \tfrac12+\tfrac16\int_0^1(t-t^2/2)^2\,\mathrm dt
+ =\frac{47}{90}.
+\]
+这里 $\omega(1)$ 可先取左极限。又
+\[
+ H(47/90)>1/20 ,
+\]
+因为 $\log(137/90)<19/45$，对 $e^{19/45}$ 取到三次项的下界就严格大于 $137/90$。
+因此 $1/m$ 到 $21/20$ 为止有正的绝对下界，比较函数在整个区间有界。
+
+\paragraph{返回原方程}
+恢复原来的尺度。第 47、48 页给出
+\[
+ |p|+|v|/a\le C P_* ,\qquad C^{-1} b(x)\le a(x,t)\le C b(x)
+ \qquad (t\le T_1).
+\]
+第二式由 $|\partial_t\log a|\le |v|/a$ 积分而得。
+回到第 36 页两族的收支。因 $|a_x|+|Uv|/a^2\le C P_*$ 且
+$|R_{5/2}|\le B_{5/2}\lesssim e_0^{5/4}$，有
+\[
+ |\mathcal F_{5/2}'|\le C P_*\,\mathcal F_{5/2},\qquad
+ \mathcal F_{5/2}(0)=\int_{\mathbb R}|bf''|^{5/2}\,\mathrm dx .
+\]
+由 $P_* T_1=21/20$ 和 $\int e_0^{5/4}\le\mathcal F_{5/2}$，
+积分即得 \eqref{q20261217q1:uniformlife} 在已有时段内的估计。
+再由 \eqref{q20261217q1:signedgrowth} 得 $|q|+a|g|\le C\|bf''\|_\infty$，
+由第 42 页的高阶估计及第 9 页的支集界得到各阶 Sobolev 界。
+对固定正 $\varepsilon$，严格双曲局部理论因此可将解延拓至 $T_1$。
+方程给出各阶时间导数的一致界，取光滑收敛子列令 $\varepsilon\downarrow0$，
+就得到原方程的解。由 $a\ge b/C$，其在 $f\ne0$ 处不穿零。
+
+\paragraph{两种时间范围}
+\eqref{q20261217q1:uniformlife} 覆盖整个空间。相比之下，\eqref{q20261217q1:knownpart}
+的 $8/P_*$ 只用于每个点首个零点以前的部分，并在首次穿零后另有一段统一长度。
+若某点较早穿零，后续演化可能超出这段长度。因而这里没有证明解存在到 $8/P_*$。
+
+\paragraph{尚缺的估计}
+对任意给定的 $T$，\eqref{q20261217q1:collar} 已控制初始零集附近的全部贡献。
+在其余位置，\eqref{q20261217q1:coneupper} 在锥顶波速趋零时有损失，
+而 \eqref{q20261217q1:ricone} 的标量比较只维持有限时间。
+首次穿零后的估计也没有控制以后各段的累计增长。
+因此尚未从初值控制任意有限时段的 $Y_{5/2}$。
+即使得到这个积分的界，\eqref{q20261217q1:bandcurv} 的原始分频能量
+也未给出 \eqref{q20261217q1:crossbound} 的带权估计或第 2 页所需的斜率控制。
+一维整体光滑性仍未判定。
 \end{problemnote}
