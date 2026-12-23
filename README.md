@@ -53,7 +53,7 @@ $$
 
 当 $n\ge 2$ 时，有非负初值使解在有限时间内无法保持 $C^2$。**一维情形尚未解决。**
 
-[原题](partial-differential-equations/20261217q1/wave.pdf) · [高维反例](partial-differential-equations/20261217q1/wave_counterexample.pdf) · [源文件与核验方法](partial-differential-equations/20261217q1/)
+[原题与一维研究方向](partial-differential-equations/20261217q1/wave.pdf) · [高维反例](partial-differential-equations/20261217q1/wave_counterexample.pdf) · [源文件与核验方法](partial-differential-equations/20261217q1/)
 
 ## 数论
 

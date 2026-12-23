@@ -21,12 +21,16 @@
 \fancyfoot[R]{\sffamily\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
-\linespread{1.23}
+\linespread{1.26}
 \raggedbottom
 \newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
  {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
-\hypersetup{pdftitle={零初速度退化波方程的整体光滑解},pdfsubject={20261217q1},unicode=true}
-\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\head{原题日期\quad #2}{#3}}{\par}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={零初速度退化波方程的整体光滑解},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.#1}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
 \begin{document}
 \input{20261217q1.tex}
 \end{document}

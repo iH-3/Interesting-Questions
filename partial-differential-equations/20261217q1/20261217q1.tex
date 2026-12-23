@@ -9,7 +9,7 @@
 是否对每个这样的 $f$，都存在定义在 $\mathbb R^n\times[0,\infty)$ 上的光滑解？
 
 \paragraph{一维情形}
-当 $n=1$ 时，本文尚未判定整体光滑解是否总存在。对局部解的构造无需假设 $f$ 有固定符号，也无需限制其零点的阶数。
+当 $n=1$ 时，本文尚未判定整体光滑解是否总存在。对局部解的构造无需假设 $f$ 有固定符号，也无需限制其零点的阶数。一维分析从第~\pageref{q20261217q1:plan} 页开始。
 
 \paragraph{任意维数的局部光滑解}
 令 $U=fV$，引入标量 $P$ 和向量 $Q$，求解
@@ -38,4 +38,518 @@ $\operatorname{diag}(1,V^{-2},I_n)$ 一致正定，空间导数的系数矩阵�
 由同一个常微分方程可知，在解光滑的整个时间区间内，若 $f(x)=0$，则 $U(x,t)$ 恒为零。若 $f(x)\ne0$，则 $U(x,t)$ 与 $U_t(x,t)$ 不可能同时为零。
 \paragraph{高维反例}
 当 $n\ge2$ 时，存在非负的 $f\in C_c^\infty(\mathbb R^n)$ 和 $0<T<\infty$，使得在 $\mathbb R^n\times[0,T]$ 上不存在 $C^2$ 解。构造见《退化波方程的有限时间二阶导数爆破》第 2 至 9 节。该构造在二维或三维从径向方程出发，再嵌入更高维。第 10 节说明一维时同一类相似剖面无法产生这种爆破。
+
+\providecommand{\qWaveSection}[2]{\section*{#2}}
+\def\qWe{\mathcal E}
+\def\qWh{\mathcal H}
+\def\qWr{\mathcal R}
+\qWaveSection{01}{从正则化方程控制空间斜率}\label{q20261217q1:plan}
+\paragraph{研究选择}
+高维反例中的正相似剖面在一维无法同时满足两端的光滑性条件并产生同类爆破。这只排除了那一种构造。选择先尝试证明整体存在，理由是空间求导后有一个对任意光滑紧支初值都适用的散度方程，而且下文的高阶估计能一直做到波速为零处。
+
+保持初值不变，给波速的平方加上常数，考虑
+\begin{equation}
+ U_{tt}=(U^2+\varepsilon^2)U_{xx},\qquad
+ U|_{t=0}=f,\quad U_t|_{t=0}=0,\qquad 0\le\varepsilon\le1 .
+ \label{q20261217q1:reg}
+\end{equation}
+记 $p=U_x$，$v=U_t$，$a=(U^2+\varepsilon^2)^{1/2}$。对空间求导有
+\[
+ p_{tt}=\partial_x(a^2p_x).
+\]
+对 $\varepsilon>0$ 取标准 Sobolev 理论给出的最大光滑解。要取极限，需在每个有限时段取得与 $\varepsilon$ 无关的界。
+
+\paragraph{选择依据}
+在新零点处，含波速分母的能量可能发散。例如当 $\varepsilon=0$ 时，
+在 $U\ne0$ 处写 $c=U p_x$，$d=p_t$，则
+\[
+ \partial_t\frac{c^2+d^2}{|U|}-2\partial_x\bigl(\operatorname{sgn}(U)cd\bigr)
+ =\frac{(v/U)(c^2-d^2)+2pcd}{|U|}.
+\]
+即使解光滑，$U=0$ 也不能直接推出 $d=0$。
+另一方面，Sugiyama 的一维整体存在定理要求波速一致正、有界且单调不减。式
+\eqref{q20261217q1:reg} 的波速在全实轴上不满足这些假设。\footnote{Y. Sugiyama, \href{https://arxiv.org/abs/2605.01814v2}{arXiv:2605.01814v2}, Theorem 1.1, (1.3)--(1.4).}
+
+\paragraph{已有的估计}
+固定 $0<S\le T<\infty$。在任一光滑存在区间 $[0,S]$ 上记
+\[
+ M(t)=1+\sup_{0\le s\le t}\|p(s)\|_\infty,\qquad
+ \qWh(t)=\big\||D_x|^{1/2}p(t)\big\|_2^2 .
+\]
+这里 $|D_x|$ 的 Fourier 乘子为 $|\xi|$。下文证明，对每个整数 $k\ge0$，
+\begin{align}
+ \log\!\bigl(2+\|U(S)\|_{H^k}+\|v(S)\|_{H^k}\bigr)
+ &\le C_{k,f,T}\,M(S), \label{q20261217q1:high}\\
+ M(S)&\le C_{f,T}\bigl(1+\sup_{0\le t\le S}\qWh(t)\bigr).
+ \label{q20261217q1:low}
+\end{align}
+常数与 $\varepsilon$、$S$ 无关。在 $\varepsilon=0$ 时，两式对已有的光滑解同样有效。
+关键在于让各频段的能量权重随 $U$ 和局部平均速度共同变化，直接跨过 $U=0$ 的位置。
+
+\textbf{未解决的是低阶量 $\qWh$ 的增长。}第~\pageref{q20261217q1:balance} 页给出两个积分，第~\pageref{q20261217q1:next} 页说明如何利用两族特征的相反源项。
+
+\qWaveSection{02}{由零初速度估计相邻点的速度差}
+以下记 $M=M(S)$。符号 $\lesssim$ 隐含的常数与解、频率、$S$ 和 $\varepsilon$ 无关。
+对 $0\le t\le S$ 和任意 $x,y$，令 $\delta=|x-y|$。本节证明
+\begin{equation}
+ |v(y,t)-v(x,t)|\lesssim M\bigl(a(x,t)+\sqrt{\delta |v(x,t)|}+M\delta\bigr).
+ \label{q20261217q1:osc}
+\end{equation}
+这里没有用到 $U_{xt}$ 的上界。这个区别对下一节确定空间平均的长度很重要。
+
+\paragraph{沿一条特征回溯}
+取 $b(U)=a$ 当 $\varepsilon>0$，取 $b(U)=U$ 当 $\varepsilon=0$。两种情形均有
+$b^2=a^2$，$|b'|\le1$。设 $D_-=\partial_t-b\partial_x$，$r=v+bp$，则
+\[
+ D_-U=r-2bp,\qquad D_-r=b'p(r-2bp).
+\]
+从 $(x,t)$ 沿 $X'=-b(U)$ 回溯 $\tau$，其中 $0<\tau\le t$ 且 $M\tau\le1$。
+令 $a_0=a(x,t)$，$v_0=v(x,t)$。沿线几乎处处有
+\[
+ |D_- a|+\tau |D_-r|\le(1+\tau M)(|r|+2Ma)
+ \le (4/\tau)(a+\tau|r|).
+\]
+若 $\varepsilon=0$，第一项取绝对值函数沿线的几乎处处导数。用 Grönwall 不等式得到
+\[
+ \sup_{[t-\tau,t]}(a+\tau|r|)\lesssim a_0+\tau |v_0|,\qquad
+ \sup_{[t-\tau,t]}|r-r(x,t)|\lesssim M(a_0+\tau|v_0|).
+\]
+第二式由 $D_-r$ 积分得到。线的水平位移至多为 $C\tau(a_0+\tau |v_0|)$。
+把 $D_-U$ 积分，再用 $|p|\le M$ 移回同一横坐标，得到
+\begin{equation}
+ |U(x,t-\tau)-U(x,t)+\tau v_0|
+ \lesssim M\tau(a_0+\tau|v_0|).
+ \label{q20261217q1:back}
+\end{equation}
+
+\paragraph{消去初始时间附近的误差}
+取充分小的绝对常数 $\eta>0$。若 $0<t\le\eta/M$，取 $\tau=t$。
+由 $v(\cdot,0)=0$，出发时 $|r|\le Ma$，上面两式给出
+$|v_0|\lesssim M(a_0+t|v_0|)$，吸收末项可得 $|v_0|\lesssim Ma_0$。
+对 $y$ 同样处理并用 $a(y,t)\le a_0+M\delta$，即得 \eqref{q20261217q1:osc}。
+
+\paragraph{其余时刻}
+若 $t>\eta/M$，对 $x,y$ 应用 \eqref{q20261217q1:back} 并相减。两端时间的空间差均至多为 $M\delta$。用 $|v(y,t)|\le|v_0|+|v(y,t)-v_0|$，在 $\tau\le\eta/M$ 时吸收差值项，得
+\[
+ |v(y,t)-v_0|\lesssim M(a_0+M\delta+\delta/\tau+\tau|v_0|).
+\]
+取 $\tau=\min\{\eta/M,\sqrt{\delta/|v_0|}\}$ 即可。若 $v_0=0$ 取 $\eta/M$，若 $\delta=0$ 则结论显然。
+当取值为 $\eta/M$ 且 $v_0\ne0$ 时，$\tau|v_0|\le\delta/\tau=M\delta/\eta$，所以同一个估计仍然成立。
+
+\qWaveSection{03}{随波速和频率改变平均长度}
+固定频率 $\lambda>0$，令 $L=A M$，$A$ 是后面选定的绝对大常数。对标量 $w$ 定义
+\begin{equation}
+ R=(w^2+L^2a^2+L^4/\lambda^2)^{1/2},\qquad
+ \mu=(a^2+R/\lambda)^{1/2},\qquad h=\mu^2/R.
+ \label{q20261217q1:scales}
+\end{equation}
+恒有 $R\ge L\mu/\sqrt2$，$\lambda\mu\ge L$。取非负光滑核 $K$，支于 $[-1,1]$，
+积分为一，记 $K_h(z)=h^{-1}K(z/h)$。在每个 $(x,t)$ 选取
+\begin{equation}
+ w=(K_{h(w)}*v)(x,t).
+ \label{q20261217q1:average}
+\end{equation}
+这个长度的选法可以从 $h=\lambda^{-1}+a^2/R$ 看出。在 $a$ 很小的区域，保留至少 $\lambda^{-1}$ 的平均半径。在其余区域，$a^2/R$ 使平均速度的误差与波速相适应。卷积只对空间变量进行，半径在平均时固定。我们需要一个光滑的选择，使
+\begin{equation}
+ |w-v|\lesssim M\mu,\qquad |w_x|\lesssim MR/\mu,\qquad |w_t|\lesssim MR .
+ \label{q20261217q1:w}
+\end{equation}
+
+\paragraph{存在性与唯一选择}
+用下标 $0$ 表示在 \eqref{q20261217q1:scales} 中代入 $w=v(x,t)$。
+在 $|w-v|\le R_0/2$ 上，$R,\mu,h$ 与其下标为零的值分别相差至多常数倍，且
+$h\le 2h_0$。由 \eqref{q20261217q1:osc}，
+\[
+ \sup_{|y-x|\le 2h_0}|v(y,t)-v(x,t)|\lesssim M\mu_0
+\]
+因为 $h_0 |v|\le\mu_0^2$，$M h_0\lesssim \mu_0$。半径求导后的核积分为零，
+其 $L^1$ 范数为 $O(1/h)$，又 $|\partial_w h|\le h/R$。故 \eqref{q20261217q1:average}
+右端与 $v$ 之差至多为 $CM\mu_0$，对 $w$ 的导数绝对值至多为 $CM\mu_0/R_0\le C'/A$。
+固定充分大的 $A$，该映射把上述区间送入内部，且压缩比小于 $1/2$。
+唯一不动点落在区间内部，由隐函数定理光滑依赖于 $(x,t)$。
+
+\paragraph{对平均求导}
+先固定 $w$。对 $\alpha=x,t$，由
+\[
+ \partial_\alpha h=\frac{\partial_\alpha(a^2)}{R}
+       \left(1-\frac{L^2a^2}{2R^2}\right)
+\]
+有 $|\partial_x h|\lesssim M\mu/R$，$|\partial_t h|\lesssim\mu$，
+其中用到 $|v|\lesssim R$。固定半径时，平均的空间导数至多为 $CM\mu/h$。
+时间导数可利用原方程写成
+\[
+ K_h*v_t=(\partial_x K_h)*(a^2p)-2K_h*(Up^2).
+\]
+在平均区间上 $a(y,t)\le a(x,t)+Mh\lesssim\mu$，故右端绝对值至多为
+$C(M\mu^2/h+M^2\mu)\lesssim MR$。半径变化产生的两项分别至多为
+$C(M\mu/h)|\partial_x h|$ 和 $C(M\mu/h)|\partial_t h|$。
+最后除以隐式求导中绝对值至少为 $1/2$ 的系数，便得 \eqref{q20261217q1:w}。
+
+\qWaveSection{04}{零点附近的能量修正}
+以下 $w$ 均取上节的平均值。定义
+\[
+ m=\frac R\mu,\quad \beta=\frac{Uw}{2\mu^2},\quad
+ \eta=\sqrt{\varepsilon^2+R/\lambda},\quad
+ D=\frac{R\eta}{\mu^2},\quad
+ \Phi=\frac wR\arctan\frac U\eta .
+\]
+有 $\mu^2=U^2+\eta^2$，$|\beta|\le m/2$，$m^2/(\lambda\mu)\le D\le m\le\lambda\mu$。
+由 \eqref{q20261217q1:w} 对上式求导，记 $B=\mu_t/\mu$，$G=\mu_x/\mu$，得到
+\begin{align*}
+ &|R_t|+\mu |R_x|\lesssim LR,\qquad
+ |B-2\beta|+|\mu_x|+\mu|\partial_x\log D|\lesssim L,\\
+ &|\beta_t|+|(m^2)_t|/m\lesssim m^2,\qquad \mu|\beta_x|\lesssim Lm .
+\end{align*}
+例如 $RR_t=ww_t+L^2Uv$，$RR_x=ww_x+L^2Up$。
+用 $|w|\le R$、$|v|\lesssim R$、$\mu\le\sqrt2 R/L$ 即得首项。
+又 $B-2\beta=U(v-w)/\mu^2+R_t/(2\lambda\mu^2)$。
+估计 $\beta_t$ 时，$|v w|/\mu^2\lesssim m^2$，$|U w_t|/\mu^2\lesssim Lm$，
+后者可用 $m\ge L/\sqrt2$ 控制。
+
+\paragraph{用有界函数吸收大项}
+$|\Phi|\le\pi/2$，$\mu|\Phi_x|\lesssim L$，并且
+\begin{equation}
+ \Phi_t=\frac{w^2}{R^2}D+O(L)=D+O(L).
+ \label{q20261217q1:phase}
+\end{equation}
+事实上，反正切项的时间导数为 $(\eta v-U\eta_t)/\mu^2$。用 $w$ 替换 $v$ 的误差为 $O(M)$，
+而 $|\eta_t|\lesssim L\eta$。
+最后 $(1-w^2/R^2)D=L^2\eta/R\lesssim L$。空间导数同理由
+$\mu|\eta_x|\lesssim L\eta$ 得到。于是即使 $U$ 反复变号，权重 $W=e^{-\alpha\Phi}$ 也始终在
+$e^{-\alpha\pi/2}$ 和 $e^{\alpha\pi/2}$ 之间，其中 $\alpha>0$ 待定。
+
+\paragraph{局部收支}
+若 $y_{tt}=\partial_x(a^2y_x)+F$，令
+\[
+ e=\frac{y_t^2+a^2y_x^2+2\beta y y_t+m^2 y^2}{\mu},
+ \qquad J=\frac{2a^2 y_x(y_t+\beta y)}\mu .
+\]
+由 $2|\beta|\le m$，交叉项绝对值至多为 $(y_t^2+m^2y^2)/(2\mu)$。乘积法则给出
+\begin{align}
+ \mu(e_t-J_x)={}&(2\beta-B)y_t^2+
+ \bigl(2Uv-(2\beta+B)a^2\bigr)y_x^2 \notag\\
+ &+2(\beta_t+m^2-B\beta)y y_t+\bigl((m^2)_t-Bm^2\bigr)y^2 \notag\\
+ &+2a^2G y_x(y_t+\beta y)-2a^2\beta_x y y_x
+ +2F(y_t+\beta y).
+ \label{q20261217q1:flux}
+\end{align}
+所有分母在 $U=v=0$ 时也严格为正。下一节说明怎样用 \eqref{q20261217q1:phase} 处理式中的大系数。
+
+\qWaveSection{05}{一个空间频段上的估计}
+设 $y$ 的空间 Fourier 支集在 $\lambda/2\le|\xi|\le2\lambda$，记
+\[
+ X=\lambda^2\mu y^2,\quad Y=\mu y_x^2,\quad
+ n=\mu\sqrt{\lambda/R}\ge1,\qquad
+ e\asymp \mu^{-1}y_t^2+(1-n^{-2})Y+n^{-4}X .
+\]
+本节积分均对全空间进行。将证明
+\begin{align}
+ \int(X+Y)&\lesssim\int e, \label{q20261217q1:XY}\\
+ \int WD(X+Y)&\le C_0\int WD e+C_\alpha L\int e .
+ \label{q20261217q1:WD}
+\end{align}
+关键是 $C_0$ 不依赖于 $\alpha$。若一开始就用 $W$ 的最大值代替 $W$，
+后面的吸收将失去依据。
+
+\paragraph{带权的频段比较}
+对非负函数 $g$，若 $|g_x|\le A_1\lambda\mu$，则
+\begin{equation}
+ \int g\,|Z|^2\le C\int g\,|Z'|^2+C A_1\int\mu |Z'|^2 ,
+ \label{q20261217q1:bern}
+\end{equation}
+其中 $(Z,Z')$ 可以取 $(\lambda y,y_x)$ 或 $(y_x,\lambda y)$，撇号仅标识另一项。
+在此频段上，$\mathrm i\xi/\lambda$ 及其倒数均可乘光滑截断，故 $Z$ 为 $Z'$ 与
+$\lambda K_1(\lambda\,\cdot)$ 的卷积，$K_1$ 快速衰减。由 $|\mu_x|\lesssim L\le\lambda\inf\mu$，
+\[
+ |g(x)-g(z)|\lesssim A_1\mu(z)
+   \bigl(\lambda |x-z|+\lambda^2|x-z|^2\bigr).
+\]
+对卷积应用 Cauchy--Schwarz 不等式，再交换积分，即得 \eqref{q20261217q1:bern}。具体用到
+\[
+ |Z(x)|^2\le \|K_1\|_1 \int\lambda|K_1(\lambda(x-z))|\,|Z'(z)|^2\,\mathrm dz .
+\]
+因此主项的常数只取决于截断，不依赖权重 $g$ 的变化快慢。
+
+\paragraph{控制退化部分}
+取 $g=\mu$，有 $\int Y\lesssim\int X$。取光滑截断
+$\chi_N=\chi(n/N)$，其中 $0\le\chi\le1$，在 $[0,1]$ 上为零、在 $[2,\infty)$ 上为一。
+因 $\mu|\partial_x\log n|\lesssim L$ 且 $\lambda\mu\ge Ln$，
+$g=\mu\chi_N$ 可取 $A_1=C/N$。在 $n\le2N$ 上 $X\le C_Ne$，
+在 $n\ge N\ge2$ 上 $Y\lesssim e$，所以
+\[
+ \int X\le C_N\int e+(C/N)\int Y.
+\]
+固定充分大的 $N$，便得 \eqref{q20261217q1:XY}。
+
+再取 $g=WD\mu$ 和 $g=WD\mu\chi_2$。两者均有 $|g_x|\le C_\alpha LD\le C_\alpha L\lambda\mu$。
+第二个权重给出 $\int WD X\le C\int WD e+C_\alpha L\int Y$，第一个给出
+$\int WD Y\le C\int WD X+C_\alpha L\int X$。代入 \eqref{q20261217q1:XY} 即得 \eqref{q20261217q1:WD}。
+
+\qWaveSection{06}{吸收零点附近的大系数}
+由 \eqref{q20261217q1:flux} 推出
+\begin{equation}
+ |e_t-J_x|\lesssim Le+D(X+Y+e)+\mu^{-1/2}|F|\sqrt e .
+ \label{q20261217q1:error}
+\end{equation}
+逐项说明如下。$y_t^2$ 的系数为 $O(L)$，而
+\[
+ 2Uv-(2\beta+B)a^2
+ =2U(v-w)+2Uw(1-a^2/\mu^2)+(2\beta-B)a^2 .
+\]
+最后一项贡献至多 $CLe$。第一项用 $|U|\le a$ 与 $|v-w|\lesssim M\mu$，得到
+$|U(v-w)|\lesssim L a\mu$。若 $a\ge\mu/2$，可用 $CLa^2$ 控制。若 $a<\mu/2$，
+此时 $\eta^2\ge R/\lambda>3\mu^2/4$，故 $L\lesssim D$。第二项的绝对值至多为
+$2\mu^2m^2/(\lambda\mu)\le 2\mu^2D$。
+
+对混合项和零阶项，使用
+\[
+ \frac{m^2|yy_t|}\mu\lesssim\frac{m^2}{\lambda\mu}\sqrt{Xe}\le D\sqrt{Xe},
+ \qquad \frac{m^3 y^2}\mu
+ =\frac{m^2}{\lambda\mu}\frac m{\lambda\mu} X\le D X .
+\]
+含 $G$ 和 $\beta_x$ 的两项分别用 $\mu |G|\lesssim L$、$\mu|\beta_x|\lesssim Lm$
+以及 $a\le\mu$ 估计，贡献至多为 $CLe$。
+
+\paragraph{固定权重参数}
+令 $E(t)=\int W e\,\mathrm dx$。由 $|J|\lesssim\mu e$ 和
+$\mu|\Phi_x|\lesssim L$，分部积分产生的项 $-\int W_xJ$ 至多为 $C_\alpha L E$。
+再用 \eqref{q20261217q1:phase}、\eqref{q20261217q1:WD} 和 \eqref{q20261217q1:error}，
+\[
+ E'(t)\le (C_1-\alpha)\int WD e\,\mathrm dx
+      + C_\alpha L E(t)+C_\alpha E(t)^{1/2}\|F/\sqrt\mu\|_2 .
+\]
+这里 $C_1$ 与 $\alpha$ 无关。取 $\alpha=C_1+1$，以后保持不变。于是
+\begin{equation}
+ E'\lesssim L E+\sqrt E\|F/\sqrt\mu\|_2,\qquad
+ E\asymp\int\left(\frac{y_t^2}{\mu}+\lambda^2\mu y^2\right)\mathrm dx .
+ \label{q20261217q1:band}
+\end{equation}
+下界用 \eqref{q20261217q1:XY}，上界用 $\int Y\lesssim\int X$。
+
+\paragraph{用于原方程}
+取平滑齐次二进分解 $\Delta_j$，乘子为 $\psi(2^{-j}\xi)$，其中 $\psi$ 实偶，
+支于 $1/2\le|\xi|\le2$，各乘子在 $\xi\ne0$ 处之和为一。
+对 $\lambda_j=2^j$，记 $p_j=\Delta_jp$，相应的权重与能量为 $\mu_j,E_j$。
+代入 $y=p_j$，源项恰为
+\[
+ F_j=\partial_x[\Delta_j,U^2]p_x,\qquad [\Delta_j,U^2]g=\Delta_j(U^2g)-U^2\Delta_jg .
+\]
+尚需控制这一项，才能从单个频段回到空间变系数方程。
+
+\qWaveSection{07}{频段之间的相互作用}
+本节证明
+\begin{equation}
+ \|F_j/\sqrt{\mu_j}\|_2
+ \lesssim M\sum_{k\ge j-6}2^{-(k-j)/2}\sqrt{E_k}.
+ \label{q20261217q1:comm}
+\end{equation}
+由 $R\asymp R_0$ 有
+\[
+ \mu_j\asymp a+\sqrt{|v|/\lambda_j}+L/\lambda_j,\qquad
+ \frac{\mu_j(x)}{\mu_j(z)}\lesssim1+\lambda_j|x-z| .
+\]
+第二式来自 $|\partial_x\mu_j|\lesssim L$ 和 $\lambda_j\mu_j\ge L$。
+因此在 $\lambda_k\ge 2^{-6}\lambda_j$ 的尺度上，快速衰减卷积核
+$\lambda_k K_2(\lambda_k\,\cdot)$ 在带权范数 $\|\mu_j^{\pm1/2}\,\cdot\,\|_2$ 下有统一算子界。
+只需用上式把权重移入卷积，再对 $(1+|z|)^{1/2}|K_2(z)|$ 应用 Young 不等式。
+
+\paragraph{输入频率不低于 $\lambda_j/64$}
+写 $\Delta_j$ 的卷积核为 $K_j$。分部积分给出
+\begin{align*}
+ \partial_x[\Delta_j,U^2]\partial_x p_k
+ ={}&\int K_j''(x-z)\bigl(U(z)^2-U(x)^2\bigr)p_k(z)\,\mathrm dz\\
+ &-K_j'*(2Up\,p_k)-2Up\,\partial_x\Delta_j p_k .
+\end{align*}
+第一项用 $|U(z)^2-U(x)^2|\le M|x-z|(\mu_j(z)+\mu_j(x))$，其余两项用
+$|Up|\le M\mu_j$。三项除以 $\sqrt{\mu_j}$ 后的 $L^2$ 范数之和至多为
+\[
+ C M\lambda_j\|\sqrt{\mu_j}p_k\|_2
+ \lesssim M(\lambda_j/\lambda_k)^{1/2}\sqrt{E_k},
+\]
+其中用到 $\mu_j\lesssim(\lambda_k/\lambda_j)\mu_k$。第一项只损失一个 $\lambda_j$，
+这是因为 $|x-z|$ 抵消了核的一个导数。
+\[
+ \int |K_j''(z)|\,|z|(1+\lambda_j |z|)^{1/2}\,\mathrm dz\lesssim\lambda_j .
+\]
+
+\paragraph{输入频率低于 $\lambda_j/64$}
+记 $U_< =\sum_{k<j-6}\Delta_k U$，$p_<=\partial_x U_<$。由频率支集，
+$\Delta_j p_<=\Delta_j(U_<^2\partial_x p_<)=0$。故余项为
+\[
+ \partial_x\Delta_j\big[(U-U_<)(U+U_<)\partial_x p_<\big].
+\]
+低频截断在零频处平滑补为一，其核积分为一。由 $|p|\le M$，有 $\|U-U_<\|_\infty\lesssim M/\lambda_j$，
+$|U+U_<|\lesssim\mu_j$，$\|\partial_x p_<\|_\infty\lesssim M\lambda_j$。
+再用频段上逆导数的带权卷积界，余项除以 $\sqrt{\mu_j}$ 后的范数至多为
+\[
+ C M\lambda_j^2\sum_{k\ge j-6}\lambda_k^{-1}\|\sqrt{\mu_j}p_k\|_2
+ \lesssim M\sum_{k\ge j-6}(\lambda_j/\lambda_k)^{3/2}\sqrt{E_k}.
+\]
+因 $\lambda_j/\lambda_k\le64$，两部分合并即为 \eqref{q20261217q1:comm}。
+
+\qWaveSection{08}{高阶导数的增长与半阶空间差}
+\paragraph{先说明支集和低频}
+取 $R_f$ 使 $\operatorname{supp} f\subset[-R_f,R_f]$。
+当 $\varepsilon>0$，从 $\pm R_f$ 向外沿速度 $\pm a$ 画两条特征。
+其外的解恒为零。事实上，$v\pm a p$ 沿速度 $\mp a$ 的方程右端为
+$\pm a'(U)p(v\mp ap)$。在外侧向过去追溯仍在外侧，初值为零，积分后应用
+Grönwall 不等式即可。故这两条特征的速率为 $\varepsilon$。
+当 $\varepsilon=0$ 用初始零点保持性即可。这里对 $\varepsilon>0$ 取标准 Sobolev 解，在任意已有的闭时间段上速度有界，故反向特征可追至初始线。
+两种情形的支集均在 $[-R_f-T,R_f+T]$ 内。
+
+由此 $\|U\|_\infty\lesssim_{f,T} M$。第~\pageref{q20261217q1:osc} 页的特征方程
+$D_-r=b'p(r-2bp)$ 给出 $\|v\|_\infty\le C_{f,T}(1+M^2)e^{CMT}$。
+这两个界可用来处理非齐次 Sobolev 范数中的低频部分。
+
+\paragraph{求和}
+对整数 $\ell\ge0$ 置 $\qWe_\ell=\sum_j\lambda_j^{2\ell} E_j$。
+由 \eqref{q20261217q1:band}、\eqref{q20261217q1:comm}，对序列应用 Cauchy--Schwarz 和 Young 不等式，得
+\[
+ \qWe_\ell(t)\le \qWe_\ell(0)+C_\ell L\int_0^t\qWe_\ell(s)\,\mathrm ds,\qquad
+ \qWe_\ell(0)\le C_{\ell,f} L .
+\]
+具体地，记 $A_j=\lambda_j^\ell\sqrt{E_j}$。求和后源项的上界为
+\[
+ C M\sum_{m\ge-6}2^{-m(\ell+1/2)}\sum_j A_j A_{j+m}
+ \le C_\ell M\qWe_\ell .
+\]
+可先对有限项的积分不等式求和，
+再取极限。由于 \eqref{q20261217q1:band} 的比较，光滑紧支保证高频收敛，低频用 $\mu_j\asymp L/\lambda_j$（$j\to-\infty$）。
+初值界来自 $v(0)=p_t(0)=0$ 和 $\mu_j(0)\lesssim |f|+1+L/\lambda_j$。
+于是 $\qWe_\ell(t)\le C_{\ell,f} L e^{C_\ell LT}$。
+特别有
+\[
+ L\sum_j\lambda_j^{2\ell+1}\|p_j\|_2^2+
+ \sum_j\lambda_j^{2\ell}\int\mu_j^{-1}|\Delta_j v_x|^2\,\mathrm dx
+ \lesssim \qWe_\ell(t).
+\]
+对 $\lambda_j\ge1$，用 $\mu_j\ge L/\lambda_j$ 和前述 $\|v\|_\infty$ 给出的
+$\mu_j\le C_{f,T}e^{C_T M}$，再由 $U_x=p$、$v_x=p_t$、频段有限重叠和 Plancherel 公式，取 $\ell=k$ 即得
+\eqref{q20261217q1:high}。低频由支集及上确界控制。
+
+\paragraph{消去高频尾部}
+将 $p$ 分为 $j<0$、$0\le j\le N$、$j>N$。三部分的上确界依次至多为
+\[
+ C_{f,T}\sqrt{\qWh(t)},\qquad C\sqrt{(N+1)\qWh(t)},\qquad
+ C2^{-N}\|p(t)\|_{H^2}.
+\]
+首项用 $\|p\|_2^2\lesssim_{f,T}\qWh$。在下一页的差商公式中把 $y$ 取在 $[R_f+T+1,R_f+T+2]$ 即得此界。
+其余用 $\|p_j\|_\infty\lesssim2^{j/2}\|p_j\|_2$ 后求和。
+在 \eqref{q20261217q1:high} 中取 $k=3$，再取 $N=\lceil C_{f,T}M\rceil$ 使整个时间段上的尾项至多一。取时间上确界可得
+$M\le2+C_{f,T}\sqrt{M\sup_{t\le S}\qWh(t)}$，故 \eqref{q20261217q1:low} 成立。
+
+\qWaveSection{09}{下一步要估计的两个积分}\label{q20261217q1:balance}
+\paragraph{两族特征的相互作用}
+记 $\Lambda=|D_x|$，$g=p_x$，$q=p_t$，沿用第~\pageref{q20261217q1:osc} 页的 $b=b(U)$。
+置 $Z_\pm=q\pm b g$，$d(x,y)=(b(U(x))-b(U(y)))/(x-y)$，暂略时间变量。直接求导得
+\[
+ (\partial_t\mp b\partial_x)Z_\pm=\pm b'(U)(v\pm b p)g .
+\]
+进一步利用 $b_x=b'(U)p$，得到两式共用的源项
+\begin{equation}
+ \partial_t Z_\pm\mp\partial_x(bZ_\pm)=\pm F,\qquad F=b'(U)(vg-pq).
+ \label{q20261217q1:opposite}
+\end{equation}
+符号可以由两式相加核对，此时正好恢复 $q_t=\partial_x(b^2g)$。
+
+\paragraph{斜率的半阶空间差}
+取 Fourier 变换的核为 $(2\pi)^{-1/2}e^{-\mathrm ix\xi}$，有
+\[
+ \qWh=\langle p,\Lambda p\rangle
+ =\frac1{2\pi}\iint_{\mathbb R^2}\frac{(p(x)-p(y))^2}{(x-y)^2}\,\mathrm dx\,\mathrm dy .
+\]
+由 $p_{tt}=\partial_x(b^2g)$，分部积分得
+\begin{equation}
+ \begin{aligned}
+ \tfrac12\qWh''&=\langle q,\Lambda q\rangle-\langle g,\Lambda(b^2g)\rangle
+             =\mathcal Q+\qWr,\\
+ \mathcal Q&=\langle Z_+,\Lambda Z_-\rangle,\qquad
+ \qWr=\frac1{2\pi}\iint d(x,y)^2 g(x)g(y)\,\mathrm dx\,\mathrm dy .
+ \end{aligned}\label{q20261217q1:signed}
+\end{equation}
+确实，把 $g(x),g(y),b(U(x)),b(U(y))$ 依次记作 $r,s,u,w$，则
+\[
+ (r-s)(u^2r-w^2s)=(ur-ws)^2-(u-w)^2rs .
+\]
+\paragraph{余项中可以消去两个空间导数}
+在 $x,y$ 上各分部积分一次，利用混合导数对任一变量的积分为零，得
+\[
+ \qWr=-\frac1{4\pi}\iint \partial_x\partial_y(d^2)(p(x)-p(y))^2\,\mathrm dx\,\mathrm dy .
+\]
+差商在对角线上光滑延拓，远处边界项因 $b(U)$ 在支集外为常数而消失。
+记 $B(x)=b(U(x))$。由 $d_x=(B'(x)-d)/(x-y)$、
+$d_{xy}=(B'(x)+B'(y)-2d)/(x-y)^2$ 和 $|B'|\le |p|$ 得
+$|\qWr|\lesssim\|p\|_\infty^2\qWh$。此界仍含未知的大斜率。
+
+\paragraph{先合并再积分}
+令 $x'=x+h$，记
+\begin{align*}
+ I_t(h)&=\int_0^t(t-s)\int_{\mathbb R} Z_+(x,s)Z_-(x',s)\,\mathrm dx\,\mathrm ds,\\
+ K_t(h)&=\int_0^t(t-s)\int_{\mathbb R} (B(x',s)-B(x,s))^2g(x,s)g(x',s)\,\mathrm dx\,\mathrm ds .
+\end{align*}
+由于 $\qWh'(0)=0$，将 \eqref{q20261217q1:signed} 对时间积分两次并展开双线性差商，得
+\begin{equation}
+ \qWh(t)-\qWh(0)=\frac1\pi\int_{\mathbb R}
+ \frac{2I_t(0)-I_t(h)-I_t(-h)+K_t(h)}{h^2}\,\mathrm dh .
+ \label{q20261217q1:diff}
+\end{equation}
+对每个固定的光滑解，分子在原点为 $O(h^2)$。其常数尚不能用初值统一控制。
+
+\qWaveSection{10}{比较相邻空间尺度上的特征积分}\label{q20261217q1:next}
+\paragraph{先消去零间距处的取值}
+固定 $t$，写 $P(h)=I_t(h)+I_t(-h)$。由于 $P(0)-P(h)=O(h^2)$，
+在收敛积分中换元 $h\mapsto 2h$，可得
+\[
+ \int_0^\infty\frac{P(0)-P(h)}{h^2}\,\mathrm dh
+ =\int_0^\infty\frac{P(h)-P(2h)}{h^2}\,\mathrm dh .
+\]
+又 $K_t$ 为偶函数。令 $r=2^j$，$j\in\mathbb Z$，置
+\begin{equation}
+ D_r(t)=\int_r^{2r}\frac{P(h)-P(2h)+K_t(h)}{h^2}\,\mathrm dh,\qquad
+ \qWh(t)-\qWh(0)=\frac2\pi\sum_{j\in\mathbb Z} D_{2^j}(t).
+ \label{q20261217q1:scalesum}
+\end{equation}
+
+\paragraph{保留两族特征的符号}
+令 $\dot X_\pm=\mp b(U(X_\pm,s))$，$X_\pm(0,\xi)=\xi$，
+$J_\pm=\partial_\xi X_\pm>0$。沿线记 $A_\pm=J_\pm Z_\pm(X_\pm,s)$、
+$C_\pm=J_\pm g(X_\pm,s)$。由 \eqref{q20261217q1:opposite}，
+\begin{equation}
+ A_\pm(s,\xi)=\pm b(f(\xi))f''(\xi)
+ \ \pm\int_0^s J_\pm(\tau,\xi)F(X_\pm(\tau,\xi),\tau)\,\mathrm d\tau .
+ \label{q20261217q1:traces}
+\end{equation}
+对每个 $s$ 分别取 $x=X_+(s,\alpha)$、$y=X_-(s,\beta)$，令 $\ell=y-x$。
+下式各项的正、负下标分别对应 $(s,\alpha)$、$(s,\beta)$。
+写 $\chi_r(z)=\mathbf1_{\{r\le|z|<2r\}}$，$\kappa_r(z)=(\chi_r(z)-2\chi_{2r}(z))/z^2$，
+并约定 $\kappa_r(0)=0$。直接换元得
+\begin{equation}
+ D_r(t)=\int_0^t\!\!(t-s)\iint
+ \left[\kappa_r(\ell)A_+A_-+\tfrac12\chi_r(\ell)d(x,y)^2 C_+C_-\right]
+ \mathrm d\alpha\,\mathrm d\beta\,\mathrm ds .
+ \label{q20261217q1:pair}
+\end{equation}
+其中 $P(2h)$ 换元产生系数 $2$，$K_t(h)$ 扩展到正负间距产生 $1/2$。
+两条流在每个时刻都是微分同胚，$\mathrm dx\,\mathrm dy=J_+J_-\,\mathrm d\alpha\,\mathrm d\beta$。
+这样不必除以两条特征的相对速度，在波速为零处也成立。
+
+\paragraph{下一步要处理的项}
+$\int_{\mathbb R}\kappa_r(z)\,\mathrm dz=0$，但它对间距的抵消不会自动转移到起点变量上。
+先把 \eqref{q20261217q1:traces} 代入 \eqref{q20261217q1:pair}，记
+$N_\pm(s,\xi)=\int_0^s J_\pm(\tau,\xi)F(X_\pm(\tau,\xi),\tau)\,\mathrm d\tau$。
+首先要对相邻两个尺度合并估计
+\[
+ -\kappa_r(\ell)\,N_+(s,\alpha)N_-(s,\beta)
+ +\tfrac12\chi_r(\ell)\,d(x,y)^2 C_+(s,\alpha)C_-(s,\beta).
+\]
+第一项的负号来自 \eqref{q20261217q1:opposite}，但 $\kappa_r$ 自身变号，两条线上的 $F$ 也未必同号。
+所以要在时间积分中比较 $r\le|\ell|<2r$ 与 $2r\le|\ell|<4r$ 的贡献。
+还须控制含初值因子的三项。若只得到 $\exp(CMT)$ 量级的界，
+就无法用 \eqref{q20261217q1:low} 控制 $M$。
+
+\paragraph{怎样回到原题}
+目标是用 $f,T$ 一致控制 \eqref{q20261217q1:scalesum} 中级数的上界。若能做到，\eqref{q20261217q1:low}、\eqref{q20261217q1:high} 给出各阶一致界。
+固定 $\varepsilon>0$ 时由严格双曲局部理论延拓至 $T$。用 \eqref{q20261217q1:reg}
+递推时间导数，在紧集上用 Arzelà--Ascoli 定理和对角选列，令 $\varepsilon\downarrow0$ 即可得到保持初值的整体光滑解。
+\textbf{该统一上界仍缺失，一维原题尚未解决。}
 \end{problemnote}
