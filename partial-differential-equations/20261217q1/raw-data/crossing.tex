@@ -1,0 +1,371 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}零初速度退化波方程}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一些有趣的问题\quad /\quad 偏微分方程}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={从减能侧到增能侧的总变差与能量},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.\thepage}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
+\begin{document}
+\head{原始数据\quad / \quad 2026-12-29}{从减能侧到增能侧的总变差与能量}
+\paragraph{问题与结论}
+考虑 $U_{tt}=(U^2+\varepsilon^2)U_{xx}$，$U(0)=f\in C_c^\infty(\mathbb R)$，
+$U_t(0)=0$。主稿第 65 至 70 页估计穿零后的斜率。前稿 incoming.tex
+第 6 页证明两族下降速率的总变差在同时下降时不增。这里把估计从下降侧的一个取值截面
+穿过零值曲线，传到另一侧等振幅的截面。单独从零值向外估计会出现波速比的损失。
+
+用 $B^2/V,B/V,B$ 作空间、时间、振幅单位，调整符号使穿零速度为正，写
+$u_{tt}=(u^2+\eta^2)u_{xx}$，$\eta=\varepsilon/B\in[0,1]$。
+置 $w^\sigma(x,t)=\sigma u(x,\sigma t)$，$\sigma=\pm1$。负侧向过去，正侧向未来。
+各侧用自己的时间，设
+\[
+ b=\sqrt{w^2+\eta^2},\quad P=w_x,\quad R_i=w_t+i bP,\quad
+ Z_i=w_{xt}+i b w_{xx},\qquad i=\pm1 .
+\]
+两截面 $\Gamma_\sigma$ 均取 $H(w)=2\int_0^w\sqrt{z^2+\eta^2}\,\mathrm dz=1$。
+在负侧 $R_i$ 是下降速率，在正侧是上升速率。令
+\[
+ G_\sigma=\sum_i|\mathrm d R_i/\mathrm dx|_{\Gamma_\sigma},\quad
+ M_\sigma=\|G_\sigma\|_1,\quad Q_\sigma=\|G_\sigma\|_2 ,
+\]
+导数沿图像取，范数用横坐标。在下页的局部条件下，证明
+\begin{equation}
+ \|G_+\|_p\le\frac{C_K}{p-1}\|G_-\|_p,\qquad 1<p\le2 .
+ \tag{1}
+\end{equation}
+若 $L$ 是入射截面的水平长度，便有
+\begin{equation}
+ Q_+\le C_K Q_-,\qquad
+ M_+\le C_K M_-\left(1+\log\frac{\sqrt L Q_-}{M_-}\right).
+ \tag{2}
+\end{equation}
+零输入按零解释。式 (1) 在原坐标中不变，两边的速率导数范数同乘
+$(V^2/B^2)(B^2/V)^{1/p}$。第 8 页还估计增能区的实际能量增长。
+常数不含 $\eta^{-1}$ 或零值曲线的高阶导数。
+
+\qWaveSection{原始数据}{配对区域与单侧假设}
+\paragraph{零值标号}
+设 $u(x,\tau(x))=0$，$v(x)=u_t(x,\tau(x))>0$，$\eta|\tau'|<1$。
+沿用主稿的标号 $\xi' =v(1-\eta^2\tau'^2)$。各侧从标号 $l<r$
+分别向右、向左发出特征，相遇于 $(X,T)$，置
+\[
+ s=r-l,\quad y=r+l,\quad
+ \partial_i=\partial_s-i\partial_y,\quad A=X_l,\quad D=X_r .
+\]
+假设已有光滑解含有这两片相遇区域，交点在各自图像外侧且 $w>0$，
+坐标在 $s>0$ 正则。负侧取 $0\le s\le2,\ |y|\le4+s$，
+正侧取 $0\le s\le2,\ |y|\le4-s$。截面取各自区域内的部分。
+只在负侧要求
+\begin{equation}
+ K^{-1}\le R_i^-\le K,\qquad |P^-|\le m,\qquad 0<m\le c_K ,
+ \tag{3}
+\end{equation}
+其中 $K\ge1$，$c_K$ 充分小。缩小振幅单位可使物理斜率乘 $B/V$ 后变小；
+这里没有假定可以给所有零点选同一个 $B$。
+
+\paragraph{几何估计}
+在负侧以及正侧暂设 $|P^+|\le5m$、$(2K)^{-1}\le R_i^+\le 2K$ 的范围内，有
+\[
+ T_l=-A/b,\quad T_r=D/b,\quad H_l=-2AR_-,\quad H_r=2DR_+,\quad
+ H_{lr}=4(w/b)P^2AD .
+\]
+最后一式由 $A_r=(w/b)PAD/b$ 和 $(R_-)_r=-(w/b)PR_+D/b$ 得出。
+对角线上 $-H_l=H_r=1$，由 $2A=(1-\sigma\eta\tau')/\xi'$ 及对应的 $2D$ 公式可验。
+子区间仍在相应区域内。因 $A,D>0$，混合导数非负，故
+$0<-H_l,H_r\le1$，$A,D\le K$。再积分得到
+\begin{equation}
+ |\partial_i H-1|\le C_K m^2s,\quad 0\le s-H\le C_Km^2s^2,\quad
+ A,D\asymp_K1 .
+ \tag{4}
+\end{equation}
+于是 $H=1$ 是图像 $s=g_\sigma(y)$，$1\le g_\sigma\le3/2$，$|g_\sigma'|\le1/2$。
+在各固定 $y$ 的可用区间内若提前碰到侧边，则图像止于侧边。
+
+\qWaveSection{原始数据}{从斜率配对到二阶量的抵消}
+\paragraph{闭合正侧估计}
+以 $\beta(s)=b(H^{-1}(s))$ 表示标量函数，$k=(\log\beta)'/2=w/(4b^3)$
+（右端按 $H(w)=s$ 取值）。
+有 $\beta(s)\asymp\sqrt{s+\eta^2}$，$0\le k\le C/s$，$|k'|\le C/s^2$。
+由 (4) 有 $b/\beta(s)=1+O_K(m^2s)$，$k(H)\partial_iH=k(s)+O_K(m^2)$。
+沿特征直接得到
+\[
+ \partial_i R_i=k(H)\partial_iH(R_i-R_{-i}),\qquad
+ \partial_i Z_i=k(H)\partial_iH\,\frac{R_i}{R_{-i}}(Z_i-Z_{-i}).
+\]
+第一式右边绝对值至多 $C_K m/\sqrt s$。正侧初值与负侧交换两族，故
+$R_i^+$ 的暂设可严格改进。置 $D_i=i(R_i^+-R_i^-)/(2\beta(s))$，则
+\[
+ \partial_iD_i=k(s)(D_{-i}-D_i)+O_K(m^3).
+\]
+在 $s=0$ 有 $D_i=u_x(x,\tau(x))$。当 $\eta=0$，由 $X-x=O_K(s)$、
+$T-\sigma\tau(x)=O_K(\sqrt s)$（$x=\xi^{-1}(y/2)$）和 $u_{tt}=0$ 在零值处成立，
+两侧 $w_t=v(x)+O(s)$，故极限相同。由最大值比较 $|D_i|\le m+C_Km^3s$。
+两式相加得 $|P^+|\le3m+C_Km^3$。这就由连续性去掉了暂设。
+
+\paragraph{除以本族速率}
+令 $W_i=Z_i/R_i$。商法则使交叉项的系数恰为 $-k(H)\partial_iH$，而对角系数还多出
+\[
+ k(H)\partial_iH\left(\frac{R_i}{R_{-i}}+\frac{R_{-i}}{R_i}-2\right)
+ = k(H)\partial_iH\,\frac{4b^2P^2}{R_i R_{-i}}=O_K(m^2).
+\]
+因此两侧都满足
+\begin{equation}
+ \partial_i W_i=k(s)(W_i-W_{-i})+(E^\sigma W)_i,\quad
+ |E^\sigma|\le C_Km^2,\quad W^+(0)=J W^-(0),
+ \tag{5}
+\end{equation}
+其中 $J$ 交换两分量。仅估计 $Z_i$ 会留下一阶误差。
+
+\qWaveSection{原始数据}{主部穿零算子的频率估计}
+先删去 (5) 的 $E^\sigma$。在 $y$ 上作 Fourier 变换，频率为 $\zeta$，虚数单位写作
+$\mathrm i$。令 $D_0=\operatorname{diag}(1,-1)$，从 $\delta>0$ 至 $s$ 的基本矩阵满足
+\[
+ F'=(\mathrm i\zeta D_0+k(I-J))F,\quad F(\delta)=I,\qquad
+ \det F(s)=\beta(s)/\beta(\delta).
+\]
+对 $\delta\le t,r\le2$，从负侧 $r$ 入射，在 $\delta$ 交换，再到正侧 $t$ 的乘子为
+$F(t)JF(r)^{-1}$。下面证明相应算子满足
+\begin{equation}
+ \|\mathcal S_{t,r}\|_{p\to p}
+ \le \frac C{p-1}\max(1,\beta(t)/\beta(r)),\qquad 1<p\le2 .
+ \tag{6}
+\end{equation}
+
+\paragraph{低频段的两列}
+令 $a_s=\max(\delta,\min(s,|\zeta|^{-1}))$，$e_\pm=(1,\pm1)^T/\sqrt2$。
+在 $|\zeta|\delta\le2$ 时，对矩阵 $B(s)=e^{-\mathrm i\zeta sD_0}F(s)$，要证两列及其
+$\mathcal D=\zeta\partial_\zeta$ 导数分别满足
+\[
+ |B(s)e_+|+|(\mathcal DB(s))e_+|\le C\sqrt{\beta(s)/\beta(a_s)},\qquad
+ |B(s)e_-|+|(\mathcal DB(s))e_-|\le C\frac{\sqrt{\beta(s)\beta(a_s)}}{\beta(\delta)} .
+\]
+在 $|\zeta|s\le1$ 时，任意初值由欧氏范数微分得增长至多 $\beta(s)/\beta(\delta)$，
+对导数方程用变常数公式也得此界。对 $e_+$ 要去掉该因子。
+写 $F e_+=A_0 e_++A_1 e_-$，则
+\[
+ A_0'=\mathrm i\zeta A_1,\qquad
+ A_1(s)=\mathrm i\zeta\int_\delta^s\frac{\beta(s)}{\beta(q)}A_0(q)\,\mathrm dq .
+\]
+因比值至多 $C\sqrt{s/q}$，第二式给出 $|A_1|\le C|\zeta|s\sup_{q\le s}|A_0(q)|$。
+代回第一式用 Grönwall 即得常数界。对两式作 $\mathcal D$ 微分，新增项分别是原右端，
+同样积分得到常数界。去掉相位在此段也只花常数。
+
+\qWaveSection{原始数据}{高频段与乘子范数}
+\paragraph{去掉对角增长}
+由 $a=a_s$ 到 $s$ 若有高频段，除去 $\sqrt{\beta(s)/\beta(a)}$ 和自由相位后，
+传播矩阵满足 $Y'=-k(q)J_\zeta(q)Y$，其中
+$J_\zeta=e^{-\mathrm i\zeta qD_0}Je^{\mathrm i\zeta qD_0}$。
+此传播在任意高频子段上有常数界。确实，在 $|\zeta|q\ge N$ 上将
+$-kJ_\zeta$ 的非零元分别除以对应的相位导数 $\pm2\mathrm i\zeta$ 得矩阵 $P_0$。
+则 $|P_0|\le C/N$，$P_0'=-kJ_\zeta+O(1/(|\zeta|q^2))$。
+取 $N$ 足够大，代入 $Y=(I+P_0)Y_1$ 后系数至多 $C/(|\zeta|q^2)$，积分有界。
+$1\le|\zeta|q\le N$ 部分直接积分即可。
+
+为估计 $\mathcal D$，换变量 $h=|\zeta|q$，此时相位只含 $h$ 与频率符号。
+在固定 $h$ 下系数导数的绝对积分至多
+\[
+ \int_a^s |k(q)+qk'(q)|\,\mathrm dq\le C .
+\]
+$\eta=0$ 时被积函数为零。否则令 $x=w/\eta$，则
+$qk(q)=(x\sqrt{1+x^2}+\operatorname{arsinh}x)x/(4(1+x^2)^{3/2})$，
+在 $[0,1]$ 光滑，在无穷远导数为 $O((1+\log x)/x^3)$。
+故由变常数公式和已证子段界得到导数界，变动端点各只花 $C\sup qk(q)$。
+在低高频交界 $a=1/|\zeta|$ 处，初始矩阵的端点微分也有同阶界，
+因为 $a|\zeta|=1$ 且 $ak(a)$ 有界。若 $a=\delta$ 且 $|\zeta|\delta>2$，
+$B(\delta)$ 的相位导数可能很大，此情形在下页单独处理。
+
+\paragraph{拼接两列}
+先限于 $|\zeta|\delta\le2$。在 $e_\pm$ 基底中 $J$ 是对角矩阵，
+故 $B(t)JB(r)^{-1}$ 用伴随矩阵展开后只有异列乘积。由上页两列界和行列式，
+它和其 $\mathcal D$ 导数均至多为
+\[
+ C\sqrt{\frac{\beta(t)}{\beta(r)}}\left(
+ \sqrt{\frac{\beta(a_t)}{\beta(a_r)}}+\sqrt{\frac{\beta(a_r)}{\beta(a_t)}}\right)
+ \le C'\max(1,\beta(t)/\beta(r)).
+\]
+
+\qWaveSection{原始数据}{穿零算子与有界误差}
+\paragraph{截断点也处在高频段时}
+用光滑截断在 $1\le|\zeta|\delta\le2$ 分割。上页的两列导数界仅用于低端那一片。
+在 $|\zeta|\delta\ge1$ 上，设 $Y_s$ 为上页从 $\delta$ 到 $s$ 的去相位传播矩阵，初值为 $I$。
+则
+\[
+ F(t)JF(r)^{-1}=\sqrt{\beta(t)/\beta(r)}\,
+ e^{\mathrm i\zeta tD_0}Y_t
+ e^{-\mathrm i\zeta\delta D_0}J e^{\mathrm i\zeta\delta D_0}
+ Y_r^{-1} e^{-\mathrm i\zeta rD_0}.
+\]
+$Y_s$ 和逆矩阵及其 $\mathcal D$ 导数均有常数界（行列式为一）。
+逐元展开，自由相位只产生平移。由一维乘子定理即得 (6)。
+具体地，将符号与 $\mathcal D$ 导数界归一为一，光滑二进分块后卷积核 $K_j$ 满足
+$\|K_j'\|_1\le C2^j$，$\int_{|x|>h}|K_j|\le C(2^jh)^{-1/2}$，
+由缩放、Plancherel 和 Cauchy 不等式得到。分别对 $2^jh\le1$ 和 $>1$ 求和得
+Hörmander 积分条件。由 Calderón--Zygmund 弱型定理及 $L^2$ 界插值得
+$C/(p-1)$（先至 $3/2$，再与 $2$ 插值）。
+
+\paragraph{恢复误差}
+在 $s=1$ 取负侧输入 $N_p=\|W^-(1)\|_p$。向内主部是非负换族率的收缩，
+向外由逐分量平移和积分不等式得增长至多 $\exp(2\int_r^t k)=\beta(t)/\beta(r)$。
+负侧故有 $\|W^-(r)\|_p\le C_K N_p$，$0<r\le1$。
+在 $\delta$ 暂按 $J$ 交换。负侧误差经 (6) 传到正侧，连同初值项至多为
+\[
+ \frac{C_K N_p}{p-1}\left(1+\int_\delta^1(1+r^{-1/2})\,\mathrm dr\right).
+\]
+正侧误差再贡献 $C_K\int_\delta^t r^{-1/2}\|W^+(r)\|_p\,\mathrm dr$，
+故 Grönwall 给出 $C_KN_p/(p-1)$。这里用 $\beta(t)/\beta(r)\le C\sqrt{t/r}$（$t\ge r$）。
+各截面范数均限于对应区间。源项补零后用全线估计合法，因为两侧沿实际时间方向区间各以速度一缩小，
+传播速度为一；交换处正侧区间包含于负侧区间。
+
+\qWaveSection{原始数据}{恢复真正的取值截面与增能积分}
+\paragraph{交换处的误差}
+固定光滑解，若 $\eta>0$，$\|W^+(\delta)-JW^-(\delta)\|_p=o(1)$，
+乘 $\beta(2)/\beta(\delta)$ 后仍趋零。若 $\eta=0$，该差为 $O(\delta)$。
+事实上在零值曲线上 $u_{tt}=u_{xtt}=0$，故 $w_t,w_{xt}$ 与其对应零值点的差均为
+$O(\delta)$。两侧 $b=\sqrt\delta(1+O_K(\delta))$，
+$P,w_{xx}$ 在变号后与对侧相差 $O(\sqrt\delta)$。于是交换后商的差具有所述阶数。
+乘 $O(\delta^{-1/2})$ 后也趋零。这一步只用于取极限，不把依赖解的常数带入 (1)。
+
+\paragraph{从图像到图像}
+在 $1\le s\le3/2$，(5) 的系数有界。负侧从 $g_-$ 到 $1$，正侧从 $1$ 到 $g_+$，
+$L^p$ 范数至多乘 $C_K$。具体地，对每一分量取 $p$ 次绝对幂，
+沿实际传播方向求导并相加，源项由 $C_K\sum|W_i|^p$ 控制。
+乘沿该方向指数衰减的权重后积分，侧边外流非负，图像通量权重在 $[1/2,3/2]$ 中。
+又 $X_y=(A+D)/2$，$X_s=(D-A)/2$，所以图像上的 $\mathrm dx/\mathrm dy\asymp_K1$。
+沿 $w$ 常值图像，
+\[
+ \frac{\mathrm d R_i}{\mathrm dx}=\frac{R_{-i}}{w_t}Z_i .
+\]
+这证明 (1)。由 Hölder 和对 $1,2$ 插值，取
+$p-1=(1+\log(\sqrt L Q_-/M_-))^{-1}$ 即得 (2)，因出口长度至多 $C_K L$。
+
+\paragraph{增能的体积分}
+令 $q=w_{xt},\,g=w_{xx}$。在正侧从零值到 $\Gamma_+$ 的区域 $\Omega_+$，
+\[
+ \partial_t(q^2+b^2g^2)-\partial_x(2b^2qg)=2ww_tg^2 .
+\]
+只用出口能量会漏掉侧向外流。为计入它，在正侧 $s\in[0,2]$ 对 (5) 取平方和并积分，
+需另控奇异项 $k|W_+-W_-|^2$。下一页直接估计这一项及外流。
+
+\qWaveSection{原始数据}{侧向通量与跨周期累计}
+\paragraph{把正侧延伸到固定标号截面}
+为估计外流，在直线 $s=1$ 的负侧输入补零，将两侧 $E$ 在各区间外也补零。
+按第 6 页先在 $\delta$ 交换，得到全线解 $\widetilde W$，正侧直至 $s=2$ 均有
+$\|\widetilde W(s)\|_2\le C_K Q_-$。对全线正侧积分，有
+\[
+ 2\int_\delta^2\!\!\int_{\mathbb R} k|\widetilde W_+-\widetilde W_-|^2
+ \le \|\widetilde W(2)\|_2^2+
+ C_K\int_\delta^2\|\widetilde W(s)\|_2^2\,\mathrm ds\le C_K Q_-^2 .
+\]
+可由平滑逼近或沿平移特征的积分公式验证。由上页误差估计，在真实正侧任意远离零值的子带上
+$\widetilde W$ 在 $L^2$ 中趋于 $W$，故同一积分界适用于真实区域。
+对真实区域用 (5) 的平方收支，舍掉末端非负截面项，亦得两侧边向外的平方通量之和
+$\le C_KQ_-^2$，初始截面由第 6 页和极限控制。
+又 $|\partial(X,T)/\partial(y,s)|=AD/b$，且
+$|2bg|=|Z_+-Z_-|\le C_K(|W_+-W_-|+bm|W|)$。
+由 (4)、(5) 及 $k(H)\le k(s)+C_Km^2$ 得
+\begin{equation}
+ \iint_{\Omega_+}2ww_t g^2\,\mathrm dx\,\mathrm dt\le C_K Q_-^2 .
+ \tag{7}
+\end{equation}
+在原坐标中两边同乘 $V^3/B^2$，此处右边指归一化的 $Q_-^2$。
+
+\paragraph{多次穿零}
+在原坐标中把每片的出口连到下一片入口。设中间段对速率导数的 $L^p$ 范数放大至多
+$A_j$，$1<p\le2$，出口覆盖下一片所需的全部数据。写 $Q_j$ 为第 $j$ 片入口的原坐标范数
+（$p=2$），$C\ge1$ 统一控制各片 (1)、(7)。于是 $n$ 片正侧的增能总和至多为
+\[
+ C Q_1^2\sum_{j=1}^n\prod_{h<j}(C A_h)^2 .
+\]
+这里还没有估计中间段本身的增能。下页给出其不穿零部分的直接界。
+
+\qWaveSection{原始数据}{从初始线到下一片入口}
+\paragraph{中间段}
+在原坐标中记 $a=\sqrt{U^2+\varepsilon^2}$，$Z_i=U_{xt}+i aU_{xx}$。
+考虑两条类空图像之间的区域，侧边无流入，内部 $a>0$。设
+\[
+ B_j=\int\sup_x\left(|U_x|+\frac{(UU_t)_+}{a^2}\right)\mathrm dt
+\]
+在该段上计算。实际时间方向有
+$(\partial_t-i a\partial_x)Z_i=c_i(Z_i-Z_{-i})$，
+$c_i=UU_t/(2a^2)+i a_x/2$。
+对 $N_p=\sum_i|Z_i|^p$，$J_p=-a\sum_i i|Z_i|^p$，
+\[
+ \partial_t N_p+\partial_x J_p
+ \le C\left(|U_x|+(UU_t)_+/a^2\right)N_p,\qquad 1<p\le2 .
+\]
+确实，公共系数所乘的是 $p(Z_+-Z_-)(|Z_+|^{p-2}Z_+-|Z_-|^{p-2}Z_-)$，
+非负且至多 $C N_p$。其余项由 $|a_x|\le|U_x|$ 控制。乘积分因子后，任意中间类空截面的
+通量不超过入射通量的 $\exp(C B_j)$ 倍。取值截面通量权重为 $1+i a\,\mathrm dt/\mathrm dx$，
+由 (3) 及正侧估计可与常数比较，故可取 $A_j=C_K\exp(CB_j)$。
+用水平时间截断并取 $p=2$，中间段的正增能积分至多为
+$C_K B_j\exp(CB_j)$ 乘该段入射的平方范数。初始线则直接用 $Z_i=i a f''$。
+
+\paragraph{只在最后一次优化指数}
+设初始底区间长 $L_0$，$G_0=2\sqrt{f^2+\varepsilon^2}|f''|$，$M_0=\|G_0\|_1$，
+$Q_0=\|G_0\|_2$。对满足上述覆盖条件的 $n$ 片及其前面的中间段，末端取值截面长 $L_n$。
+令 $D=\log_+(\sqrt{L_n}Q_0/M_0)$。若 $M_0>0$，取 $p-1=n/(n+D)$，由 (1) 及插值得
+\[
+ M_{\rm end}\le M_0\,\exp(C\sum B_j)\,[C_K(1+D/n)]^n .
+\]
+零输入由线性比较处理。这个估计允许中间段经过时间驻点。
+\qWaveSection{原始数据}{相邻两次穿零之间的斜率代价}
+\paragraph{速率反向}
+考虑第 $j$ 片出口至第 $j+1$ 片入口之间的无流入区域。其内部 $U$ 不变号，
+按该符号取 $w=|U|$，$r_i=w_t+i a w_x$。设各片共用上界 $K$，
+第 $j$ 片的速度单位为 $V_j$。在出口上两族 $r_i\in[V_j/(2K),2KV_j]$，
+下一入口上两族均负。令
+\[
+ b_j=\int\sup_x |U_x|\,\mathrm dt
+\]
+只在这个中间区域上计算。沿任一族
+\[
+ (\partial_t-i a\partial_x)r_i=i(w/a)w_x r_{-i} .
+\]
+从任一点沿本族回溯到出口，取绝对值，再对所有截至当前时刻的点取上确界，
+由 Grönwall 得 $|r_i|\le2K V_j e^{b_j}$。保留起点的正下界再积分一次，得
+\[
+ r_i\ge V_j/(2K)-2K V_j(e^{b_j}-1).
+\]
+故每一段均有 $b_j\ge\log(1+1/(4K^2))$。这个下界不要求两片的速度单位可比。
+
+\paragraph{不显含片数的累计估计}
+设 $\mathcal B$ 为第 9 页全部中间段（含初始段）的 $B_j$ 之和。
+由 $b_j\le B_j$ 得 $n\le1+C_K\mathcal B$。若 $\mathcal U$ 是从初始线起所串接的
+全部中间段与穿零片的并，记 $Q_{\rm end}$ 为末端两族速率导数的 $L^2$ 范数之和
+（与前文先加绝对值再取范数至多相差因子二）。由 (1)、(7) 和中间段估计得
+\[
+ Q_{\rm end}^2+\iint_{\mathcal U}2(UU_t)_+ U_{xx}^2\,\mathrm dx\,\mathrm dt
+ \le C_K e^{C_K\mathcal B}Q_0^2 .
+\]
+确实，任一入口的平方范数至多为 $C_K^{2n}e^{C\mathcal B}Q_0^2$（增大 $C_K$），
+体积分求和再乘的 $n+\mathcal B$ 也可吸收。负侧 $UU_t\le0$。
+第 9 页总变差界同理可用 $N=1+C_K\mathcal B$ 替代 $n$，因
+$x\log(1+D/x)$ 单调不减。
+这些界没有对穿零片内的 $(UU_t)_+/a^2$ 积分。尚缺从一般 $f,T$ 控制
+$\mathcal B$、$K$ 和覆盖的证明，特别是低速穿零和侧向流入仍未解决。
+\end{document}
