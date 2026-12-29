@@ -1,0 +1,321 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}零初速度退化波方程}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一些有趣的问题\quad /\quad 偏微分方程}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={非零初速度的特征平均与穿零后的再起算},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.\thepage}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
+\begin{document}
+\head{原始数据\quad / \quad 2026-12-30}{非零初速度的特征平均与穿零后的再起算}
+\paragraph{问题}
+考虑 $U_{tt}=a^2U_{xx}$，$a=\sqrt{U^2+\varepsilon^2}$，$0\le\varepsilon\le1$。
+原题初值为 $f\in C_c^\infty(\mathbb R)$、零初速度。置
+$p=U_x,\ v=U_t,\ e=U_{xt}^2+a^2U_{xx}^2,\ F(t)=\int e\,\mathrm dx$，
+$A(S)=\int_0^S\sup_{|v|\le10^7a|p|}|p|\,\mathrm dt$。
+前稿 deficit.tex 用两次平均得到 $16/(15\|f'\|_\infty)$。
+这里沿两条侧边同时计算有符号的增长，比较时可以使用不同的两族初值。
+
+\paragraph{对原题的直接结论}
+若 $P=\|f'\|_\infty>0$，令
+\begin{equation}
+ T_*=\frac{43}{40P}.
+ \tag{1}
+\end{equation}
+存在 $\varepsilon_*(f)>0$，使得对 $0\le\varepsilon\le\varepsilon_*(f)$，
+光滑解存在到 $T_*$，且对 $0\le S\le T_*$，
+\begin{equation}
+ \begin{aligned}
+ \|p(S)\|_\infty&\le10^5 P,\qquad A(S)\le10^5 P S,\\
+ F(S)+\int_0^S\!\!\int 2|Uv| U_{xx}^2\,\mathrm dx\,\mathrm dt
+ &\le 2\exp(2\cdot10^5 PS)F(0).
+ \end{aligned}
+ \tag{2}
+\end{equation}
+没有对初值加小量条件。为避免混淆，旧下界对所有正参数成立，
+这里新下界在全空间的正参数范围只保证充分小。$P=0$ 时解恒零。
+
+\paragraph{非零速度的结论}
+第 2 至 5 页的时间增益由朝向零值的初始速率决定。第 6 页对两族均离开零值的截面
+给出尺度化时长 3 的直接界。第 7 至 8 页再分离两族的共同膨胀速度；
+即使其数值很大，整个再起算段的斜率积分也可控制在 $\log 2$ 以内。
+这些估计允许在已经穿零多次的解上使用，但尚未给出覆盖任意有限时段所需的总成本。
+
+\qWaveSection{原始数据}{从任一同号水平底边出发}
+\paragraph{定理}
+时间原点平移到底边，在底边上按共同符号令 $u=\pm U>0$，写
+\[
+ X_i=-\frac{u_t+i a u_x}{a},\quad h=(X_++X_-)/2,\quad
+ D_i=\partial_t-i a\partial_x,\quad c=u/a,\qquad i=\pm1 .
+\]
+先在 $u>0$ 的过去特征三角形内计算，底边位于时刻零。由原方程
+\begin{equation}
+ D_i X_i=c\,hX_{-i},\qquad D_i\log a=-cX_{-i}.
+ \tag{3}
+\end{equation}
+在底边假设 $|X_i|\le B$，$h\le(1-\theta)B$，其中 $B>0$，$0<\theta\le1$。
+只要 $Bt\le1+3\theta^2/40$，就有
+\begin{equation}
+ |u_t|/a+|u_x|\le 50000 B/\theta .
+ \tag{4}
+\end{equation}
+这是已有同号区域内的估计。$\varepsilon=0$ 时它还阻止从这样的底边在所述时间内
+首次达到零值，因为可在竖线上对 $\log u$ 积分。正参数时不作此推论。
+
+\paragraph{比较函数}
+令 $\widetilde u(x,s)=u(x,s/B)/B$，同时将 $\varepsilon$ 除以 $B$，
+可取 $B=1$。写
+\[
+ L=(1-t/8)^{-1},\quad d(z)=z/2+23z^2/500,\quad
+ \omega'=1/m,\quad m'=m(m-\theta d(\omega)),\quad
+ (\omega,m)(0)=(0,1).
+\]
+第 5 页证明 $\omega<3/5$，$1\le m\le50000/\theta$。记 $\delta=\theta d(\omega)$。
+因 $D_iX_i\ge-X_i^2/8$，沿本族从初值 $x_i$ 出发有
+\[
+ X_i\ge \frac{x_i}{1+t x_i/8}\ge -L .
+\]
+应证 $h<m-\delta$。在首次接触以前及接触时，
+$m'/m=m-\delta\ge L$，$m'\ge L^2$（下页验证）。
+故 $X_i\le m$ 且 $m-X_i$ 沿本族不减：
+在 $h\ge0$ 处用 $D_iX_i\le(m-\delta)\max(X_{-i},0)$ 和两族比较，
+在 $h<0$ 处用 $D_iX_i\le L^2$。初始等号可用对正部差的 Grönwall 比较处理。
+
+\qWaveSection{原始数据}{对每一次相遇保留方向}
+\paragraph{同族初始值的作用}
+记 $u_i=1-x_i\in[0,2]$ 为从本族足点带来的初始差，
+$u_j$ 为相遇处另一族从其足点带来的初始差，$j=-i$。
+它们是数字，区别于场 $u$。我们有
+\begin{equation}
+ \frac{D_i(m-X_i)}m\ge
+ \left[\min\{u_j-\delta,\ 1+3t/8+ 3t^2/5-L^3u_i/(2m)\}\right]_+ .
+ \tag{5}
+\end{equation}
+事实上，若 $hX_j\ge0$ 且 $h,X_j\ge0$，则 $D_iX_i\le m(m-u_j)$。
+若 $hX_j>0$ 且两者为负，
+\[
+ D_i X_i\le\frac{L(L-X_i)}2
+ \le\frac L2\left(L-\frac1{1+t/8}+L^2u_i\right).
+\]
+最后一步用上页有理函数对初值的导数上界 $L^2$。
+其余情形 $D_iX_i\le0$。结合不减性，即可取正部。
+
+\paragraph{常数的验证}
+在 $0\le t\le43/40$ 内，$\delta\le0.53t$，因为 $\omega\le t$ 且 $\omega\le3/5$。
+由比较方程 $m\ge1+t$（代入右端验证），再积分 $m'\ge(1+t)(1+0.47t)$
+得 $m\ge1+t+0.735t^2$。故 $m-\delta\ge L$，
+$m'\ge L^2$，且 $m\ge L^3$，最后一式也可用
+$(L^3)'=3L^4/8<1$。又 $m\ge1+t$ 给出
+\[
+ \frac{L(L-1/(1+t/8))}{2m}\le t/8 ,
+ \qquad
+ m-\delta-t/8\ge1+3t/8+3t^2/5 .
+\]
+第二式用 $\delta\le t/2+0.046t^2$。这就证明了 (5)。
+
+\paragraph{标号}
+用 $\mathrm dz=\mathrm dx/(2a(x,0))$。沿一条侧线，另一族足点标号移动，
+其速度绝对值是 $a/(a(\xi,0)J)$，$J$ 为另一族定时流导数。
+由 $D_j\log(J/a)=ch$，$-L\le ch\le m-\delta$，得
+$1/m\le|\dot z|\le L^8\le m$，末式由 $m'/m\ge L$ 得到。
+
+
+\qWaveSection{原始数据}{两条侧线共用一段底边}
+\paragraph{第二次相遇补偿第一次的损失}
+取首次接触点的两足点 $l,r$，时刻为 $t_*$，置 $z_*=\omega(t_*)$。
+两族在底边至该点的每对内部足点都相遇。沿各侧线积分上页的标号速度得 $r-l\ge z_*$。
+只取 $[l,r]$ 正中长度为 $z_*$ 的区间 $I$。
+记 $q$ 为 $z\in I$ 到 $I$ 两端距离的较小值，则 $q\le3/10$。
+这个标号分别在两条侧线上标出一次相遇。任一相遇时间 $t$ 满足
+$t\ge q/(1+q)$：当 $t<1$ 时用
+$|\dot z|\le(1-t/8)^{-8}\le(1-t)^{-2}$ 积分，其余情形显然。
+故 $3t/8+3t^2/5\ge3q/8$，由 $3/5\ge(3/8)(1+q)$ 可验。
+
+在两侧分别用 (5)，把各自的 $u_i/2$ 损失先提出，因 $L^3\le m$。
+考察余下两个数
+\[
+ [\min(u_j-\delta,\ 1+3q/8)]_+ .
+\]
+若有一个达到上限，两数之和至少为 $\theta(1+3q/8)$。
+若均未达到上限，它们的和至少为
+$2\theta-2\theta d(3/5)$，仍大于等于该值。
+理由是两个 $u_j$ 来自同一标号 $z$ 的相反两族，故和为
+$2-2h(z,0)\ge2\theta$。这里不要求它们互补为二，更不要求初始速度为常数。
+
+\paragraph{排除接触}
+令 $E$ 为两条侧线自身初始差的平均。因 $m\,\mathrm dt\ge|\mathrm dz|$，
+对每条线先用 (5) 的非负下界换元，再相加取平均。舍去 $I$ 外的非负项，
+\[
+ m-h\ge E(1-z_*/2)+\theta\left(z_*/2+3z_*^2/64\right)
+ >\theta d(z_*).
+\]
+用到 $\int_I q\,\mathrm dz=z_*^2/4$ 和 $3/64>23/500$。
+这与接触矛盾。整个论证只在三角形内取首次接触，内部点的小过去三角形仍包含于其中。
+故 (4) 对所有所述顶点成立。
+
+\qWaveSection{原始数据}{比较时间与原题的正则化}
+\paragraph{时间余量}
+令 $H(z)=z^2/4+23z^3/1500$，$r=1/m=1-t+\theta H(\omega)$。
+先停在 $\omega=3/5$ 或 $r=0$，此前 $m\ge1$，$\omega\le t$。
+到 $1+3\theta^2/40$ 为止，
+\[
+ \omega\le1/2+\int_0^{43/40} H(\min(t,3/5))\,\mathrm dt<3/5 .
+\]
+又 $r\ge1-t$。置 $w=t-t^2/2$，$J(t)=\int_0^t H(w(s))\,\mathrm ds$。
+在 $[0,1]$，$\omega\ge w+\theta J$，由凸性再迭代一次得
+\[
+ \omega(1)\ge1/2+\theta J(1)+\theta^2\int_0^1 H'(w)J\,\mathrm dt
+ \ge z=1/2+0.0342\theta+0.00254\theta^2 .
+\]
+若 $r$ 首次降到 $\theta/50000$，时刻为 $1+b$（在一以前 $r$ 递减，
+且 $r(1)\ge\theta H(1/2)$），则
+$0.064\theta\le b\le0.075\theta^2$，因为 $H(z)\ge0.0644+0.0089\theta$。
+所以
+\[
+ \omega(1+b)\ge z+b(\theta H(z)-b/2)
+ \ge Z=z+0.064\theta^2(0.0644+0.0089\theta-0.0375).
+\]
+但 $H(Z)>0.075\theta+1/50000$，故 $r(1+b)>\theta/50000$。
+最后一个多项式差在 $[0,1]$ 递减，在一处严格为正。附带脚本用有理数核对。
+
+\paragraph{正则化}
+对原题先取正参数，若 $\|p\|_\infty$ 首次达到 $10^5P$ 的时刻不超过 $T_*$，
+沿一列趋零参数取这些时刻的极限。主稿第 2 页的高阶界、有限传播和方程给出直到
+各自停止时刻的统一光滑界，也排除在达到阈值前失去光滑性。
+在共同内部取光滑极限，端点用时间等度连续性补足，故原方程极限在末时也达到阈值。
+但在每个 $f\ne0$ 分支，以 $\theta=1$ 用 (4) 排除首次穿零并得 $|p|\le50000P$。
+具体地，初始零集附近先用主稿第 42 页估计使 $|U|\ge|f|/2$，
+其余处紧致，首次零点以前的特征不能越过恒零竖线，(4) 可竖直积分至极限。
+在 $f=0$ 处 $p=f'$。故矛盾。
+
+\qWaveSection{原始数据}{穿零后两族都在扩张的截面}
+\paragraph{补足 (2) 的能量界}
+已得 $|p|\le10^5P$，故可在整个时段取光滑极限。
+在初始零集附近，主稿第 42 页给出 $|v|\le C_{f,T_*}(f^2+\varepsilon^2)$
+及 $a\ge\sqrt{f^2+\varepsilon^2}/2$，故缩小邻域并减小参数可使 $|v|/a\le P$。
+在其余紧集，若有趋零序列违反 $|v|/a\le10^5P$，取极限与 (4) 矛盾。
+因此由 $F'=\int 2Uv U_{xx}^2$ 及 Grönwall 得到 (2)。
+
+\paragraph{全为非正的 $X_i$}
+现在从任一较晚水平截面重新起算，仍取 $u>0$，若此时
+$-B\le X_i\le0$，则在所含的同号过去三角形上有
+\begin{equation}
+ t\le3/B\quad\Longrightarrow\quad |u_x|+|u_t|/a\le 20B,\qquad
+ (u u_t)_+/a^2\le\frac{B}{1-Bt/8}.
+ \tag{6}
+\end{equation}
+仍先归一化 $B=1$。下界 $X_i\ge-L$ 不变。
+在上界 $X_i=y\ge0$ 的首次接触处，由 $X_j\in[-L,y]$ 和凸性，
+$D_iX_i\le\max(y^2,L(L-y)/2)$。
+因此从 $y(0)=0$ 解这个最大值方程即可比较。
+在 $y\le L/2$ 时，$y=(4/5)L(1-L^{-5})$，直接微分可验；
+首次等于 $L/2$ 时 $L=L_*=(8/3)^{1/5}$。
+随后 $y'=y^2$，$y/L$ 递增，发散时刻为
+$8-6/L_*>3+1/20$。故 $t\le3$ 有 $y\le20$。
+第二个不等式只需 $-L$ 的下界。
+
+特别地，原方程在这样的底边上方、两侧特征尚未相遇的区域内，
+前三个时间单位（以 $1/B$ 为单位）没有下一次穿零。
+在 $u$ 降到零以前可由 (6) 得 $u(t)\ge u(0)e^{-60}$。
+对正参数只在同号区应用 (6)。
+在一段这样的区域上，逐时最大斜率的时间积分至多 60，
+二次能量从底边到截面的放大至多 $(8/5)^{16}$，
+后者由积分 $2B/(1-Bt/8)$ 及侧特征的非负外流得到。
+
+\qWaveSection{原始数据}{扣除共同膨胀速度}
+\paragraph{斜率的直接积分}
+令 $t=0$ 指新的水平底边，按底边符号取 $u=\pm U>0$，设
+$Y_i=u_t/a+i u_x$，任取 $R\ge0$。仅从这条底边计算
+\[
+ d_0=\sup_{x,i}|Y_i(x,0)-R|,\qquad
+ \eta=\sup_x(1-u(x,0)/a(x,0)),\qquad D=2(d_0+2R\eta).
+\]
+不要求 $d_0/R$ 小，$R=0$ 也适用。置 $J(t)=t+Rt^2/2$。
+对以该区间为底、两侧向内的特征区域，在已有时段上有
+\begin{equation}
+ DJ(t)\le1/2\quad\Longrightarrow\quad
+ \int_0^t\sup_x |u_x|\,\mathrm ds\le-\log(1-DJ(t))\le\log2 .
+ \tag{7}
+\end{equation}
+对原方程有 $D=2d_0$。当 $R$ 大而 $d_0$ 固定时，此时间尺度为
+$(R d_0)^{-1/2}$，长于单用最大速率所得的 $O(R^{-1})$ 时段。
+
+\paragraph{证明}
+记 $z=R/(1+Rt)$，$E_i=Y_i-z$，$e_1(t)=\sup_{x,i}|E_i|$，
+$\bar E=(E_++E_-)/2$，$c=u/a$。由 (3) 的原始形式，
+\[
+ D_iE_i=-cz E_i/2-3cz E_{-i}/2-c\bar E E_{-i}+(1-c)z^2 .
+\]
+暂设 $\int_0^t e_1\le\log2$。正参数时沿竖线积分
+$\partial_t\operatorname{arsinh}(u/\varepsilon)=z+\bar E$。
+由 $\operatorname{arsinh}(u(0)/\varepsilon)>0$，$c<0$ 只能在 $1+Rt<2$ 出现；
+又 $1-\tanh x=2/(1+e^{2x})$，故
+\[
+ 1-c\le4\eta/(1+Rt)^2\quad(1+Rt\le2),\qquad
+ 1-c\le 8\eta/(1+Rt)^2\quad(1+Rt\ge2).
+\]
+这里用到初始反双曲正弦非负。原方程用 $\partial_t\log u$，
+可保持正值，且 $c=1$。
+
+
+\qWaveSection{原始数据}{增长率的积分与累计时的限制}
+\paragraph{比较的闭合}
+对 (7) 中的误差系统，在绝对值最大的分量上保留对角项符号。
+当 $c\ge0$ 时两线性项合计的增长率至多 $cz$，
+当 $c<0$ 时至多 $2|c|z$。因此可用标量方程比较：
+\[
+ y'=z(1+\mathbf1_{\{1+Rt<2\}})y+y^2+
+       8\eta R^2/(1+Rt)^4,\qquad y(0)=d_0 .
+\]
+积分因子 $\Phi=\exp(\int_0^t z(1+\mathbf1_{\{1+Rs<2\}})\,\mathrm ds)$
+介于 $1+Rt$ 与 $2(1+Rt)$ 之间。令 $Y=y/\Phi$，则
+\[
+ Y(t)\le d_0+2R\eta+\int_0^t 2(1+Rs)Y(s)^2\,\mathrm ds .
+\]
+这里已把非齐次项除以 $\Phi$ 后的全时积分放大到 $2R\eta$。
+标量比较给出
+$e_1(t)\le D(1+Rt)/(1-DJ(t))$。
+积分即得 (7)，在 $DJ<1/2$ 处严格改进暂设，端点由连续性补足。
+$D=0$ 时误差恒零。
+在同一区域内 $(uu_t)_+/a^2\le z+e_1$，
+故二次能量放大至多 $(1+Rt)^2/(1-DJ(t))^2$。
+即使正参数下 $u$ 穿过零值，上述误差比较也不需要在穿零时重新启动。
+
+\paragraph{跨若干截面时}
+若一列相继截取的内向特征区域均使用 (7)，第 $j$ 段取长度 $h_j$，
+$\alpha_j=D_jJ_j(h_j)\le1/2$，则这些段的斜率积分之和至多
+$2\sum_j\alpha_j$，末端二次能量至多为
+\[
+ F_{\rm in}\exp(4\sum_j\alpha_j)\prod_j(1+R_j h_j)^2 .
+\]
+这里 $F_{\rm in}$ 为第一段底边能量，各下一段所需数据须被前一段出口覆盖。
+同一时间段中有多片时可对斜率用共同的逐时比较函数，不能把各片积分的最大值当作并集的积分。
+当 $R_j$ 很大时，斜率界中没有 $\sum_j\log(1+R_jh_j)$ 项。
+但一般反复穿零后还缺少对这些截面数据、累计代价及覆盖的初值控制。
+本文没有推出任意有限时间的 $A(S)\le C_{f,T}$。
+\end{document}
