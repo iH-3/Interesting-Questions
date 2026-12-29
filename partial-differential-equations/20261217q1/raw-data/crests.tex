@@ -1,0 +1,337 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}零初速度退化波方程}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一些有趣的问题\quad /\quad 偏微分方程}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={移动斜率峰的加速度与倍增时间},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.\thepage}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
+\begin{document}
+\head{原始数据\quad / \quad 2026-12-29}{移动斜率峰的加速度与倍增时间}
+\paragraph{问题}
+设 $U_{tt}=(U^2+\varepsilon^2)U_{xx}$，初值为 $f\in C_c^\infty(\mathbb R)$ 和零初速度，
+$0\le\varepsilon\le1$，在已有光滑时段 $0\le t\le S\le T$ 上记
+\[
+ a=\sqrt{U^2+\varepsilon^2},\quad p=U_x,\quad v=U_t,\qquad
+ A(S)=\int_0^S\sup_{\{|v|\le10^7a|p|\}} |p|\,\mathrm dt .
+\]
+前稿 packets.tex 式 (8) 通过全空间二次能量控制指数级窄峰。
+这里直接估计局部极大点的运动。下述上界不要求初值小，也不使用先前的全空间峰高。
+只估计有指定运动性质的峰，未覆盖 $A(S)$ 中全部点。
+
+\paragraph{峰顶}
+令 $X(t)$ 为一条局部 Lipschitz 曲线，在其上 $P(t)=|p(X(t),t)|>0$，
+且 $|p|$ 对空间取局部极大。设 $p$ 在曲线上的符号为 $\sigma$，
+\[
+ \kappa=-\sigma p_{xx}(X(t),t)\ge0,\qquad c=X'(t),\qquad
+ H=T^{-1}+\|f'\|_\infty .
+\]
+沿曲线出现的场量都在 $(X(t),t)$ 取值。
+在任一正峰高区间内，$P$ 的导数局部绝对连续，且几乎处处
+\begin{equation}
+ P'=\sigma v_x,\qquad P''=(c^2-a^2)\kappa,\qquad v'=\sigma cP' .
+ \tag{1}
+\end{equation}
+确实，$p_x=0$ 给出 $P'$ 及 $p_{xt}=-cp_{xx}$，
+再用 $p_{tt}=\partial_x(a^2p_x)$ 和 $v_t=a^2p_x$ 即得。
+式 (1) 在波速为零和峰顶扁平时也成立。
+
+\paragraph{沿特征传播}
+只要 $|c|\le a$，峰高就为凹函数。恰沿任一族特征运动时，峰高为仿射函数。
+特别地，从初始线出发且始终 $|c|\le a$ 的正峰，因 $P'(0)=0$，有
+$P(t)\le P(0)$。所有这类峰的逐时上确界积分不超过 $T\|f'\|_\infty$。
+这不限制宽度。两族速率中一族远大于另一族本身并不保证 $|c|\le a$；
+后文还要处理 $|c|>a$。
+
+\qWaveSection{原始数据}{不限制宽度的增长估计}
+\paragraph{允许超出特征速度}
+设正峰从初始线连续跟踪到 $t$。取
+\[
+ Y=H+P,\qquad
+ \Omega^2=\frac{(c^2-a^2)_+\kappa}{Y}.
+\]
+对任意 $D\ge0$，在满足
+$\Omega\le D(1+\log(Y/H))$ 的这类峰上（沿所跟踪的全段几乎处处），
+\begin{equation}
+ P(t)\le H\exp\!\big((1+\log 2)e^{Dt}-1\big).
+ \tag{2}
+\end{equation}
+事实上 $Y''\le D^2Y(1+\log(Y/H))^2$。
+令 $Z=H\exp((1+\log2)e^{Dt}-1)$。
+则 $Z(0)\ge Y(0)$，$Z'(0)\ge Y'(0)=0$，
+$Z''\ge D^2 Z(1+\log(Z/H))^2$。
+右端在 $Z\ge H$ 单调，积分两次并对正差用 Grönwall 即得 $Y\le Z$。
+取 $D=H$ 就有只含初值与时限的界。
+这给出一个允许相对波速有偏差的范围，尤其适用于宽峰。
+
+\paragraph{重新起算}
+若在较晚时刻 $s$ 满足 $0<P(s)\le H$、$P'(s)\le0$，则 (2) 同样成立，
+右端的 $t$ 改为 $t-s$，只需在此后至当前的正峰段上验证速度条件。
+过去的峰高及穿零次数不进入估计。
+对跟踪到 $P=0$ 然后换号的情形，不能沿用原来 $P'$ 的符号，
+也不能不经检查就把后来的峰当作从初始线发出。
+
+\paragraph{很窄的峰}
+当 $\kappa>0$ 时记 $w=(P/\kappa)^{1/2}$。
+这是峰顶二阶 Taylor 展开给出的长度，与 packets.tex 中按实际落差定义的宽度有别。
+例如峰顶附近为 $P\phi((x-X)/l)$，$\phi(0)=1$、$\phi''(0)=-1$ 时 $w=l$。
+当 $w$ 很小时，上述 $\Omega$ 可能很大。以下用 $v'$ 的恒等式消去大的正加速度，
+得到不限制超出特征速度多少的另一条估计。
+
+\qWaveSection{原始数据}{单族占优时的无量纲方程}
+\paragraph{一个倍增段}
+取 $P$ 在 $[s,t]$ 从 $L>0$ 单调不减至 $2L$，其中 $a>0$，并设
+\[
+ \frac45\le r=\frac{|v|}{aP}\le\frac54,\qquad \sigma c v\le0 .
+\]
+两族 $v\pm ap$ 中，较小绝对值与较大绝对值之比至多为 $1/9$。
+第二条要求峰顶朝较大分量所属特征的方向移动，允许停下。
+记
+\[
+ b=|c|/a,\quad \lambda=\frac{U\operatorname{sgn}v}{a},\quad
+ K=\frac{a^2\kappa}{P^3},\quad k=\frac{P'}{P^2},\qquad
+ \mathrm d\tau=P\,\mathrm dt .
+\]
+用点表示对 $\tau$ 求导。由 (1)，
+\[
+ (|v|)'=-|c|P',\qquad a'/a=\lambda P(r-b).
+\]
+故得到
+\begin{equation}
+ (\log P)^{\boldsymbol{\cdot}}=k,\qquad
+ \dot r=-(b+r)k+\lambda r(b-r),\qquad
+ \dot k=K(b^2-1)-2k^2 .
+ \tag{3}
+\end{equation}
+这里 $k\ge0$，$\int k\,\mathrm d\tau=\log2$。
+这些式子允许 $b$ 很大，$\varepsilon>0$ 时也不要求 $U$ 固定符号。
+
+\paragraph{估计目标}
+令
+\[
+ D_1=\big[\lambda(P-|v|/a)\big]_+ .
+\]
+在 $Uv>0$ 时，只有空间斜率超过 $|v|/a$ 的部分才计入；
+在 $Uv<0$ 时则反过来。下页证明，若在这个倍增段内
+\begin{equation}
+ K\ge2048,\qquad b-1\text{ 至多变号一次},
+ \tag{4}
+\end{equation}
+则
+\begin{equation}
+ \int_s^t D_1\,\mathrm dt\ge 1/32 .
+ \tag{5}
+\end{equation}
+变号次数指可将区间分为至多两段，在各段上 $b-1$ 几乎处处同号或为零。
+第 6 页据此直接估计跨任意多个高度层的累计贡献。
+
+
+\qWaveSection{原始数据}{速度偏差很大时的抵消}
+\paragraph{高增长率部分}
+由 (3) 有
+\[
+ \frac{\mathrm d}{\mathrm d\tau}\log(1+r)
+ \le-\frac{b+r}{1+r}k+\frac{r}{1+r}|b-1|+\frac{D_1}{P}.
+\]
+当 $k\ge16$，用 $|b-1|\le b+1$，前两项合计至多
+\[
+ -\left(\frac{b(1-r/16)}{1+r}
+         +\frac{15r}{16(1+r)}\right)k\le-\frac25 k .
+\]
+当 $k<16$，直接用 $(b+r)/(1+r)\ge4/9$，故在全段
+\begin{equation}
+ \frac{\mathrm d}{\mathrm d\tau}\log(1+r)
+ \le-\frac25 k+\frac59\mathbf1_{\{k<16\}}|b-1|+\frac{D_1}{P}.
+ \tag{6}
+\end{equation}
+
+\paragraph{低增长率部分}
+由 (3)、(4)，在 $b\ge1$ 的一段上，
+\[
+ 2048\int_{\{k<16\}}|b-1|\,\mathrm d\tau
+ \le \int_{\{k<16\}}(\dot k+2k^2)\,\mathrm d\tau
+ \le16+32\int k\,\mathrm d\tau .
+\]
+最后一步对 $\min(k,16)$ 积分。在 $b\le1$ 的一段上改用
+$-\dot k-2k^2$，上界为 16。即使 $k$ 多次经过 16，也不按次数求和。
+两段相加后积分 (6)，得到
+\[
+ \int_s^t D_1\,\mathrm dt
+ \ge \frac25\log2-\log(5/4)-\frac59\frac{32+32\log2}{2048}
+ >\frac1{32}.
+\]
+这里 $(1+5/4)/(1+4/5)=5/4$。这证明了 (5)。
+
+\paragraph{有利的符号}
+若 $\lambda(1-r)\le0$，在这样的峰段上甚至不能完成一次倍增。
+例如 $Uv>0$ 且 $|v|\ge aP$，或者 $Uv<0$ 且 $|v|\le aP$。
+峰顶可以比波速快，且不要求宽度小到指数尺度。
+
+\qWaveSection{原始数据}{允许峰顶速度反复越过波速}
+\paragraph{用曲率的变化代替变号次数}
+在第 3 页的单调倍增段上，(4) 还可以改为以下条件。记
+\[
+ W=\frac{\lambda}{K(1+b)},\qquad K\ge256,\qquad
+ \operatorname{Var}_-(W)\le1/256 .
+\]
+其中 $\operatorname{Var}_-$ 是沿时间所有递减量的总和，取有界变差代表。
+只需该代表几乎处处等于所写的函数。允许 $b-1$ 无穷多次变号。
+对 $\lambda\ge0$ 的整段，还可以直接用 $W=\lambda/(2K)$，
+完全不用 $b$ 的变差。例如在原方程的增能区，若 $K\ge256$ 且 $wP/a$ 单调，
+则后一条件自动满足。
+
+\paragraph{证明}
+对 $\log r$ 直接使用 (3)，有
+\[
+ (\log r)^{\boldsymbol{\cdot}}
+ =-(1+b/r)k+\lambda(b-1)+\lambda(1-r).
+\]
+当 $k\ge8$，由 $|\lambda(b-1)|\le b+1$ 及 $r\le5/4$，
+前两项的和至多为 $-7k/8$。
+当 $k<8$，两种选择都满足
+$\lambda(b-1)\le W(\dot k+2k^2)$，第二种使用
+$2(b-1)\le b^2-1$。因此置 $k_8=\min(k,8)$，有
+\[
+ (\log r)^{\boldsymbol{\cdot}}\le
+ -\tfrac78 k+W\dot k_8+\tfrac{16}{256}k+D_1/P .
+\]
+分部积分给出
+$\int W\dot k_8\,\mathrm d\tau\le 8(2\|W\|_\infty+\operatorname{Var}_-(W))\le24/256$。
+结合 $r(s)/r(t)\le25/16$，可得
+\[
+ \int_s^t D_1\,\mathrm dt
+ \ge \tfrac{13}{16}\log2-\log(25/16)-24/256>1/64 .
+\]
+第二种选择下 $\|W\|_\infty\le1/512$，故下界还大于 $1/32$。
+这项改进只改变每次倍增的绝对常数，不对初始斜率作限制。
+
+\qWaveSection{原始数据}{重新长高的峰与逐时上确界}
+\paragraph{直接的高度界}
+固定 $D\ge0$。从任一峰上 $0<P\le H$ 的时刻起，跟踪到当前峰顶。
+只需峰高连续，以下各次完整倍增的上升过程须为第 3 页的峰段。
+具体地，设当前峰高至少为 $2^n H$。
+对 $j=0,\ldots,n-1$，取首次到达 $2^{j+1}H$ 之前最后一次取值 $2^jH$
+至此次到达之间的区间。要求各段满足第 3 页的单调性、方向、速率比及 (4)（或第 5 页的替代条件），并满足
+\begin{equation}
+ D_1\le D\big(1+\log(P/H)\big).
+ \tag{7}
+\end{equation}
+其余时段不作这些要求，未完成的尝试、先前更高的峰以及不同峰段之间的穿零均不计次。
+特别地，若各段 $b\ge1$，则峰高凸，所选上升过程的单调性自动成立；
+若各段 $b\le1$，则峰高凹，首次到达的定义也保证单调性。
+
+若 $D=0$，高度小于 $2H$。若 $D>0$，用两种证明中较小的下界，各段长度至少为
+$1/[64D(1+(j+1)\log2)]$。这些区间两两内部不交，故
+\[
+ 64DT\ge\sum_{j=0}^{n-1}\frac1{1+(j+1)\log2}
+ \ge\frac12\sum_{j=1}^n\frac1j\ge\tfrac12\log(n+1).
+\]
+于是当前峰高满足
+\begin{equation}
+ P\le H\,2^{\exp(128DT)} .
+ \tag{8}
+\end{equation}
+只用 (7) 中不利符号的一侧。举例说，若较小特征分量绝对值至多 $Ha$，
+则可取 $D=H$。较小分量可以随 $P$ 按对数增加。
+
+\paragraph{累计贡献}
+取 $D=H$。将本页所估计的峰和第 1、2 页所估计的峰在时刻 $t$ 的位置合记为 $E_t$。
+将 (2)、(8) 右端的较大值（取 $t=T$）记为 $C_0$。
+即使同一位置先后经过许多峰，仍有
+\[
+ \int_0^S{}^{*}\sup_{x\in E_t}|p(x,t)|\,\mathrm dt\le T C_0.
+\]
+星号为上积分，无需假定任意曲线族的上确界可测。
+同一估计也覆盖由这些峰顶向两侧延伸的斜率绝对值不增的空间段。
+
+\qWaveSection{原始数据}{不能遗漏的峰顶运动}
+\paragraph{初始线发出的峰也会超过波速}
+取 $f$ 在原点附近等于 $1+x-x^3/6+Bx^4/24$，在外面用光滑紧支截断。
+取原方程。初始 $p$ 在 $x=0$ 有严格非退化极大，
+峰顶轨道由 $p_x(X(t),t)=0$ 唯一给出。$X'(0)=0$，并且
+\[
+ X''(0)=-\frac{p_{xtt}(0,0)}{p_{xx}(0,0)}
+ =\partial_x^2(f^2 f'')(0)=B-4.
+\]
+故初始峰顶加速度可任意大。单由这个 Taylor 系数不能推出某一时刻速度超过波速。
+下面用一个可直接验证的缩放例子给出超速现象。
+
+\paragraph{小尺度的线性波极限}
+取 $\phi\in C_c^\infty$，在 $[-3,3]$ 上
+$\phi'(y)=10-y^2+y^3/3$。取 $\chi$ 在 $[-2,2]$ 恒为一且光滑紧支，
+令 $f_\ell(x)=\chi(x)+\ell\phi(x/\ell)$。
+在 $y=x/\ell,s=t/\ell$ 上写 $U=1+\ell W$，则
+\[
+ W_{ss}=(1+\ell W)^2W_{yy},\qquad W(0)=\phi,\quad W_s(0)=0
+\]
+在所需的依赖域内成立。以全线数据 $\phi,0$ 解缩放方程，在 $0\le s\le1$
+由严格双曲局部理论及对常系数解的连续依赖，$W$ 在 $C^3$ 趋于线性波解。
+具体地，在足够高的固定 Sobolev 范数有界时，系数偏离一及其空间导数均为 $O(\ell)$，
+能量估计与连续性延伸到一；再对差方程用右端 $((1+\ell W)^2-1)W_{yy}$ 得收敛。
+速度小于 2，故紧支截断不影响 $|y|\le1$。原问题在此时段的存在性也可用主稿式 (62)
+附近的统一寿命界，因为 $\|f_\ell'\|_\infty$ 一致有界。
+
+
+\qWaveSection{原始数据}{单族占优与峰顶速度可以不同}
+\paragraph{由初始峰出发}
+在线性极限中记 $g(y)=10-y^2+y^3/3$。
+由 d'Alembert 公式，在 $|y|\le1$、$0\le s\le1$ 上有
+\[
+ W_y=\tfrac12(g(y+s)+g(y-s)),\qquad W_{yy}=-2y+y^2+s^2 .
+\]
+从原点出发的极大点轨道为 $Y(s)=1-\sqrt{1-s^2}$。
+到 $s=4/5$ 为止 $W_y>0$、$W_{yyy}=-2\sqrt{1-s^2}\le-6/5$ 在峰上成立。
+在此末时 $Y=2/5$，$Y'=4/3$。由 $C^3$ 收敛与隐函数定理，
+实际峰顶的物理速度趋于 $4/3$，局部波速趋于一。
+这不涉及信号超速，极大点由不同的两条来波共同确定。
+
+\paragraph{单族占优且正在长高的例子}
+再取一组不同的初值，仍用上页的缩放，仅改变 $\phi'$。
+在 $z_+=6/5$ 和 $z_-=-2/5$ 的小邻域内分别指定
+\[
+ \phi'(z)=g(z)-g(z_+)+2(z-z_+),\qquad
+ \phi'(z)=g(z)-2(z-z_-).
+\]
+两邻域不交，可由局部原函数乘光滑截断后相加实现。
+在 $(2/5,4/5)$ 附近 $W_{yy}$ 不变，峰速仍趋于 $4/3$，
+而该点的线性极限满足
+\[
+ W_y=g(z_-)/2>0,\qquad W_s=-W_y,\qquad
+ W_{ys}=g'(z_+)+2=26/25>0 .
+\]
+从而在真实峰顶，较小分量与较大分量的绝对值比趋于零，
+同时 $c/a\to4/3$，$\ell P'\to26/25$，$K\to\infty$。
+因此仅用一个特征分量占优，不能舍去 (1) 中的正加速度。
+该局部例子没有声称峰在整个过去都由单族主导。
+
+\paragraph{未解决的部分}
+本文不对初值施加小量要求，但对计入的峰段有运动和形状限制。
+尤其在不利符号上，较小分量仍可能与峰高成固定比例，(7) 未必成立。
+尚未控制反复改变速度方向的增长、在高位新生成的峰以及不能由上述轨道覆盖的部分。
+故未得到全部 $A(S)$ 的统一上界，也未消去全空间能量收支中的未知斜率尺度。
+\end{document}
