@@ -1,0 +1,244 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}零初速度退化波方程}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一些有趣的问题\quad /\quad 偏微分方程}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={共同入射曲线上的总变差与斜率估计},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.\thepage}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
+\begin{document}
+\head{原始数据\quad /\quad 2026-12-29}{共同入射曲线上的总变差与斜率估计}
+\paragraph{问题}
+设 $U_{tt}=(U^2+\varepsilon^2)U_{xx}$，$U(\cdot,0)=f\in C_c^\infty(\mathbb R)$，
+$U_t(\cdot,0)=0$。原题问 $\varepsilon=0$ 时是否总有整体光滑解。
+本稿接主稿第 74 至 81 页，处理已有光滑时段内顶点时刻不同的减能三角形。
+只引用主稿式 (94)、(95) 中的衰减和路径积分估计，以下重述所用的界。
+
+\paragraph{归一化和区域}
+在 $|U|=B>0$ 的同一条类空图像上，设
+$-\operatorname{sgn}(U)(U_t\pm aU_x)\in[V,KV]$，其中
+$a=\sqrt{U^2+\varepsilon^2}$，$V>0$，$B\ge\varepsilon$。
+用 $B^2/V,B/V,B$ 作空间、时间和振幅单位，按底边符号调整正负，仍写 $x,t$。
+记
+\[
+ u_{tt}=b^2u_{xx},\quad b=\sqrt{u^2+\eta^2},\quad \eta=\varepsilon/B,\quad
+ P=u_x,\quad w=-u_t,\quad R_\pm=w\mp bP,\quad Z_\pm=u_{xt}\pm b u_{xx}.
+\]
+底边为 $t=\tau(y)$，$y\in I$，$I$ 为紧区间，$u=1$，$b|\tau'|<1$。
+取任意多个过去特征三角形的并 $D$，底边均为该图像的子弧，
+各三角形在顶点以前 $u>0$，允许顶点 $u=0$。令
+\[
+ G(y)=\sum_{i=\pm}|\tfrac{\mathrm d}{\mathrm dy} R_i(y,\tau(y))|,\quad
+ M=\int_I G,\quad \Delta=\operatorname{osc}_{I,i}R_i,\qquad
+ L(t)=\sup_{D_t}|P|\quad(\sup\varnothing=0).
+\]
+\paragraph{结论}
+对任意有限测度的可测时间集 $E$，有
+\begin{equation}
+ \int_E (L(t)-\Delta/2)_+\,\mathrm dt\le C_K M |E|^{1/2}.
+ \tag{A}
+\end{equation}
+因此超过 $\Delta/2$ 的部分具有弱 $L^2$ 界。另有
+\begin{equation}
+ \sup_D |P|\le C_{K,p}\big(\Delta+\|G\|_{L^p(I)}\big),\qquad p>4/3 .
+ \tag{B}
+\end{equation}
+常数与三角形数、重叠次数及 $\eta$ 无关。对任意多个这样的三角形，以下证明给出同一逐时上界。只需考虑非退化三角形，底边本身满足 $|P|\le\Delta/2$。
+\qWaveSection{原始数据}{沿特征保留不换族的部分}
+\paragraph{坐标与已知估计}
+先取正值顶点。每一点的过去三角形仍落在原三角形中，故以下计算均可在单个过去域内做。
+由主稿的正权比较和式 (94)、(95)，
+\[
+ 1\le R_i\le K,\qquad b|P|\le C_K\Delta\sqrt{u+\eta},\qquad
+ \int_\gamma |P|\,\mathrm dt\le C_K\Delta
+\]
+对其中任意因果路径 $|\dot x|\le b$ 成立。令 $z=u$，以 $(x,z)$ 为坐标，
+$t=T(x,z)$，则 $T_z=-1/w$，$T_x=P/w$。沿 $i=\pm1$ 族向过去有
+\[
+ c_i=\frac{\mathrm dx}{\mathrm dz}=\frac{i b}{R_{-i}},\qquad
+ (\partial_z+c_i\partial_x) Z_i=\lambda_i(Z_i-Z_{-i}),\qquad
+ \lambda_i=\frac{z}{2b^2}\frac{R_i}{R_{-i}} .
+\]
+这里 $b=b(z)$。第二式由对 $u_{tt}=b^2 u_{xx}$ 求空间导数得到。
+沿取值截面直接计算
+\[
+ \partial_x[R_i(x,T(x,z))]=-(1+i bP/w) Z_i=-\frac{R_{-i}}w Z_i .
+\]
+故底边 $|Z_i|\le K G$。记 $Y_i(x,z)$ 为向过去沿同族到底边的横坐标。
+有
+\begin{equation}
+ C_K^{-1}\le \partial_x Y_i\le C_K,\qquad
+ (\partial_z+c_i\partial_x)Y_i=0 .
+ \tag{1}
+\end{equation}
+事实上固定时间的流导数为 $\exp(\int -i b_x\,\mathrm dt)$，这里 $b_x$ 在原时空中求导，
+绝对值不超过 $|P|$。改用两条取值截面时还乘起点和终点
+$1+i b T_x=R_{-i}/w$ 的比，均在 $[1/K,K]$ 中。
+
+\paragraph{对角项}
+设 $A_i$ 是保留底值和对角项的解，即沿该族将底值乘
+$\exp(-\int_z^1\lambda_i\,\mathrm dr)$。因
+$|\lambda_i-z/(2b^2)|\le C_K|P|$，且 $|\mathrm dz|\le K|\mathrm dt|$，得
+\begin{equation}
+ |A_i(x,z)|\le C_K\sqrt{b(z)}\,G(Y_i(x,z)).
+ \tag{2}
+\end{equation}
+
+\qWaveSection{原始数据}{一次横截换元控制以后全部换族}
+\paragraph{按取值分层}
+令 $d=2^{-j}$，$j=0,1,\ldots$，取层 $d/2<b(z)\le d$，对 $d=1$ 将上限改为
+$\sqrt2$。固定目标点 $p=(x_*,t_*)$，$z_*=u(p)$。令 $J_d(p)$ 是该点过去三角形
+在本层的所有点沿两族回到底边所得标号的集合。空集贡献为零。
+将 $Z=A+\sum_d H^d$，其中 $H^d$ 底值为零，满足
+\[
+ (\partial_z+c_i\partial_x)H_i^d
+ =\lambda_i(H_i^d-H_{-i}^d)-\mathbf1_{\text{本层}}\lambda_i A_{-i}.
+\]
+相加即得原系统。正值顶点只需有限层。沿任意一段 $i$ 族，
+\[
+ \left|\frac{\mathrm d}{\mathrm dz}Y_{-i}\right|
+ =|c_i-c_{-i}|\partial_xY_{-i}\asymp_K d
+\]
+且导数不变号。由 (2) 和 $\lambda_i\le C_K/d$，源项绝对值沿该段的积分至多为
+$C_K d^{-3/2}\int_{J_d(p)}G$。在层内 $z$ 的跨度至多 $2d$，故沿特征积分，
+对两族截面最大值用 Grönwall 不等式只损失 $e^{C_K}$。出层以后由非负换族率作最大值比较，
+不再增加。于是整个过去域内
+\[
+ |H_i^d|\le C_K d^{-3/2}\int_{J_d(p)}G .
+\]
+\paragraph{竖直积分}
+在 $x=x_*$ 上有 $\partial_z[P(x,T(x,z))]=-(Z_++Z_-)/(2w)$。
+$H^d$ 只在 $z\le 2d$ 处可能非零。对 $A_i$ 在本层由
+$|\partial_zY_i|=|c_i|\partial_xY_i\asymp_K d$ 换元，积分至多为
+$C_K d^{-1/2}\int_{J_d(p)}G$。底边 $|P|\le\Delta/2$，所以
+\begin{equation}
+ (|P(p)|-\Delta/2)_+\le C_K\sum_d d^{-1/2}\int_{J_d(p)}G(y)\,\mathrm dy .
+ \tag{3}
+\end{equation}
+这里没有对顶点求和。关键是同一层的每一份底边变差只能在有限的时间范围内起作用。
+
+\qWaveSection{原始数据}{时间投影与空间投影}
+\paragraph{按底边标号求和}
+令 $h_d=\min(1,2d)$。若 $y\in J_d(p)$，从 $y$ 出发的某一族先经过 $z=h_d$，
+再到本层的点，最后沿因果路径到 $p$。记第一次到 $h_d$ 的时间为 $s_i(y,d)$，
+未到达时略去该项。特征唯一且沿途 $u$ 严格下降，故此时间与选取的三角形无关。
+由 $-\dot u\ge1$，
+\[
+ 0\le t_*-s_i(y,d)\le 2d .
+\]
+因此 (3) 中集合的示性函数可放大为两族时间区间
+$[s_i(y,d),s_i(y,d)+2d]$ 的示性函数之和。可在整个光滑时段沿初始特征取首次到达时间，
+由连续性可测。这个上界与 $x_*$ 无关。积分后得
+\[
+ \int_E(L-\Delta/2)_+\le C_K M\sum_d d^{-1/2}\min(|E|,2d)
+ \le C'_K M\sqrt{|E|}.
+\]
+最后在 $d=|E|$ 分开两个几何级数。零值顶点可用正值内部点逼近：
+先对有限个层用闭时间区间取上极限，余项由下段的可和界一致控制。
+任意族的逐时上确界可测，因为三角形内部在其中稠密。对每个非负阈值，超过它的时刻为一族非退化区间的并，
+与其内部之差至多可数。退化成一点的底边只贡献 $\Delta/2$ 以下的值。
+
+\paragraph{空间投影}
+若本层非空，则 $z_*\le h_d$。在 $z=h_d$ 上，过去截面的长度至多
+$2\int_{z_*}^{h_d} b(r)\,\mathrm dr\le C d^2$，因 $\eta\le2d$。
+全部 $J_d(p)$ 包含于该截面的两族底边像之并，故由 (1) 有 $|J_d(p)|\le C_Kd^2$。
+由 Hölder 不等式，(3) 的每一项至多为
+$C_Kd^{3/2-2/p}\|G\|_p$，即得 (B)。光滑紧底边上可取 $p=\infty$ 控制上述余项。
+
+\qWaveSection{原始数据}{在中间截面截断与恢复量纲}
+\paragraph{改进对总变差的依赖}
+对 $0<\rho\le1$，若 $b(z_*)\ge\rho$，主稿衰减界直接给出
+$|P(p)|\le C_K\Delta/\sqrt\rho$。否则竖直回到 $b=\rho$，在那里用同一界。
+在余下长度至多 $\rho$ 的 $z$ 区间，仅积分 (2) 及各 $H^d$。对 $d>2\rho$
+没有 $A$ 的本层积分，$H^d$ 的积分多得因子 $\rho/d$。故
+\[
+ |P(p)|\le C_K\left(\frac{\Delta}{\sqrt\rho}
+ +\sum_d d^{-1/2}\min(1,\rho/d)\int_{J_d(p)}G\right).
+\]
+分别用时间投影和空间投影（取 $p=2$），再用 $\sum_d\sqrt d\min(1,\rho/d)\le C\sqrt\rho$，得到
+\[
+ \int_E L\le C_K(\Delta |E|/\sqrt\rho+M\sqrt\rho),\qquad
+ \sup_D|P|\le C_K(\Delta/\sqrt\rho+\|G\|_2\sqrt\rho).
+\]
+分别取 $\rho=\min(1,\Delta|E|/M)$ 和 $\min(1,\Delta/\|G\|_2)$。
+分母为零取一，$\Delta=0$ 时 $P=0$，零测集单独略去。于是
+\begin{equation}
+ \int_E L\le C_K\big(\Delta |E|+\sqrt{\Delta M |E|}\big),\qquad
+ \sup_D |P|\le C_K\big(\Delta+\sqrt{\Delta\|G\|_2}\big).
+ \tag{C}
+\end{equation}
+
+\paragraph{原坐标}
+令 $r_i=-\operatorname{sgn}(U)(U_t+i aU_x)$ 在原底边上按原横坐标求值，
+$D_0=\operatorname{osc}_{y,i}r_i$，$G_0=\sum_i|r_i'|$。则
+$\Delta=D_0/V$，$M=\|G_0\|_1/V$，$\|G\|_2=B\|G_0\|_2/V^{3/2}$。
+对原时间集 $F$，(C) 给出
+\[
+ \int_F\sup_{D_t}|U_x|\,\mathrm dt
+ \le C_K\left(\frac{D_0|F|}{B}
+ +\sqrt{\frac{D_0\|G_0\|_1 |F|}{BV}}\right),\qquad
+ \sup_D|U_x|\le C_K\left(\frac{D_0}B+
+ \sqrt{\frac{D_0\|G_0\|_2}{B\sqrt V}}\right).
+\]
+此处 $D$ 也已恢复原坐标。不同入射曲线的总变差、下降速率比和尺度仍缺少初值控制。
+两族未同时下降的区域也未覆盖，尚不能由此判定一维整体光滑性。
+\qWaveSection{原始数据}{下降速率的总变差怎样传到下一条曲线}
+\paragraph{在同一减能区内重新选底边}
+在单个三角形内置 $s=1-z$，$v_i=-c_i$，$k=z/(2b^2)$，
+$F_i(x,s)=R_i(x,T(x,1-s))$，$m_i=\partial_xF_i$。
+沿特征由原方程有
+\[
+ (\partial_s+v_i\partial_x)F_i=k(F_{-i}-F_i).
+\]
+由于 $k$ 与 $x$ 无关，微分后得到守恒形式
+\[
+ \partial_s m_i+\partial_x(v_i m_i)=k(m_{-i}-m_i).
+\]
+令 $N=\sum_i|m_i|$，$J=\sum_i v_i|m_i|$。用绝对值的弱链式法则相加得
+\[
+ \partial_sN+\partial_xJ
+ =-k(\operatorname{sgn}m_+-\operatorname{sgn}m_-)(m_+-m_-)=:-D_1\le0 .
+\]
+这里 $\operatorname{sgn}0=0$。若两导数异号，损耗密度正好为 $2kN$。
+
+\paragraph{不同高度截面的通量}
+在 $(x,s)$ 平面把整个三角形记为 $\mathcal T$，截面为 $I_s$。
+两侧边界分别按最大的速度向右、最小的速度向左收缩，所以向外通量非负。
+在 $\mathcal T\cap\{s\le h(x)\}$ 上积分，其中 $h>0$ 分段光滑连续，图像上
+$1-v_i h'\ge0$。若底区间为 $I_0$，则
+\[
+ \int_{\{x:(x,h(x))\in\mathcal T\}}
+ \sum_i(1-v_i h')|m_i|(x,h(x))\,\mathrm dx
+ +\iint_{\mathcal T\cap\{s<h(x)\}}D_1\,\mathrm dx\,\mathrm ds
+ \le\int_{I_0}G(y)\,\mathrm dy .
+\]
+可先截在正值截面，再取极限。图像上的权重来自 $N-h'J$，并非沿图像求导所得的总变差。
+特别地，取常数 $h$，则下一条取值截面上两族总变差之和不超过原底边的总变差。
+若在新截面上重新归一化且新振幅仍不小于 $\varepsilon$，则用同一 $V$ 时，(A)、(C) 中的 $M$ 仍可用原值控制
+，因为横坐标缩放不改变总变差。这个结论不能穿过两族不再同时下降的中间区域。
+\end{document}
