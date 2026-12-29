@@ -1,0 +1,266 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}零初速度退化波方程}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一些有趣的问题\quad /\quad 偏微分方程}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={跨越全部零点的二次能量与窄峰估计},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.\thepage}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
+\begin{document}
+\head{原始数据\quad / \quad 2026-12-29}{跨越全部零点的二次能量与窄峰估计}
+\paragraph{问题及记号}
+设 $U_{tt}=(U^2+\varepsilon^2)U_{xx}$，初值为 $f\in C_c^\infty(\mathbb R)$ 和零初速度，
+$0\le\varepsilon\le1$。在已有光滑时段 $0\le t\le S\le T$ 上记
+\[
+ a=(U^2+\varepsilon^2)^{1/2},\quad p=U_x,\quad v=U_t,\quad
+ e=U_{xt}^2+a^2U_{xx}^2,\quad F(t)=\int_{\mathbb R}e\,\mathrm dx .
+\]
+目标为估计 $A(S)=\int_0^S\sup_{|v|\le10^7a|p|}|p|\,\mathrm dt$。
+本稿不用初值小量条件。先给出只含初始二次能量和一个斜率尺度的收支界，再对尺度足够窄的峰
+直接给出初值上界。全文的常数 $C,c$ 为绝对常数，可逐行改变。
+
+\paragraph{收支界}
+令 $M(t)$ 为使下式在 $[0,t]$ 上成立的最小非负数 $M$：
+\begin{equation}
+ |p|\le M+M^{3/4}(|v|/a)^{1/4}\qquad(a>0).
+ \tag{1}
+\end{equation}
+恒零竖线上另要求 $|p|\le M$。显然 $M(t)\le\sup_{s\le t}\|p(s)\|_\infty$。
+先置 $B(t)=t M(t)$。将证明
+\begin{equation}
+ F(t)+\int_0^t\!\!\int 2|Uv|U_{xx}^2\,\mathrm dx\,\mathrm ds
+ \le C e^{C B(t)} F(0).
+ \tag{2}
+\end{equation}
+没有穿零次数、初始高阶范数或最小穿零速度因子。
+这加强了 crossing.tex 中需要逐片串接且中间段没有侧向流入的估计。
+快速穿零处允许斜率按 $a^{-1/4}$ 增长。第 7 页说明对相对宽度很小的峰，
+如何从 (2) 消去右端的 $B$。对全部峰还未消去这个因子。
+
+\paragraph{方法}
+从快速增能点向过去走一段固定比例的时间。在同一空间小区间内同时处理所有这类点，
+将二次增能计入较早的水平截面。末时可能截断零值曲线，只对确实存在的标号使用方程。
+下文用 crossing.tex 第 4 至 6 页式 (6) 的主部 $L^2$ 估计。
+
+\qWaveSection{原始数据}{从一个快速点得到整块双侧比较}
+\paragraph{尺度}
+先固定常数 $M>0$ 使 (1) 在所考虑的整个过去时段成立。取 $\tau=\delta/M$，
+$\delta>0$ 为充分小的绝对常数。以满足 $Uv>0$、$a<10^{-4}\tau|v|$ 的点
+$(x_*,t_*)$ 为中心，取 $V=|v_*|$，写
+\[
+ x=x_*+V\tau^2 X,\quad t=t_*+\tau t',\qquad
+ u=\operatorname{sgn}(v_*)U/(V\tau),\qquad b=(u^2+\eta^2)^{1/2},\
+ \eta=\varepsilon/(V\tau).
+\]
+下文暂写 $x,t$ 代替 $X,t'$。中心 $u_t=1,\ 0<u\le b<10^{-4}$，且
+$|u_x|\le\delta+\delta^{3/4}(|u_t|/b)^{1/4}$。
+记 $R_i=u_t+i b u_x$，$i=\pm1$。沿速度 $-i b$ 有
+\[
+ \dot u=R_{-i},\qquad \dot R_i=i(u/b)u_x R_{-i}.
+\]
+沿一段至多 300 时间单位的特征，若起点 $|u|\le300$ 且 $u_t$ 近于一，
+则 $u_t$ 的变化为 $O(\delta^{3/4})$。确实，暂设 $1/2\le u_t\le2$、$b\le1500$，
+则 $b|u_x|\le C\delta^{3/4}$，$\dot u\ge1/3$，$\int|u_x|\,\mathrm dt\le C\delta^{3/4}$
+由 $|u|^{-1/4}$ 可积得到。先控制 $R_i$，再由 $b|u_x|$ 控制 $u_t$，
+从而闭合比较。对 $\eta=0$ 在零值两侧分段积分即可。
+
+\paragraph{覆盖矩形}
+从中心沿一族回走，必能走满 100，否则在初始线得到 $u_t$ 近于一。
+沿一族再换一族，两段向过去总长 100，换族时间连续变化，覆盖两侧线之间的截面。
+于是 $(0,-100)$ 也满足同一比较。从这里向前再用两段，覆盖
+$|x|\le100,\ -5\le t\le1$ 内已有的部分：两外侧线在 $[-100,-50]$
+已有超过 100 的位移，因为沿线 $u(t)=u(0,0)+t+O(\delta^{3/4})$。
+有限段的误差相加，故在此矩形
+\begin{equation}
+ |u_t-1|+|u-u(0,0)-t|+b|u_x|\le C\delta^{3/4}.
+ \tag{3}
+\end{equation}
+所有比较仅用到中心以前和所估计时刻以前的解，不要求在末时后延拓。
+
+\qWaveSection{原始数据}{按实际存在的零值点分开标号}
+\paragraph{截断的零值曲线}
+在矩形中取 $|x|<3$，末时为 $t_e\in[0,1]$。在 $u(x,t_e)>0$ 的开集上
+写 $t=\theta(x)$ 为唯一零值。按其各连通分支分别工作。
+由 (3) 可取 $|\theta|\le10^{-3}$，$\eta|\theta'|\le C\delta^{3/4}$。
+令 $w^\sigma(x,t)=\sigma u(x,\sigma t)$，$\sigma=\pm1$。正侧向未来，负侧向过去。
+在零值曲线上选 $\xi'=u_t(x,\theta)(1-\eta^2\theta'^2)$，
+同一分支两侧沿用相同的标号。在各侧，从 $l<r$ 两标号向右、向左发出特征，
+相遇于 $(X,T')$，置 $s=r-l,\ y=r+l$，$A=X_l,\ D=X_r$。
+只取 $s\le1$。负侧每对均有交点：沿线 $w$ 增速近一，走到该侧时间 2
+时两线合计位移大于初始间距。正侧只取实际相遇的点。
+初始图像的类空性也可直接由沿线 $u$ 严格增加验证，任一特征至多穿过它一次。
+
+\paragraph{两侧行列式}
+在已有交点处 $T'_l=-A/b$，$T'_r=D/b$，且
+$A,D=1/2+O(\delta^{3/4})$。例如 $2A$ 是右行线的定时流导数，
+初值 $(1-\sigma\eta\theta')/\xi'$，沿线乘 $\exp(\int b_x\,\mathrm dt)$，
+用第 2 页的积分界。端点零值处由单侧延伸取极限。设
+\[
+ H=2\int_0^w\sqrt{z^2+\eta^2}\,\mathrm dz,\quad P=w_x,\quad R_i=w_t+i bP .
+\]
+由 $H_l=-2AR_-$，$H_r=2DR_+$，及 $H(l,l)=0$ 得
+$H\asymp s,\ b^2\asymp s+\eta^2$。由 crossing.tex 第 2 页的混合导数恒等式
+\[
+ H_{lr}=4(w/b)P^2AD,\qquad -H_l(l,l)=H_r(l,l)=1 .
+\]
+因 $P^2\le C\delta^{3/2}(s+\eta^2)^{-1/4}$，逐次积分得到
+\begin{equation}
+ |\partial_i H-1|\le C\delta^{3/2}s^{3/4},\quad
+ |H-s|\le C\delta^{3/2}s^{7/4},\qquad \partial_i=\partial_s-i\partial_y .
+ \tag{4}
+\end{equation}
+交点对应区间的每个子区间也已相遇，故上述积分不越出坐标域。
+
+\qWaveSection{原始数据}{在负侧补齐入射区间}
+\paragraph{短分支不能单独向过去走满一层}
+若两标号的间距小于一，向过去计算其值时还要用分支之外的输入。
+在负侧使用拼接底边：对 $u(x,t_e)>0$ 仍从零值出发，其余位置从末时出发。
+用负侧时间写作 $t=-\min(\theta(x),t_e)$，没有零值时取 $-t_e$。
+在底边上令左右标号分别为
+\[
+ l(x)=\xi(x)-H_b(x)/2,\quad r(x)=\xi(x)+H_b(x)/2,\quad
+ H_b=2\int_0^{(-u(x,t_e))_+}\sqrt{z^2+\eta^2}\,\mathrm dz .
+\]
+在零值部分取上页的 $\xi'$，其余部分取 $\xi'=w_t(x,-t_e)$，
+用全区间积分固定加法常数，取 $\xi(0)=0$。两标号都严格递增，
+在末时部分 $l'=R_-,r'=R_+$，导数均近一。
+底边是 Lipschitz 图像（固定当前解），可在几乎处处求导。
+每条线从底边出发向过去不再遇底边，由 $w$ 严格增加和时间方向可知。
+
+\paragraph{补齐后的坐标}
+从 $l$ 发右行线，从 $r$ 发左行线。取 $s\le1,\ |y|\le 2+s$，
+仅保留 $s\ge s_b(y)=H_b(\xi^{-1}(y/2))$。
+这是底边以上的标号域：固定 $l$ 增加 $r$，两出发点依次分开，反之亦然。
+两足点均在 $|x|<3$，由第 3 页同一位移比较，至负侧时间 2 必相遇。
+在末时部分 $2A=1/l'$，$2D=1/r'$ 为流导数的初值，
+故底边仍有 $-H_l=H_r=1$。沿固定 $y$ 积分先得
+$H\asymp s$，因为底边 $H=s_b$；再从底边沿两族积分混合导数，得到完全相同的 (4)。
+这里 $|s_b'|<1/2$，每条线与底边横截。
+对分段坐标所用的混合导数只沿流求导，例如 $A_r$ 由右行流的常微分方程给出，
+不对底边导数作第二次微分。故积分公式在底边有任意多个拼接点时仍成立。
+
+这样负侧输入只用一条 $s=1,\ |y|\le3$ 的截面。正侧各小分支共用这条截面，
+不得分别把全截面范数相加。
+
+\qWaveSection{原始数据}{穿零误差的可积性}
+\paragraph{主部和误差}
+两侧置 $W_i=(w_{xt}+i b w_{xx})/R_i$。用 $\beta(s)=b(H^{-1}(s))$ 表示标量函数，
+$k=\beta'/(2\beta)$。由 crossing.tex 第 3 页的商法则及 (4)，
+\[
+ \partial_i W_i=k(s)(W_i-W_{-i})+(E W)_i,\qquad
+ |E|\le C s^{-1/4}.
+\]
+事实上 $|k'|\le C/s^2$，故 $|k(H)\partial_iH-k(s)|\le Cs^{-1/4}$；
+对角余项由 $C k(H)b^2P^2\le Cs^{-1/4}$ 控制。
+把负侧 $s=1$ 数据在区间外补零，记全线 $L^2$ 范数为 $Q$。两侧的误差矩阵均在实际域外补零。
+从负侧 1 到 $\nu>0$，交换两族，再在正侧走至 1。
+负侧主部收缩，故含误差时范数至多 $C Q$。
+由前稿式 (6) 的 $p=2$ 情形，负侧 $r$ 处的源到正侧 $s$ 的算子范数至多
+$C\max(1,\beta(s)/\beta(r))\le C r^{-1/2}$。
+同侧向外的主部也有此界。于是正侧全线解 $\widetilde W$ 满足
+\[
+ \|\widetilde W(s)\|_2\le C Q(1+\int_\nu^1 r^{-3/4}\,\mathrm dr)
+ +C\int_\nu^s r^{-3/4}\|\widetilde W(r)\|_2\,\mathrm dr\le C'Q ,
+\]
+最后用 Grönwall。平方收支又给出
+$\int_\nu^1\int k|\widetilde W_+-\widetilde W_-|^2\,\mathrm dy\,\mathrm ds\le C Q^2$。
+
+\paragraph{回到实际正侧}
+只考察 $|x|\le1/10,\ 0<u,\ b<10^{-3}$ 的点。回到零值的两条线只用不到
+$0.003$ 时间，位移不到 $10^{-4}$。两足点之间的零值图像存在：
+在向过去的三角形内，两侧线从各自零值到顶点的开段上 $u>0$，
+从这些开段竖直向上到顶点时间仍为正。
+因此所需的子区间均能相遇，$s<1,\ |y|<1$。
+向内回溯至 $\nu$ 的依赖域全在正侧实际域内，对应的负侧点也在第 4 页实际域内。
+在 $\nu$ 处交换的误差为 $o(1)$（$\eta>0$）或 $O(\nu)$（$\eta=0$），
+由前稿第 7 页的 Taylor 估计，固定解时在这些子区间上一致。乘 $\beta(1)/\beta(\nu)$ 后仍趋零。
+
+
+\qWaveSection{原始数据}{水平截面与有限重叠}
+\paragraph{一块的增能}
+由上页的局部收敛和非负积分取下极限，真实正侧所选点上
+$\iint (k|W_+-W_-|^2+s^{-1/4}|W|^2)\,\mathrm dy\,\mathrm ds\le C Q^2$。
+因坐标行列式为 $AD/b$，且
+$2b|w_{xx}|\le C(|W_+-W_-|+b|P|\,|W|)$，故
+$\iint 2u u_t u_{xx}^2\,\mathrm dx\,\mathrm dt\le C Q^2$。
+在负侧 $s=1$ 有 $b\asymp1$，$|y|\le3$，$-2\le t\le-1/2$（用原方向的缩放时间）。
+截面为类空图像，$X_y=(A+D)/2$，$bT'_y=(D-A)/2$。
+其过去直到 $t=-4$ 的锥内 $b$ 有正下界，都在 $|x|\le30$。
+由二次能量收支，侧边向外通量非负，体源非正，故
+$Q^2\le C\int_{|x|\le30}e_{\rm scaled}(x,-4)\,\mathrm dx$，
+其中 $e_{\rm scaled}=u_{xt}^2+b^2u_{xx}^2$。
+底线也可换为 $[-4.1,-4]$ 中任一时刻。
+恢复量纲，两边同乘 $V^3/(V\tau)^2$。
+
+\paragraph{合并所有块}
+把物理时间切为长 $10^{-3}\tau$ 的段，末段可缩短。
+每段对全部快速点取以 $x_*$ 为中心、半径 $10^{-2}V\tau^2$ 的区间。
+若两区间放大 3000 倍后相交，从较大者的中心用 (3) 得两者的 $V$ 之比在
+$[1/2,2]$ 内（中心距离至多 $60V_{\max}\tau^2$）。
+取极大不交子族，则所有快速点的横坐标都落入所选区间的十倍放大中，
+且与负责覆盖的中心的 $V$ 可比，故满足上页 $b<10^{-3}$ 的要求。
+以各段实际末时截断正侧。半径 $30V\tau^2$ 的底区间重叠有绝对上界，
+因为相交者长度可比而原区间不交。取统一底时为段首减 $4\tau$，
+由第 2 页它非负。于是本段全部快速点的正增能至多 $C F(t_{\rm bottom})$。
+其他点正源至多 $C e/\tau$。这一步没有把经过多个小峰的输入重复无限次。
+
+\qWaveSection{原始数据}{累计与空间窄峰的直接上界}
+\paragraph{累计}
+记 $G(t)=F(0)+\int_0^t\!\!\int 2(Uv)_+U_{xx}^2$。由能量恒等式 $F\le G$，
+负源绝对积分也不超过 $G$。前页估计及 Grönwall 表明每段 $G$ 至多乘绝对常数。
+固定末时 $t$，取 $M=M(t)$，得到 $G(t)\le C e^{Ct M(t)}F(0)$。
+还可按 $M(s)$ 相对 $M(0)=\|f'\|_\infty$ 的二倍层分段（$f=0$ 单独略去）。
+每层用该层上端作 $M$，前页的回溯允许越过层首，因为 (1) 对全部过去成立。
+故 (2) 成立，其中可取
+\[
+ B(t)=\min\left(t M(t),\
+ \int_0^t M(s)\,\mathrm ds+\log\frac{M(t)}{M(0)}\right).
+\]
+单调函数跳过的空层无需计算。下文以 $C_*$ 固定 (2) 的指数常数。
+
+\paragraph{按峰自身高度选择宽度}
+令 $D_f=1+\int (1+f^2)|f''|^2$。在时刻 $t$ 取 $a(x,t)>0$ 且
+$P=|p(x,t)|>0$。从 $x$ 向任意一侧走，设在距离 $w$ 内斜率绝对值首次离开
+$(P/2,2P)$。若 $w\le a(x,t)/(4P)$，全段 $a\ge a(x,t)/2$，于是
+\[
+ P^2\le 16 w F(t)/a(x,t)^2 .
+\]
+所以对满足
+\begin{equation}
+ w\le\min\left(\frac{a(x,t)}{4P},
+ \frac{a(x,t)^2}{D_f}\exp(-2C_* t P)\right),\qquad
+ P\ge M(t)/2 ,
+ \tag{8}
+\end{equation}
+的全部点，有 $P\le4\sqrt{C_*}$（增大 $C_*$ 使其也控制 (2) 的前因子）。
+在这些点上先逐时取上确界再积分至多 $4\sqrt{C_*}T$。
+去掉高度限制而把指数换成 $-C_* B(t)$，结论仍成立。
+这也适用于沿任一族传播并反复穿零以后出现的峰。
+宽度限制是指数级的；普通窄峰并不一定满足 (8)，特别是过去曾有更高峰时。
+本文未控制其余部分的 $A(S)$，未证明一般一维整体存在性。
+\end{document}
