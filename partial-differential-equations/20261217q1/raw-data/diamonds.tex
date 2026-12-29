@@ -1,0 +1,295 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}零初速度退化波方程}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一些有趣的问题\quad /\quad 偏微分方程}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={用两族特征控制穿零次数和中间段增能},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.\thepage}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
+\begin{document}
+\head{原始数据\quad / \quad 2026-12-29}{用两族特征控制穿零次数和中间段增能}
+\paragraph{问题}
+考虑 $U_{tt}=(U^2+\varepsilon^2)U_{xx}$，$U(\cdot,0)=f\in C_c^\infty(\mathbb R)$，
+$U_t(\cdot,0)=0$。在已有的光滑时段 $[0,S]$ 上令
+\[
+ a=\sqrt{U^2+\varepsilon^2},\quad v=U_t,\quad p=U_x,\quad
+ P_L(t)=\sup_{\{|v|\le L a |p|\}}|p|,\quad
+ A(I)=\int_I P_{10^7}(t)\,\mathrm dt .
+\]
+空集上确界取零。常数 $10^7$ 只为在两次换族时留出余量。主稿式 (77) 用整个空间的斜率，
+前稿 crossing.tex 第 10 页用无侧向流入的串接区域。这里直接在全空间取时间区间，
+允许不同位置的穿零相互影响。下文 $C,c$ 表示绝对常数，可随行改变。
+
+\paragraph{主要估计}
+对任意正长度闭区间 $I\subset[0,S]$ 有
+\begin{equation}
+ A(I)\le c_0\quad\Longrightarrow\quad |I|\sup_I P_{1000}\le C_0 .
+ \tag{1}
+\end{equation}
+原方程在 $f(x)\ne0$ 处满足
+\begin{equation}
+ \#\{t\in[0,S]:U(x,t)=0\}\le C(1+A([0,S])) .
+ \tag{2}
+\end{equation}
+对正则化方程，先得到高速零点的计数和低速零点邻域的增能上界。
+第 5 页在整个过去锥的水平截面上给出绝对的入射速率比，不预设侧边数据。
+第 6 页对所有位置同时估计中间段的增长。第 7 页结合主稿式 (76) 处理低速零点的计数问题。
+
+若 $S\le T$ 且 $A([0,S])\le A_*$，则存在 $\varepsilon_*(f,T,A_*)>0$，
+对 $0\le\varepsilon\le\varepsilon_*$，各固定阶导数有仅依赖 $f,T,A_*$ 和阶数的界。
+这仍保留对解的一个积分的依赖。下文先证明局部估计，不使用式 (76) 的高阶常数。
+
+\qWaveSection{原始数据}{沿一族从一点走到整个小锥}
+\paragraph{两个比值}
+在 $a>0$ 处记 $h=v/a$，$H_i=h+i p$，$D_i=\partial_t-i a\partial_x$，
+$i=\pm1$。由原方程直接得到
+\begin{equation}
+ D_i H_i=-(U/a)hH_{-i},\qquad D_i\log a=(U/a)H_{-i}.
+ \tag{3}
+\end{equation}
+当 $\varepsilon=0$ 时，固定 $x$ 的 $U$ 满足线性常微分方程
+$U_{tt}=(UU_{xx})U$，故 $f=0$ 处恒零且 $p=f'$，其余零点均横截。
+恒零竖线是特征屏障。横截零点处 $|h|$ 发散，下面从有限比值出发的有界比较
+因此自动停留在 $a>0$ 的区域中。
+
+取 $M\ge\sup_I P_{1000}$，$M>0$。若 $|h|\le1000|p|$ 则 $|p|\le M$；
+否则 $|p|<|h|/1000$。所以
+\[
+ |h|+|p|+|H_{-i}|\le 5(M+|H_i|),\qquad
+ |D_i H_i|\le25(M+|H_i|)^2 .
+\]
+从 $|h|+|p|\le L$ 的点出发，$L\ge M$，先沿一族再换到另一族，
+总用时至多 $c/L$，则始终 $|h|+|p|\le C L$。
+事实上沿第一段比较标量平方增长，换族时用上式一次，再作同样比较。
+时间可同时向前或同时向后。
+
+\paragraph{锥内所有点}
+在这段时间内，两条外侧特征之间的每个点都可这样到达。
+固定末时，连续移动换族时刻，两个极端分别沿单一族，故由介值定理覆盖整个截面。
+流的存在和连续性只需当前光滑解的局部 Lipschitz 界；即使 $a=|U|$ 也成立。
+在整个小锥内，由 (3) 及 $|a_x|\le |p|$ 得
+\begin{equation}
+ |p|+|h|\le C L,\qquad
+ e^{-CLd}\le a/a_{\rm tip}\le e^{CLd}
+ \tag{4}
+\end{equation}
+其中 $d$ 为离顶点的时间距离。固定时刻的特征流空间导数也在同样的上下界内。
+锥底位置和宽度随顶点而变，以上比较不要求任何统一波速下界。
+
+\qWaveSection{原始数据}{斜率峰值迫使三个顶点中至少一个有大斜率}
+\paragraph{取峰值}
+现在令 $M=\sup_I P_{1000}>0$。可取一点 $O=(x_0,t_0)$ 满足
+$|p(O)|\ge M/2$，$|h(O)|\le1000|p(O)|$。
+若该点在恒零竖线上，则 $A(I)\ge |I|M/2$，已足够。
+选 $I$ 中时间余量较大的一侧为正方向，以下按该方向计时，必要时反转时间并交换族。
+若 $|I|<2\alpha/M$ 已得 (1)。否则取 $d=\alpha/M$，$\alpha$ 为足够小的绝对常数。
+由 (4)，整个高 $d$ 的锥内 $|p|+|h|\le C_1 M$。
+这里可取 $C_1=10^6$：从 $|H_i(O)|\le1001 M$ 出发，第一段不超过 $2004M$，
+换族后不超过 $10025M$，第二段不超过 $20052M$，再用第 2 页的不等式即可。
+使 $\alpha$ 更小，可令每段本族 $H_i$ 的变化不超过 $M/100$，且 $a/a(O)$ 和流导数均在
+$[9/10,11/10]$ 中。
+
+\paragraph{三个顶点}
+令 $B_r=(x_0,t_0+r)$，$d/2\le r\le d$。从 $B_r$ 沿两族回走，
+与从 $O$ 出发的异族相交于 $C_1(r),C_2(r)$，记离 $O$ 的时间为 $s_j(r)$。
+沿 $O,C_1,B_r,C_2,O$ 走一周，每换族一次，两比值之差为 $2|p|$。因此
+\[
+ M\le2|p(O)|\le 4M/100+
+ 2\big(|p(B_r)|+|p(C_1(r))|+|p(C_2(r))|\big).
+\]
+至少一点 $|p|\ge M/8$，故该点 $|h|\le10^7 |p|$。
+两侧交点唯一，且 $c\le s'_j(r)\le C$。
+事实上从外侧线在时刻 $s$ 的点沿异族走到 $r$，终点横坐标对 $s$ 的导数
+为两族速度差乘流导数，对 $r$ 的偏导为末速度；两者异号，绝对值分别可比于
+$2a(O)$ 和 $a(O)$。故换元积分得
+\[
+ Md/16\le\int_{d/2}^d\big(P_{10^7}(t_0+r)+\sum_j P_{10^7}(t_0+s_j(r))\big)\,\mathrm dr
+ \le C A(I).
+\]
+取 $c_0$ 足够小即得 (1)。
+
+\qWaveSection{原始数据}{驻点、低速零点和横截零点}
+\paragraph{在每个时间区间内计数}
+将 $[0,S]$ 按 $A$ 分段，每积到 $c_0$ 切一次，零长度尾段舍去。
+段数 $N\le1+A([0,S])/c_0$。每段 $I$ 长度为 $H$，下文取
+$M=(1+C_0)/H$，于是 $P_{1000}\le M$。在 $v=0,a>0$ 的点有 $|p|\le M$。
+由 (4)，沿同一竖线在本段内向任一侧走 $c/M$，有
+\begin{equation}
+ |h|+|p|\le C_2 M,\qquad a\asymp a_{\rm tip}.
+ \tag{5}
+\end{equation}
+取大绝对常数 $D>C_2+10$，还可按下页要求增大。
+称 $U=0,\ |v|>D\varepsilon M$ 的点为高速零点。两次不同零值之间必有时间驻点。
+故同一竖线上一个高速零点与段内其他任一零点的距离至少为 $c/M$：
+否则从中间驻点用 (5) 到达高速零点，矛盾。对原方程的非恒零竖线，(5) 本身就阻止到达零值。
+每段高速零点数至多 $1+HM/c$，逐段相加即得 (2)，且正则化方程有同一高速计数界。
+
+\paragraph{低速零点的邻域}
+若 $\varepsilon>0$ 且 $|v_*|\le D\varepsilon M$，则 $|h_*|\le DM$，
+$|p_*|\le M+DM/1000$。在它向前、向后高 $c_D/M$ 的整个特征锥中（截在本段内），
+\[
+ a\asymp_D\varepsilon,\qquad
+ |p|+|h|\le C_D M,\qquad
+ |p|+(Uv)_+/a^2\le C_D M .
+\]
+这些锥任意重叠，在并集上先逐时取上确界再积分也只花 $C_D MH$。
+即使有相切零点或整段零值也无需按个数相加。
+同样，在所有驻点的 (5) 小锥内有该界。
+这一步只估计这些区域的增长率；把截面能量接入这些区域时仍须保留穿过侧边的通量。
+
+\qWaveSection{原始数据}{高速零点的整个过去截面}
+\paragraph{下降速率的比较}
+设高速零点在 $(x_*,t_*)$，$V=|v_*|$，$\lambda=\varepsilon/V$。
+取 $0<d\le c_3/M$ 且 $t_*-d\in I$。
+在过去锥内按向过去的时间 $r=t_*-t$ 取 $w=-\operatorname{sgn}(v_*)U$，
+$z=w_r/a$，$z_i=z+i w_x$。将证明在所有 $0<r\le d$ 的截面上
+\begin{equation}
+ w>0,\quad |w_x|\le z/1000,\qquad
+ \frac{1}{4(r+\lambda)}\le z\le\frac{20}{r+\lambda}.
+ \tag{6}
+\end{equation}
+先在 $z>1000M$ 的部分证明，此时斜率界自动成立。
+该条件在顶点附近成立，$\varepsilon=0$ 时由横截性及锥宽 $O(r^2)$ 得到，
+后者由沿侧边 $|U|\le C r$ 得到，常数暂可依赖当前解。
+沿任意因果线 $w$ 严格增加。在本族线上由 (3) 得
+\[
+ \frac{\mathrm d}{\mathrm dr}(1/z_i)=\frac wa\frac{z z_{-i}}{z_i^2},
+ \qquad 0.99\le z z_{-i}/z_i^2\le1.01 .
+\]
+回到顶点时 $1/z_i\in[0.99\lambda,1.01\lambda]$。
+故 $z\ge 0.9/(r+\lambda)$，取 $c_3$ 小、$D$ 大使下界严格超过 $1000M$，即闭合。
+若 $\lambda>0$，沿因果线
+$\mathrm d\operatorname{arsinh}(w/\varepsilon)/\mathrm dr\ge0.8/(r+\lambda)$，
+故 $r\ge2\lambda$ 时 $w/a\ge1/2$。再积分倒数方程即得上界。
+$\lambda=0$ 时直接用 $w/a=1$。
+
+\paragraph{同一水平截面}
+令 $a_{\max}$ 为该截面的最大波速。沿两条侧边 $a$ 递增，
+故截面长度至多 $2r a_{\max}$。由 (6)，波速振荡至多 $0.04a_{\max}$。
+从而两族 $w_r\pm a w_x$ 在整个截面上的最大值与最小值之比小于 $100$。
+这个估计包括从旁侧进入竖线附近的全部特征。水平截面与等振幅截面的区别见下页。
+
+
+\qWaveSection{原始数据}{取值截面与中间段积分}
+\paragraph{回到取值截面}
+若 $8\lambda\le d$，沿因果线在 $[d/2,d]$ 有
+$\mathrm d\log a/\mathrm dr\ge0.4/(r+\lambda)$。
+故 $d/2$ 截面上的最大波速至多为 $d$ 截面最大波速的
+$(5/9)^{0.4}<0.8$ 倍，而 $d$ 截面最小波速至少为后者的 $0.96$ 倍。
+取波速等于后者的 $0.9$ 倍，即得在这两个截面之间的等振幅底边。
+严格单调性保证在两侧特征间成图，$a|\mathrm dt/\mathrm dx|\le1/1000$。
+其振幅至少为 $\varepsilon$：在 $d$ 处 $w/\varepsilon\ge\sinh(0.8\log9)$
+（$\varepsilon=0$ 时直接成立）。由 (6) 两族速率比 $K\le200$。
+只要顶点离段首至少 $8\lambda$，取 $D\ge8/c_3$ 即能选到这样的 $d$。
+这里给出的是入射比，未由此断言 crossing.tex 的整片双侧几何条件自动满足。
+
+\paragraph{全空间同时截去快速增能部分}
+对 $a>0$ 定义 $b_0=|p|+(Uv)_+/a^2$。在每段内先去掉 $|h|>2DM$ 的部分，
+剩余处 $b_0\le C_D M$，合在一起有
+\begin{equation}
+ \sum_I\int_I\sup_{\{|h|\le2DM\}} b_0\,\mathrm dt
+ \le C(1+A([0,S])) .
+ \tag{7}
+\end{equation}
+去掉的增能点确实紧邻高速零点或段首。按 $w=|U|$ 写
+$z=w_t/a>2DM$，逆向沿一族走。由 (3) 正向 $1/z_i$ 的导数在
+$[0.99,1.01]\,w/a$ 中，故逆向 $z_i$ 不减，始终 $z>DM$，直到零值或段首。
+$w/a\ge1/2$ 的时间长度至多 $C/z_{\rm start}$；
+在 $w/a\le1/2$ 部分，正向 $\mathrm d(w/a)/\mathrm dt=(1-w^2/a^2)z_{-i}
+\ge c z_{\rm start}$，故总用时至多 $C/z_{\rm start}$。
+若到达零值则为高速零点（原方程的恒零屏障不能从外面到达）。
+(7) 估计的是中间段的并集，不能将同一段重复收费。强下降区不在 (7) 内，
+在那里二次能量的体源非正。
+
+\qWaveSection{原始数据}{从局部计数到任意有限时段}
+\paragraph{正则化方程的低速零点}
+固定 $T,A_*$，假设 $S\le T$，$A([0,S])\le A_*$。
+前面的计数给出每条竖线至多 $J=J(A_*)$ 个高速零点。
+取 $m=2J+3$。仅在这里调用主稿第 55、56 页式 (76) 及其延长段结论。
+按主稿取 $\rho>0$，$|f|\le2\rho$ 的部分已由初始零集附近的估计控制。
+在 $|f|>2\rho$ 处，对前 $m$ 个零点（若存在），有限次取最小值可得
+\[
+ |v_*|\ge V_m>0,\qquad t_{j+1}-t_j\ge\ell_m>0\quad (j<m)
+\]
+对充分小的 $\varepsilon$ 一致，常数仅依赖 $f,T,m$。
+若一个这样的零点在长度 $H$ 的段内为低速，则
+$H\le D(1+C_0)\varepsilon/V_m$。再减小 $\varepsilon$ 使右端小于 $\ell_m$，
+每段至多含前 $m$ 次中的一个低速零点。
+在选择 $J$ 时使它也大于等于段数。故前 $m$ 次至多有 $2J$ 次，矛盾。
+端点归入任一相邻段即可。于是式 (76) 已覆盖全部所需时段。
+先定 $m$ 再选 $\varepsilon$，没有以待证的全时段导数界来决定次数。
+
+\paragraph{总增能及侧向通量}
+设 $q=U_{xt},\,g=U_{xx},\,e=q^2+a^2g^2$。
+于是对每个固定 $k$，由主稿的支集界、各阶估计及上段结论，
+\[
+ \sup_{t\le S}(\|U\|_{H^k}+\|v\|_{H^k})
+ +\int_0^S\!\!\int_{\mathbb R}(2|Uv|g^2+e^{5/4})\,\mathrm dx\,\mathrm dt
+ \le C_{k,f,T,A_*}.
+\]
+这里对整个空间使用 $\partial_t e-\partial_x(2a^2qg)=2Uv g^2$ 时，
+内部边界的通量成对抵消。上述证明没有把带有侧向流入的区域当作封闭区域估计。
+它也不要求在每个分段端点重新启动一次穿零传递。
+
+\paragraph{仍缺少的界}
+式 (1)、(2)、(6)、(7) 的局部常数不含任何高阶范数。
+但 $A([0,S])$ 仍取决于解，特别是时间驻点附近的空间斜率。
+尚未从一般紧支光滑初值推出它在任意有限时限内的一致上界。
+
+
+\qWaveSection{原始数据}{跨越分段端点选底边}
+\paragraph{端点处的局部选择}
+将每段预算改为 $c_0/3$。若 $t_*$ 为一个横截零点的时间，向左取
+$[t_*-H_*,t_*]$，直至积满 $c_0$ 或到达初始线，取最先发生者。
+这允许越过人为的分段端点。置 $M_*=(1+C_0)/H_*$，则 (1) 适用。
+若 $|v_*|>D\varepsilon M_*$，第 5、6 页可取 $d=c_3/M_*$，
+因为 $D\ge8/c_3$。否则整个向过去高 $c_D/M_*$ 的小锥满足低速估计。
+对 $\varepsilon=0$，每个横截零点均属第一种；对 $\varepsilon>0$，
+这两类的划分随所用的时间尺度改变。
+
+这类逐点选择没有给出统一的正下界，因而不能把各自的 $1/H_*$ 直接相加。
+式 (7) 和计数仍在不交叠的分段上使用。下面在已经计数之后再选共同尺度。
+
+\paragraph{固定次数控制后的统一尺度}
+由第 7 页取全时段斜率上界 $M'\ge1$ 与零点速率下界 $V_m$。
+重新在 $[0,S]$ 上取 $M=M'$，不再切段。由第 2 页从初始线每一点
+沿竖线用 (4)，初始 $h=0$ 且 $|f'|\le M'$，故在 $c/M'$ 内 $|h|\le C M'$
+（原方程限于 $f\ne0$）。
+减小 $\varepsilon_*$ 使 $V_m>D\varepsilon_* M'$，并令 $D$ 大于此处的绝对常数。
+于是这些零点均晚于 $c/M'$，可统一取
+$d=\min(c,c_3)/(2M')$，再令 $8\varepsilon_*/V_m\le d$ 即可。
+这一选择只在得到第 7 页的界以后使用，并未把统一底边作为计数的前提。
+
+\paragraph{第 3 页实际使用的积分}
+置 $g=|p|\mathbf1_{\{|v|\le10^7 a|p|\}}$。
+第 3 页换元以前也可直接积分三个顶点的 $g$。
+所以 (1) 的小量条件还可换成：本段每一条竖线和每一条单族特征上
+$\int_I g\,\mathrm dt$ 均小于同一充分小的绝对常数。
+在预给的这种分段下，全部计数结论仍成立，以实际段数代替 $1+A/c_0$。
+此处没有交换上确界和时间积分来估计所需段数。
+\end{document}
