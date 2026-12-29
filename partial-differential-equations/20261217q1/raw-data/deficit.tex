@@ -1,0 +1,275 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}零初速度退化波方程}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一些有趣的问题\quad /\quad 偏微分方程}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={双重特征平均与高位新峰的反复生成},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.\thepage}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
+\begin{document}
+\head{原始数据\quad / \quad 2026-12-30}{双重特征平均与高位新峰的反复生成}
+\paragraph{问题}
+设 $U_{tt}=(U^2+\varepsilon^2)U_{xx}$，$U(x,0)=f(x)$，$U_t(x,0)=0$，
+$f\in C_c^\infty(\mathbb R)$，$0\le\varepsilon\le1$。写
+$a=\sqrt{U^2+\varepsilon^2}$，$p=U_x$，$v=U_t$，$P_*=\|f'\|_\infty$。
+若 $P_*=0$ 则解恒零。以下设 $P_*>0$。
+\paragraph{一般初值的无条件估计}
+主稿第 47 至 49 页式 (62) 的统一时间下界可从 $21/(20P_*)$ 提高到
+\begin{equation}
+ \boxed{T_2=\frac{16}{15P_*}} .
+ \tag{1}
+\end{equation}
+在整个 $0\le S\le T_2$ 上存在光滑解，且
+\begin{equation}
+ |p|\le10^4P_*,\qquad |v|\le10^4P_*a,\qquad
+ A(S)=\int_0^S\sup_{\{|v|\le10^7 a|p|\}}|p|\,\mathrm dt
+ \le10^4 P_*S .
+ \tag{2}
+\end{equation}
+常数只为证明留出余量。还可直接得到
+\begin{equation}
+ F(S)+\int_0^S\!\!\int_{\mathbb R}2|Uv|U_{xx}^2\,\mathrm dx\,\mathrm dt
+ \le 2e^{20000P_* S}\int_{\mathbb R}(f^2+\varepsilon^2)|f''|^2\,\mathrm dx ,
+ \tag{3}
+\end{equation}
+其中 $F=\int (U_{xt}^2+a^2U_{xx}^2)\,\mathrm dx$。
+上界不含历史最大斜率，包含时段内所有新生峰和不利增长段。
+核心增量来自过去三角形内两足点同时变化的那部分平均，见第 3 页。
+
+\paragraph{反复生成的例子}
+第 5 至 7 页给出另一项结果。在固定正时间内，即使初始最大斜率一致有界，
+仍可反复产生单族占优、处于不利增长段的高位新峰。
+只沿其中一列峰逐次累加正高度增量就会随频率发散，而逐时上确界的积分一致有界。
+这解释了逐峰累加时的重复计算。式 (1) 仍是有限的初值时段，
+尚未得到任意时限下的一般结论。
+
+\qWaveSection{原始数据}{把每一对足点都纳入比较}
+\paragraph{归一化}
+按主稿取 $\widetilde U(x,s)=U(x,s/P_*)/P_*$，$\widetilde\varepsilon=\varepsilon/P_*$，
+以下略去波浪号，$P_*=1$。先取正则化参数为正，大小不限。置
+\[
+ w=v/a,\quad R_i=w+i p,\quad D_i=\partial_t-i a\partial_x,\quad i=\pm1 .
+\]
+则 $D_i R_i=-(U/a)wR_{-i}$，$R_i(x,0)=i f'(x)$。
+定义
+\[
+ d(z)=z/2-z^2/16-z^3/16,\quad
+ \omega'=1/m,\quad m'=m(m-d(\omega)),\qquad (\omega,m)(0)=(0,1).
+\]
+第 4 页证明至 $16/15$ 有 $m\in[1,10^4]$，$0\le\omega<14/25$，
+$d$ 在此范围递增且 $d<1/4$。
+
+\paragraph{首次接触}
+假定 $|w|$ 首次达到 $m-d(\omega)$，取该点为顶点。在此以前含接触时刻，
+沿两族积分和 Grönwall 给出 $|R_i|\le m$。记 $D=m-|w|$，则 $D-d(\omega)\ge0$。
+对顶点及其过去三角形中每个点，沿到达它的任一族线，从初始足点 $\xi_i$ 出发有
+\[
+ |R_i(x,t)-i f'(\xi_i)|\le
+ m(t)-1-\int_0^t m(s)(D-d(\omega(s)))\,\mathrm ds .
+\]
+以 $\mathrm dz=\mathrm dx/(2a(x,0))$ 为初始标号度量。
+从左、右足点 $l,r$ 发出的相向特征在三角形内相遇；
+所有子区间也已相遇。写 $g(z)=f'(x(z))$，$|g|\le1$。
+以下把场量写成足点对的函数，并令 $L=r-l$。
+沿任一侧线改变另一足点标号 $z$，有
+\[
+ m(s)\,\mathrm ds\ge|\mathrm dz|\ge\mathrm ds/m(s),\qquad L\ge\omega(t).
+\]
+事实上另一族定时流导数 $J$ 满足
+$D_i\log(J/a)=-Uv/a^2$（取该族的 $i$），而 $|\mathrm dz/\mathrm ds|=a/(a(\xi,0)J)$。
+积分用 $\int_0^s|w|\le\log m(s)$ 即可。
+
+\qWaveSection{原始数据}{双重平均中的内部足点}
+\paragraph{正算子}
+固定首次接触顶点的 $z_0=\omega(t)$，写 $b(u)=d(\min(u,z_0))$，
+$V(l,r)=1-|g(r)-g(l)|/2$。对任意两足点函数 $G$ 置
+\[
+ (\mathcal T G)(l,r)=\frac12\int_l^r[G(l,y)+G(y,r)]\,\mathrm dy .
+\]
+上页对两族相加得 $D\ge V+\mathcal T(D-b)$，这里 $b$ 按足点间距取值。
+先对非负的 $D-d(\omega)$ 换元，再用 $d(\omega)\le b$。
+因原积分非负，另有 $D\ge V$。故
+\[
+ D\ge V+\mathcal T V+\mathcal T^2 V-\mathcal T b-\mathcal T^2 b .
+\]
+置 $q=|g(r)-g(l)|/2$，由三数极差不超过二，
+$V(l,y)+V(y,r)\ge q$，故 $\mathcal T V\ge q L/2$。再展开得
+\[
+ \mathcal T^2 V=\tfrac14\int_l^r[(r-y)V(l,y)+(y-l)V(y,r)]\,\mathrm dy
+ +\tfrac12\int_{l<x<y<r}V(x,y)\,\mathrm dx\,\mathrm dy
+ \ge qL^2/16+L^2/8 .
+\]
+第一项用两个权重的较小值。第二项用 $|a-b|\le1-ab$（$|a|,|b|\le1$），
+故 $V(x,y)\ge(1+g(x)g(y))/2$，在正方形上积分出现非负的 $(\int g)^2$。
+
+\paragraph{排除接触}
+对 $L\le3/2$，上述下界中 $q$ 的系数为 $-1+L/2+L^2/16<0$，取 $q=1$ 得
+\[
+ D\ge L/2+3L^2/16-\int_0^L(1+L-u)b(u)\,\mathrm du .
+\]
+右端导数至少为 $1/2+3L/8-(1+L)/4>0$。取 $L=z_0$，
+直接积分得右端为 $d(z_0)+z_0^4/48+z_0^5/320$，严格大于 $d(z_0)$。
+若 $L\ge3/2$，只用一次平均得到
+$D\ge 1-q+L(q/2-1/4)_+$，其最小值至少为 $3/8$。
+两种情形均矛盾，故 $|w|<m-d(\omega)$。
+
+\qWaveSection{原始数据}{时间下界与能量收支}
+\paragraph{比较方程的余量}
+记 $H(z)=z^2/4-z^3/48-z^4/64$，则
+\[
+ 1/m=\omega'=1-t+H(\omega).
+\]
+先停在 $\omega=R=14/25$ 或 $1/m=0$。此前 $m\ge1$，$\omega\le t$。
+因 $H(z)\le z^2/4$，至 $t\le16/15$ 有
+\[
+ \omega(t)\le \tfrac12+\tfrac14\int_0^{16/15}\min(s,R)^2\,\mathrm ds
+ =\tfrac12+\tfrac{R^2}4(16/15-2R/3)<R .
+\]
+又 $1/m\ge1-t$ 至一以前。在 $[0,1]$ 上从 $w_0(t)=t-t^2/2$ 开始，
+$w_{j+1}=w_0+\int_0^t H(w_j(s))\,\mathrm ds$。由单调性 $w_0\le w_1\le w_2\le\omega$。
+两次多项式积分给出
+\[
+ w_1(1)=67/126,\qquad
+ w_2(1)=\frac{145875747416002513274770976579}{273238452898097251746211430400}
+ >5338/10000 .
+\]
+于是对 $1\le t\le16/15$，有
+$1/m\ge H(5338/10000)-1/15>1/10000$，也排除了在一处停止。
+因 $m$ 递增，该界在整个时段成立。附带的 verify\_deficit.py 可用有理数复核。
+
+\paragraph{回到原方程}
+恢复尺度后 $|v|/a+|p|=\max_i|R_i|\le10^4 P_*$。
+对 $F$ 用 $F'=\int 2Uv U_{xx}^2$，故体源绝对值积分的瞬时上界为
+$20000P_*F$，由 Grönwall 得 (3)。同样
+$|\partial_t\log a|\le10^4 P_*$。如主稿第 49 页，先对
+$Z_i=U_{xt}+i a U_{xx}$ 的输运系统用上述系数界，再用第 2 页高阶估计和有限传播，
+对固定正参数延拓严格双曲解，并取光滑收敛子列令参数趋零。
+斜率上界直接传至极限，$f\ne0$ 处由波速比较得不穿零。
+这里不需要追溯任何一个局部极大点的出生时刻。
+
+\qWaveSection{原始数据}{一个固定区域内反复生成的峰}
+\paragraph{结论}
+以下取 $\varepsilon=0$。给定任意高度尺度 $m\ge1$，将构造紧支光滑初值 $f_n$，
+$\|f_n'\|_\infty\le C m$，使在 $[0,c/m]$ 内、同一条窄空间带中先后发生至少 $c n$
+次不同的局部极大点与极小点成对生成（$n$ 充分大）。
+每次新生的正斜率峰都从高于 $0.9m$ 的高度开始，随后增加至少 $c m$。
+增长段上按 crests.tex 第 3 页的记号，有
+\[
+ U>0,\quad v<0,\quad 1.04\le r=|v|/(a|p|)\le1.2,\qquad
+ D_1=|p|(r-1)\ge c m .
+\]
+这里较小特征分量与较大分量的绝对值比小于 $1/9$。
+此外峰顶向右运动，速度超过波速。
+常数取决于下文固定的光滑函数，与 $n,m$ 无关。
+先取 $m=1$，最后用 $U(x,t)\mapsto m U(x,mt)$ 恢复。
+
+\paragraph{周期函数}
+取周期 8 的光滑函数 $\phi$，$g=\phi'$ 在 $1,-1$ 的半径 $1/4$ 邻域内分别满足
+\[
+ g(1+z)=-1/10+z+z^2/2-z^3/6,\qquad
+ g(-1+z)=21/10-z-z^2/2-z^3/6 .
+\]
+用局部原函数乘光滑截断再周期化即可。取光滑紧支 $\chi$，在 $[-3,3]$ 上等于一，
+$f_n(x)=\chi(x)(1+n^{-1}\phi(nx))$。
+主稿式 (62) 或本文 (1) 给出共同光滑时段。由 (2) 和波速比较，缩短到固定 $t_0>0$，
+有 $|p|+|v|\le C$，初始平台内部 $1/2\le U\le2$。
+在 $|x|\le1$，解与空间周期 $8/n$ 的解相同。确实，相邻平移的数据在平台上一致，
+由局部唯一性和有限传播可在中间取整周期并延拓为周期解，取 $t_0$ 足够小即可。
+所以 $|U(x,t)-U(0,t)|\le C/n$ 在该周期解上成立。
+
+\qWaveSection{原始数据}{跨越许多振荡周期的一致近似}
+\paragraph{共同相位}
+置 $y=nx$，$\theta=n\int_0^t U(0,s)\,\mathrm ds$，写 $B=U(0,t)$。
+在周期解上把 $p,v,U$ 视作 $(y,\theta)$ 的函数。令 $R_i=v+iUp$，则
+\[
+ (\partial_\theta-i\partial_y)R_i=
+ i(U/B-1)\partial_y R_i+\frac{i p R_{-i}}{n B}.
+\]
+由此可得在 $0\le t\le t_0$ 上
+\begin{equation}
+ \|p-p^0\|_{C^3_{y,\theta}}+\|v-v^0\|_{C^3_{y,\theta}}
+ \le C(t_0+1/n),\quad
+ p^0=\frac{g(y+\theta)+g(y-\theta)}2,\quad
+ v^0=\frac{g(y+\theta)-g(y-\theta)}2 .
+ \tag{9}
+\end{equation}
+
+\paragraph{导数估计}
+先沿实际速度 $\mp U/B$ 输运。令 $N$ 为两族 $R_i$ 的空间 $C^4_y$ 范数之和。
+由 $U_y=p/n$、$p=(R_+-R_-)/(2U)$，对方程求至多四次空间导数，
+所有交换项均含一个 $\partial_y^j U$，$j\ge1$，故
+\[
+ N(\theta)\le N(0)+\frac Cn\int_0^\theta(1+N(\alpha))^k\,\mathrm d\alpha
+\]
+对某个固定整数 $k$ 成立。取 $t_0$ 充分小，$\theta\le2nt_0$，故 $N$ 一致有界。
+在上式常速度输运方程中，右端的空间 $C^3_y$ 范数至多 $C/n$。
+从 $R_i(0)=i g+O_{C^3}(1/n)$ 沿直线积分，得 $R_i-i g(y+i\theta)=O_{C_y^3}(t_0+1/n)$。
+由 $U_\theta=v/(nB)$、$B_\theta=v(0,t)/(nB)$ 和 $U_y=p/n$，
+逐次用原输运方程替换时间导数，得 $R_i$ 的四阶以内混合导数有界，
+$U/B-1$ 的三阶以内混合导数为 $O(1/n)$。
+再从常速度方程依次估计误差的混合导数。
+最后 $U-1=O(t_0+1/n)$ 且非零阶导数为 $O(1/n)$，即得 (9)。
+采用共同相位是因为以 $nt$ 代替 $\theta$ 时，平均波速的偏移会逐周期积累。
+
+
+\qWaveSection{原始数据}{每个周期的生成、增长与累计}
+\paragraph{成对生成}
+在 $\theta=1+8j+d$，$|y|,|d|$ 很小时，直接展开得
+\[
+ p^0=1+d+yd-y^3/6-yd^2/2,\qquad
+ p^0_y=d-(y^2+d^2)/2,\qquad p^0_{yy}=-y .
+\]
+在 $(y,d)=(0,0)$，$p^0_y=p^0_{yy}=0$，$p^0_{yd}=1$，$p^0_{yyy}=-1$。
+这些条件在小扰动下仍给出一个生成点：
+先由 $p_y=0$ 解出 $d=h(y)$，再由 $h''>0$ 得到唯一严格极小点。
+在此之前附近无峰，在此之后右支为极大，左支为极小。
+由 (9)，取 $t_0$ 足够小再取 $n$ 足够大，使真实生成点的 $|d|<10^{-5}$，
+峰高大于 $0.9$。同一选择适用于所有完整周期。
+
+\paragraph{不利增长}
+取 $10^{-4}\le d\le4\cdot10^{-4}$。
+极限右支 $y=\sqrt{2d-d^2}$ 的速度 $\mathrm dy/\mathrm dd=(1-d)/y>30$，
+且峰高对 $d$ 的导数为 $1+y-yd>1$。
+这里
+$v^0=-1.1+y+(y^2+d^2)/2-y^2d/2-d^3/6$，
+故 $1.06<|v^0|/p^0<1.1$。
+由 (9) 和隐函数定理，真实右支来自上段生成点，
+其峰高对 $d$ 的导数大于 $1/2$，速度 $\mathrm dy/\mathrm dd>10$。
+物理速度为 $B\,\mathrm dy/\mathrm dd$，故超过波速。
+从生成点到该段末端 $p_\theta>1/2$，故峰的总增量至少为 $1.5\cdot10^{-4}$。
+由 $U$ 近一可得第 5 页的速率比和 $D_1$ 下界。
+
+\paragraph{两种累计}
+由于 $n/2\le\theta'\le2n$，所选增长段互不重叠，共有至少 $c n$ 段，
+每段物理时长至少 $c/n$，都在 $|x|\le1/n$。恢复 $m$ 后，
+这些峰的正高度增量之和至少 $c n m$，但只在这些段取新峰高度的时间积分介于两个正常数之间；
+全部 $A(c_0/m)$ 也由 (2) 一致控制，其中这里的 $c_0=t_0$。
+这给出了峰数及逐峰正增量均不能用初始最大斜率和时限一致控制的例子。
+例中初值随 $n$ 改变，未否定固定初值下的目标上界。
+本文的双重平均从零初速度出发，尚不能在反复穿零后以同一代价重新起算。
+\end{document}
