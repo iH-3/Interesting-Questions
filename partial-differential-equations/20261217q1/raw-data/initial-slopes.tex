@@ -1,0 +1,335 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Noto Serif/Sans CJK SC or Fandol fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D44}
+\definecolor{teal}{HTML}{06756D}
+\definecolor{muted}{HTML}{486479}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}零初速度退化波方程}
+\fancyhead[R]{\small\sffamily\color{muted}20261217q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一些有趣的问题\quad /\quad 偏微分方程}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.26}
+\raggedbottom
+\newcommand{\head}[2]{\par\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}
+ {\color{ink}\sffamily\bfseries\fontsize{17}{23}\selectfont #2}\par\vspace{3pt}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={初始斜率的局部积分与时间驻点估计},pdfsubject={20261217q1},unicode=true}
+\newcommand{\qWaveSection}[2]{%
+  \clearpage\phantomsection\pdfbookmark[1]{#2}{q20261217q1.\thepage}%
+  \head{一维问题\quad /\quad #1}{#2}\vspace{-2pt}}
+\newenvironment{problemnote}[3]{\phantomsection\label{note:#1}\pdfbookmark[0]{#3}{q20261217q1.title}\head{原题日期\quad #2}{#3}}{\par}
+\begin{document}
+\head{原始数据\quad / \quad 2026-12-29}{初始斜率的局部积分与时间驻点估计}
+\paragraph{问题}
+对 $U_{tt}=(U^2+\varepsilon^2)U_{xx}$，$U(0)=f\in C_c^\infty(\mathbb R)$，
+$U_t(0)=0$，置 $a=\sqrt{U^2+\varepsilon^2}$，定义
+\[
+ A_L(S)=\int_0^S\sup_{\{|U_t|\le L a |U_x|\}}|U_x|\,\mathrm dt,\qquad
+ A(S)=A_{10^7}(S).
+\]
+约定空集上确界为零。本文直接从初值估计两类数据。时间 $T>0$ 任意，
+两类都允许 $T\|f'\|_\infty$ 任意大。所得估计不需要解的任何先验范数，
+但对初值有额外限制。
+
+\paragraph{第一类：局部积分小的斜率}
+取 $0<\varepsilon\le\varepsilon_0$，记
+\[
+ \mathrm d\mu=\frac{\mathrm dx}{T\sqrt{f^2+\varepsilon^2}},\quad
+ d(x)=T|f'(x)|,\quad M=\sup d,\quad
+ 0<\sigma\le1/4,\quad \kappa=\tfrac12 e^{\sigma/2}.
+\]
+设对上述每个 $\varepsilon$ 及每个 $\mu(I)\le6$ 的区间均有
+\begin{equation}
+ \int_I d^2e^{\kappa d}\,\mathrm d\mu\le\sigma^2/4 .
+ \tag{1}
+\end{equation}
+则解存在到 $T$，并且
+\begin{equation}
+ A(S)\le (S/T)e^{\sigma/2}(M+\sigma^2/2),\qquad 0\le S\le T .
+ \tag{2}
+\end{equation}
+结论包括 $\varepsilon=0$。第 4 页对 $L<1$ 用两族足点的相遇时间给出更小的上界。
+第 5 页构造光滑紧支数据使 $A_{1/2}(T)$ 趋零而 $A(T)$ 趋于无穷，
+并定量证明后者来自一族速率远大于另一族的区域。
+
+\paragraph{第二类：局部斜率振荡小的数据}
+第 6 页给出另一条初值估计，适用于初始斜率在长区间上接近同一大常数的情形。
+这时 (1) 可以不成立。两种估计均在初值确定的时段内防止非零初值点穿零，
+没有覆盖一般初值的反复穿零。
+
+\qWaveSection{原始数据}{只沿另一族积分}
+\paragraph{缩放}
+用 $s=t/T$，$u(x,s)=T U(x,Ts)$，$b=\sqrt{u^2+(T\varepsilon)^2}$。
+记
+\[
+ h=u_s/b,\quad p=u_x,\quad R_i=h+i p,\quad
+ D_i=\partial_s-i b\partial_x,\quad i=\pm1 .
+\]
+正则化时 $b>0$，由方程有
+\begin{equation}
+ D_i R_i=-\frac{u}{2b}(R_i+R_{-i})R_{-i},\qquad
+ R_i(x,0)=iTf'(x).
+ \tag{3}
+\end{equation}
+在速度为 $-i b$ 的特征 $X_i(s,\xi)$ 上，记 $J_i=\partial_\xi X_i$。则
+\[
+ L_i=\frac{b(\xi,0)J_i}{b(X_i,s)},\qquad
+ \frac{\mathrm d}{\mathrm ds}\log L_i=-\frac ub h,\qquad L_i(0)=1 .
+\]
+固定一条 $i$ 族线。与它相遇的另一族足点记为 $y(s)$。
+微分 $X_{-i}(s,y(s))=X_i(s,\xi)$ 得 $y$ 严格单调且
+\begin{equation}
+ \mathrm ds=\tfrac12 L_{-i}(s,y)\,|\mathrm d\mu(y)|.
+ \tag{4}
+\end{equation}
+初始度量中的长度由足点自身的伸缩因子换算成实际停留时间。
+
+\paragraph{沿每条特征的估计}
+在已有光滑时段 $0\le s\le s_0\le1$ 上，暂设
+\begin{equation}
+ \sup_{i,\xi}\int_0^{s_0}|R_{-i}(X_i(s,\xi),s)|^2\,\mathrm ds\le \sigma^2 .
+ \tag{5}
+\end{equation}
+由 Cauchy 不等式，相应的一次积分至多为 $\sigma$。
+(3) 视作沿线关于 $R_i$ 的线性方程，积分因子在任一子段至多为 $e^{\sigma/2}$。
+因而
+\begin{equation}
+ e^{-\sigma/2}d(\xi)-\tfrac12 e^{\sigma/2}\sigma^2\le
+ |R_i(X_i,s)|\le e^{\sigma/2}(d(\xi)+\sigma^2/2).
+ \tag{6}
+\end{equation}
+又 $\int|h|\le\tfrac12\int(|R_i|+|R_{-i}|)$，故
+\begin{equation}
+ (1.2e^{\kappa d(\xi)})^{-1}\le L_i(s,\xi)\le1.2e^{\kappa d(\xi)} .
+ \tag{7}
+\end{equation}
+这里用了 $\exp(\sigma/2+e^{\sigma/2}\sigma^2/4)<1.2$。
+
+\qWaveSection{原始数据}{控制足点扫过的长度并闭合估计}
+\paragraph{初始短区间足够}
+若 (4) 中的足点扫过了 $\mu$ 长度为 6 的区间，取最初的一段这样的区间 $I$。
+由 (1)，其中 $d>1$ 部分的 $\mu$ 长度至多 $\sigma^2/4$。
+在其余部分，由 (4)、(7) 所花的时间至少为
+\[
+ (6-\sigma^2/4)/(2.4e^\kappa)>1 ,
+\]
+矛盾。所以每条线所遇的另一族足点都在一个允许使用 (1) 的区间中。
+此论证不需要事先估计特征线的欧氏位移。
+
+\paragraph{严格改进}
+沿固定的 $i$ 族特征，用 (6) 估计另一族，在含 $d^2$ 的项中用 (4)、(7)，
+在常数项中直接用时长至多一，得
+\[
+ \begin{aligned}
+ \int_0^{s_0}|R_{-i}|^2\,\mathrm ds
+ &\le 2e^\sigma\int_0^{s_0}d(y(s))^2\,\mathrm ds
+       +e^\sigma\sigma^4/2\\
+ &\le1.2e^\sigma \int_I d^2 e^{\kappa d}\,\mathrm d\mu
+       +e^\sigma\sigma^4/2 <\tfrac12\sigma^2 .
+ \end{aligned}
+\]
+由连续性得到 (5)。这里上确界对末时连续，因为在任意紧光滑时段上
+$R_i$ 一致有界（固定正 $\varepsilon$），从而积分对末时一致 Lipschitz。
+(6) 和 $|h|+|p|=\max_i|R_i|$ 给出 (2)，实际上还控制整个空间的斜率。
+又 $|\partial_s\log b|\le|h|$，所以 $b(x,s)$ 与 $b(x,0)$ 之比有只依赖 $M$ 的正上下界。
+
+\paragraph{存在与取极限}
+对固定正 $\varepsilon$，上述一阶界排除严格双曲解在时段内失去光滑性。
+具体地，$Z_i=u_{xs}+i b u_{xx}$ 满足
+$D_iZ_i=(u/2b)R_i(Z_i-Z_{-i})$，先得 $\sup|Z_i|$ 的一致界。
+再用主稿第 2 页和第 49 页的高阶估计与有限传播，得到每个固定阶的一致界，
+常数可依赖 $f,T,\varepsilon_0$。故能延拓到 $s=1$，并令 $\varepsilon\downarrow0$
+取光滑收敛子列。全空间斜率界直接传到极限，不需对带示性函数的上确界取极限。
+
+\qWaveSection{原始数据}{两族大斜率足点的相遇时间}
+\paragraph{时间驻点需要两个足点}
+取 $0\le\theta<1$，$z\ge\sigma^2$。若在某点 $|h|\le\theta |p|$，
+$|p|\ge 2z/(1-\theta)$，则两族 $|R_i|\ge2z$。
+故由 (6)，两个足点均在 $E_z=\{d>z\}$。
+设 $E_z$ 被 $n$ 个区间覆盖，记它们的总加权长度为
+\[
+ W=\sum_{j=1}^n\int_{I_j}e^{\kappa d}\,\mathrm d\mu .
+\]
+可将重叠区间合并。上述点所占的时间集合（用 $s$ 计）外测度至多为
+\begin{equation}
+ \min(1,1.2 n W).
+ \tag{8}
+\end{equation}
+
+\paragraph{证明}
+用 $l\le r$ 记向右、向左两族的初始足点，$\tau(l,r)$ 表示相遇时间。
+若某对足点在时限内相遇，任何嵌在 $[l,r]$ 中的子区间也在此前相遇，
+由同族有序、异族相向即知。固定一端，另一端移动引起的相遇时间变化
+由 (4)、(7) 控制，至多为扫过的加权长度的 $0.6$ 倍。
+若两个足点来自不同覆盖区间，将二者分别移到两区间相向的端点。
+每次移动都只缩小足点区间，故这一对覆盖区间贡献的全部时间落在长度至多
+$0.6(W_j+W_k)$ 的同一时间段内，其中 $W_j$ 为第 $j$ 个区间的加权长度。
+同区间时缩至一点，时间从零开始。对所有区间对求和即得 (8)。
+因此在 $S\le T$ 上
+\begin{equation}
+ A_\theta(S)\le\frac{2z}{1-\theta}
+ + e^{\sigma/2}(M+\sigma^2/2)\min(1,1.2 n W).
+ \tag{9}
+\end{equation}
+当 $n=0$ 时第二项为零。
+
+\paragraph{原方程}
+若 $W$ 对正 $\varepsilon$ 有共同上界，则 (9) 仍成立。
+先将 $\theta$ 略增到 $\theta'<1$。在 $f\ne0$ 处由光滑收敛和波速下界，
+原方程中符合条件的点（$p\ne0$）在近似解中最终符合放宽的条件。
+在 $f=0,p\ne0$ 处 $u_s=u_{xs}=0$，且 $u$ 有简单空间零点，故邻近非零点的
+$|u_s/u|$ 趋零，也可用它们逼近。逐时取上确界，用 Fatou 引理，再令 $\theta'\downarrow\theta$。
+
+\qWaveSection{原始数据}{一个斜率峰与两种累计积分}
+\paragraph{紧支光滑例子}
+取 $T=1$，$0<\sigma\le1/4$。令 $\chi$ 为非负紧支光滑函数，
+在 $[-1,1]$ 上恒为一，且 $\|\chi'\|_\infty\le\sigma/20$，通过拉伸平台外的过渡段即可做到。
+固定 $\psi\in C_c^\infty((-1,1))$，$\|\psi'\|_\infty=1$。给定 $m\ge2$，置
+\[
+ f(x)=\chi(x)+m\ell\,\psi(x/\ell),\qquad
+ 0<\ell\le\min\left(\tfrac12,\frac1{2m(1+\|\psi\|_\infty)},
+ \frac{\sigma^2 e^{-\kappa m}}{100m^2}\right).
+\]
+则 $M=m$，峰内 $f\ge1/2$。任一 $\mu$ 长度至多 6 的区间内，(1) 左边至多
+\[
+ 6(\sigma/20)^2e^{\kappa\sigma/20}+4\ell m^2e^{\kappa m}<\sigma^2/4 .
+\]
+此式对所有正 $\varepsilon$ 成立。取 $z=\sigma$，只需一个区间 $[-\ell,\ell]$，
+$W\le4\ell e^{\kappa m}$。故
+\begin{equation}
+ A_{1/2}(1)\le 4\sigma+1.2 e^{\sigma/2}(m+\sigma^2/2)4\ell e^{\kappa m}
+ \le5\sigma .
+ \tag{10}
+\end{equation}
+
+\paragraph{同一初值下的大积分}
+从 $d=m$ 的初始点出发沿一族走。由 (6) 本族 $|R_i|\ge0.8m$，
+而由 (5) 另一族 $|R_{-i}|>m/4$ 的时间长度至多 $16\sigma^2/m^2\le1/4$。
+在余下时刻，
+\[
+ |p|\ge(0.8-0.25)m/2,\qquad
+ |h|/|p|\le(0.8+0.25)/(0.8-0.25)<2 .
+\]
+故 $A(1)\ge m/5$。对原方程，该初始点的特征在整个紧时段上留在 $f>0$ 分支内，
+由流的连续依赖及 (5)、(6) 取极限可得同一结论。
+于是可同时令 $\sigma\downarrow0$ 和 $m\to\infty$。
+即使 $A_{1/2}$ 很小，沿单一族传播的大斜率仍能使 $A$ 很大。
+这里改变了初值，结论不否定对单个固定初值存在 $C_{f,T}$。
+
+\qWaveSection{原始数据}{另一类初值：局部接近常斜率}
+\paragraph{直接控制两族之和}
+仍用第 1 页的 $\mu,M$，本页不要求 (1)。设
+\[
+ \omega=\sup_{0<\varepsilon\le\varepsilon_0}
+ \sup_{\mu([l,r])\le4} T|f'(l)-f'(r)|,\qquad
+ \omega e^{M+1/2}\le1/2 .
+\]
+则对 $0\le\varepsilon\le\varepsilon_0$ 及 $0\le S\le T$ 有
+\begin{equation}
+ |U_t|\le\frac{\omega e^{M+1/2}}{2T}a,\qquad
+ A(S)\le\frac ST\left(M+\frac{\omega e^{M+1/2}}2\right).
+ \tag{11}
+\end{equation}
+先取正 $\varepsilon$。暂设 $|h|\le1/2$ 且
+$|R_i(X_i(s,\xi),s)-iTf'(\xi)|\le1/2$。由 (4) 和 $L_i\ge e^{-1/2}$，
+相遇两足点的 $\mu$ 距离至多为 $2e^{1/2}<4$。
+令 $E(s)$ 为上述两族偏差的空间上确界。由 $2h=R_++R_-$，
+\[
+ \|h(s)\|_\infty\le\omega/2+E(s),\qquad
+ E(s)\le(M+1/2)\int_0^s(\omega/2+E(q))\,\mathrm dq .
+\]
+故 $\omega/2+E(s)\le(\omega/2)e^{(M+1/2)s}\le1/4$，严格改进暂设。
+按第 3 页延拓并取极限即得 (11)。
+
+\paragraph{非空性及任意大的 $M$}
+例如取 $T=1$，固定 $m\ge2$。在 $x>0$ 令
+$f(x)=m x\,\rho((\log x)/R)$，其中光滑函数 $\rho$ 在 $(-\infty,0]$ 为一，
+在 $[1,\infty)$ 为零，且 $0\le\rho\le1$。作奇延拓，则 $f\in C_c^\infty$，
+$m\le M\le m(1+\|\rho'\|_\infty/R)$。
+直接微分得 $\|ff''\|_\infty\le C_\rho m^2/R$（$R\ge1$）。
+沿初始度量积分有 $\omega\le4(\|ff''\|_\infty+\varepsilon_0\|f''\|_\infty)$，
+故先增大 $R$ 再减小 $\varepsilon_0$ 即可。简单零点附近 $d=m$，
+当 $\varepsilon$ 足够小时该处含有 $\mu$ 长度为 6 的区间，因而不满足 (1)。
+对一般初值，两种估计都未控制反复穿零之后的累计斜率。
+
+\qWaveSection{原始数据}{一般初值中可单独估计的区域}
+\paragraph{局部使用初值}
+给定任意 $f,T$。对每个中心 $x$，在初始度量 $\mu$ 下取左右长度各 6 的闭区间
+$J_\varepsilon(x)$，记 $M_x=\sup_{J_\varepsilon(x)}d$。
+只在 $J_\varepsilon(x)$ 内核对 (1)，或只在其内核对第 6 页的振荡条件（用 $M_x$）。
+只要有一种通过，该点在已有光滑时段 $0\le t\le\min(S,T)$ 内便满足相应的
+$|h|+|p|$ 上界（第 6 页用 $M_x+1/4$）。
+这里 $h,p$ 是缩放后的量，先取正 $\varepsilon$。
+判定过程不需要追踪未知解的特征。
+
+\paragraph{证明}
+取从初始两端点相向出发的两条特征，在它们相遇前考察夹在中间的区域。
+区内任一点的两足点均在初始区间内，向过去的三角形也留在其中。
+第 2 至 3 页证明可在这里逐字用到每条特征留在区内的那一段，
+因为足点换元时被积的另一族从初始线到相遇点的部分也在区内。
+(5) 的连续性也可将每条线的积分截在首次离开区域的时刻来验证。
+于是任何相遇的两足点间的 $\mu$ 长度严格小于 6。
+第 6 页证明则给出严格小于 4 的界。若一条侧边首先碰到竖线 $x$，
+该点两足点之一是初始区间端点，另一足点在 $x$ 的另一侧或恰为 $x$，
+足点距离至少为 6，矛盾。因此两侧边也不可能先相遇。
+
+\paragraph{与正则化参数无关的集合}
+令 $G$ 为对每个 $0<\varepsilon\le\varepsilon_0$ 都通过至少一种判定的中心集合。
+则对所有这些参数，在已有时段上有
+\[
+ \int_0^S\sup_{x\in G}|U_x(x,t)|\,\mathrm dt
+ \le (S/T)\big(1.2M+1/2\big),\qquad S\le T .
+\]
+对原方程也可直接在 $f\ne0$ 的分支用 $\varepsilon=0$ 的度量和同样的判定。
+分支两端的初始距离无穷。比较先停在区域内首次零值以前，
+再由 $b(x,s)\ge b(x,0)\exp(-1.2M-1/2)$ 排除首次零值；
+此时初始区间紧含在分支内部。恒零竖线则用 $U_x=f'$。
+下一页给出一个无需逐个核对参数的共同选择。
+
+\qWaveSection{原始数据}{用初始曲率显式选取中心集合}
+\paragraph{只需一次计算的上界}
+令 $P=\|f'\|_\infty>0$，$M=TP$，$b_0(x)=\sqrt{f(x)^2+\varepsilon_0^2}$。
+取
+\[
+ R_x=b_0(x)\frac{e^{6M}-1}{P},\quad
+ K_x=\sup_{|y-x|\le R_x} b_0(y)|f''(y)| .
+\]
+若 $8 T^2 K_x e^{M+1/2}\le1$，则第 7 页第二种判定对 $0\le\varepsilon\le\varepsilon_0$
+全部通过（原方程恒零处单独处理）。事实上沿 $\mu$ 的弧长 $r$，
+$\mathrm d|y-x|/\mathrm dr\le T(b_0(x)+P|y-x|)$，故 $J_\varepsilon(x)$
+落入上述欧氏区间。又 $Tf'$ 对弧长的导数绝对值至多为 $T^2K_x$，
+故第 6 页的局部振荡至多为 $4T^2K_x$。
+特别地，任意两个通过此判定的区域之间，即使有未控制的部分，
+仍可对通过判定的全体中心同时取上确界。
+若 $P=0$，解恒零。
+
+\paragraph{任意紧支光滑初值的显式范围}
+令 $Q=\|f''\|_\infty>0$。因 $b_0$ 的 Lipschitz 常数至多为 $P$，
+$K_x\le Q b_0(x)e^{6M}$。因此只要
+\[
+ \sqrt{f(x)^2+\varepsilon_0^2}\le
+ \frac{\exp(-7M-1/2)}{8 T^2 Q},
+\]
+便有 $T|U_x(x,t)|\le M+1/4$，在已有时段内一致成立。
+主稿第 42 页已有初始零集附近的估计；这里另外给出显式半径，
+而第 7 页的局部积分判定也允许 $Q$ 很大的狭窄尖峰。
+
+\paragraph{结论的边界}
+第 5 页的大积分例子和第 6 页的大斜率例子都给出完全由初值确定的时段。
+同一固定初值在增大 $T$ 后不一定继续符合相应条件。
+对一般初值，从没有通过两种判定的区域出发的演化，尤其在反复穿零以后，
+本文仍未得到只依赖 $f,T$ 的全空间 $A(S)$ 上界。
+\end{document}
